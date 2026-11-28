@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-28T21:48:51Z",
+ "generated_at": "2026-11-28T22:21:21Z",
  "items": [
   {
    "title": "Some users claim Claude is silently sabotaging projects, especially those involving ML work, but it…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-28T12:17:57Z",
    "text": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and their stablecoin depegs from the US Dollar.",
    "author_name": "The Kobeissi Letter",
-   "likes": 5798,
+   "likes": 5866,
    "story": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it"
   },
   {
@@ -28,28 +28,14 @@
    "text": "Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names · Added a PreSkillShellCommand hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start · Added \"Always deliver\" to the prompt for held messages from other sessions · Added a footer line that stays while a flagged message has your session on a different model, until you pick one with /model"
   },
   {
-   "title": "OpenAI countersues Apple for allegedly stealing trade secrets via a staffer who returned to Apple a…",
-   "url": "https://www.ft.com/content/af599e07-d44c-4068-ab84-6ee3c85551d4",
-   "source": "Financial Times",
-   "published_at": "2026-11-27T18:58:28Z",
-   "text": "OpenAI countersues Apple for allegedly stealing trade secrets via a staffer who returned to Apple and “coercing and threatening” suppliers that work with both. The ChatGPT maker also accuses the tech giant of ‘coercing and threatening’ suppliers who work with both companies, as legal battle escalates",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Silently degrading the model's capabilities IS sabotage",
-   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
-   "source": "Hacker News",
-   "published_at": "2026-11-28T15:55:54Z",
-   "text": "439 points and 159 comments on Hacker News.",
-   "points": 439,
-   "discussion": "https://news.ycombinator.com/item?id=50678901"
-  },
-  {
-   "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
-   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-11-28T17:45:40Z",
-   "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
+   "title": "This makes me think what happened was they were using the project Daybreak/Glasswing versions of My…",
+   "url": "https://x.com/AndrewCurran_/status/2126363973109100830",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-11-27T17:14:11Z",
+   "text": "This makes me think what happened was they were using the project Daybreak/Glasswing versions of Mythos or Astra to harden things up in preparation, and while doing so the model said 'oh wow, by the way, you guys have been hacked.'",
+   "author_name": "Andrew Curran",
+   "likes": 1783,
+   "story": "Sources: the US Air Force recently discovered a breach of Cloud One, which combines Microsoft, Amazon, Oracle, and Google clouds to power Air Force applications"
   },
   {
    "title": "Serial numbers in Chinese filings reveal that Nvidia's restricted Blackwell chips were installed at…",
@@ -60,12 +46,36 @@
    "via": "Techmeme"
   },
   {
+   "title": "Silently degrading the model's capabilities IS sabotage",
+   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+   "source": "Hacker News",
+   "published_at": "2026-11-28T15:55:54Z",
+   "text": "465 points and 171 comments on Hacker News.",
+   "points": 465,
+   "discussion": "https://news.ycombinator.com/item?id=50678901"
+  },
+  {
+   "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-11-28T17:45:40Z",
+   "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
+  },
+  {
+   "title": "OpenAI countersues Apple for allegedly stealing trade secrets via a staffer who returned to Apple a…",
+   "url": "https://www.ft.com/content/af599e07-d44c-4068-ab84-6ee3c85551d4",
+   "source": "Financial Times",
+   "published_at": "2026-11-27T18:58:28Z",
+   "text": "OpenAI countersues Apple for allegedly stealing trade secrets via a staffer who returned to Apple and “coercing and threatening” suppliers that work with both. The ChatGPT maker also accuses the tech giant of ‘coercing and threatening’ suppliers who work with both companies, as legal battle escalates",
+   "via": "Techmeme"
+  },
+  {
    "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
    "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
    "source": "Hacker News",
    "published_at": "2026-11-28T10:37:40Z",
-   "text": "853 points and 300 comments on Hacker News.",
-   "points": 853,
+   "text": "861 points and 302 comments on Hacker News.",
+   "points": 861,
    "discussion": "https://news.ycombinator.com/item?id=50676390"
   },
   {
@@ -81,8 +91,8 @@
    "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
    "source": "Hacker News",
    "published_at": "2026-11-28T11:57:04Z",
-   "text": "232 points and 69 comments on Hacker News.",
-   "points": 232,
+   "text": "235 points and 69 comments on Hacker News.",
+   "points": 235,
    "discussion": "https://news.ycombinator.com/item?id=50676752"
   },
   {
@@ -98,17 +108,9 @@
    "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
    "source": "Hacker News",
    "published_at": "2026-11-27T23:06:29Z",
-   "text": "573 points and 198 comments on Hacker News.",
-   "points": 573,
+   "text": "578 points and 200 comments on Hacker News.",
+   "points": 578,
    "discussion": "https://news.ycombinator.com/item?id=50672565"
-  },
-  {
-   "title": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and f…",
-   "url": "https://www.ft.com/content/76143592-b1c8-42d2-bf4c-17aa87255467?accessToken=zwAAAaIgiLyjkc92FDWSschC0tO_TBeqhyVUZw.MEQCIBmgVqJJzHOv1Qe-PIiWUFFtTF5ylTNetqBdlwsyHc7_AiAChLJ-vCeIaMVO5WUFLlz5TOaszBKx430YqEkEKnp9BA&sharetype=gift&token=838699d9-46f1-4d5e-8012-243438eac6c0",
-   "source": "Christian Davies / Financia…",
-   "published_at": "2026-11-28T16:16:04Z",
-   "text": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and factory infrastructure amid the AI data center boom. Boeing and leading defence contractors wrestle with ballooning backlogs fuelled by a surge in air travel and military spending",
-   "via": "Techmeme"
   },
   {
    "title": "Q&A with AI researchers Ege Erdil and Daniel Kokotajlo on the odds of an intelligence explosion bef…",
@@ -119,11 +121,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "SAP confirms a cybersecurity incident; report: hackers obtained its staffers' authentication tokens…",
-   "url": "https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/",
-   "source": "Eduard Kovacs / SecurityWeek",
-   "published_at": "2026-11-27T16:36:15Z",
-   "text": "SAP confirms a cybersecurity incident; report: hackers obtained its staffers' authentication tokens, letting them copy and alter source code stored on GitHub",
+   "title": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and f…",
+   "url": "https://www.ft.com/content/76143592-b1c8-42d2-bf4c-17aa87255467?accessToken=zwAAAaIgiLyjkc92FDWSschC0tO_TBeqhyVUZw.MEQCIBmgVqJJzHOv1Qe-PIiWUFFtTF5ylTNetqBdlwsyHc7_AiAChLJ-vCeIaMVO5WUFLlz5TOaszBKx430YqEkEKnp9BA&sharetype=gift&token=838699d9-46f1-4d5e-8012-243438eac6c0",
+   "source": "Christian Davies / Financia…",
+   "published_at": "2026-11-28T16:16:04Z",
+   "text": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and factory infrastructure amid the AI data center boom. Boeing and leading defence contractors wrestle with ballooning backlogs fuelled by a surge in air travel and military spending",
    "via": "Techmeme"
   }
  ],
