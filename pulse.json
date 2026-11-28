@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-28T19:42:13Z",
+ "generated_at": "2026-11-28T20:15:08Z",
  "items": [
   {
    "title": "Some users claim Claude is silently sabotaging projects, especially those involving ML work, but it…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-28T12:17:57Z",
    "text": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and their stablecoin depegs from the US Dollar.",
    "author_name": "The Kobeissi Letter",
-   "likes": 5430,
+   "likes": 5534,
    "story": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it"
   },
   {
@@ -34,15 +34,15 @@
    "published_at": "2026-11-27T17:14:11Z",
    "text": "This makes me think what happened was they were using the project Daybreak/Glasswing versions of Mythos or Astra to harden things up in preparation, and while doing so the model said 'oh wow, by the way, you guys have been hacked.'",
    "author_name": "Andrew Curran",
-   "likes": 1773,
+   "likes": 1774,
    "story": "Sources: the US Air Force recently discovered a breach of Cloud One, which combines Microsoft, Amazon, Oracle, and Google clouds to power Air Force applications"
   },
   {
-   "title": "OpenAI countersues Apple for allegedly stealing trade secrets via a staffer who returned to Apple a…",
-   "url": "https://www.ft.com/content/af599e07-d44c-4068-ab84-6ee3c85551d4",
-   "source": "Financial Times",
-   "published_at": "2026-11-27T18:58:28Z",
-   "text": "OpenAI countersues Apple for allegedly stealing trade secrets via a staffer who returned to Apple and “coercing and threatening” suppliers that work with both. The ChatGPT maker also accuses the tech giant of ‘coercing and threatening’ suppliers who work with both companies, as legal battle escalates",
+   "title": "Serial numbers in Chinese filings reveal that Nvidia's restricted Blackwell chips were installed at…",
+   "url": "https://www.bloomberg.com/news/articles/2026-11-27/nvidia-blackwell-chips-turn-up-at-china-site-tied-to-alice-huang?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NTc4ODgyMywiZXhwIjoxNzk2MzkzNjIzLCJhcnRpY2xlSWQiOiJUUDFVMFJUOU5KTFMwMCIsImJjb25uZWN0SWQiOiI3QTcxRTEyQjY2RTM0RkI3ODlCQTA5NEZBQzVGMkE0OSJ9.tcyYBUyKr7A_4Qyf4S69z95uT1ZiyuOyOOZi73bhQ7Q",
+   "source": "Bloomberg",
+   "published_at": "2026-11-27T13:06:06Z",
+   "text": "Serial numbers in Chinese filings reveal that Nvidia's restricted Blackwell chips were installed at a Shanghai data center linked to Alice Huang and Megaspeed. A pair of Chinese firms installed Nvidia Corp.'s powerful Blackwell semiconductors in a Shanghai data center linked to Alice Huang …",
    "via": "Techmeme"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://cs.stanford.edu/~knuth/moratorium.html",
    "source": "Hacker News",
    "published_at": "2026-11-28T17:53:02Z",
-   "text": "245 points and 41 comments on Hacker News.",
-   "points": 245,
+   "text": "297 points and 55 comments on Hacker News.",
+   "points": 297,
    "discussion": "https://news.ycombinator.com/item?id=50680168"
   },
   {
@@ -62,6 +62,23 @@
    "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
+   "title": "OpenAI countersues Apple for allegedly stealing trade secrets via a staffer who returned to Apple a…",
+   "url": "https://www.ft.com/content/af599e07-d44c-4068-ab84-6ee3c85551d4",
+   "source": "Financial Times",
+   "published_at": "2026-11-27T18:58:28Z",
+   "text": "OpenAI countersues Apple for allegedly stealing trade secrets via a staffer who returned to Apple and “coercing and threatening” suppliers that work with both. The ChatGPT maker also accuses the tech giant of ‘coercing and threatening’ suppliers who work with both companies, as legal battle escalates",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Silently degrading the model's capabilities IS sabotage",
+   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+   "source": "Hacker News",
+   "published_at": "2026-11-28T15:55:54Z",
+   "text": "330 points and 118 comments on Hacker News.",
+   "points": 330,
+   "discussion": "https://news.ycombinator.com/item?id=50678901"
+  },
+  {
    "title": "Embo, which is developing world models for robotics trained on massive amounts of internet video, e…",
    "url": "https://embo.com/introducing-embo",
    "source": "Embo",
@@ -70,29 +87,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "Silently degrading the model's capabilities IS sabotage",
-   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
-   "source": "Hacker News",
-   "published_at": "2026-11-28T15:55:54Z",
-   "text": "289 points and 106 comments on Hacker News.",
-   "points": 289,
-   "discussion": "https://news.ycombinator.com/item?id=50678901"
-  },
-  {
-   "title": "Serial numbers in Chinese filings reveal that Nvidia's restricted Blackwell chips were installed at…",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-27/nvidia-blackwell-chips-turn-up-at-china-site-tied-to-alice-huang?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NTc4ODgyMywiZXhwIjoxNzk2MzkzNjIzLCJhcnRpY2xlSWQiOiJUUDFVMFJUOU5KTFMwMCIsImJjb25uZWN0SWQiOiI3QTcxRTEyQjY2RTM0RkI3ODlCQTA5NEZBQzVGMkE0OSJ9.tcyYBUyKr7A_4Qyf4S69z95uT1ZiyuOyOOZi73bhQ7Q",
-   "source": "Bloomberg",
-   "published_at": "2026-11-27T13:06:06Z",
-   "text": "Serial numbers in Chinese filings reveal that Nvidia's restricted Blackwell chips were installed at a Shanghai data center linked to Alice Huang and Megaspeed",
-   "via": "Techmeme"
-  },
-  {
    "title": "Claude Code sabotage: preliminary benchmarking",
    "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
    "source": "Hacker News",
    "published_at": "2026-11-28T10:37:40Z",
-   "text": "723 points and 244 comments on Hacker News.",
-   "points": 723,
+   "text": "770 points and 260 comments on Hacker News.",
+   "points": 770,
    "discussion": "https://news.ycombinator.com/item?id=50676390"
   },
   {
@@ -108,24 +108,24 @@
    "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
    "source": "Hacker News",
    "published_at": "2026-11-28T11:57:04Z",
-   "text": "193 points and 58 comments on Hacker News.",
-   "points": 193,
+   "text": "201 points and 58 comments on Hacker News.",
+   "points": 201,
    "discussion": "https://news.ycombinator.com/item?id=50676752"
   },
   {
-   "title": "Q&A with AI researchers Ege Erdil and Daniel Kokotajlo on the odds of an intelligence explosion bef…",
-   "url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
-   "source": "Dwarkesh Patel / Dwarkesh P…",
-   "published_at": "2026-11-27T20:15:42Z",
-   "text": "Q&A with AI researchers Ege Erdil and Daniel Kokotajlo on the odds of an intelligence explosion before 2029, pausing AI, the US antagonizing China, and more",
+   "title": "Q&A with Q.ANT CEO Michael Förtsch on making AI photonic processors which could be built with 90nm…",
+   "url": "https://www.wired.com/story/a-new-breed-of-chip-runs-ai-models-using-waves-of-light/",
+   "source": "Joel Khalili / Wired",
+   "published_at": "2026-11-28T14:40:49Z",
+   "text": "Q&A with Q.ANT CEO Michael Förtsch on making AI photonic processors which could be built with 90nm nodes, their memory efficiency, adoption challenges, and more. German company Q.ANT is trying to cut the amount of energy required to run AI models by using light to perform the toughest calculations.",
    "via": "Techmeme"
   },
   {
-   "title": "Power operators are using sensors and software to dynamically adjust grid safety limits, boosting e…",
-   "url": "https://www.ft.com/content/7db3c2c9-dfad-4b5d-a8dc-aabf6fa87440",
-   "source": "Martha Muir / Financial Tim…",
-   "published_at": "2026-11-28T12:41:01Z",
-   "text": "Power operators are using sensors and software to dynamically adjust grid safety limits, boosting existing network capacity amid rising AI-driven energy demand. Operators are using sensors and sophisticated software to eke out more capacity from installed transmission lines as they struggle …",
+   "title": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and f…",
+   "url": "https://www.ft.com/content/76143592-b1c8-42d2-bf4c-17aa87255467?accessToken=zwAAAaIgiLyjkc92FDWSschC0tO_TBeqhyVUZw.MEQCIBmgVqJJzHOv1Qe-PIiWUFFtTF5ylTNetqBdlwsyHc7_AiAChLJ-vCeIaMVO5WUFLlz5TOaszBKx430YqEkEKnp9BA&sharetype=gift&token=838699d9-46f1-4d5e-8012-243438eac6c0",
+   "source": "Christian Davies / Financia…",
+   "published_at": "2026-11-28T16:16:04Z",
+   "text": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and factory infrastructure amid the AI data center boom. Boeing and leading defence contractors wrestle with ballooning backlogs fuelled by a surge in air travel and military spending",
    "via": "Techmeme"
   }
  ],
