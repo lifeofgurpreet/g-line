@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-28T18:05:52Z",
+ "generated_at": "2026-11-28T18:38:06Z",
  "items": [
   {
    "title": "Some users claim Claude is silently sabotaging projects, especially those involving ML work, but it…",
@@ -9,6 +9,16 @@
    "published_at": "2026-11-27T21:35:50Z",
    "text": "Some users claim Claude is silently sabotaging projects, especially those involving ML work, but it's hard to prove because models are built to be proactive. Is Claude Throwing the Game? — There's a recent spate of claims that Claude is silently sabotaging people's projects, especially when they involve machine learning.",
    "via": "Techmeme"
+  },
+  {
+   "title": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and t…",
+   "url": "https://x.com/KobeissiLetter/status/2126651808328396947",
+   "source": "𝕏 @KobeissiLetter",
+   "published_at": "2026-11-28T12:17:57Z",
+   "text": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and their stablecoin depegs from the US Dollar.",
+   "author_name": "The Kobeissi Letter",
+   "likes": 5140,
+   "story": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it"
   },
   {
    "title": "Claude Code 2.1.332 released",
@@ -26,13 +36,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Silently degrading the model's capabilities IS sabotage",
-   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+   "title": "Donald Knuth suspends error bounties due to an influx of AI-generated reports",
+   "url": "https://cs.stanford.edu/~knuth/moratorium.html",
    "source": "Hacker News",
-   "published_at": "2026-11-28T15:55:54Z",
-   "text": "170 points and 49 comments on Hacker News.",
-   "points": 170,
-   "discussion": "https://news.ycombinator.com/item?id=50678901"
+   "published_at": "2026-11-28T17:53:02Z",
+   "text": "106 points and 6 comments on Hacker News.",
+   "points": 106,
+   "discussion": "https://news.ycombinator.com/item?id=50680168"
   },
   {
    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
@@ -40,23 +50,6 @@
    "source": "Simon Willison's weblog",
    "published_at": "2026-11-28T17:45:40Z",
    "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
-  },
-  {
-   "title": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automaticall…",
-   "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
-   "source": "Robin Respaut / Reuters",
-   "published_at": "2026-11-28T17:26:01Z",
-   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it. The cryptocurrency token of Trump family-backed World Liberty Financial lost around 50% of its value overnight, highlighting volatility in politically linked crypto assets.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Claude Code sabotage: preliminary benchmarking",
-   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-   "source": "Hacker News",
-   "published_at": "2026-11-28T10:37:40Z",
-   "text": "586 points and 196 comments on Hacker News.",
-   "points": 586,
-   "discussion": "https://news.ycombinator.com/item?id=50676390"
   },
   {
    "title": "Embo, which is developing world models for robotics trained on massive amounts of internet video, e…",
@@ -67,13 +60,30 @@
    "via": "Techmeme"
   },
   {
-   "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
-   "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+   "title": "Silently degrading the model's capabilities IS sabotage",
+   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
    "source": "Hacker News",
-   "published_at": "2026-11-28T11:57:04Z",
-   "text": "152 points and 51 comments on Hacker News.",
-   "points": 152,
-   "discussion": "https://news.ycombinator.com/item?id=50676752"
+   "published_at": "2026-11-28T15:55:54Z",
+   "text": "231 points and 78 comments on Hacker News.",
+   "points": 231,
+   "discussion": "https://news.ycombinator.com/item?id=50678901"
+  },
+  {
+   "title": "Q&A with Q.ANT CEO Michael Förtsch on making AI photonic processors which could be built with 90nm…",
+   "url": "https://www.wired.com/story/a-new-breed-of-chip-runs-ai-models-using-waves-of-light/",
+   "source": "Joel Khalili / Wired",
+   "published_at": "2026-11-28T14:40:49Z",
+   "text": "Q&A with Q.ANT CEO Michael Förtsch on making AI photonic processors which could be built with 90nm nodes, their memory efficiency, adoption challenges, and more. German company Q.ANT is trying to cut the amount of energy required to run AI models by using light to perform the toughest calculations.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Claude Code sabotage: preliminary benchmarking",
+   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+   "source": "Hacker News",
+   "published_at": "2026-11-28T10:37:40Z",
+   "text": "630 points and 213 comments on Hacker News.",
+   "points": 630,
+   "discussion": "https://news.ycombinator.com/item?id=50676390"
   },
   {
    "title": "Q&A with AI researchers Ege Erdil and Daniel Kokotajlo on the odds of an intelligence explosion bef…",
@@ -84,13 +94,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Google's DeepCrossAttention achieves comparable model quality up to 3x faster",
-   "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
+   "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+   "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
    "source": "Hacker News",
-   "published_at": "2026-11-27T23:06:29Z",
-   "text": "544 points and 188 comments on Hacker News.",
-   "points": 544,
-   "discussion": "https://news.ycombinator.com/item?id=50672565"
+   "published_at": "2026-11-28T11:57:04Z",
+   "text": "161 points and 55 comments on Hacker News.",
+   "points": 161,
+   "discussion": "https://news.ycombinator.com/item?id=50676752"
   },
   {
    "title": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and f…",
@@ -98,14 +108,6 @@
    "source": "Christian Davies / Financia…",
    "published_at": "2026-11-28T16:16:04Z",
    "text": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and factory infrastructure amid the AI data center boom. Boeing and leading defence contractors wrestle with ballooning backlogs fuelled by a surge in air travel and military spending",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Q&A with Q.ANT CEO Michael Förtsch on making AI photonic processors which could be built with 90nm…",
-   "url": "https://www.wired.com/story/a-new-breed-of-chip-runs-ai-models-using-waves-of-light/",
-   "source": "Joel Khalili / Wired",
-   "published_at": "2026-11-28T14:40:49Z",
-   "text": "Q&A with Q.ANT CEO Michael Förtsch on making AI photonic processors which could be built with 90nm nodes, their memory efficiency, adoption challenges, and more. German company Q.ANT is trying to cut the amount of energy required to run AI models by using light to perform the toughest calculations.",
    "via": "Techmeme"
   },
   {
