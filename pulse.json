@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-28T17:01:18Z",
+ "generated_at": "2026-11-28T17:33:11Z",
  "items": [
   {
    "title": "Some users claim Claude is silently sabotaging projects, especially those involving ML work, but it…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-27T17:14:11Z",
    "text": "This makes me think what happened was they were using the project Daybreak/Glasswing versions of Mythos or Astra to harden things up in preparation, and while doing so the model said 'oh wow, by the way, you guys have been hacked.'",
    "author_name": "Andrew Curran",
-   "likes": 1756,
+   "likes": 1761,
    "story": "Sources: the US Air Force recently discovered a breach of Cloud One, which combines Microsoft, Amazon, Oracle, and Google clouds to power Air Force applications"
   },
   {
@@ -36,12 +36,29 @@
    "via": "Techmeme"
   },
   {
+   "title": "Silently degrading the model's capabilities IS sabotage",
+   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+   "source": "Hacker News",
+   "published_at": "2026-11-28T15:55:54Z",
+   "text": "109 points and 29 comments on Hacker News.",
+   "points": 109,
+   "discussion": "https://news.ycombinator.com/item?id=50678901"
+  },
+  {
+   "title": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automaticall…",
+   "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
+   "source": "Robin Respaut / Reuters",
+   "published_at": "2026-11-28T17:26:01Z",
+   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it. The cryptocurrency token of Trump family-backed World Liberty Financial lost around 50% of its value overnight, highlighting volatility in politically linked crypto assets.",
+   "via": "Techmeme"
+  },
+  {
    "title": "Claude Code sabotage: preliminary benchmarking",
    "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
    "source": "Hacker News",
    "published_at": "2026-11-28T10:37:40Z",
-   "text": "456 points and 149 comments on Hacker News.",
-   "points": 456,
+   "text": "517 points and 171 comments on Hacker News.",
+   "points": 517,
    "discussion": "https://news.ycombinator.com/item?id=50676390"
   },
   {
@@ -57,8 +74,8 @@
    "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
    "source": "Hacker News",
    "published_at": "2026-11-28T11:57:04Z",
-   "text": "130 points and 40 comments on Hacker News.",
-   "points": 130,
+   "text": "142 points and 45 comments on Hacker News.",
+   "points": 142,
    "discussion": "https://news.ycombinator.com/item?id=50676752"
   },
   {
@@ -66,7 +83,7 @@
    "url": "https://www.bloomberg.com/news/articles/2026-11-27/nvidia-blackwell-chips-turn-up-at-china-site-tied-to-alice-huang?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NTc4ODgyMywiZXhwIjoxNzk2MzkzNjIzLCJhcnRpY2xlSWQiOiJUUDFVMFJUOU5KTFMwMCIsImJjb25uZWN0SWQiOiI3QTcxRTEyQjY2RTM0RkI3ODlCQTA5NEZBQzVGMkE0OSJ9.tcyYBUyKr7A_4Qyf4S69z95uT1ZiyuOyOOZi73bhQ7Q",
    "source": "Bloomberg",
    "published_at": "2026-11-27T13:06:06Z",
-   "text": "Serial numbers in Chinese filings reveal that Nvidia's restricted Blackwell chips were installed at a Shanghai data center linked to Alice Huang and Megaspeed. A pair of Chinese firms installed Nvidia Corp.'s powerful Blackwell semiconductors in a Shanghai data center linked to Alice Huang …",
+   "text": "Serial numbers in Chinese filings reveal that Nvidia's restricted Blackwell chips were installed at a Shanghai data center linked to Alice Huang and Megaspeed",
    "via": "Techmeme"
   },
   {
@@ -74,9 +91,17 @@
    "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
    "source": "Hacker News",
    "published_at": "2026-11-27T23:06:29Z",
-   "text": "525 points and 183 comments on Hacker News.",
-   "points": 525,
+   "text": "535 points and 184 comments on Hacker News.",
+   "points": 535,
    "discussion": "https://news.ycombinator.com/item?id=50672565"
+  },
+  {
+   "title": "Q&A with AI researchers Ege Erdil and Daniel Kokotajlo on the odds of an intelligence explosion bef…",
+   "url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
+   "source": "Dwarkesh Patel / Dwarkesh P…",
+   "published_at": "2026-11-27T20:15:42Z",
+   "text": "Q&A with AI researchers Ege Erdil and Daniel Kokotajlo on the odds of an intelligence explosion before 2029, pausing AI, the US antagonizing China, and more. “If we pause now, people still won't understand what's at stake.” — New podcast episode between Ege Erdil and Daniel Kokotajlo.",
+   "via": "Techmeme"
   },
   {
    "title": "Q&A with Q.ANT CEO Michael Förtsch on making AI photonic processors which could be built with 90nm…",
@@ -85,15 +110,6 @@
    "published_at": "2026-11-28T14:40:49Z",
    "text": "Q&A with Q.ANT CEO Michael Förtsch on making AI photonic processors which could be built with 90nm nodes, their memory efficiency, adoption challenges, and more. German company Q.ANT is trying to cut the amount of energy required to run AI models by using light to perform the toughest calculations.",
    "via": "Techmeme"
-  },
-  {
-   "title": "Claude sabotaging ML research tasks?",
-   "url": "https://twitter.com/RealAstropulse/status/2126119408997466389",
-   "source": "Hacker News",
-   "published_at": "2026-11-27T08:28:08Z",
-   "text": "756 points and 328 comments on Hacker News.",
-   "points": 756,
-   "discussion": "https://news.ycombinator.com/item?id=50664325"
   },
   {
    "title": "Power operators are using sensors and software to dynamically adjust grid safety limits, boosting e…",
@@ -109,22 +125,6 @@
    "source": "Christian Davies / Financia…",
    "published_at": "2026-11-28T16:16:04Z",
    "text": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and factory infrastructure amid the AI data center boom. Boeing and leading defence contractors wrestle with ballooning backlogs fuelled by a surge in air travel and military spending",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Q&A with AI researchers Ege Erdil and Daniel Kokotajlo on the odds of an intelligence explosion bef…",
-   "url": "https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil",
-   "source": "Dwarkesh Patel / Dwarkesh P…",
-   "published_at": "2026-11-27T20:15:42Z",
-   "text": "Q&A with AI researchers Ege Erdil and Daniel Kokotajlo on the odds of an intelligence explosion before 2029, pausing AI, the US antagonizing China, and more",
-   "via": "Techmeme"
-  },
-  {
-   "title": "SAP confirms a cybersecurity incident; report: hackers obtained its staffers' authentication tokens…",
-   "url": "https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/",
-   "source": "Eduard Kovacs / SecurityWeek",
-   "published_at": "2026-11-27T16:36:15Z",
-   "text": "SAP confirms a cybersecurity incident; report: hackers obtained its staffers' authentication tokens, letting them copy and alter source code stored on GitHub",
    "via": "Techmeme"
   }
  ],
