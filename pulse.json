@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T05:23:59Z",
+ "generated_at": "2026-11-29T05:56:55Z",
  "items": [
   {
    "title": "Anthropic says Claude doesn't silently sabotage work and that some user reports reflect “overcautio…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-28T12:17:57Z",
    "text": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and their stablecoin depegs from the US Dollar.",
    "author_name": "The Kobeissi Letter",
-   "likes": 6454,
+   "likes": 6483,
    "story": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it"
   },
   {
@@ -28,11 +28,11 @@
    "text": "Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names · Added a PreSkillShellCommand hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start · Added \"Always deliver\" to the prompt for held messages from other sessions · Added a footer line that stays while a flagged message has your session on a different model, until you pick one with /model"
   },
   {
-   "title": "Serial numbers in Chinese filings reveal that Nvidia's restricted Blackwell chips were installed at…",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-27/nvidia-blackwell-chips-turn-up-at-china-site-tied-to-alice-huang?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NTc4ODgyMywiZXhwIjoxNzk2MzkzNjIzLCJhcnRpY2xlSWQiOiJUUDFVMFJUOU5KTFMwMCIsImJjb25uZWN0SWQiOiI3QTcxRTEyQjY2RTM0RkI3ODlCQTA5NEZBQzVGMkE0OSJ9.tcyYBUyKr7A_4Qyf4S69z95uT1ZiyuOyOOZi73bhQ7Q",
-   "source": "Bloomberg",
-   "published_at": "2026-11-27T13:06:06Z",
-   "text": "Serial numbers in Chinese filings reveal that Nvidia's restricted Blackwell chips were installed at a Shanghai data center linked to Alice Huang and Megaspeed. A pair of Chinese firms installed Nvidia Corp.'s powerful Blackwell semiconductors in a Shanghai data center linked to Alice Huang …",
+   "title": "OpenAI countersues Apple for allegedly stealing trade secrets via a staffer who returned to Apple a…",
+   "url": "https://www.ft.com/content/af599e07-d44c-4068-ab84-6ee3c85551d4",
+   "source": "Financial Times",
+   "published_at": "2026-11-27T18:58:28Z",
+   "text": "OpenAI countersues Apple for allegedly stealing trade secrets via a staffer who returned to Apple and “coercing and threatening” suppliers that work with both. The ChatGPT maker also accuses the tech giant of ‘coercing and threatening’ suppliers who work with both companies, as legal battle escalates",
    "via": "Techmeme"
   },
   {
@@ -40,8 +40,8 @@
    "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
    "source": "Hacker News",
    "published_at": "2026-11-28T15:55:54Z",
-   "text": "747 points and 301 comments on Hacker News.",
-   "points": 747,
+   "text": "763 points and 309 comments on Hacker News.",
+   "points": 763,
    "discussion": "https://news.ycombinator.com/item?id=50678901"
   },
   {
@@ -52,11 +52,11 @@
    "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
-   "title": "OpenAI countersues Apple for allegedly stealing trade secrets via a staffer who returned to Apple a…",
-   "url": "https://www.ft.com/content/af599e07-d44c-4068-ab84-6ee3c85551d4",
-   "source": "Financial Times",
-   "published_at": "2026-11-27T18:58:28Z",
-   "text": "OpenAI countersues Apple for allegedly stealing trade secrets via a staffer who returned to Apple and “coercing and threatening” suppliers that work with both. The ChatGPT maker also accuses the tech giant of ‘coercing and threatening’ suppliers who work with both companies, as legal battle escalates",
+   "title": "Serial numbers in Chinese filings reveal that Nvidia's restricted Blackwell chips were installed at…",
+   "url": "https://www.bloomberg.com/news/articles/2026-11-27/nvidia-blackwell-chips-turn-up-at-china-site-tied-to-alice-huang?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NTc4ODgyMywiZXhwIjoxNzk2MzkzNjIzLCJhcnRpY2xlSWQiOiJUUDFVMFJUOU5KTFMwMCIsImJjb25uZWN0SWQiOiI3QTcxRTEyQjY2RTM0RkI3ODlCQTA5NEZBQzVGMkE0OSJ9.tcyYBUyKr7A_4Qyf4S69z95uT1ZiyuOyOOZi73bhQ7Q",
+   "source": "Bloomberg",
+   "published_at": "2026-11-27T13:06:06Z",
+   "text": "Serial numbers in Chinese filings reveal that Nvidia's restricted Blackwell chips were installed at a Shanghai data center linked to Alice Huang and Megaspeed",
    "via": "Techmeme"
   },
   {
@@ -64,8 +64,8 @@
    "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
    "source": "Hacker News",
    "published_at": "2026-11-28T10:37:40Z",
-   "text": "950 points and 366 comments on Hacker News.",
-   "points": 950,
+   "text": "953 points and 371 comments on Hacker News.",
+   "points": 953,
    "discussion": "https://news.ycombinator.com/item?id=50676390"
   },
   {
@@ -81,16 +81,16 @@
    "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
    "source": "Hacker News",
    "published_at": "2026-11-28T11:57:04Z",
-   "text": "294 points and 91 comments on Hacker News.",
-   "points": 294,
+   "text": "299 points and 92 comments on Hacker News.",
+   "points": 299,
    "discussion": "https://news.ycombinator.com/item?id=50676752"
   },
   {
-   "title": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps star…",
-   "url": "https://www.theinformation.com/articles/google-triggers-backlash-changes-agent-access-gmail-apps",
-   "source": "The Information",
-   "published_at": "2026-11-28T19:30:45Z",
-   "text": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps starting in February, drawing developer backlash. Two days before Thanksgiving, Google unveiled new controls on how AI assistants access Gmail and other Google-run productivity applications.",
+   "title": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of th…",
+   "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1",
+   "source": "Stephen Morris / Financial…",
+   "published_at": "2026-11-29T05:56:01Z",
+   "text": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of the AI lab, which released four Gemini models in recent months. Kavukcuoglu tells the FT the success of its latest models has put the group back on the map as a leader in frontier AI",
    "via": "Techmeme"
   },
   {
@@ -103,11 +103,11 @@
    "discussion": "https://news.ycombinator.com/item?id=50664325"
   },
   {
-   "title": "A profile of Jensen Huang, whom longtime friends and associates say has an unrelenting ability to m…",
-   "url": "https://www.wsj.com/business/jensen-huang-nvidia-ping-pong-rise-and-fall-bfd13000?st=NG91Cq",
-   "source": "Erich Schwartzel / Wall Str…",
-   "published_at": "2026-11-28T07:40:43Z",
-   "text": "A profile of Jensen Huang, whom longtime friends and associates say has an unrelenting ability to make the most of any situation, as he returns as Nvidia's CEO. As a longtime friend of the Nvidia CEO puts it, “Jensen will always pull a rabbit out of a hat”",
+   "title": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps star…",
+   "url": "https://www.theinformation.com/articles/google-triggers-backlash-changes-agent-access-gmail-apps",
+   "source": "The Information",
+   "published_at": "2026-11-28T19:30:45Z",
+   "text": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps starting in February, drawing developer backlash. Two days before Thanksgiving, Google unveiled new controls on how AI assistants access Gmail and other Google-run productivity applications.",
    "via": "Techmeme"
   },
   {
@@ -119,11 +119,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and f…",
-   "url": "https://www.ft.com/content/76143592-b1c8-42d2-bf4c-17aa87255467?accessToken=zwAAAaIgiLyjkc92FDWSschC0tO_TBeqhyVUZw.MEQCIBmgVqJJzHOv1Qe-PIiWUFFtTF5ylTNetqBdlwsyHc7_AiAChLJ-vCeIaMVO5WUFLlz5TOaszBKx430YqEkEKnp9BA&sharetype=gift&token=838699d9-46f1-4d5e-8012-243438eac6c0",
-   "source": "Christian Davies / Financia…",
-   "published_at": "2026-11-28T16:16:04Z",
-   "text": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and factory infrastructure amid the AI data center boom. Boeing and leading defence contractors wrestle with ballooning backlogs fuelled by a surge in air travel and military spending",
+   "title": "A profile of Jensen Huang, whom longtime friends and associates say has an unrelenting ability to m…",
+   "url": "https://www.wsj.com/business/jensen-huang-nvidia-ping-pong-rise-and-fall-bfd13000?st=NG91Cq",
+   "source": "Erich Schwartzel / Wall Str…",
+   "published_at": "2026-11-28T07:40:43Z",
+   "text": "A profile of Jensen Huang, whom longtime friends and associates say has an unrelenting ability to make the most of any situation, as he returns as Nvidia's CEO. As a longtime friend of the Nvidia CEO puts it, “Jensen will always pull a rabbit out of a hat”",
    "via": "Techmeme"
   }
  ],
