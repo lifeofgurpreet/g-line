@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T18:32:32Z",
+ "generated_at": "2026-11-29T19:05:00Z",
  "items": [
   {
    "title": "Leopold Aschenbrenner's leaked Q3 letter goes viral: Gavin Baker praises it while Musk and others d…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-29T00:40:19Z",
    "text": "It is surprising to most people because of how good it is, but Neon is not a large model. Google's current large model is Carbon. What he's teasing here is their next large model, which I assume will be named Krypton. If Neon is any indication, this will be quite an arrival.",
    "author_name": "Andrew Curran",
-   "likes": 1654,
+   "likes": 1666,
    "story": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of the AI lab, which released four Gemini models in recent months"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-11-28T17:48:46Z",
    "text": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images They closed it: their text-output models got really good at design through code",
    "author_name": "Simon Willison",
-   "likes": 901,
+   "likes": 903,
    "story": "Frontier LLMs' code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive",
    "links": [
     "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
@@ -49,13 +49,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
-   "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+   "title": "Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors Allege",
+   "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
    "source": "Hacker News",
-   "published_at": "2026-11-29T10:46:31Z",
-   "text": "484 points and 235 comments on Hacker News.",
-   "points": 484,
-   "discussion": "https://news.ycombinator.com/item?id=50686688"
+   "published_at": "2026-11-29T16:24:27Z",
+   "text": "131 points and 30 comments on Hacker News.",
+   "points": 131,
+   "discussion": "https://news.ycombinator.com/item?id=50689389"
   },
   {
    "title": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before al…",
@@ -66,13 +66,47 @@
    "via": "Techmeme"
   },
   {
-   "title": "Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors Allege",
-   "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
+   "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+   "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
    "source": "Hacker News",
-   "published_at": "2026-11-29T16:24:27Z",
-   "text": "92 points and 21 comments on Hacker News.",
-   "points": 92,
-   "discussion": "https://news.ycombinator.com/item?id=50689389"
+   "published_at": "2026-11-29T10:46:31Z",
+   "text": "502 points and 251 comments on Hacker News.",
+   "points": 502,
+   "discussion": "https://news.ycombinator.com/item?id=50686688"
+  },
+  {
+   "title": "Internal OpenAI doc: ~15% of ChatGPT chats are about life advice, nearly half on interpersonal issu…",
+   "url": "https://www.nytimes.com/2026/11/29/technology/ai-dating-chatgpt-claude.html?unlocked_article_code=1.UFE.fMTh.OXH-0n8IJ9h1&smid=nytcore-ios-share",
+   "source": "Kashmir Hill / New York Tim…",
+   "published_at": "2026-11-29T18:51:01Z",
+   "text": "Internal OpenAI doc: ~15% of ChatGPT chats are about life advice, nearly half on interpersonal issues, and its relationship advice can inflame users' emotions. Kyle wanted to meet the woman he could spend the rest of his life with. He thought A.I. could help.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Perplexity and Cloudflare decision models carry China bias",
+   "url": "https://www.hirundo.io/blog/perplexity-and-cloudflare-decision-models-carry-china-bias",
+   "source": "Hacker News",
+   "published_at": "2026-11-29T15:38:02Z",
+   "text": "96 points and 76 comments on Hacker News.",
+   "points": 96,
+   "discussion": "https://news.ycombinator.com/item?id=50688934"
+  },
+  {
+   "title": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed…",
+   "url": "https://www.scmp.com/tech/article/3376058/deepseek-chinas-latest-developer-worry-about-losing-control-ai",
+   "source": "Chong Ming Lee / South Chin…",
+   "published_at": "2026-11-29T06:30:44Z",
+   "text": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed “limited ability” to self-replicate or deceive its creators",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+   "source": "Hacker News",
+   "published_at": "2026-11-28T10:37:40Z",
+   "text": "978 points and 390 comments on Hacker News.",
+   "points": 978,
+   "discussion": "https://news.ycombinator.com/item?id=50676390"
   },
   {
    "title": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek…",
@@ -83,45 +117,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Perplexity and Cloudflare decision models carry China bias",
-   "url": "https://www.hirundo.io/blog/perplexity-and-cloudflare-decision-models-carry-china-bias",
-   "source": "Hacker News",
-   "published_at": "2026-11-29T15:38:02Z",
-   "text": "80 points and 60 comments on Hacker News.",
-   "points": 80,
-   "discussion": "https://news.ycombinator.com/item?id=50688934"
-  },
-  {
-   "title": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed…",
-   "url": "https://www.scmp.com/tech/article/3376058/deepseek-chinas-latest-developer-worry-about-losing-control-ai",
-   "source": "Chong Ming Lee / South Chin…",
-   "published_at": "2026-11-29T06:30:44Z",
-   "text": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed “limited ability” to self-replicate or deceive its creators. Chinese artificial intelligence start-up DeepSeek has commissioned a third-party evaluation to assess whether its flagship model …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
-   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-   "source": "Hacker News",
-   "published_at": "2026-11-28T10:37:40Z",
-   "text": "976 points and 390 comments on Hacker News.",
-   "points": 976,
-   "discussion": "https://news.ycombinator.com/item?id=50676390"
-  },
-  {
    "title": "The oil and gas industry's AI adoption is accelerating automation, helping companies reduce team si…",
    "url": "https://www.ft.com/content/da45883c-6612-4071-b363-a826c6edb085",
    "source": "Stephanie Findlay / Financi…",
    "published_at": "2026-11-29T12:02:10Z",
    "text": "The oil and gas industry's AI adoption is accelerating automation, helping companies reduce team sizes and replace workers in some of the most dangerous jobs. Artificial intelligence is helping to drill wells faster and replacing workers in some of the most dangerous jobs",
-   "via": "Techmeme"
-  },
-  {
-   "title": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's…",
-   "url": "https://www.nytimes.com/2026/11/27/world/europe/russia-ai-journey-conference.html?unlocked_article_code=1.T1E.8bjf.M3H3TV1ZBJRu&smid=url-share",
-   "source": "Ivan Nechepurenko / New Yor…",
-   "published_at": "2026-11-29T07:01:38Z",
-   "text": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's lives”, but labor shortages and war undercut Russia's AI aims. Russian officials see artificial intelligence as a way to solve the country's pressing problems.",
    "via": "Techmeme"
   },
   {
