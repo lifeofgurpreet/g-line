@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T17:59:37Z",
+ "generated_at": "2026-11-29T18:32:32Z",
  "items": [
   {
    "title": "Leopold Aschenbrenner's leaked Q3 letter goes viral: Gavin Baker praises it while Musk and others d…",
@@ -11,17 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Ant…",
-   "url": "https://x.com/simonw/status/2126735062469370191",
-   "source": "𝕏 @simonw",
-   "published_at": "2026-11-28T17:48:46Z",
-   "text": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images They closed it: their text-output models got really good at design through code",
-   "author_name": "Simon Willison",
-   "likes": 896,
-   "story": "Frontier LLMs' code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive",
-   "links": [
-    "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
-   ]
+   "title": "It is surprising to most people because of how good it is, but Neon is not a large model. Google's…",
+   "url": "https://x.com/AndrewCurran_/status/2126838631231021073",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-11-29T00:40:19Z",
+   "text": "It is surprising to most people because of how good it is, but Neon is not a large model. Google's current large model is Carbon. What he's teasing here is their next large model, which I assume will be named Krypton. If Neon is any indication, this will be quite an arrival.",
+   "author_name": "Andrew Curran",
+   "likes": 1654,
+   "story": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of the AI lab, which released four Gemini models in recent months"
   },
   {
    "title": "Claude Code 2.1.332 released",
@@ -31,21 +28,24 @@
    "text": "Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names · Added a PreSkillShellCommand hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start · Added \"Always deliver\" to the prompt for held messages from other sessions · Added a footer line that stays while a flagged message has your session on a different model, until you pick one with /model"
   },
   {
-   "title": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and t…",
-   "url": "https://x.com/KobeissiLetter/status/2126651808328396947",
-   "source": "𝕏 @KobeissiLetter",
-   "published_at": "2026-11-28T12:17:57Z",
-   "text": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and their stablecoin depegs from the US Dollar.",
-   "author_name": "The Kobeissi Letter",
-   "likes": 6906,
-   "story": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it"
+   "title": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Ant…",
+   "url": "https://x.com/simonw/status/2126735062469370191",
+   "source": "𝕏 @simonw",
+   "published_at": "2026-11-28T17:48:46Z",
+   "text": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images They closed it: their text-output models got really good at design through code",
+   "author_name": "Simon Willison",
+   "likes": 901,
+   "story": "Frontier LLMs' code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive",
+   "links": [
+    "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+   ]
   },
   {
-   "title": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of th…",
-   "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?accessToken=zwAAAaImUMRNkdPznKpW3KxKAdOD0mSXnlcJsQ.MEQCIBrofyJzrvBdv_H15RUfPfyMrLNXYb7pDjDGvvViTqMAAiA9Llkp9bD0qtVokpFSu1FBYxhCu6QYAU641vxpHGzR-g&sharetype=gift&token=e0aff548-6e0d-425b-9fb2-e66b3e125716",
-   "source": "Stephen Morris / Financial…",
-   "published_at": "2026-11-29T05:56:01Z",
-   "text": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of the AI lab, which released four Gemini models in recent months. Kavukcuoglu tells the FT the success of its latest models has put the group back on the map as a leader in frontier AI",
+   "title": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automaticall…",
+   "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
+   "source": "Robin Respaut / Reuters",
+   "published_at": "2026-11-28T17:26:01Z",
+   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it. The cryptocurrency token of Trump family-backed World Liberty Financial lost around 50% of its value overnight, highlighting volatility in politically linked crypto assets.",
    "via": "Techmeme"
   },
   {
@@ -53,16 +53,16 @@
    "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
    "source": "Hacker News",
    "published_at": "2026-11-29T10:46:31Z",
-   "text": "470 points and 228 comments on Hacker News.",
-   "points": 470,
+   "text": "484 points and 235 comments on Hacker News.",
+   "points": 484,
    "discussion": "https://news.ycombinator.com/item?id=50686688"
   },
   {
-   "title": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed…",
-   "url": "https://www.scmp.com/tech/article/3376058/deepseek-chinas-latest-developer-worry-about-losing-control-ai",
-   "source": "Chong Ming Lee / South Chin…",
-   "published_at": "2026-11-29T06:30:44Z",
-   "text": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed “limited ability” to self-replicate or deceive its creators. Chinese artificial intelligence start-up DeepSeek has commissioned a third-party evaluation to assess whether its flagship model …",
+   "title": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before al…",
+   "url": "https://www.theinformation.com/articles/unpacking-mystery-getting-chip-allocation-nvidia",
+   "source": "The Information",
+   "published_at": "2026-11-29T18:11:18Z",
+   "text": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before allocating chips, and can pull chips if a data center runs late. Good morning! Phoebe and Qianer here. As Nvidia CEO, Jensen Huang has always kept a close eye on how Nvidia chips are doled …",
    "via": "Techmeme"
   },
   {
@@ -70,8 +70,8 @@
    "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
    "source": "Hacker News",
    "published_at": "2026-11-29T16:24:27Z",
-   "text": "67 points and 13 comments on Hacker News.",
-   "points": 67,
+   "text": "92 points and 21 comments on Hacker News.",
+   "points": 92,
    "discussion": "https://news.ycombinator.com/item?id=50689389"
   },
   {
@@ -87,9 +87,26 @@
    "url": "https://www.hirundo.io/blog/perplexity-and-cloudflare-decision-models-carry-china-bias",
    "source": "Hacker News",
    "published_at": "2026-11-29T15:38:02Z",
-   "text": "76 points and 48 comments on Hacker News.",
-   "points": 76,
+   "text": "80 points and 60 comments on Hacker News.",
+   "points": 80,
    "discussion": "https://news.ycombinator.com/item?id=50688934"
+  },
+  {
+   "title": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed…",
+   "url": "https://www.scmp.com/tech/article/3376058/deepseek-chinas-latest-developer-worry-about-losing-control-ai",
+   "source": "Chong Ming Lee / South Chin…",
+   "published_at": "2026-11-29T06:30:44Z",
+   "text": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed “limited ability” to self-replicate or deceive its creators. Chinese artificial intelligence start-up DeepSeek has commissioned a third-party evaluation to assess whether its flagship model …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+   "source": "Hacker News",
+   "published_at": "2026-11-28T10:37:40Z",
+   "text": "976 points and 390 comments on Hacker News.",
+   "points": 976,
+   "discussion": "https://news.ycombinator.com/item?id=50676390"
   },
   {
    "title": "The oil and gas industry's AI adoption is accelerating automation, helping companies reduce team si…",
@@ -100,20 +117,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
-   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-   "source": "Hacker News",
-   "published_at": "2026-11-28T10:37:40Z",
-   "text": "975 points and 390 comments on Hacker News.",
-   "points": 975,
-   "discussion": "https://news.ycombinator.com/item?id=50676390"
-  },
-  {
    "title": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's…",
    "url": "https://www.nytimes.com/2026/11/27/world/europe/russia-ai-journey-conference.html?unlocked_article_code=1.T1E.8bjf.M3H3TV1ZBJRu&smid=url-share",
    "source": "Ivan Nechepurenko / New Yor…",
    "published_at": "2026-11-29T07:01:38Z",
    "text": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's lives”, but labor shortages and war undercut Russia's AI aims. Russian officials see artificial intelligence as a way to solve the country's pressing problems.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps star…",
+   "url": "https://www.theinformation.com/articles/google-triggers-backlash-changes-agent-access-gmail-apps",
+   "source": "The Information",
+   "published_at": "2026-11-28T19:30:45Z",
+   "text": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps starting in February, drawing developer backlash",
    "via": "Techmeme"
   }
  ],
