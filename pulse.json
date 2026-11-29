@@ -1,26 +1,26 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T08:37:34Z",
+ "generated_at": "2026-11-29T09:09:13Z",
  "items": [
   {
-   "title": "Anthropic says Claude doesn't silently sabotage work and that some user reports reflect “overcautio…",
-   "url": "https://x.com/edwinarbus/status/2126507795642187855",
-   "source": "Edwin / @edwinarbus",
-   "published_at": "2026-11-28T03:36:07Z",
-   "text": "Anthropic says Claude doesn't silently sabotage work and that some user reports reflect “overcaution”, where Claude clings to self-imposed rules on long tasks. Claude has not been trained to sabotage work. Yes, it sometimes makes mistakes, and other agents might identify them, but this isn't sabotage. There have been a few screenshots floating around of an outdated Fable 5 system card. For the first two days of Fable 5's launch in June, we d...",
+   "title": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automaticall…",
+   "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
+   "source": "Robin Respaut / Reuters",
+   "published_at": "2026-11-28T17:26:01Z",
+   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it. The cryptocurrency token of Trump family-backed World Liberty Financial lost around 50% of its value overnight, highlighting volatility in politically linked crypto assets.",
    "via": "Techmeme"
   },
   {
-   "title": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Ant…",
-   "url": "https://x.com/simonw/status/2126735062469370191",
-   "source": "𝕏 @simonw",
-   "published_at": "2026-11-28T17:48:46Z",
-   "text": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images They closed it: their text-output models got really good at design through code",
-   "author_name": "Simon Willison",
-   "likes": 767,
-   "story": "Frontier LLMs' code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive",
+   "title": "I was honestly skeptical of the “Claude sabotage” claims but the data is in and it looks really bad…",
+   "url": "https://x.com/amasad/status/2126732153560170710",
+   "source": "𝕏 @amasad",
+   "published_at": "2026-11-28T17:37:12Z",
+   "text": "I was honestly skeptical of the “Claude sabotage” claims but the data is in and it looks really bad. Hal9000 bad. I hope this is some weird artifact of safety training and not some intentional design decision.",
+   "author_name": "Amjad Masad",
+   "likes": 6147,
+   "story": "Anthropic says Claude doesn't silently sabotage work and that some user reports reflect “overcaution”, where Claude clings to self-imposed rules on long tasks",
    "links": [
-    "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+    "https://xinyadu.github.io/blog/claude-code-sabotage.html"
    ]
   },
   {
@@ -31,14 +31,14 @@
    "text": "Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names · Added a PreSkillShellCommand hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start · Added \"Always deliver\" to the prompt for held messages from other sessions · Added a footer line that stays while a flagged message has your session on a different model, until you pick one with /model"
   },
   {
-   "title": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and t…",
-   "url": "https://x.com/KobeissiLetter/status/2126651808328396947",
-   "source": "𝕏 @KobeissiLetter",
-   "published_at": "2026-11-28T12:17:57Z",
-   "text": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and their stablecoin depegs from the US Dollar.",
-   "author_name": "The Kobeissi Letter",
-   "likes": 6612,
-   "story": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it"
+   "title": "It is surprising to most people because of how good it is, but Neon is not a large model. Google's…",
+   "url": "https://x.com/AndrewCurran_/status/2126838631231021073",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-11-29T00:40:19Z",
+   "text": "It is surprising to most people because of how good it is, but Neon is not a large model. Google's current large model is Carbon. What he's teasing here is their next large model, which I assume will be named Krypton. If Neon is any indication, this will be quite an arrival.",
+   "author_name": "Andrew Curran",
+   "likes": 1290,
+   "story": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of the AI lab, which released four Gemini models in recent months"
   },
   {
    "title": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed…",
@@ -53,33 +53,37 @@
    "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
    "source": "Hacker News",
    "published_at": "2026-11-28T15:55:54Z",
-   "text": "812 points and 329 comments on Hacker News.",
-   "points": 812,
+   "text": "821 points and 334 comments on Hacker News.",
+   "points": 821,
    "discussion": "https://news.ycombinator.com/item?id=50678901"
   },
   {
-   "title": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of th…",
-   "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?accessToken=zwAAAaImUMRNkdPznKpW3KxKAdOD0mSXnlcJsQ.MEQCIBrofyJzrvBdv_H15RUfPfyMrLNXYb7pDjDGvvViTqMAAiA9Llkp9bD0qtVokpFSu1FBYxhCu6QYAU641vxpHGzR-g&sharetype=gift&token=e0aff548-6e0d-425b-9fb2-e66b3e125716",
-   "source": "Stephen Morris / Financial…",
-   "published_at": "2026-11-29T05:56:01Z",
-   "text": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of the AI lab, which released four Gemini models in recent months. Kavukcuoglu tells the FT the success of its latest models has put the group back on the map as a leader in frontier AI",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
-   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
-   "source": "Hacker News",
-   "published_at": "2026-11-28T10:37:40Z",
-   "text": "964 points and 378 comments on Hacker News.",
-   "points": 964,
-   "discussion": "https://news.ycombinator.com/item?id=50676390"
+   "title": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Ant…",
+   "url": "https://x.com/simonw/status/2126735062469370191",
+   "source": "𝕏 @simonw",
+   "published_at": "2026-11-28T17:48:46Z",
+   "text": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images They closed it: their text-output models got really good at design through code",
+   "author_name": "Simon Willison",
+   "likes": 774,
+   "story": "Frontier LLMs' code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive",
+   "links": [
+    "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+   ]
   },
   {
    "title": "Embo, which is developing world models for robotics trained on massive amounts of internet video, e…",
    "url": "https://embo.com/introducing-embo",
    "source": "Embo",
    "published_at": "2026-11-28T05:51:05Z",
-   "text": "Embo, which is developing world models for robotics trained on massive amounts of internet video, emerges from stealth with a $110M seed led by a16z",
+   "text": "Embo, which is developing world models for robotics trained on massive amounts of internet video, emerges from stealth with a $110M seed led by a16z. Embo is building the next generation of frontier AI models, with a deep understanding of physical reality and fine-grained motor skills.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps star…",
+   "url": "https://www.theinformation.com/articles/google-triggers-backlash-changes-agent-access-gmail-apps",
+   "source": "The Information",
+   "published_at": "2026-11-28T19:30:45Z",
+   "text": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps starting in February, drawing developer backlash. Two days before Thanksgiving, Google unveiled new controls on how AI assistants access Gmail and other Google-run productivity applications.",
    "via": "Techmeme"
   },
   {
@@ -96,14 +100,6 @@
    "source": "Financial Times",
    "published_at": "2026-11-29T06:35:45Z",
    "text": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek assurances they will adapt to AI with new billing practices. Investors seek assurance that firms will adapt to the technology with new billing practices — US law firms considering a sale …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps star…",
-   "url": "https://www.theinformation.com/articles/google-triggers-backlash-changes-agent-access-gmail-apps",
-   "source": "The Information",
-   "published_at": "2026-11-28T19:30:45Z",
-   "text": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps starting in February, drawing developer backlash. Two days before Thanksgiving, Google unveiled new controls on how AI assistants access Gmail and other Google-run productivity applications.",
    "via": "Techmeme"
   },
   {
@@ -128,6 +124,14 @@
    "source": "Christian Davies / Financia…",
    "published_at": "2026-11-28T16:16:04Z",
    "text": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and factory infrastructure amid the AI data center boom",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Q&A with Q.ANT CEO Michael Förtsch on making AI photonic processors which could be built with 90nm…",
+   "url": "https://www.wired.com/story/a-new-breed-of-chip-runs-ai-models-using-waves-of-light/",
+   "source": "Joel Khalili / Wired",
+   "published_at": "2026-11-28T14:40:49Z",
+   "text": "Q&A with Q.ANT CEO Michael Förtsch on making AI photonic processors which could be built with 90nm nodes, their memory efficiency, adoption challenges, and more",
    "via": "Techmeme"
   }
  ],
