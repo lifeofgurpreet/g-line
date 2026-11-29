@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T17:27:37Z",
+ "generated_at": "2026-11-29T17:59:37Z",
  "items": [
   {
-   "title": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of th…",
-   "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?accessToken=zwAAAaImUMRNkdPznKpW3KxKAdOD0mSXnlcJsQ.MEQCIBrofyJzrvBdv_H15RUfPfyMrLNXYb7pDjDGvvViTqMAAiA9Llkp9bD0qtVokpFSu1FBYxhCu6QYAU641vxpHGzR-g&sharetype=gift&token=e0aff548-6e0d-425b-9fb2-e66b3e125716",
-   "source": "Stephen Morris / Financial…",
-   "published_at": "2026-11-29T05:56:01Z",
-   "text": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of the AI lab, which released four Gemini models in recent months. Kavukcuoglu tells the FT the success of its latest models has put the group back on the map as a leader in frontier AI",
+   "title": "Leopold Aschenbrenner's leaked Q3 letter goes viral: Gavin Baker praises it while Musk and others d…",
+   "url": "https://www.businessinsider.com/leopold-aschenbrenner-investor-letter-reaction-tech-investors-elon-musk-2026-11",
+   "source": "Truman Dickerson / Business…",
+   "published_at": "2026-11-29T17:36:50Z",
+   "text": "Leopold Aschenbrenner's leaked Q3 letter goes viral: Gavin Baker praises it while Musk and others doubt its timelines, its claim that AI erases moats, and more. Leopold Aschenbrenner's Q3 letter to investors, which was leaked on X, is roiling the tech community.",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-11-28T17:48:46Z",
    "text": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images They closed it: their text-output models got really good at design through code",
    "author_name": "Simon Willison",
-   "likes": 893,
+   "likes": 896,
    "story": "Frontier LLMs' code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive",
    "links": [
     "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
@@ -37,8 +37,25 @@
    "published_at": "2026-11-28T12:17:57Z",
    "text": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and their stablecoin depegs from the US Dollar.",
    "author_name": "The Kobeissi Letter",
-   "likes": 6891,
+   "likes": 6906,
    "story": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it"
+  },
+  {
+   "title": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of th…",
+   "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?accessToken=zwAAAaImUMRNkdPznKpW3KxKAdOD0mSXnlcJsQ.MEQCIBrofyJzrvBdv_H15RUfPfyMrLNXYb7pDjDGvvViTqMAAiA9Llkp9bD0qtVokpFSu1FBYxhCu6QYAU641vxpHGzR-g&sharetype=gift&token=e0aff548-6e0d-425b-9fb2-e66b3e125716",
+   "source": "Stephen Morris / Financial…",
+   "published_at": "2026-11-29T05:56:01Z",
+   "text": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of the AI lab, which released four Gemini models in recent months. Kavukcuoglu tells the FT the success of its latest models has put the group back on the map as a leader in frontier AI",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+   "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+   "source": "Hacker News",
+   "published_at": "2026-11-29T10:46:31Z",
+   "text": "470 points and 228 comments on Hacker News.",
+   "points": 470,
+   "discussion": "https://news.ycombinator.com/item?id=50686688"
   },
   {
    "title": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed…",
@@ -49,13 +66,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Google account banned due to Gemini usage",
-   "url": "https://twitter.com/complex_maths/status/2126864616538165581",
+   "title": "Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors Allege",
+   "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
    "source": "Hacker News",
-   "published_at": "2026-11-29T14:01:07Z",
-   "text": "457 points and 273 comments on Hacker News.",
-   "points": 457,
-   "discussion": "https://news.ycombinator.com/item?id=50687973"
+   "published_at": "2026-11-29T16:24:27Z",
+   "text": "67 points and 13 comments on Hacker News.",
+   "points": 67,
+   "discussion": "https://news.ycombinator.com/item?id=50689389"
   },
   {
    "title": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek…",
@@ -66,13 +83,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
-   "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+   "title": "Perplexity and Cloudflare decision models carry China bias",
+   "url": "https://www.hirundo.io/blog/perplexity-and-cloudflare-decision-models-carry-china-bias",
    "source": "Hacker News",
-   "published_at": "2026-11-29T10:46:31Z",
-   "text": "440 points and 216 comments on Hacker News.",
-   "points": 440,
-   "discussion": "https://news.ycombinator.com/item?id=50686688"
+   "published_at": "2026-11-29T15:38:02Z",
+   "text": "76 points and 48 comments on Hacker News.",
+   "points": 76,
+   "discussion": "https://news.ycombinator.com/item?id=50688934"
   },
   {
    "title": "The oil and gas industry's AI adoption is accelerating automation, helping companies reduce team si…",
@@ -80,23 +97,6 @@
    "source": "Stephanie Findlay / Financi…",
    "published_at": "2026-11-29T12:02:10Z",
    "text": "The oil and gas industry's AI adoption is accelerating automation, helping companies reduce team sizes and replace workers in some of the most dangerous jobs. Artificial intelligence is helping to drill wells faster and replacing workers in some of the most dangerous jobs",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Silently degrading the model's capabilities is sabotage",
-   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
-   "source": "Hacker News",
-   "published_at": "2026-11-28T15:55:54Z",
-   "text": "974 points and 381 comments on Hacker News.",
-   "points": 974,
-   "discussion": "https://news.ycombinator.com/item?id=50678901"
-  },
-  {
-   "title": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's…",
-   "url": "https://www.nytimes.com/2026/11/27/world/europe/russia-ai-journey-conference.html?unlocked_article_code=1.T1E.8bjf.M3H3TV1ZBJRu&smid=url-share",
-   "source": "Ivan Nechepurenko / New Yor…",
-   "published_at": "2026-11-29T07:01:38Z",
-   "text": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's lives”, but labor shortages and war undercut Russia's AI aims. Russian officials see artificial intelligence as a way to solve the country's pressing problems.",
    "via": "Techmeme"
   },
   {
@@ -109,11 +109,11 @@
    "discussion": "https://news.ycombinator.com/item?id=50676390"
   },
   {
-   "title": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps star…",
-   "url": "https://www.theinformation.com/articles/google-triggers-backlash-changes-agent-access-gmail-apps",
-   "source": "The Information",
-   "published_at": "2026-11-28T19:30:45Z",
-   "text": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps starting in February, drawing developer backlash. Two days before Thanksgiving, Google unveiled new controls on how AI assistants access Gmail and other Google-run productivity applications.",
+   "title": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's…",
+   "url": "https://www.nytimes.com/2026/11/27/world/europe/russia-ai-journey-conference.html?unlocked_article_code=1.T1E.8bjf.M3H3TV1ZBJRu&smid=url-share",
+   "source": "Ivan Nechepurenko / New Yor…",
+   "published_at": "2026-11-29T07:01:38Z",
+   "text": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's lives”, but labor shortages and war undercut Russia's AI aims. Russian officials see artificial intelligence as a way to solve the country's pressing problems.",
    "via": "Techmeme"
   }
  ],
