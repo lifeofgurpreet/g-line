@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T08:05:25Z",
+ "generated_at": "2026-11-29T08:37:34Z",
  "items": [
   {
    "title": "Anthropic says Claude doesn't silently sabotage work and that some user reports reflect “overcautio…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-28T17:48:46Z",
    "text": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images They closed it: their text-output models got really good at design through code",
    "author_name": "Simon Willison",
-   "likes": 754,
+   "likes": 767,
    "story": "Frontier LLMs' code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive",
    "links": [
     "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
@@ -37,7 +37,7 @@
    "published_at": "2026-11-28T12:17:57Z",
    "text": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and their stablecoin depegs from the US Dollar.",
    "author_name": "The Kobeissi Letter",
-   "likes": 6586,
+   "likes": 6612,
    "story": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it"
   },
   {
@@ -53,8 +53,8 @@
    "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
    "source": "Hacker News",
    "published_at": "2026-11-28T15:55:54Z",
-   "text": "806 points and 327 comments on Hacker News.",
-   "points": 806,
+   "text": "812 points and 329 comments on Hacker News.",
+   "points": 812,
    "discussion": "https://news.ycombinator.com/item?id=50678901"
   },
   {
@@ -70,8 +70,8 @@
    "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
    "source": "Hacker News",
    "published_at": "2026-11-28T10:37:40Z",
-   "text": "963 points and 375 comments on Hacker News.",
-   "points": 963,
+   "text": "964 points and 378 comments on Hacker News.",
+   "points": 964,
    "discussion": "https://news.ycombinator.com/item?id=50676390"
   },
   {
@@ -81,15 +81,6 @@
    "published_at": "2026-11-28T05:51:05Z",
    "text": "Embo, which is developing world models for robotics trained on massive amounts of internet video, emerges from stealth with a $110M seed led by a16z",
    "via": "Techmeme"
-  },
-  {
-   "title": "Claude sabotaging ML research tasks?",
-   "url": "https://twitter.com/RealAstropulse/status/2126119408997466389",
-   "source": "Hacker News",
-   "published_at": "2026-11-27T08:28:08Z",
-   "text": "797 points and 338 comments on Hacker News.",
-   "points": 797,
-   "discussion": "https://news.ycombinator.com/item?id=50664325"
   },
   {
    "title": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's…",
@@ -129,6 +120,14 @@
    "source": "Martha Muir / Financial Tim…",
    "published_at": "2026-11-28T12:41:01Z",
    "text": "Power operators are using sensors and software to dynamically adjust grid safety limits, boosting existing network capacity amid rising AI-driven energy demand",
+   "via": "Techmeme"
+  },
+  {
+   "title": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and f…",
+   "url": "https://www.ft.com/content/76143592-b1c8-42d2-bf4c-17aa87255467?accessToken=zwAAAaIgiLyjkc92FDWSschC0tO_TBeqhyVUZw.MEQCIBmgVqJJzHOv1Qe-PIiWUFFtTF5ylTNetqBdlwsyHc7_AiAChLJ-vCeIaMVO5WUFLlz5TOaszBKx430YqEkEKnp9BA&sharetype=gift&token=838699d9-46f1-4d5e-8012-243438eac6c0",
+   "source": "Christian Davies / Financia…",
+   "published_at": "2026-11-28T16:16:04Z",
+   "text": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and factory infrastructure amid the AI data center boom",
    "via": "Techmeme"
   }
  ],
