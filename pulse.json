@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T05:56:55Z",
+ "generated_at": "2026-11-29T06:29:57Z",
  "items": [
   {
    "title": "Anthropic says Claude doesn't silently sabotage work and that some user reports reflect “overcautio…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-28T12:17:57Z",
    "text": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and their stablecoin depegs from the US Dollar.",
    "author_name": "The Kobeissi Letter",
-   "likes": 6483,
+   "likes": 6512,
    "story": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it"
   },
   {
@@ -40,8 +40,8 @@
    "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
    "source": "Hacker News",
    "published_at": "2026-11-28T15:55:54Z",
-   "text": "763 points and 309 comments on Hacker News.",
-   "points": 763,
+   "text": "767 points and 313 comments on Hacker News.",
+   "points": 767,
    "discussion": "https://news.ycombinator.com/item?id=50678901"
   },
   {
@@ -64,26 +64,9 @@
    "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
    "source": "Hacker News",
    "published_at": "2026-11-28T10:37:40Z",
-   "text": "953 points and 371 comments on Hacker News.",
+   "text": "953 points and 374 comments on Hacker News.",
    "points": 953,
    "discussion": "https://news.ycombinator.com/item?id=50676390"
-  },
-  {
-   "title": "Embo, which is developing world models for robotics trained on massive amounts of internet video, e…",
-   "url": "https://embo.com/introducing-embo",
-   "source": "Embo",
-   "published_at": "2026-11-28T05:51:05Z",
-   "text": "Embo, which is developing world models for robotics trained on massive amounts of internet video, emerges from stealth with a $110M seed led by a16z. Embo is building the next generation of frontier AI models, with a deep understanding of physical reality and fine-grained motor skills.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
-   "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
-   "source": "Hacker News",
-   "published_at": "2026-11-28T11:57:04Z",
-   "text": "299 points and 92 comments on Hacker News.",
-   "points": 299,
-   "discussion": "https://news.ycombinator.com/item?id=50676752"
   },
   {
    "title": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of th…",
@@ -98,9 +81,17 @@
    "url": "https://twitter.com/RealAstropulse/status/2126119408997466389",
    "source": "Hacker News",
    "published_at": "2026-11-27T08:28:08Z",
-   "text": "793 points and 338 comments on Hacker News.",
-   "points": 793,
+   "text": "794 points and 338 comments on Hacker News.",
+   "points": 794,
    "discussion": "https://news.ycombinator.com/item?id=50664325"
+  },
+  {
+   "title": "Embo, which is developing world models for robotics trained on massive amounts of internet video, e…",
+   "url": "https://embo.com/introducing-embo",
+   "source": "Embo",
+   "published_at": "2026-11-28T05:51:05Z",
+   "text": "Embo, which is developing world models for robotics trained on massive amounts of internet video, emerges from stealth with a $110M seed led by a16z",
+   "via": "Techmeme"
   },
   {
    "title": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps star…",
@@ -124,6 +115,14 @@
    "source": "Erich Schwartzel / Wall Str…",
    "published_at": "2026-11-28T07:40:43Z",
    "text": "A profile of Jensen Huang, whom longtime friends and associates say has an unrelenting ability to make the most of any situation, as he returns as Nvidia's CEO. As a longtime friend of the Nvidia CEO puts it, “Jensen will always pull a rabbit out of a hat”",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Power operators are using sensors and software to dynamically adjust grid safety limits, boosting e…",
+   "url": "https://www.ft.com/content/7db3c2c9-dfad-4b5d-a8dc-aabf6fa87440",
+   "source": "Martha Muir / Financial Tim…",
+   "published_at": "2026-11-28T12:41:01Z",
+   "text": "Power operators are using sensors and software to dynamically adjust grid safety limits, boosting existing network capacity amid rising AI-driven energy demand",
    "via": "Techmeme"
   }
  ],
