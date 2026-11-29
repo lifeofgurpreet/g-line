@@ -885,7 +885,10 @@ export function cappedEffort(current: unknown, cap: Effort | undefined): Effort 
  */
 export function effortKeepsCache(model: string | undefined, env: { bedrock?: boolean; vertex?: boolean; foundry?: boolean; noBetas?: boolean }): boolean {
   if (env.bedrock || env.vertex || env.foundry || env.noBetas) return false
-  return /opus-5-5|sonnet-5-5|haiku-5-5|fable-5-1|mythos-5-1/.test((model ?? '').toLowerCase())
+  // Fable and Mythos from 5.1, Opus, Sonnet and Haiku from 5.5, and what follows them in each family.
+  // The list named the one release it was written against: on Fable 5.2 an effort rule then waited
+  // for a cold cache that a busy or kept-warm session never has, and so never applied.
+  return /(?:opus|sonnet|haiku)-5-[5-9]|(?:fable|mythos)-5-[1-9]|(?:opus|sonnet|haiku|fable|mythos)-(?:[6-9]|\d{2})(?:-|$|\[)/.test((model ?? '').toLowerCase())
 }
 
 /**
@@ -1209,6 +1212,8 @@ export type WarmFacts = {
   leased?: boolean
   /** Claude Code's context figure now, in tokens, when known. */
   contextTokens?: number
+  /** Percent of the week left, when known; a week that has reset since its reading counts as all left. */
+  weekLeft?: number
   /** Where Claude Code compacts the conversation on its own as it fills (`autoCompactThreshold`), in tokens, when known. */
   autoCompactAt?: number
 }
@@ -1225,7 +1230,7 @@ const WARM_LAPSE = 3600 - 120
  * (`slept`: no beat reached keep-warm for over ten minutes of the idle stretch).
  */
 export type WarmCode = 'off' | 'busy' | 'ttl' | 'compacted' | 'account' | 'model' | 'idle-compaction' | 'handed' | 'small' | 'held'
-  | 'five-hour' | 'max' | 'hourly' | 'not-last' | 'leased' | 'early' | 'lapsed' | 'idle' | 'near-full'
+  | 'five-hour' | 'week' | 'max' | 'hourly' | 'not-last' | 'leased' | 'early' | 'lapsed' | 'idle' | 'near-full'
   | 'guard-off' | 'hidden' | 'resumed' | 'stopped' | 'failed' | 'slept' | 'esc' | 'gone' | 'switched-off'
 
 /** The few words a cold turn's receipt gives for why keep-warm didn't keep the cache. */
@@ -1233,7 +1238,7 @@ export const WARM_MISS: Record<WarmCode, string> = {
   off: 'keep-warm not set', busy: 'a turn was running', ttl: '5-minute cache', compacted: 'compacted',
   account: 'account changed', model: 'model changed', 'idle-compaction': 'left to idle compaction',
   handed: 'handed to Claude Code',
-  small: 'under keep-warm\'s size', held: 'held too long to bridge', 'five-hour': '5h window low',
+  small: 'under keep-warm\'s size', held: 'held too long to bridge', 'five-hour': '5h window low', week: 'the week was used up',
   max: 'out of re-reads', hourly: 'hourly cap reached', 'not-last': 'another session was typed in',
   leased: 'another session was re-reading', early: 'not idle long enough', lapsed: 'its window passed unchecked',
   idle: 'due, not yet run', 'guard-off': 'guard off', hidden: 'g-line off', resumed: 'resumed, no request yet',
@@ -1345,6 +1350,8 @@ export function warmDue(k: KeepWarm | undefined, f: WarmFacts): { due: boolean; 
   if (f.stopped && (f.liftsIn === undefined || f.liftsIn > (k.max - f.done) * WARM_LAPSE)) return no('held', 'held for longer than keep-warm can bridge')
   // An unknown window (no reading yet, or an account without one) isn't a low one: a re-read costs a tenth of a rebuild.
   if (f.fiveHourLeft !== undefined && (!Number.isFinite(f.fiveHourLeft) || f.fiveHourLeft < k.minLeft)) return no('five-hour', 'the 5-hour window is low')
+  // A week that is used up has nothing to spend a re-read from: it would fail, or go to extra usage.
+  if (f.weekLeft !== undefined && Number.isFinite(f.weekLeft) && f.weekLeft <= 0) return no('week', 'the week is used up')
   if (f.done >= k.max) return no('max', 'kept warm as many times as allowed')
   if (f.thisHour >= k.perHour) return no('hourly', 'the hourly limit on this account is reached')
   if (k.sessions === 'last' && f.notLastTouched) return no('not-last', 'you typed in another session on this account last')

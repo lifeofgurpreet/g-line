@@ -1517,7 +1517,6 @@ async function resetConversation($: EngineInterface): Promise<void> {
   countedAt = 0
   realReq = undefined
   autoCompactAt = undefined
-  reportsDue = 0
   effortLatch = undefined
   endSpared = undefined
   effortWaits = false
@@ -2225,12 +2224,6 @@ const HELD_AGAIN_MS = 3 * 60_000
 /** The typed prompt the guard holds to send when it lets go (`guard.queue`), and the cache re-reads made for it. */
 let queued: { text: string; at: number; key: string; epoch: string; bridges: number } | undefined
 let bridging = false
-/**
- * Background agents the main loop started whose report hasn't come back. A
- * stop lets each report through: its work is done and paid for, and a
- * refused report would never reach Claude.
- */
-let reportsDue = 0
 /** The effort the guard set for the running main-loop turn, kept for each of its steps. */
 let effortLatch: { turnId: string; from?: string; to?: Effort } | undefined
 /** The main-loop turn an `end_turn` rule leaves alone: it began with the rule in force, or was already ended. */
@@ -2463,7 +2456,9 @@ async function guardPrompt($: EngineInterface, e: { origin: { kind: string }; co
   if (!v.stop) return undefined
   const person = e.origin?.kind === 'composer' || e.origin?.kind === 'bridge'
   if (person && e.command) return undefined
-  if (!person && (e.turnId || report)) return undefined
+  // A message into a turn already running goes on into it, whoever sent it: the person steering their
+  // own running turn was held here until 0.29.1, against this function's own word.
+  if (e.turnId || (!person && report)) return undefined
   if (await heldBack($)) return undefined
   const s = await read($, snap)
   // A pass, or a prompt sent again, is for the account and the window it was held in: another account, or a new window, is a new decision.
@@ -2644,6 +2639,7 @@ async function keepWarm($: EngineInterface): Promise<void> {
     // Close to its auto-compact point a conversation compacts within a few turns whatever is done:
     // a re-read of all of it buys those turns only, and the cheapest compaction is the one that comes while idle and warm.
     contextTokens: s.context?.tokens, autoCompactAt,
+    weekLeft: fiveHourLeftOf(s.rateLimits?.find(l => l.kind === 'seven_day'), now),
     // Without `compact` nothing is deferred: where Claude Code compacts idle conversations itself, a re-read would be spent for nothing.
     compactionCovers: !k.compact && native !== undefined && idle?.seen === true, done: warmed, thisHour,
     fiveHourLeft, stopped: stop !== undefined, switchedOff: stop?.rule.off !== undefined,
@@ -3095,6 +3091,11 @@ async function resumeNow($: EngineInterface): Promise<void> {
   // Said whatever the toasts setting: g-line is about to type for the person, or chose not to.
   if (!config.guard.on || (await heldBack($)) || (await read($, turnNow))) {
     tell($, `◆ didn't send "${config.guard.resume.text}" · ${!config.guard.on ? 'the guard is off' : (await read($, turnNow)) ? 'a turn is already running' : 'the guard is paused'}`, 8000)
+    return
+  }
+  // The plan was made for the account that hit its limit: on another one now, it isn't that account's to send.
+  if (accountKey((await read($, snap)).account) !== plan.key) {
+    tell($, `◆ didn't send "${config.guard.resume.text}" · the account changed since the limit`, 8000)
     return
   }
   const sent = await $.prompt.submit({ text: config.guard.resume.text }).catch(() => undefined)
@@ -3558,7 +3559,6 @@ export const register: Register = (on, options) => {
     const cheaper = config.guard.rules.length ? await guardAgentModel($, e) : undefined
     const result = await next(cheaper ? { ...e, model: cheaper } : e)
     if (result.agentId === undefined) return result
-    if (e.background && e.parentAgentId === undefined && !e.isTeammate) reportsDue += 1
     if (cheaper) await update($, turnNow, live => (live ? { ...live, guardAgents: (live.guardAgents ?? 0) + 1 } : live))
     // What an agent type runs on when nothing names a model: the guard never moves it up.
     else if (!e.model && !e.fork && result.model && typeModels.get(e.subagentType) !== 'inherit') typeModels.set(e.subagentType, result.model)
@@ -3637,8 +3637,10 @@ export const register: Register = (on, options) => {
       }
     }
     // A background agent's report, counted off whether or not a stop is in force.
-    const report = e.origin?.kind === 'task-notification' && reportsDue > 0
-    if (report) reportsDue -= 1
+    // The report of work already paid for always arrives: a background agent's, a shell's. Counted off
+    // against the agents started, as it was until 0.29.1, a shell that finished first took the one
+    // exception and the agent's own report was then refused, and a refused notification is lost.
+    const report = e.origin?.kind === 'task-notification'
     if (!config.guard.on || !config.guard.rules.length) return next(e)
     // A headless run (`claude -p`) has no readings before its first request: say the guard can't see, once.
     if (!interactive && !blindSaid && !(await read($, snap)).rateLimits?.length) {

@@ -58,7 +58,11 @@ coding agents and for people.
    PreCompact command, while `~/.cache/g-line/hold/<session>` says so), compact it with Claude Code's own `/compact` as keep-warm's fallback, and, with `resume`, send one
    prompt after a usage limit's reset (`$.prompt.submit`, one session per account). It never touches a tool
    call, a turn mid-step (`end_turn` waits for the step boundary and only a rule the person
-   marked so), the main model or the system prompt, and it never raises a cost.
+   marked so), the main model or the system prompt. It never raises effort or picks a dearer
+   model. Keep-warm's re-reads and its fallback compaction do spend: each is a request the person
+   authorized, counted, and said, and none goes out when its account, its capacity or its
+   conversation is in doubt (another account now, a window used up, another conversation in the
+   session).
    Everything it does is said: a toast when a rule starts or stops, line 2 while one is in
    force, the turn's receipt, and `/g-line guard`. A new guard action needs all four, and a
    test that it does nothing without a rule.

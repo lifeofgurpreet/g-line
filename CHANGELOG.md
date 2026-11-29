@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.29.1 (2026-11-30): five more, from a second reader
+
+A second, independent read of the code found these after 0.29.0 went out.
+
+- **An effort rule applies on Fable 5.2.** The guard lowers effort at once only on models known to
+  keep their cache across the change, and its list named the releases it was written against.
+  On Fable 5.2 a rule such as "high effort under 30% left" waited for the cache to go cold, which a
+  busy or kept-warm session never does, so it never applied. The list now covers each family from
+  the release that gained the ability, and the guard's own check (0.29.0) still catches a model
+  where lowering effort does rewrite the cache.
+- **What you type into a running turn is never held.** A stop that started while a turn ran held
+  your own correction to that turn. It now goes on into it; only a prompt that would start a new
+  turn is held.
+- **Every finished background task's report gets through a stop.** One was let through per agent
+  started, whoever sent it, so a shell that finished first took the place of the agent's own
+  report, and a refused report is lost. A schedule's wake-up is still refused.
+- **"continue" after a reset is not sent on another account.** The plan belongs to the account
+  that hit its limit; if the account has changed since, g-line says so and sends nothing.
+- **A week that is used up gets no re-read.** Keep-warm checked the 5-hour window only, and with
+  the week gone a re-read fails or goes to extra usage.
+
 ## 0.29.0 (2026-11-30): the clock on your wall, and a read of every line
 
 Every part of g-line was read against what it claims, and the faults that turned up are fixed

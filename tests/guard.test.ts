@@ -6,7 +6,7 @@ import {
   automaticTtl, cacheTtl, writtenTtl, compactDue, idleCompactionDue, IDLE_COMPACTION_AT, whyLines, span,
 } from '../hooks/guard'
 import {
-  accountMatches, BRIDGE_REACH, deferDue, deferralOwed, epochOf, inScope, queueCache, sameWindow, stableResets, warmWait,
+  accountMatches, BRIDGE_REACH, deferDue, deferralOwed, epochOf, inScope, OUT_OF_REREADS, queueCache, sameWindow, stableResets, warmWait,
 } from '../hooks/guard'
 import { duration } from '../hooks/core'
 import type { Facts, KeepWarm, WarmCode, WarmFacts } from '../hooks/guard'
@@ -847,4 +847,26 @@ test('0.29: near its auto-compact point a conversation is not re-read or deferre
   // As a stretch: no re-read, Claude Code's own compaction runs at its point, nothing deferred.
   expect(stretch(KW, { autoCompactAt: 967_000 })).toEqual(['claude code compacts 55m'])
   expect(stretch(KW, { autoCompactAt: 967_000, prefix: 500_000 })[0]).toBe('re-read 1 46.5m')
+})
+
+test('0.29.1: an effort rule applies on the models that keep their cache across an effort change, the current ones included', () => {
+  // The list named the one release it was written against: Fable 5.2 fell outside it, and an effort
+  // rule then waited for a cold cache that a busy or kept-warm session never has.
+  for (const id of ['claude-fable-5-1', 'claude-fable-5-2', 'claude-fable-5-2[1m]', 'claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5',
+    'claude-mythos-5-1', 'claude-opus-5-6', 'claude-fable-6', 'claude-opus-6-1']) expect(effortKeepsCache(id, {})).toBe(true)
+  for (const id of ['claude-opus-5', 'claude-sonnet-5-20260901', 'claude-haiku-4-5', 'gpt-oss', undefined]) expect(effortKeepsCache(id, {})).toBe(false)
+  // Another provider, or experimental betas off: never assumed.
+  expect(effortKeepsCache('claude-fable-5-2', { bedrock: true })).toBe(false)
+  expect(effortKeepsCache('claude-fable-5-2', { noBetas: true })).toBe(false)
+})
+
+test('0.29.1: a week that is used up gets no re-read; one with anything left, or unknown, does', () => {
+  const base: WarmFacts = { now: 46 * 60, lastAt: 0, ttl: '1h', prefix: 200_000, compacted: false, compactionCovers: false,
+    done: 0, thisHour: 0, fiveHourLeft: 66, stopped: false, busy: false, jitter: 0 }
+  expect(warmDue(KW, { ...base, weekLeft: 0 })).toEqual({ due: false, code: 'week', why: 'the week is used up' })
+  expect(warmDue(KW, { ...base, weekLeft: 2 }).due).toBe(true)
+  expect(warmDue(KW, base).due).toBe(true)
+  // Nothing stands in for it: with the week gone a compaction couldn't run either.
+  expect(OUT_OF_REREADS.includes('week')).toBe(false)
+  expect(WARM_MISS.week).toBe('the week was used up')
 })

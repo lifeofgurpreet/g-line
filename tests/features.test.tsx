@@ -2207,7 +2207,7 @@ test('a subagent\'s own turn leaves the main turn\'s record alone: the receipt k
   await line.unmount()
 })
 
-test('a stop lets a background agent\'s report through, once per agent the main loop started; other wake-ups stay refused', { timeoutMs: 30_000 }, async ($, on) => {
+test('0.29.1: a stop lets every finished background task\'s report through, in whatever order they come; a schedule\'s wake-up stays refused', { timeoutMs: 30_000 }, async ($, on) => {
   const w = world(on)
   w.config = { guard: GUARD }
   const seen = engineBelow(on)
@@ -2220,13 +2220,32 @@ test('a stop lets a background agent\'s report through, once per agent the main 
     provider: { plugin: 'engine', tier: 'core' }, parentModel: 'claude-opus-5-5', background: true, fork: false } as never)
   await $.turn.complete({ answer: 'started', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
     usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
-  // Its report arrives while the session is idle: it goes on to Claude, where a refusal would lose it.
+  // A background shell finishes first. Until 0.29.1 the stop let one notice through per agent started,
+  // whoever sent it: the shell's took the exception, and the agent's own report, paid for, was refused and lost.
+  const shell = { text: '<task-notification>shell exited 0</task-notification>', wait: false, origin: { kind: 'task-notification' } } as never
+  expect((await $.prompt.submit(shell)).drop).toBeUndefined()
+  // The agent's report arrives while the session is idle: it goes on to Claude all the same.
   const report = { text: '<task-notification>done</task-notification>', wait: false, origin: { kind: 'task-notification' } } as never
   expect((await $.prompt.submit(report)).drop).toBeUndefined()
-  // A second notice with no agent behind it, and a schedule waking up, are refused as before.
-  expect((await $.prompt.submit(report)).drop).toBeDefined()
+  // A schedule waking up starts new work, and is refused as before.
   expect((await $.prompt.submit({ text: 'check CI', wait: false, origin: { kind: 'scheduled-trigger' } } as never)).drop).toBeDefined()
-  expect(seen.prompts).toEqual(['start the agent', '<task-notification>done</task-notification>'])
+  expect(seen.prompts).toEqual(['start the agent', '<task-notification>shell exited 0</task-notification>', '<task-notification>done</task-notification>'])
+})
+
+test('0.29.1: what the person types into a turn already running goes on into it, stop or no stop', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: GUARD }
+  const seen = engineBelow(on)
+  await start($)
+  await measure($, w, 50)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  // The window falls past the stop while the turn runs; the person steers it.
+  await measure($, w, 96)
+  expect(await $.prompt.submit({ text: 'not that file, the other one', wait: false, origin: { kind: 'composer' }, turnId: 't1' } as never))
+    .toEqual(expect.objectContaining({ text: 'not that file, the other one' }))
+  // A new prompt, with no turn to go into, is held as before.
+  expect((await $.prompt.submit(typed('and now something new'))).drop).toBeDefined()
+  expect(seen.prompts).toEqual(['not that file, the other one'])
 })
 
 test('a refusal while simulating says it was simulated', { timeoutMs: 30_000 }, async ($, on) => {
