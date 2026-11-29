@@ -490,6 +490,8 @@ export function payload(s: Snap, nowSeconds: number, ttl: '5m' | '1h' | undefine
 // ------------------------------------------------------------------ mod
 
 let config: Config = DEFAULTS
+/** Whether this load of the mod has read its config yet: until then `config` is only the defaults. */
+let configRead = false
 /** Where config came from, lowest first: `/g-line settings` names the layer each value is from. */
 let layers: Layer[] = []
 /** The config files' times and the saved choices when last read. */
@@ -614,8 +616,11 @@ async function nowSeconds($: EngineInterface): Promise<number> {
  * the system doesn't say: then the process's own zone stands in.
  */
 let systemZone: string | undefined
+/** Whether the system has been asked since this load of the mod: until then the first beat asks. */
+let zoneAsked = false
 
 async function readSystemZone($: EngineInterface): Promise<void> {
+  zoneAsked = true
   let found: string | undefined
   try {
     const run = await $.process.run(['readlink', '/etc/localtime'], { timeoutMs: 2000 })
@@ -1680,7 +1685,9 @@ async function heartbeat($: EngineInterface): Promise<void> {
   }
   if (beats % 20 === 0) void refreshPulse($)
   // The machine's own zone, every five minutes: a laptop crosses zones with its sessions open.
-  if (beats % 20 === 10) void readSystemZone($).catch(() => undefined)
+  // And on the first beat of a load that hasn't asked yet, so a reload of the mod doesn't spend
+  // five minutes on the process's zone.
+  if (!zoneAsked || beats % 20 === 10) void readSystemZone($).catch(() => undefined)
   await watchCompaction($).catch(() => undefined)
   // Claude Code's context figure, every two minutes, and every beat around its idle-compaction point.
   if (beats % 8 === 0 || nearIdlePoint(await nowSeconds($))) await watchIdle($).catch(() => undefined)
@@ -3288,6 +3295,7 @@ export const register: Register = (on, options) => {
     startOptions = options as Record<string, unknown>
     interactive = e.isInteractive !== false
     ;({ config, layers } = await loadConfig($, startOptions))
+    configRead = true
     stamp = await configStamp($)
     ttl = await explicitTtl($, config)
     idle = await idleCompactionOf($)
@@ -3494,6 +3502,9 @@ export const register: Register = (on, options) => {
 
   // Claude's own read of the budget: the `glance` tool's answer.
   on('tool.call', { tool: /^mcp__g-line__status$/ }, async ($, e) => {
+    // Before this load of the mod has read its config (the moment after a reload), nothing is known:
+    // "unavailable", not "the person turned this off".
+    if (!configRead) return { result: UNREADABLE, text: UNREADABLE }
     if (!config.claudeReads) return { result: STATUS_OFF, text: STATUS_OFF }
     const seconds = await nowSeconds($)
     const s = await read($, snap)
