@@ -1,27 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T04:19:14Z",
+ "generated_at": "2026-11-29T04:51:32Z",
  "items": [
   {
-   "title": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automaticall…",
-   "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
-   "source": "Robin Respaut / Reuters",
-   "published_at": "2026-11-28T17:26:01Z",
-   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it. The cryptocurrency token of Trump family-backed World Liberty Financial lost around 50% of its value overnight, highlighting volatility in politically linked crypto assets.",
+   "title": "Anthropic says Claude doesn't silently sabotage work and that some user reports reflect “overcautio…",
+   "url": "https://x.com/edwinarbus/status/2126507795642187855",
+   "source": "Edwin / @edwinarbus",
+   "published_at": "2026-11-28T03:36:07Z",
+   "text": "Anthropic says Claude doesn't silently sabotage work and that some user reports reflect “overcaution”, where Claude clings to self-imposed rules on long tasks. Claude has not been trained to sabotage work. Yes, it sometimes makes mistakes, and other agents might identify them, but this isn't sabotage. There have been a few screenshots floating around of an outdated Fable 5 system card. For the first two days of Fable 5's launch in June, we d...",
    "via": "Techmeme"
   },
   {
-   "title": "I was honestly skeptical of the “Claude sabotage” claims but the data is in and it looks really bad…",
-   "url": "https://x.com/amasad/status/2126732153560170710",
-   "source": "𝕏 @amasad",
-   "published_at": "2026-11-28T17:37:12Z",
-   "text": "I was honestly skeptical of the “Claude sabotage” claims but the data is in and it looks really bad. Hal9000 bad. I hope this is some weird artifact of safety training and not some intentional design decision.",
-   "author_name": "Amjad Masad",
-   "likes": 5465,
-   "story": "Some users claim Claude is silently sabotaging projects, especially those involving ML work, but it's hard to prove because models are built to be proactive",
-   "links": [
-    "https://xinyadu.github.io/blog/claude-code-sabotage.html"
-   ]
+   "title": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and t…",
+   "url": "https://x.com/KobeissiLetter/status/2126651808328396947",
+   "source": "𝕏 @KobeissiLetter",
+   "published_at": "2026-11-28T12:17:57Z",
+   "text": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and their stablecoin depegs from the US Dollar.",
+   "author_name": "The Kobeissi Letter",
+   "likes": 6420,
+   "story": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it"
   },
   {
    "title": "Claude Code 2.1.332 released",
@@ -43,8 +40,8 @@
    "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
    "source": "Hacker News",
    "published_at": "2026-11-28T15:55:54Z",
-   "text": "714 points and 292 comments on Hacker News.",
-   "points": 714,
+   "text": "728 points and 297 comments on Hacker News.",
+   "points": 728,
    "discussion": "https://news.ycombinator.com/item?id=50678901"
   },
   {
@@ -63,12 +60,29 @@
    "via": "Techmeme"
   },
   {
+   "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+   "source": "Hacker News",
+   "published_at": "2026-11-28T10:37:40Z",
+   "text": "948 points and 364 comments on Hacker News.",
+   "points": 948,
+   "discussion": "https://news.ycombinator.com/item?id=50676390"
+  },
+  {
+   "title": "A profile of Jensen Huang, whom longtime friends and associates say has an unrelenting ability to m…",
+   "url": "https://www.wsj.com/business/jensen-huang-nvidia-ping-pong-rise-and-fall-bfd13000?st=NG91Cq",
+   "source": "Erich Schwartzel / Wall Str…",
+   "published_at": "2026-11-28T07:40:43Z",
+   "text": "A profile of Jensen Huang, whom longtime friends and associates say has an unrelenting ability to make the most of any situation, as he returns as Nvidia's CEO. As a longtime friend of the Nvidia CEO puts it, “Jensen will always pull a rabbit out of a hat”",
+   "via": "Techmeme"
+  },
+  {
    "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
    "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
    "source": "Hacker News",
    "published_at": "2026-11-28T11:57:04Z",
-   "text": "287 points and 90 comments on Hacker News.",
-   "points": 287,
+   "text": "288 points and 91 comments on Hacker News.",
+   "points": 288,
    "discussion": "https://news.ycombinator.com/item?id=50676752"
   },
   {
@@ -87,14 +101,6 @@
    "text": "793 points and 338 comments on Hacker News.",
    "points": 793,
    "discussion": "https://news.ycombinator.com/item?id=50664325"
-  },
-  {
-   "title": "A profile of Jensen Huang, whom longtime friends and associates say has an unrelenting ability to m…",
-   "url": "https://www.wsj.com/business/jensen-huang-nvidia-ping-pong-rise-and-fall-bfd13000?st=NG91Cq",
-   "source": "Erich Schwartzel / Wall Str…",
-   "published_at": "2026-11-28T07:40:43Z",
-   "text": "A profile of Jensen Huang, whom longtime friends and associates say has an unrelenting ability to make the most of any situation, as he returns as Nvidia's CEO. As a longtime friend of the Nvidia CEO puts it, “Jensen will always pull a rabbit out of a hat”",
-   "via": "Techmeme"
   },
   {
    "title": "Q&A with Q.ANT CEO Michael Förtsch on making AI photonic processors which could be built with 90nm…",
