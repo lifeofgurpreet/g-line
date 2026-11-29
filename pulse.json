@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T15:15:06Z",
+ "generated_at": "2026-11-29T15:50:03Z",
  "items": [
   {
    "title": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of th…",
@@ -11,16 +11,16 @@
    "via": "Techmeme"
   },
   {
-   "title": "I was honestly skeptical of the “Claude sabotage” claims but the data is in and it looks really bad…",
-   "url": "https://x.com/amasad/status/2126732153560170710",
-   "source": "𝕏 @amasad",
-   "published_at": "2026-11-28T17:37:12Z",
-   "text": "I was honestly skeptical of the “Claude sabotage” claims but the data is in and it looks really bad. Hal9000 bad. I hope this is some weird artifact of safety training and not some intentional design decision.",
-   "author_name": "Amjad Masad",
-   "likes": 6761,
-   "story": "Some users claim Claude is silently sabotaging projects, especially those involving ML work, but it's hard to prove because models are built to be proactive",
+   "title": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Ant…",
+   "url": "https://x.com/simonw/status/2126735062469370191",
+   "source": "𝕏 @simonw",
+   "published_at": "2026-11-28T17:48:46Z",
+   "text": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images They closed it: their text-output models got really good at design through code",
+   "author_name": "Simon Willison",
+   "likes": 876,
+   "story": "Frontier LLMs' code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive",
    "links": [
-    "https://xinyadu.github.io/blog/claude-code-sabotage.html"
+    "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
    ]
   },
   {
@@ -31,24 +31,21 @@
    "text": "Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names · Added a PreSkillShellCommand hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start · Added \"Always deliver\" to the prompt for held messages from other sessions · Added a footer line that stays while a flagged message has your session on a different model, until you pick one with /model"
   },
   {
-   "title": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Ant…",
-   "url": "https://x.com/simonw/status/2126735062469370191",
-   "source": "𝕏 @simonw",
-   "published_at": "2026-11-28T17:48:46Z",
-   "text": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images They closed it: their text-output models got really good at design through code",
-   "author_name": "Simon Willison",
-   "likes": 871,
-   "story": "Frontier LLMs' code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive",
-   "links": [
-    "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
-   ]
+   "title": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and t…",
+   "url": "https://x.com/KobeissiLetter/status/2126651808328396947",
+   "source": "𝕏 @KobeissiLetter",
+   "published_at": "2026-11-28T12:17:57Z",
+   "text": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and their stablecoin depegs from the US Dollar.",
+   "author_name": "The Kobeissi Letter",
+   "likes": 6852,
+   "story": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it"
   },
   {
-   "title": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automaticall…",
-   "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
-   "source": "Robin Respaut / Reuters",
-   "published_at": "2026-11-28T17:26:01Z",
-   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it. The cryptocurrency token of Trump family-backed World Liberty Financial lost around 50% of its value overnight, highlighting volatility in politically linked crypto assets.",
+   "title": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek…",
+   "url": "https://www.ft.com/content/efad50b4-5d99-4472-9ea8-896f7602e958",
+   "source": "Financial Times",
+   "published_at": "2026-11-29T06:35:45Z",
+   "text": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek assurances they will adapt to AI with new billing practices. Investors seek assurance that firms will adapt to the technology with new billing practices — US law firms considering a sale …",
    "via": "Techmeme"
   },
   {
@@ -56,8 +53,8 @@
    "url": "https://twitter.com/complex_maths/status/2126864616538165581",
    "source": "Hacker News",
    "published_at": "2026-11-29T14:01:07Z",
-   "text": "173 points and 106 comments on Hacker News.",
-   "points": 173,
+   "text": "250 points and 151 comments on Hacker News.",
+   "points": 250,
    "discussion": "https://news.ycombinator.com/item?id=50687973"
   },
   {
@@ -73,8 +70,8 @@
    "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
    "source": "Hacker News",
    "published_at": "2026-11-29T10:46:31Z",
-   "text": "303 points and 136 comments on Hacker News.",
-   "points": 303,
+   "text": "341 points and 164 comments on Hacker News.",
+   "points": 341,
    "discussion": "https://news.ycombinator.com/item?id=50686688"
   },
   {
@@ -86,21 +83,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Silently degrading the model's capabilities is sabotage",
-   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+   "title": "Crowdsourcing AI Agents to Solve P Equals NP",
+   "url": "https://pequalnp.com/pnp",
    "source": "Hacker News",
-   "published_at": "2026-11-28T15:55:54Z",
-   "text": "943 points and 367 comments on Hacker News.",
-   "points": 943,
-   "discussion": "https://news.ycombinator.com/item?id=50678901"
-  },
-  {
-   "title": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek…",
-   "url": "https://www.ft.com/content/efad50b4-5d99-4472-9ea8-896f7602e958",
-   "source": "Financial Times",
-   "published_at": "2026-11-29T06:35:45Z",
-   "text": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek assurances they will adapt to AI with new billing practices. Investors seek assurance that firms will adapt to the technology with new billing practices — US law firms considering a sale …",
-   "via": "Techmeme"
+   "published_at": "2026-11-29T13:43:04Z",
+   "text": "65 points and 57 comments on Hacker News.",
+   "points": 65,
+   "discussion": "https://news.ycombinator.com/item?id=50687817"
   },
   {
    "title": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's…",
@@ -109,6 +98,15 @@
    "published_at": "2026-11-29T07:01:38Z",
    "text": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's lives”, but labor shortages and war undercut Russia's AI aims. Russian officials see artificial intelligence as a way to solve the country's pressing problems.",
    "via": "Techmeme"
+  },
+  {
+   "title": "Silently degrading the model's capabilities is sabotage",
+   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+   "source": "Hacker News",
+   "published_at": "2026-11-28T15:55:54Z",
+   "text": "948 points and 370 comments on Hacker News.",
+   "points": 948,
+   "discussion": "https://news.ycombinator.com/item?id=50678901"
   },
   {
    "title": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps star…",
