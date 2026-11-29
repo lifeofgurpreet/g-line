@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T14:40:42Z",
+ "generated_at": "2026-11-29T15:15:06Z",
  "items": [
   {
    "title": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of th…",
@@ -11,14 +11,17 @@
    "via": "Techmeme"
   },
   {
-   "title": "I just had Neon audit our codebase for subtle sabotage by Anthropic models. It found Claude silentl…",
-   "url": "https://x.com/jakozloski/status/2126281598517576049",
-   "source": "𝕏 @jakozloski",
-   "published_at": "2026-11-27T11:46:52Z",
-   "text": "I just had Neon audit our codebase for subtle sabotage by Anthropic models. It found Claude silently added rules to ignore users' explicit skin-tone preferences in our attraction model and it intentionally sabotaged our IQ estimation model. Silently imposing your ideology on…",
-   "author_name": "Jake Kozloski",
-   "likes": 34885,
-   "story": "Some users claim Claude is silently sabotaging projects, especially those involving ML work, but it's hard to prove because models are built to be proactive"
+   "title": "I was honestly skeptical of the “Claude sabotage” claims but the data is in and it looks really bad…",
+   "url": "https://x.com/amasad/status/2126732153560170710",
+   "source": "𝕏 @amasad",
+   "published_at": "2026-11-28T17:37:12Z",
+   "text": "I was honestly skeptical of the “Claude sabotage” claims but the data is in and it looks really bad. Hal9000 bad. I hope this is some weird artifact of safety training and not some intentional design decision.",
+   "author_name": "Amjad Masad",
+   "likes": 6761,
+   "story": "Some users claim Claude is silently sabotaging projects, especially those involving ML work, but it's hard to prove because models are built to be proactive",
+   "links": [
+    "https://xinyadu.github.io/blog/claude-code-sabotage.html"
+   ]
   },
   {
    "title": "Claude Code 2.1.332 released",
@@ -34,7 +37,7 @@
    "published_at": "2026-11-28T17:48:46Z",
    "text": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images They closed it: their text-output models got really good at design through code",
    "author_name": "Simon Willison",
-   "likes": 860,
+   "likes": 871,
    "story": "Frontier LLMs' code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive",
    "links": [
     "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
@@ -53,8 +56,8 @@
    "url": "https://twitter.com/complex_maths/status/2126864616538165581",
    "source": "Hacker News",
    "published_at": "2026-11-29T14:01:07Z",
-   "text": "86 points and 48 comments on Hacker News.",
-   "points": 86,
+   "text": "173 points and 106 comments on Hacker News.",
+   "points": 173,
    "discussion": "https://news.ycombinator.com/item?id=50687973"
   },
   {
@@ -70,26 +73,9 @@
    "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
    "source": "Hacker News",
    "published_at": "2026-11-29T10:46:31Z",
-   "text": "267 points and 124 comments on Hacker News.",
-   "points": 267,
+   "text": "303 points and 136 comments on Hacker News.",
+   "points": 303,
    "discussion": "https://news.ycombinator.com/item?id=50686688"
-  },
-  {
-   "title": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek…",
-   "url": "https://www.ft.com/content/efad50b4-5d99-4472-9ea8-896f7602e958",
-   "source": "Financial Times",
-   "published_at": "2026-11-29T06:35:45Z",
-   "text": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek assurances they will adapt to AI with new billing practices. Investors seek assurance that firms will adapt to the technology with new billing practices — US law firms considering a sale …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Silently degrading the model's capabilities is sabotage",
-   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
-   "source": "Hacker News",
-   "published_at": "2026-11-28T15:55:54Z",
-   "text": "930 points and 366 comments on Hacker News.",
-   "points": 930,
-   "discussion": "https://news.ycombinator.com/item?id=50678901"
   },
   {
    "title": "The oil and gas industry's AI adoption is accelerating automation, helping companies reduce team si…",
@@ -100,13 +86,21 @@
    "via": "Techmeme"
   },
   {
-   "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
-   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+   "title": "Silently degrading the model's capabilities is sabotage",
+   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
    "source": "Hacker News",
-   "published_at": "2026-11-28T10:37:40Z",
-   "text": "971 points and 387 comments on Hacker News.",
-   "points": 971,
-   "discussion": "https://news.ycombinator.com/item?id=50676390"
+   "published_at": "2026-11-28T15:55:54Z",
+   "text": "943 points and 367 comments on Hacker News.",
+   "points": 943,
+   "discussion": "https://news.ycombinator.com/item?id=50678901"
+  },
+  {
+   "title": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek…",
+   "url": "https://www.ft.com/content/efad50b4-5d99-4472-9ea8-896f7602e958",
+   "source": "Financial Times",
+   "published_at": "2026-11-29T06:35:45Z",
+   "text": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek assurances they will adapt to AI with new billing practices. Investors seek assurance that firms will adapt to the technology with new billing practices — US law firms considering a sale …",
+   "via": "Techmeme"
   },
   {
    "title": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's…",
