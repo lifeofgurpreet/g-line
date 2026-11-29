@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T16:55:28Z",
+ "generated_at": "2026-11-29T17:27:37Z",
  "items": [
   {
    "title": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of th…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-28T17:48:46Z",
    "text": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images They closed it: their text-output models got really good at design through code",
    "author_name": "Simon Willison",
-   "likes": 888,
+   "likes": 893,
    "story": "Frontier LLMs' code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive",
    "links": [
     "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
@@ -37,7 +37,7 @@
    "published_at": "2026-11-28T12:17:57Z",
    "text": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and their stablecoin depegs from the US Dollar.",
    "author_name": "The Kobeissi Letter",
-   "likes": 6877,
+   "likes": 6891,
    "story": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it"
   },
   {
@@ -53,8 +53,8 @@
    "url": "https://twitter.com/complex_maths/status/2126864616538165581",
    "source": "Hacker News",
    "published_at": "2026-11-29T14:01:07Z",
-   "text": "386 points and 231 comments on Hacker News.",
-   "points": 386,
+   "text": "457 points and 273 comments on Hacker News.",
+   "points": 457,
    "discussion": "https://news.ycombinator.com/item?id=50687973"
   },
   {
@@ -70,8 +70,8 @@
    "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
    "source": "Hacker News",
    "published_at": "2026-11-29T10:46:31Z",
-   "text": "403 points and 197 comments on Hacker News.",
-   "points": 403,
+   "text": "440 points and 216 comments on Hacker News.",
+   "points": 440,
    "discussion": "https://news.ycombinator.com/item?id=50686688"
   },
   {
@@ -83,13 +83,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Crowdsourcing AI Agents to Solve P Equals NP",
-   "url": "https://pequalnp.com/pnp",
+   "title": "Silently degrading the model's capabilities is sabotage",
+   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
    "source": "Hacker News",
-   "published_at": "2026-11-29T13:43:04Z",
-   "text": "81 points and 73 comments on Hacker News.",
-   "points": 81,
-   "discussion": "https://news.ycombinator.com/item?id=50687817"
+   "published_at": "2026-11-28T15:55:54Z",
+   "text": "974 points and 381 comments on Hacker News.",
+   "points": 974,
+   "discussion": "https://news.ycombinator.com/item?id=50678901"
   },
   {
    "title": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's…",
@@ -100,13 +100,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Silently degrading the model's capabilities is sabotage",
-   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+   "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
    "source": "Hacker News",
-   "published_at": "2026-11-28T15:55:54Z",
-   "text": "963 points and 375 comments on Hacker News.",
-   "points": 963,
-   "discussion": "https://news.ycombinator.com/item?id=50678901"
+   "published_at": "2026-11-28T10:37:40Z",
+   "text": "975 points and 390 comments on Hacker News.",
+   "points": 975,
+   "discussion": "https://news.ycombinator.com/item?id=50676390"
   },
   {
    "title": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps star…",
