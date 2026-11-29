@@ -105,7 +105,7 @@ export type KeepWarm = {
   minContext: number
   /** No re-read once the 5-hour window has less than this percent left. */
   minLeft: number
-  /** Re-reads per hour across every session on the machine. */
+  /** Re-reads per hour on one account, across all of the machine's sessions on it. */
   perHour: number
   /**
    * Keep warm first, then let compaction take over. While keep-warm holds the
@@ -119,6 +119,13 @@ export type KeepWarm = {
    * keep-warm stands aside for it.
    */
   compact: boolean
+  /**
+   * A conversation at or past 80% of its auto-compact point is not re-read:
+   * it compacts within a few turns whatever is done, so keep-warm stands aside
+   * and the compaction comes while idle and warm. `near_full: false` keeps such
+   * a conversation warm like any other.
+   */
+  nearFull: boolean
 }
 
 /** After a turn stops on a usage limit: one prompt after the reset, plus up to `jitter` seconds. */
@@ -145,7 +152,7 @@ export type GuardConfig = {
 
 export const NO_GUARD: GuardConfig = { on: true, rules: [], errors: [] }
 
-export const KEEP_WARM_DEFAULTS: KeepWarm = { sessions: 'last', after: 45 * 60, max: 2, minContext: 50_000, minLeft: 20, perHour: 6, compact: true }
+export const KEEP_WARM_DEFAULTS: KeepWarm = { sessions: 'last', after: 45 * 60, max: 2, minContext: 50_000, minLeft: 20, perHour: 6, compact: true, nearFull: true }
 
 /** `45m`, `1h`, `90s`, `1h30m`, `3d`, or a number of minutes, in seconds. */
 export function seconds(value: unknown): number | undefined {
@@ -392,6 +399,7 @@ export function parseGuard(raw: unknown): GuardConfig {
       minLeft: minLeft ?? KEEP_WARM_DEFAULTS.minLeft,
       perHour: perHour ?? KEEP_WARM_DEFAULTS.perHour,
       compact: k.compact !== false,
+      nearFull: k.near_full !== false,
     }
   }
   let resume: Resume | undefined
@@ -443,9 +451,39 @@ function parseGroups(raw: unknown, errors: string[]): Group[] {
 
 /** The group an account line belongs to; undefined with no reading. */
 export function groupOf(groups: readonly Group[] | undefined, account: string | null | undefined): Group | undefined {
-  const line = account?.toLowerCase()
-  if (!line) return undefined
-  return (groups ?? []).find(g => g.words.some(part => line.includes(part))) ?? { name: OTHER_GROUP, words: [], keepFor: 'others' }
+  if (!account?.trim()) return undefined
+  return (groups ?? []).find(g => g.words.some(part => accountMatches(account, part))) ?? { name: OTHER_GROUP, words: [], keepFor: 'others' }
+}
+
+/** A character an address's local part can hold: one before a name's start means the name goes on further left. */
+const LOCAL_CHAR = /[a-z0-9._%+'-]/
+/** A character a domain can hold: one after a whole address means the domain goes on further right. */
+const DOMAIN_CHAR = /[a-z0-9.-]/
+
+/**
+ * Whether an account line names `part`, read against the account itself (`accountIdentity`:
+ * no leading `account`, no trailing `(…)` note), in any case. A part with an `@` is a whole
+ * name: `team@` matches `team@example.com` and `team@other.dev` but not `steam@valve.com`,
+ * and a whole address (`lab@example.com`) matches only itself, not `collab@example.com` or
+ * `lab@example.com.au`. A part that starts with `@` (`@example.com`) is every account at that
+ * domain. A part without `@` (`not logged in`) is a plain piece of text.
+ */
+export function accountMatches(line: string | null | undefined, part: string): boolean {
+  const id = accountIdentity(line).toLowerCase()
+  const p = part.trim().toLowerCase()
+  if (!id || !p) return false
+  const at = p.indexOf('@')
+  if (at < 0) return id.includes(p)
+  // A whole address, or a domain, ends where the domain does.
+  const whole = at < p.length - 1
+  for (let from = id.indexOf(p); from >= 0; from = id.indexOf(p, from + 1)) {
+    const before = from > 0 ? id[from - 1] ?? '' : ''
+    const after = id[from + p.length] ?? ''
+    const starts = at === 0 || !before || !LOCAL_CHAR.test(before)
+    const ends = !whole || !after || !DOMAIN_CHAR.test(after)
+    if (starts && ends) return true
+  }
+  return false
 }
 
 // ------------------------------------------------------------------- pace
@@ -646,6 +684,32 @@ export type Facts = {
   offsetMinutes?: number
 }
 
+/** How far apart two readings of one window's reset may be (seconds): the engine's reset moves by a second or so from one request to the next. */
+export const SAME_WINDOW_SECONDS = 60
+
+/** Whether two resets (seconds; null or undefined for none) are the same window: equal, or both known and within a minute. */
+export function sameWindow(a: number | null | undefined, b: number | null | undefined): boolean {
+  return a === b || (a !== null && a !== undefined && b !== null && b !== undefined && Math.abs(a - b) <= SAME_WINDOW_SECONDS)
+}
+
+/**
+ * The windows with each reset held steady: while a window's new reset is within a minute of
+ * the one read before, the earlier one stands, so whatever is keyed on it (`epochOf`, a rule
+ * in force, a step's memory) sees one window, not a new one each time the reset moves a second.
+ * Kept from the first reading, so small moves never add up.
+ */
+export function stableResets(prev: Facts['windows'] | undefined, next: Facts['windows']): Facts['windows'] {
+  const out: Facts['windows'] = { ...next }
+  for (const name of ['5h', 'week'] as const) {
+    const was = prev?.[name]?.resetsAt
+    const now = next[name]
+    if (now && now.resetsAt !== undefined && was !== undefined && now.resetsAt !== was && sameWindow(was, now.resetsAt)) {
+      out[name] = { ...now, resetsAt: was }
+    }
+  }
+  return out
+}
+
 /** Rules in force, by id, each with the window's reset it began in (a new window starts over). */
 export type Active = Record<string, number | null>
 
@@ -690,20 +754,23 @@ export function evaluate(guard: GuardConfig, facts: Facts, before: Active = {}, 
     if (!w || !Number.isFinite(w.left)) continue
     // A reading from before the window's reset says nothing about the new window.
     if (w.resetsAt !== undefined && w.resetsAt * 1000 <= facts.nowMs) continue
-    const resets = w.resetsAt ?? null
+    const read = w.resetsAt ?? null
+    // A reset a second or so off the one a rule began in is the same window: the stored one stands, so moves don't add up.
+    const had = Object.prototype.hasOwnProperty.call(before, rule.id) ? before[rule.id] : undefined
+    const was = had !== undefined && sameWindow(had, read)
+    const resets = was ? had : read
     let pace: PaceNow | undefined
+    let paceReset = read
     if (rule.pace) {
       // The week is anchored on the engine's reset: with none, there is no week to pace.
       if (w.resetsAt === undefined) continue
       // A step's memory belongs to the account and the window it began in; any other starts afresh.
       const mem = memory[rule.id]
-      const same = mem && mem.reset === resets && mem.account === accountKey(facts.account)
+      const same = mem && sameWindow(mem.reset, read) && mem.account === accountKey(facts.account)
+      if (same) paceReset = mem.reset
       pace = paceRead(rule.pace, { left: w.left, resetsAt: w.resetsAt }, facts.nowMs, facts.offsetMinutes, same ? mem : undefined)
       if (!pace || pace.tier === 0) continue
-    } else {
-      const was = Object.prototype.hasOwnProperty.call(before, rule.id) && before[rule.id] === resets
-      if (w.left > rule.left + (was ? CLEAR_MARGIN : 0)) continue
-    }
+    } else if (w.left > rule.left + (was ? CLEAR_MARGIN : 0)) continue
     if (rule.unlessResetWithin !== undefined) {
       if (w.resetsAt === undefined || w.resetsAt * 1000 - facts.nowMs <= rule.unlessResetWithin * 1000) continue
     }
@@ -712,7 +779,7 @@ export function evaluate(guard: GuardConfig, facts: Facts, before: Active = {}, 
     rules.push(rule)
     if (pace) {
       paces[rule.id] = pace
-      kept[rule.id] = { tier: pace.tier, hard: pace.hard, reset: resets, account: accountKey(facts.account) }
+      kept[rule.id] = { tier: pace.tier, hard: pace.hard, reset: paceReset, account: accountKey(facts.account) }
     }
   }
   const verdict: Verdict = { active, rules, ...(Object.keys(paces).length ? { pace: paces, memory: kept } : {}) }
@@ -729,7 +796,8 @@ export function evaluate(guard: GuardConfig, facts: Facts, before: Active = {}, 
     const w = facts.windows[rule.window]
     const held = rule.off
       ? { rule, window: rule.window, left: w && Number.isFinite(w.left) ? w.left : 100, ...(rule.groups && group ? { group } : {}) }
-      : w ? { rule, window: rule.window, left: w.left, resetsAt: w.resetsAt, ...(rule.groups && group ? { group } : {}), ...(pace ? { pace } : {}) } : undefined
+      // The reset the rule began in, so a held prompt's epoch stays put while the reading moves a second.
+      : w ? { rule, window: rule.window, left: w.left, resetsAt: active[rule.id] ?? w.resetsAt, ...(rule.groups && group ? { group } : {}), ...(pace ? { pace } : {}) } : undefined
     if (stops && held && binds(rule, held.left, verdict.stop)) verdict.stop = held
     if (stops && rule.endTurn && held && binds(rule, held.left, verdict.end)) verdict.end = held
   }
@@ -739,12 +807,12 @@ export function evaluate(guard: GuardConfig, facts: Facts, before: Active = {}, 
 /** Whether the account, group and hours a rule names hold now. */
 export function inScope(guard: GuardConfig, rule: Rule, facts: Facts): boolean {
   if (rule.accounts) {
-    const account = facts.account?.toLowerCase()
-    if (!account || !rule.accounts.some(part => account.includes(part))) return false
+    const account = facts.account
+    if (!account?.trim() || !rule.accounts.some(part => accountMatches(account, part))) return false
   }
   if (rule.exceptAccounts) {
-    const account = facts.account?.toLowerCase()
-    if (!account || rule.exceptAccounts.some(part => account.includes(part))) return false
+    const account = facts.account
+    if (!account?.trim() || rule.exceptAccounts.some(part => accountMatches(account, part))) return false
   }
   if (rule.groups) {
     const g = groupOf(guard.groups, facts.account)
@@ -933,7 +1001,12 @@ export function liftsAt(held: Held, nowMs: number, offsetMinutes?: number): numb
     }
     return until === undefined ? end : Math.min(until, end)
   }
-  const reset = held.pace?.liftsAt ?? (held.resetsAt !== undefined ? held.resetsAt * 1000 : undefined)
+  let reset = held.pace?.liftsAt ?? (held.resetsAt !== undefined ? held.resetsAt * 1000 : undefined)
+  // A rule that waits near the reset (`unless_reset_within`) lets go that long before it.
+  if (held.rule.unlessResetWithin !== undefined && held.resetsAt !== undefined) {
+    const waits = (held.resetsAt - held.rule.unlessResetWithin) * 1000
+    reset = reset === undefined ? waits : Math.min(reset, waits)
+  }
   const hours = held.rule.hours
   if (!hours) return reset
   const at = localTime(nowMs, held.rule.tz, offsetMinutes)
@@ -952,8 +1025,27 @@ export type BridgeFacts = { now: number; expiresAt?: number; sendAt?: number; le
  */
 export function bridgeDue(f: BridgeFacts): boolean {
   if (f.expiresAt === undefined || f.sendAt === undefined || f.expiresAt >= f.sendAt) return false
-  if (f.now < f.expiresAt - 240 || f.now > f.expiresAt - 20) return false
-  return (f.left ?? 0) > 1 && f.bridges < 2 && f.prefix >= 20_000
+  if (f.now < f.expiresAt - BRIDGE_LEAD || f.now > f.expiresAt - 20) return false
+  return (f.left ?? 0) > 1 && f.bridges < BRIDGES && f.prefix >= BRIDGE_MIN_PREFIX
+}
+
+/** Re-reads a queued prompt may have, how early before the cache lapses the first may come (seconds), and the smallest cache worth one. */
+export const BRIDGES = 2
+const BRIDGE_LEAD = 240
+const BRIDGE_MIN_PREFIX = 20_000
+/** How far past the cache's expiry the bridges can carry it for sure: each comes at most BRIDGE_LEAD early and buys an hour. */
+export const BRIDGE_REACH = BRIDGES * (3600 - BRIDGE_LEAD)
+
+/**
+ * What a queued prompt's cache will be when the hold lifts (times in seconds): `warm` when it
+ * outlives the lift, `bridge` when the bridges `bridgeDue` allows can reach the lift (room left
+ * in the window, a cache worth it), else `cold`. Nothing when either time is unknown.
+ */
+export function queueCache(expiresAt: number | undefined, liftAt: number | undefined, left: number, prefix?: number): 'warm' | 'bridge' | 'cold' | undefined {
+  if (expiresAt === undefined || liftAt === undefined || !Number.isFinite(expiresAt) || !Number.isFinite(liftAt)) return undefined
+  if (expiresAt >= liftAt) return 'warm'
+  const worth = prefix === undefined || prefix >= BRIDGE_MIN_PREFIX
+  return left > 1 && worth && liftAt - expiresAt <= BRIDGE_REACH ? 'bridge' : 'cold'
 }
 
 /** Why a running turn was ended, when the window resets, and how to carry on. */
@@ -1115,7 +1207,14 @@ export type WarmFacts = {
   notLastTouched?: boolean
   /** Another session on this account holds the re-read for now. */
   leased?: boolean
+  /** Claude Code's context figure now, in tokens, when known. */
+  contextTokens?: number
+  /** Where Claude Code compacts the conversation on its own as it fills (`autoCompactThreshold`), in tokens, when known. */
+  autoCompactAt?: number
 }
+
+/** A conversation at or above this share of its auto-compact point compacts soon anyway: a re-read buys little. */
+export const NEAR_FULL = 0.8
 
 /** Idle seconds after which an hour-long cache may already be gone. */
 const WARM_LAPSE = 3600 - 120
@@ -1126,7 +1225,7 @@ const WARM_LAPSE = 3600 - 120
  * (`slept`: no beat reached keep-warm for over ten minutes of the idle stretch).
  */
 export type WarmCode = 'off' | 'busy' | 'ttl' | 'compacted' | 'account' | 'model' | 'idle-compaction' | 'handed' | 'small' | 'held'
-  | 'five-hour' | 'max' | 'hourly' | 'not-last' | 'leased' | 'early' | 'lapsed' | 'idle'
+  | 'five-hour' | 'max' | 'hourly' | 'not-last' | 'leased' | 'early' | 'lapsed' | 'idle' | 'near-full'
   | 'guard-off' | 'hidden' | 'resumed' | 'stopped' | 'failed' | 'slept' | 'esc' | 'gone' | 'switched-off'
 
 /** The few words a cold turn's receipt gives for why keep-warm didn't keep the cache. */
@@ -1140,6 +1239,7 @@ export const WARM_MISS: Record<WarmCode, string> = {
   idle: 'due, not yet run', 'guard-off': 'guard off', hidden: 'g-line off', resumed: 'resumed, no request yet',
   stopped: 'keep-warm stopped here', failed: 'its re-reads failed', slept: 'the machine slept',
   esc: 'Esc ended keep-warm\'s stretch', gone: 'its re-read found no cache', 'switched-off': 'account switched off',
+  'near-full': 'close to compacting anyway',
 }
 
 /**
@@ -1166,14 +1266,32 @@ export function automaticTtl(limits: readonly { kind: string; percentUsed: numbe
 }
 
 /**
- * How long this conversation's cache lives: what a hit or miss taught, else the
- * `cache_ttl` setting, else the TTL its last request was written with, else what
- * Claude Code would write now. A window that fills after a write doesn't shorten
- * the cache already there.
+ * The lifetime a response says its own cache write has: Claude Code reports
+ * how much of the write was for five minutes and how much for the hour
+ * (`ephemeral_5m_input_tokens`, `ephemeral_1h_input_tokens`, both or neither).
+ * The larger part is the conversation's. Undefined where the response wrote
+ * nothing, or the engine or provider reports no split.
  */
-export function cacheTtl(cache: { learned?: '5m' | '1h'; written?: '5m' | '1h' } | undefined, setting: '5m' | '1h' | undefined,
+export function reportedTtl(usage: unknown): '5m' | '1h' | undefined {
+  if (!usage || typeof usage !== 'object') return undefined
+  const u = usage as { ephemeral_5m_input_tokens?: unknown; ephemeral_1h_input_tokens?: unknown }
+  const figure = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : 0)
+  const hour = figure(u.ephemeral_1h_input_tokens)
+  const five = figure(u.ephemeral_5m_input_tokens)
+  if (!hour && !five) return undefined
+  return hour >= five ? '1h' : '5m'
+}
+
+/**
+ * How long this conversation's cache lives: what its last write reported (an
+ * engine figure, so it outranks every inference below), else what a hit or
+ * miss taught, else the `cache_ttl` setting, else the TTL its last request was
+ * written with by the plan windows' rule, else what Claude Code would write
+ * now. A window that fills after a write doesn't shorten the cache already there.
+ */
+export function cacheTtl(cache: { reported?: '5m' | '1h'; learned?: '5m' | '1h'; written?: '5m' | '1h' } | undefined, setting: '5m' | '1h' | undefined,
   limits: readonly { kind: string; percentUsed: number; resetsAt?: number }[] | undefined, nowSeconds: number): '5m' | '1h' {
-  return cache?.learned ?? setting ?? cache?.written ?? automaticTtl(limits, nowSeconds)
+  return cache?.reported ?? cache?.learned ?? setting ?? cache?.written ?? automaticTtl(limits, nowSeconds)
 }
 
 /**
@@ -1182,6 +1300,27 @@ export function cacheTtl(cache: { learned?: '5m' | '1h'; written?: '5m' | '1h' }
  */
 export function writtenTtl(limits: readonly { kind: string; percentUsed: number; resetsAt?: number }[] | undefined, nowSeconds: number): '5m' | '1h' | undefined {
   return (limits ?? []).some(l => l.kind === 'five_hour' || l.kind === 'seven_day') ? automaticTtl(limits, nowSeconds) : undefined
+}
+
+/** Whether the conversation is at or above NEAR_FULL of its auto-compact point (its cached prefix or, the larger, Claude Code's context figure); never with that point unknown. */
+export function nearFull(f: { prefix: number; contextTokens?: number; autoCompactAt?: number }): boolean {
+  const at = f.autoCompactAt
+  if (at === undefined || !Number.isFinite(at) || at <= 0) return false
+  const size = Math.max(f.prefix, f.contextTokens !== undefined && Number.isFinite(f.contextTokens) ? f.contextTokens : 0)
+  return size >= at * NEAR_FULL
+}
+
+/**
+ * Idle seconds (since the cache was last written or read) before the next re-read. The first
+ * of a stretch comes at `after` plus the spread, so it lands before Claude Code's idle
+ * compaction and keep-warm can hold it off. Each later one only has to beat the cache's lapse,
+ * so it waits until three minutes before that, less the spread: every re-read then buys close
+ * to a whole hour. Either way it stops a minute short of WARM_LAPSE, two minutes before the
+ * hour is up, when the cache may already be gone and a re-read would rebuild it.
+ */
+export function warmWait(k: KeepWarm, done: number, jitter: number): number {
+  const first = Math.min(k.after + jitter, WARM_LAPSE - 60)
+  return done > 0 ? Math.max(first, WARM_LAPSE - 180 - jitter) : first
 }
 
 /** Why keep-warm re-reads now, or why it won't: the first reason that holds. */
@@ -1197,6 +1336,11 @@ export function warmDue(k: KeepWarm | undefined, f: WarmFacts): { due: boolean; 
   if (f.prefix < k.minContext) return no('small', 'too small to be worth keeping')
   // A switched-off account is spent on nothing, not even a re-read (and not a compaction: not in OUT_OF_REREADS).
   if (f.switchedOff) return no('switched-off', 'this account is switched off')
+  // Near its auto-compact point the conversation compacts within a few turns anyway: no re-read, and
+  // nothing deferred, so Claude Code's idle compaction (or g-line's after it) takes it while it's warm.
+  // Only where a compaction will come: with `compact: false` nothing would stand in for the re-reads,
+  // and the whole cache would lapse.
+  if (k.compact && k.nearFull && nearFull(f)) return no('near-full', 'the conversation is close to compacting anyway')
   // A hold mustn't cost the cache: bridge it when the re-reads left can reach its lift.
   if (f.stopped && (f.liftsIn === undefined || f.liftsIn > (k.max - f.done) * WARM_LAPSE)) return no('held', 'held for longer than keep-warm can bridge')
   // An unknown window (no reading yet, or an account without one) isn't a low one: a re-read costs a tenth of a rebuild.
@@ -1206,9 +1350,7 @@ export function warmDue(k: KeepWarm | undefined, f: WarmFacts): { due: boolean; 
   if (k.sessions === 'last' && f.notLastTouched) return no('not-last', 'you typed in another session on this account last')
   if (f.leased) return no('leased', 'another session on this account is re-reading')
   const idle = f.now - f.lastAt
-  // Two minutes before the hour is up the cache may already be gone: a re-read then would rebuild it.
-  // `after` plus the spread stops a minute short of that, so a late `after` still gets its chance.
-  if (idle < Math.min(k.after + f.jitter, WARM_LAPSE - 60)) return no('early', 'not idle long enough')
+  if (idle < warmWait(k, f.done, f.jitter)) return no('early', 'not idle long enough')
   if (idle > WARM_LAPSE) return no('lapsed', 'the cache has lapsed')
   return { due: true, why: 'idle', code: 'idle' }
 }
@@ -1232,15 +1374,38 @@ export function idleCompactionDue(answeredIn: number): number {
   return Math.min(IDLE_COMPACTION_AT + IDLE_COMPACTION_GRACE + answered, WARM_LAPSE - 60)
 }
 
-/** The reasons keep-warm stops re-reading that a compaction can stand in for: its own limits. */
-export const OUT_OF_REREADS: readonly WarmCode[] = ['held', 'five-hour', 'max', 'hourly']
+/** The reasons keep-warm stops re-reading that a compaction can stand in for: its own limits, and a conversation near its auto-compact point. */
+export const OUT_OF_REREADS: readonly WarmCode[] = ['held', 'five-hour', 'max', 'hourly', 'near-full']
+
+/**
+ * The reasons that end a stretch keep-warm deferred Claude Code's idle compaction in, which
+ * then owe the compaction it held off: the person typed in another session (`sessions: last`),
+ * another session's lease outlasted this one's chance to re-read, or the re-reads kept failing.
+ */
+export const OWED_REREADS: readonly WarmCode[] = ['not-last', 'leased', 'failed']
+
+/**
+ * Whether this stretch held off Claude Code's idle compaction: the hold file named a second
+ * (`heldThrough`) at or past the point Claude Code tries it, `IDLE_COMPACTION_AT` after the
+ * last real request's answer (`realAt` plus `answeredIn` seconds). A deferral the PreCompact
+ * command was seen to make (`seen`) counts as well.
+ */
+export function deferralOwed(heldThrough: number | undefined, realAt: number | undefined, answeredIn: number, seen = false): boolean {
+  if (seen) return true
+  if (heldThrough === undefined || realAt === undefined || !Number.isFinite(heldThrough) || !Number.isFinite(realAt)) return false
+  const answered = Number.isFinite(answeredIn) ? Math.min(Math.max(0, answeredIn), 600) : 0
+  return heldThrough >= realAt + answered + IDLE_COMPACTION_AT
+}
 
 /**
  * Whether Claude Code's idle compaction is deferred now: keep-warm holds this
  * conversation's cache (it re-read it this stretch) and has re-reads left, so a
- * summary would throw away a cache it is keeping. Only with `compact`, so a
- * deferred compaction always has keep-warm's own to fall back on. Once the
- * re-reads run out it's Claude Code's again.
+ * summary would throw away a cache it is keeping. Only with `compact`, and only
+ * while keep-warm will either re-read again or compact: every way its re-reads
+ * end afterwards is in OUT_OF_REREADS, or in OWED_REREADS once the deferral is
+ * owed (`deferralOwed`), and `compactDue` then compacts in Claude Code's place.
+ * A conversation near its auto-compact point (`near-full`) is never deferred.
+ * Once the re-reads run out it's Claude Code's again.
  */
 export function deferDue(k: KeepWarm | undefined, f: { code: WarmCode; done: number; resting: boolean; off: boolean }): boolean {
   if (!k?.compact || f.resting || f.off || f.done <= 0 || f.done >= k.max) return false
@@ -1256,12 +1421,18 @@ export function deferDue(k: KeepWarm | undefined, f: { code: WarmCode; done: num
  * own idle compaction may still come in; g-line's is the fallback after it.
  */
 export function compactDue(k: KeepWarm | undefined, code: WarmCode, idle: number, jitter: number, fiveHourLeft: number | undefined,
-  handedFor = 0): boolean {
-  if (!k?.compact || !OUT_OF_REREADS.includes(code)) return false
+  handedFor = 0, owed = false): boolean {
+  if (!k?.compact) return false
+  const ownLimit = OUT_OF_REREADS.includes(code)
+  // A stretch that held off Claude Code's compaction owes one however its re-reads end.
+  if (!ownLimit && !(owed && OWED_REREADS.includes(code))) return false
   // Handed to Claude Code: its own idle compaction may still come, and comes first.
   if (handedFor > 0) return false
   if (fiveHourLeft !== undefined && !(fiveHourLeft > 0)) return false
-  return idle >= Math.min(k.after + jitter, WARM_LAPSE - 60) && idle <= WARM_LAPSE
+  if (idle > WARM_LAPSE) return false
+  // Another session's lease may still end in time for this one's re-read: compact only once it can't.
+  if (!ownLimit && code === 'leased') return idle >= WARM_LAPSE - 180
+  return idle >= Math.min(k.after + jitter, WARM_LAPSE - 60)
 }
 
 /**
@@ -1410,6 +1581,9 @@ export function drainText(guard: GuardConfig, facts: Facts, account?: string | n
   if (!d || !guard.on || !w || w.resetsAt === undefined) return undefined
   const until = w.resetsAt * 1000 - facts.nowMs
   if (until <= 0 || until > d.within * 1000 || w.left < d.left) return undefined
+  // Not while something holds the account back: a stop in force, or an off switch on it (in its hours or not).
+  if (evaluate(guard, facts).stop) return undefined
+  if (guard.rules.some(r => r.off && switchedOff(r, facts.nowMs) && inScope(guard, { ...r, hours: undefined }, facts))) return undefined
   // What a week stop rule in force for this account, now or later this week, keeps back.
   const keeps = guard.rules.filter(r => r.window === 'week' && r.stop && !r.pace && inScope(guard, r, facts)
     && (r.unlessResetWithin === undefined || until > r.unlessResetWithin * 1000)).map(r => r.left)

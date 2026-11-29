@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { alerts, clock, duration, modelName, pace, plain, render, toastMs, tokens, utcLabel, zoneOffset } from '../hooks/core'
+import { alerts, clock, duration, modelName, offsetOf, pace, pct, plain, render, toastMs, tokens, utcLabel, zoneNamed, zoneOffset } from '../hooks/core'
 import type { Options, Payload } from '../hooks/core'
 import { CASES } from './cases'
 
@@ -102,4 +102,72 @@ test('0.25.0: a clock time on another day names it, and says whose clock when th
   expect(clock(now + 5 * 60, now, 660, 'UTC+11')).toBe('23:55 UTC+11')
   // The same moment on a box in Berlin, in the box's zone: still Wednesday there (13:50 now), so no day, and another hour.
   expect(clock(now + 8 * 3600 + 45 * 60, now, 60)).toBe('22:35')
+})
+
+test('0.29: a token count never reads 1000k, and only a full window reads 100%', () => {
+  expect(tokens(999_499)).toBe('999k')
+  expect(tokens(999_500)).toBe('1M')
+  expect(tokens(999_999)).toBe('1M')
+  expect(tokens(1_049_000)).toBe('1M')
+  expect(tokens(1_250_000)).toBe('1.3M')
+  expect(pct(99.4)).toBe('99%')
+  expect(pct(99.6)).toBe('99%')
+  expect(pct(100)).toBe('100%')
+  expect(pct(0.4)).toBe('0%')
+  expect(pct(88.5)).toBe('89%')
+})
+
+test('0.29: a week that burns a tenth in its first hours is judged at once; a 5-hour window waits out its first half hour', () => {
+  const now = 1_800_000_000
+  const week = (used: number, elapsedHours: number) => pace('seven_day', { used_percentage: used, resets_at: now + 7 * 86400 - elapsedHours * 3600 }, now)
+  // 23% by hour ten: on pace to fill in about a day and a half, said now and not at hour twelve.
+  expect(week(23, 9.85)?.kind).toBe('hot')
+  // The same reading before and after hour twelve is the same verdict: no cliff.
+  expect(week(23, 11.9)?.kind).toBe('hot')
+  expect(week(23, 12.1)?.kind).toBe('hot')
+  // Too little spent, or too soon, to mean anything.
+  expect(week(5, 9.85)).toBeUndefined()
+  expect(week(12, 2)).toBeUndefined()
+  // Past hour twelve the average rate decides, as before.
+  expect(week(5, 13)?.kind).toBe('ok')
+  expect(week(9, 13)?.kind).toBe('hot')
+  const five = (used: number, elapsedMinutes: number) => pace('five_hour', { used_percentage: used, resets_at: now + 5 * 3600 - elapsedMinutes * 60 }, now)
+  // A window's first request is often one large cache write: 12% at minute 20 says nothing yet.
+  expect(five(12, 20)).toBeUndefined()
+  expect(five(12, 31)?.kind).toBe('hot')
+  expect(five(8, 31)?.kind).toBe('ok')
+})
+
+test('0.29: a clock time past a clock change takes that moment\'s offset', () => {
+  // Saturday 27 March 2027, noon UTC, in London: clocks go forward the next morning.
+  const now = Date.UTC(2027, 2, 27, 12, 0) / 1000
+  const reset = Date.UTC(2027, 2, 29, 12, 0) / 1000
+  const london = (seconds: number) => zoneOffset('Europe/London', seconds * 1000) ?? 0
+  expect(london(now)).toBe(0)
+  expect(london(reset)).toBe(60)
+  expect(clock(reset, now, london)).toBe('Mon 13:00')
+  // One figure for both moments is an hour out across the change: what every time was before 0.29.
+  expect(clock(reset, now, london(now))).toBe('Mon 12:00')
+  // The day is named by each moment's own date: 23:30 GMT on the Saturday is still Saturday.
+  expect(clock(now + 11.5 * 3600, now, london)).toBe('23:30')
+  expect(offsetOf(london, reset)).toBe(60)
+  expect(offsetOf(330, reset)).toBe(330)
+  expect(offsetOf(undefined, reset)).toBe(0)
+})
+
+test('0.29: the zone a machine keeps its clock in, from where the system says it', () => {
+  expect(zoneNamed('/var/db/timezone/zoneinfo/Europe/Lisbon\n')).toBe('Europe/Lisbon')
+  expect(zoneNamed('/usr/share/zoneinfo/Europe/Berlin')).toBe('Europe/Berlin')
+  expect(zoneNamed('../usr/share/zoneinfo/America/Argentina/Buenos_Aires')).toBe('America/Argentina/Buenos_Aires')
+  expect(zoneNamed('/usr/share/zoneinfo/posix/Asia/Kolkata')).toBe('Asia/Kolkata')
+  // /etc/timezone holds the bare name.
+  expect(zoneNamed('Pacific/Auckland\n')).toBe('Pacific/Auckland')
+  expect(zoneNamed('UTC')).toBe('UTC')
+  // Anything else is no zone: another command's output, a path elsewhere, a name this runtime doesn't know.
+  expect(zoneNamed('## feat/secret-branch\n')).toBeUndefined()
+  expect(zoneNamed('/etc/localtime')).toBeUndefined()
+  expect(zoneNamed('/usr/share/zoneinfo/Mars/Olympus')).toBeUndefined()
+  expect(zoneNamed('')).toBeUndefined()
+  expect(zoneNamed(undefined)).toBeUndefined()
+  expect(zoneNamed('/usr/share/zoneinfo/../../etc/passwd')).toBeUndefined()
 })

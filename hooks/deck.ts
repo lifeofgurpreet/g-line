@@ -111,11 +111,13 @@ export function cacheNext(p: Payload, now: number): Segment | undefined {
         : { keep: 1, forms: [warm, `cache ${about}`] }) }
   }
   const recache = num(cache.recache_tokens_if_cold)
-  if (cache.account_changed === true) {
+  // Why a cache that hasn't lapsed is cold all the same: it was written under another account, or by another model.
+  const why = cache.account_changed === true ? 'account changed' : cache.model_changed === true ? 'model changed' : undefined
+  if (why) {
     return { key: 'cache', priority: 90, tone: 'warn',
       ...(recache && recache > 0
-        ? { keep: 2, forms: [`cache cold (account changed), next turn rebuilds ${tokens(recache)}`, `cache cold (account changed) ${tokens(recache)}`, `cache cold ${tokens(recache)}`, 'cache cold'] }
-        : { keep: 1, forms: ['cache cold (account changed)', 'cache cold'] }) }
+        ? { keep: 2, forms: [`cache cold (${why}), next turn rebuilds ${tokens(recache)}`, `cache cold (${why}) ${tokens(recache)}`, `cache cold ${tokens(recache)}`, 'cache cold'] }
+        : { keep: 1, forms: [`cache cold (${why})`, 'cache cold'] }) }
   }
   // The size stays as long as there's room for it, like the warm cache's: it's what the next turn pays.
   return { key: 'cache', priority: 90, tone: 'warn',

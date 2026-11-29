@@ -5,8 +5,11 @@ import {
   fiveHourLeftOf, localTime, parseGuard, parseHours, readBack, ruleText, seconds, simulated, stopText, tokenCount, WARM_MISS, warmDue, warmForms,
   automaticTtl, cacheTtl, writtenTtl, compactDue, idleCompactionDue, IDLE_COMPACTION_AT, whyLines, span,
 } from '../hooks/guard'
+import {
+  accountMatches, BRIDGE_REACH, deferDue, deferralOwed, epochOf, inScope, queueCache, sameWindow, stableResets, warmWait,
+} from '../hooks/guard'
 import { duration } from '../hooks/core'
-import type { Facts, WarmFacts } from '../hooks/guard'
+import type { Facts, KeepWarm, WarmCode, WarmFacts } from '../hooks/guard'
 
 // Rules like the README's example, with a neutral shared account.
 const RULES = parseGuard({
@@ -115,7 +118,7 @@ test('0.8.2: a rule for every account but yours, on the weekly window as well as
   expect(evaluate(g, facts(80, { ...shared, week: 8, now: sat })).stop?.rule.id).toBe('r1')
   expect(evaluate(g, facts(80, { account: 'me@example.com', week: 8, now: sat })).stop).toBeUndefined()
   expect(stopText(evaluate(g, facts(80, { ...shared, week: 8 })).stop!, TUE_10_KL, 480, false, { account: shared.account }))
-    .toBe('g-line held this: team@example.com has 8% of its weekly window left; g-line keeps the last 10% for the team. Lifts at Sat 10:00, in 4d. Enter again sends it anyway.')
+    .toBe('g-line held this: team@example.com has 8% of its weekly window left; g-line keeps the last 10% for the team. Lifts at Sat 09:00, in 3d 23h. Enter again sends it anyway.')
   expect(ruleText(g.rules[1]!)).toBe('at 10% of week left, unless it resets within 1h, on accounts except "me@": stop new prompts')
   expect(parseGuard({ rules: [{ left: 10, stop: true, except_accounts: [] }] }).errors.length).toBe(1)
 })
@@ -264,7 +267,8 @@ test('a subagent moves only to a cheaper model: never a fork, never up', () => {
 test('what the guard says: the stop, what started and ended, line 2', () => {
   const stop = evaluate(RULES, facts(4))
   const text = stopText(stop.stop!, TUE_10_KL, 8 * 60)
-  expect(text).toBe('g-line held this: 4% of the 5-hour window left, at or under your 5% stop. Lifts at 13:00, in 3h. Enter again sends it anyway.')
+  // The rule waits in the window's last hour (`unless_reset_within`), so it lifts an hour before the reset.
+  expect(text).toBe('g-line held this: 4% of the 5-hour window left, at or under your 5% stop. Lifts at 12:00, in 2h. Enter again sends it anyway.')
   expect(changeText(undefined, evaluate(RULES, facts(20)))).toBe('◆ guard · effort medium')
   expect(changeText(evaluate(RULES, facts(20)), stop)).toBe('◆ guard · held: 4% of 5h left · agents on sonnet')
   expect(changeText(stop, evaluate(RULES, facts(90, { resetsIn: 5 * HOUR }), stop.active)))
@@ -278,7 +282,7 @@ test('what the guard says: the stop, what started and ended, line 2', () => {
   expect(guardForms(stop, 8 * HOUR + 45 * 60)?.forms[0]).toBe('guard paused 8h 45m')
   // On a machine in another zone the refusal says whose clock the lift is on.
   expect(stopText(stop.stop!, TUE_10_KL, 8 * 60, false, { zone: 'UTC+8' }))
-    .toBe('g-line held this: 4% of the 5-hour window left, at or under your 5% stop. Lifts at 13:00 UTC+8, in 3h. Enter again sends it anyway.')
+    .toBe('g-line held this: 4% of the 5-hour window left, at or under your 5% stop. Lifts at 12:00 UTC+8, in 2h. Enter again sends it anyway.')
   expect(guardForms(evaluate(RULES, facts(50)))).toBeUndefined()
   expect(ruleText(RULES.rules[3]!)).toBe('at 10% of 5h left, on accounts "team@", 09:00-17:00 Mon,Tue,Wed,Thu,Fri (Asia/Kuala_Lumpur): stop new prompts')
   expect(ruleText(RULES.rules[2]!)).toBe('at 5% of 5h left, unless it resets within 1h: stop new prompts')
@@ -590,4 +594,257 @@ test('windows: said with the end of today\'s hours, and in the rule list with it
   expect(whyLines(g, evening, evaluate(g, evening))).toContain(`${text}: not this account or outside its hours.`)
   const after = { ...f, nowMs: Date.parse('2026-12-07T07:00:00Z') }
   expect(whyLines(g, after, evaluate(g, after))).toContain(`${text}: its time has passed.`)
+})
+
+// ------------------------------------------------------------------ 0.29
+
+test('0.29: a reset that moves a second keeps a rule in force and a held prompt\'s epoch; a minute and more is a new window', () => {
+  expect(sameWindow(null, null)).toBe(true)
+  expect(sameWindow(undefined, undefined)).toBe(true)
+  expect(sameWindow(null, 100)).toBe(false)
+  expect(sameWindow(100, 160)).toBe(true)
+  expect(sameWindow(100, 161)).toBe(false)
+  const g = parseGuard({ rules: [{ window: 'week', left: 10, stop: true }] })
+  const R = Math.floor(TUE_10_KL / 1000) + 4 * 86_400
+  const at = (left: number, resetsAt: number): Facts => ({ nowMs: TUE_10_KL, account: 'team@example.com', windows: { week: { left, resetsAt } } })
+  const held = evaluate(g, at(9, R))
+  expect(held.stop?.rule.id).toBe('r0')
+  // 11% is inside the 2-point margin: the rule holds on, though the reset now reads a second later.
+  const moved = evaluate(g, at(11, R + 1), held.active)
+  expect(moved.stop?.rule.id).toBe('r0')
+  expect(moved.active.r0).toBe(R)
+  expect(epochOf('team@example.com', moved.stop)).toBe(epochOf('team@example.com', held.stop))
+  // 61 seconds off is another window: the rule starts over, and 11% is past its threshold.
+  expect(evaluate(g, at(11, R + 61), held.active).stop).toBeUndefined()
+  // Small moves don't add up: the reset the rule began in stands, so a drift past a minute from it is a new window.
+  let active = held.active
+  for (const step of [1, 30, 59]) {
+    const v = evaluate(g, at(11, R + step), active)
+    expect(v.stop).toBeDefined()
+    active = v.active
+  }
+  expect(active.r0).toBe(R)
+  expect(evaluate(g, at(11, R + 90), active).stop).toBeUndefined()
+  // stableResets keeps the earlier reset while the new one is within a minute, so an epoch made without `before` matches too.
+  const prev: Facts['windows'] = { week: { left: 9, resetsAt: R }, '5h': { left: 50, resetsAt: R - 86_000 } }
+  const steady = stableResets(prev, { week: { left: 9, resetsAt: R + 1 }, '5h': { left: 50 } })
+  expect(steady.week?.resetsAt).toBe(R)
+  expect(steady['5h']).toEqual({ left: 50 })
+  expect(stableResets(prev, { week: { left: 9, resetsAt: R + 61 } }).week?.resetsAt).toBe(R + 61)
+  expect(stableResets(undefined, { week: { left: 9, resetsAt: R + 1 } }).week?.resetsAt).toBe(R + 1)
+  const fresh = evaluate(g, { ...at(9, R), windows: steady })
+  expect(epochOf('team@example.com', fresh.stop)).toBe(epochOf('team@example.com', held.stop))
+})
+
+test('0.29: an account is matched by its whole name, in any case, on the address and not its note', () => {
+  const g = parseGuard({
+    groups: { mine: ['me@', 'not logged in'], team: ['team@'], domain: ['@corp.example'] },
+    rules: [{ accounts: ['team@example.com'], left: 10, stop: true }, { except_accounts: ['me@'], left: 20, effort: 'medium' }],
+    off: [{ accounts: ['lab@example.com'], why: 'reserved for the team' }],
+  })
+  expect(g.errors).toEqual([])
+  expect(groupOf(g.groups, 'acme@corp.com')?.name).toBe('other')
+  expect(groupOf(g.groups, 'me@example.com')?.name).toBe('mine')
+  expect(groupOf(g.groups, 'account me@example.com (via my-accounts)')?.name).toBe('mine')
+  expect(groupOf(g.groups, 'not logged in')?.name).toBe('mine')
+  expect(groupOf(g.groups, 'steam@valve.com')?.name).toBe('other')
+  expect(groupOf(g.groups, 'team@anything.tld')?.name).toBe('team')
+  expect(groupOf(g.groups, 'TEAM@Example.com')?.name).toBe('team')
+  expect(groupOf(g.groups, 'ops@corp.example')?.name).toBe('domain')
+  expect(groupOf(g.groups, 'ops@corp.example.net')?.name).toBe('other')
+  // The note in brackets is not the account: a word in it picks nothing.
+  expect(groupOf(g.groups, 'solo@example.com (shared with me@)')?.name).toBe('other')
+  expect(groupOf(g.groups, '')).toBeUndefined()
+  expect(accountMatches('Team@Example.com', 'team@example.com')).toBe(true)
+  expect(accountMatches('account team@example.com (82% left)', 'team@example.com')).toBe(true)
+  expect(accountMatches('lab@example.com.au', 'lab@example.com')).toBe(false)
+  expect(accountMatches('o\'brien.lab@example.com', 'lab@example.com')).toBe(false)
+  expect(accountMatches('x <lab@example.com>', 'lab@example.com')).toBe(true)
+  // An off switch for one address leaves an address that merely ends with it alone.
+  const off = (account: string) => evaluate(g, { nowMs: TUE_10_KL, account, windows: {} }).stop?.rule.id
+  expect(off('collab@example.com')).toBeUndefined()
+  expect(off('matlab@example.com')).toBeUndefined()
+  expect(off('lab@example.com')).toBe('off0')
+  expect(off('Lab@Example.com')).toBe('off0')
+  // A rule's accounts and except_accounts read the same way.
+  const f = (account: string) => ({ ...facts(5), account })
+  expect(inScope(g, g.rules[1]!, f('account Team@Example.com (via my-accounts)'))).toBe(true)
+  expect(inScope(g, g.rules[1]!, f('myteam@example.com'))).toBe(false)
+  expect(inScope(g, g.rules[2]!, f('acme@corp.com'))).toBe(true)
+  expect(inScope(g, g.rules[2]!, f('me@example.com'))).toBe(false)
+})
+
+test('0.29: a stop that waits near the reset (unless_reset_within) says it lifts that long before the reset', () => {
+  const g = parseGuard({ groups: { team: ['team@'] }, rules: [{ groups: ['team', 'other'], window: 'week', left: 10, stop: true, end_turn: true, unless_reset_within: '72h' }] })
+  // Tue 1 Dec 2026, 12:00 in Kuala Lumpur; 8% of the week left, which resets in 5 days.
+  const now = Date.parse('2026-12-01T04:00:00Z')
+  const reset = now / 1000 + 5 * 86_400
+  const f: Facts = { nowMs: now, account: 'team@example.com', offsetMinutes: 480, windows: { week: { left: 8, resetsAt: reset } } }
+  const v = evaluate(g, f)
+  expect(v.stop?.rule.id).toBe('r0')
+  const lift = liftsAt(v.stop!, now, 480)
+  expect(lift).toBe(now + 48 * 3_600_000)
+  // It does let go then: 72 hours before the reset the rule waits.
+  expect(evaluate(g, { ...f, nowMs: lift! }, v.active).stop).toBeUndefined()
+  expect(evaluate(g, { ...f, nowMs: lift! - 60_000 }, v.active).stop).toBeDefined()
+  expect(stopText(v.stop!, now, 480, false, { account: 'team@example.com' }))
+    .toBe('g-line held this: team@example.com has 8% of its weekly window left; g-line keeps the last 10% for the team group. Lifts at Thu 12:00, in 2d. Enter again sends it anyway.')
+  // Without it, the reset is the lift.
+  const plain = parseGuard({ rules: [{ window: 'week', left: 10, stop: true }] })
+  expect(liftsAt(evaluate(plain, f).stop!, now, 480)).toBe(reset * 1000)
+})
+
+test('0.29: a queued prompt is promised a warm cache only when the bridges can reach the lift', () => {
+  const now = 1_000_000
+  expect(queueCache(now + 3000, now + 1000, 30)).toBe('warm')
+  expect(queueCache(now + 600, now + 3600, 30)).toBe('bridge')
+  expect(queueCache(now + 600, now + 600 + BRIDGE_REACH, 30)).toBe('bridge')
+  expect(queueCache(now + 600, now + 601 + BRIDGE_REACH, 30)).toBe('cold')
+  // A weekly hold days away is beyond any two re-reads.
+  expect(queueCache(now + 600, now + 4 * 86_400, 30)).toBe('cold')
+  // No room in the window, or a cache too small to bridge: cold.
+  expect(queueCache(now + 600, now + 3600, 1)).toBe('cold')
+  expect(queueCache(now + 600, now + 3600, 30, 10_000)).toBe('cold')
+  expect(queueCache(undefined, now + 3600, 30)).toBeUndefined()
+  expect(queueCache(now + 600, undefined, 30)).toBeUndefined()
+})
+
+// The owner's keep-warm: 45 minutes, three re-reads, every session.
+const KW = parseGuard({ keep_warm: { after: '45m', max: 3, min_context: '30k', min_left: 20, sessions: 'all', per_hour: 12 } }).keepWarm as KeepWarm
+
+/**
+ * An idle stretch, beat by beat, as the mod runs it: keep-warm re-reads, holds Claude Code's
+ * one idle-compaction try off while it holds the cache, hands over, and compacts as the
+ * fallback. Claude Code tries its compaction once, IDLE_COMPACTION_AT after the answer.
+ */
+function stretch(k: KeepWarm, o: { jitter?: number; prefix?: number; autoCompactAt?: number; typedElsewhereAt?: number; failsFrom?: number } = {}): string[] {
+  const jitter = o.jitter ?? 90
+  const answered = 60
+  const out: string[] = []
+  const min = (t: number) => `${Math.round(t / 6) / 10}m`
+  let lastAt = 0
+  let done = 0
+  let failures = 0
+  let rested: WarmCode | undefined
+  let heldThrough: number | undefined
+  let ccTried = false
+  for (let t = 0; t <= 4 * 3600; t += 15) {
+    if (!ccTried && t >= IDLE_COMPACTION_AT + answered) {
+      ccTried = true
+      if (heldThrough !== undefined && heldThrough >= t) out.push(`claude code deferred ${min(t)}`)
+      else return [...out, `claude code compacts ${min(t)}`]
+    }
+    const f: WarmFacts = { now: t, lastAt, ttl: '1h', prefix: o.prefix ?? 875_000, compacted: false, compactionCovers: false, done, thisHour: 0,
+      fiveHourLeft: 66, stopped: false, busy: false, jitter, notLastTouched: o.typedElsewhereAt !== undefined && t >= o.typedElsewhereAt,
+      ...(o.autoCompactAt !== undefined ? { autoCompactAt: o.autoCompactAt } : {}) }
+    const due = rested ? { due: false, code: rested } : warmDue(k, f)
+    if (deferDue(k, { code: due.code, done, resting: rested !== undefined, off: false })) heldThrough = t + 120
+    if (due.due) {
+      if (o.failsFrom !== undefined && done >= o.failsFrom) {
+        failures += 1
+        if (failures >= 3) rested = 'failed'
+        continue
+      }
+      done += 1
+      lastAt = t
+      out.push(`re-read ${done} ${min(t)}`)
+      continue
+    }
+    const handedFor = Math.max(0, idleCompactionDue(answered) - t)
+    const owed = deferralOwed(heldThrough, 0, answered)
+    if (compactDue(k, due.code, t - lastAt, jitter, 66, handedFor, owed)) return [...out, `g-line compacts ${min(t)} (${due.code})`]
+    if (t - lastAt > 3600) return [...out, `cache lapsed ${min(lastAt + 3600)} (${due.code})`]
+  }
+  return [...out, 'still idle']
+}
+
+test('0.29: deferDue holds Claude Code\'s idle compaction off only while keep-warm will re-read again or compact', () => {
+  const on = { code: 'early' as WarmCode, done: 1, resting: false, off: false }
+  expect(deferDue(KW, on)).toBe(true)
+  expect(deferDue(KW, { ...on, code: 'idle' })).toBe(true)
+  expect(deferDue(KW, { ...on, code: 'leased' })).toBe(true)
+  // Nothing without keep_warm, or with keep-warm that never compacts.
+  expect(deferDue(undefined, on)).toBe(false)
+  expect(deferDue(parseGuard({ rules: [] }).keepWarm, on)).toBe(false)
+  expect(deferDue({ ...KW, compact: false }, on)).toBe(false)
+  // Not before the first re-read, nor after the last one, nor once the stretch rested or keep-warm stopped.
+  expect(deferDue(KW, { ...on, done: 0 })).toBe(false)
+  expect(deferDue(KW, { ...on, done: 3 })).toBe(false)
+  expect(deferDue(KW, { ...on, resting: true })).toBe(false)
+  expect(deferDue(KW, { ...on, off: true })).toBe(false)
+  for (const code of ['max', 'held', 'five-hour', 'hourly', 'not-last', 'near-full', 'busy', 'switched-off'] as const) expect(deferDue(KW, { ...on, code })).toBe(false)
+  // Owed: the hold file reached the point Claude Code tries its compaction (IDLE_COMPACTION_AT after the answer).
+  expect(deferralOwed(1000 + 60 + IDLE_COMPACTION_AT, 1000, 60)).toBe(true)
+  expect(deferralOwed(1000 + 59 + IDLE_COMPACTION_AT, 1000, 60)).toBe(false)
+  expect(deferralOwed(undefined, 1000, 60)).toBe(false)
+  expect(deferralOwed(undefined, undefined, 60, true)).toBe(true)
+})
+
+test('0.29: a stretch that deferred Claude Code\'s compaction owes one: another session typed in, or failed re-reads', () => {
+  const idle = 46 * 60
+  for (const code of ['not-last', 'failed'] as const) {
+    expect(compactDue(KW, code, idle, 0, 60)).toBe(false)
+    expect(compactDue(KW, code, idle, 0, 60, 0, true)).toBe(true)
+    expect(compactDue(KW, code, idle, 0, 60, 120, true)).toBe(false)
+    expect(compactDue(KW, code, idle, 0, 0, 0, true)).toBe(false)
+  }
+  // Another session's lease: only once it has outlasted this one's chance to re-read.
+  expect(compactDue(KW, 'leased', idle, 0, 60, 0, true)).toBe(false)
+  expect(compactDue(KW, 'leased', 56 * 60, 0, 60, 0, true)).toBe(true)
+  expect(compactDue(KW, 'leased', 56 * 60, 0, 60, 0, false)).toBe(false)
+  // Esc, a model or account change, a switched-off account: never.
+  for (const code of ['esc', 'model', 'account', 'switched-off'] as const) expect(compactDue(KW, code, idle, 0, 60, 0, true)).toBe(false)
+  // As a stretch: before 0.29 the cache of a conversation typed away from lapsed after the deferral.
+  expect(stretch({ ...KW, sessions: 'last' }, { typedElsewhereAt: 3600 })).toEqual([
+    're-read 1 46.5m', 'claude code deferred 55m', 'g-line compacts 93m (not-last)',
+  ])
+  expect(stretch(KW, { failsFrom: 1 })).toEqual([
+    're-read 1 46.5m', 'claude code deferred 55m', 'g-line compacts 100.8m (failed)',
+  ])
+})
+
+test('0.29: later re-reads wait until the cache is near lapsing, so three cover more idle time; the first still beats Claude Code', () => {
+  expect(warmWait(KW, 0, 90)).toBe(45 * 60 + 90)
+  expect(warmWait(KW, 1, 90)).toBe(3600 - 120 - 180 - 90)
+  expect(warmWait({ ...KW, after: 55 * 60 }, 2, 0)).toBe(3600 - 120 - 180)
+  expect(warmWait({ ...KW, after: 10 * 60 }, 1, 0)).toBe(3600 - 120 - 180)
+  const s = stretch(KW)
+  expect(s).toEqual(['re-read 1 46.5m', 'claude code deferred 55m', 're-read 2 100m', 're-read 3 153.5m', 'g-line compacts 200m (max)'])
+  // The first lands before Claude Code's idle-compaction point, so it can be held off.
+  expect(46.5 * 60).toBeLessThan(IDLE_COMPACTION_AT)
+  // Three re-reads now keep the cache to 213.5m idle; at 45-minute steps they kept it to 199.5m.
+  const lastReRead = 153.5 * 60
+  expect(lastReRead + 3600).toBeGreaterThan(3 * (45 * 60 + 90) + 3600)
+  const base: WarmFacts = { now: 10_000 + 50 * 60, lastAt: 10_000, ttl: '1h', prefix: 120_000, compacted: false, compactionCovers: false,
+    done: 1, thisHour: 0, fiveHourLeft: 60, stopped: false, busy: false, jitter: 0 }
+  expect(warmDue(KW, base).code).toBe('early')
+  expect(warmDue(KW, { ...base, now: 10_000 + 55 * 60 }).due).toBe(true)
+  expect(warmDue(KW, { ...base, done: 0 }).due).toBe(true)
+})
+
+test('0.29: near its auto-compact point a conversation is not re-read or deferred: handed to Claude Code, then compacted', () => {
+  const base: WarmFacts = { now: 46 * 60, lastAt: 0, ttl: '1h', prefix: 875_000, compacted: false, compactionCovers: false,
+    done: 0, thisHour: 0, fiveHourLeft: 66, stopped: false, busy: false, jitter: 0, autoCompactAt: 967_000 }
+  const near = warmDue(KW, base)
+  expect(near).toEqual({ due: false, code: 'near-full', why: 'the conversation is close to compacting anyway' })
+  expect(WARM_MISS['near-full']).toBe('close to compacting anyway')
+  expect(deferDue(KW, { code: near.code, done: 1, resting: false, off: false })).toBe(false)
+  // Claude Code's own idle compaction may still come: handed on; past its point, g-line compacts.
+  expect(compactDue(KW, near.code, 46 * 60, 0, 66, 600)).toBe(false)
+  expect(compactDue(KW, near.code, 57 * 60, 0, 66, 0)).toBe(true)
+  // Claude Code's context figure counts too, the larger of the two.
+  expect(warmDue(KW, { ...base, prefix: 700_000, contextTokens: 800_000 }).code).toBe('near-full')
+  // 500k of the same threshold, or no threshold known: as before.
+  expect(warmDue(KW, { ...base, prefix: 500_000 }).due).toBe(true)
+  expect(warmDue(KW, { ...base, autoCompactAt: undefined }).due).toBe(true)
+  // With `compact: false` nothing would stand in for the re-reads, so they come as they did:
+  // standing aside there would let the whole cache lapse.
+  expect(warmDue({ ...KW, compact: false }, base).due).toBe(true)
+  // And `near_full: false` keeps a nearly full conversation warm like any other.
+  expect(warmDue({ ...KW, nearFull: false }, base).due).toBe(true)
+  expect(parseGuard({ keep_warm: { near_full: false } }).keepWarm?.nearFull).toBe(false)
+  expect(parseGuard({ keep_warm: true }).keepWarm?.nearFull).toBe(true)
+  // As a stretch: no re-read, Claude Code's own compaction runs at its point, nothing deferred.
+  expect(stretch(KW, { autoCompactAt: 967_000 })).toEqual(['claude code compacts 55m'])
+  expect(stretch(KW, { autoCompactAt: 967_000, prefix: 500_000 })[0]).toBe('re-read 1 46.5m')
 })

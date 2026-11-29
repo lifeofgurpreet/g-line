@@ -17,7 +17,9 @@ Leave out account emails, paths and anything from your conversation.
 Read [AGENTS.md](AGENTS.md) first. It holds the rules g-line stands on, a map of the code, and
 recipes for the common changes. The short version:
 
-- Never draw above the prompt, and never more than two lines.
+- Never draw above the prompt. Two lines where they fit: line 2 takes more rows (up to three,
+  four under 50 columns) only where one row can't hold the figures the person needs, plus Pulse's
+  row while Pulse is on.
 - Use only figures Claude Code hands mods. Never parse the transcript or estimate what the engine
   reports, and make no network calls of your own.
 - Private by default: no account, path, branch or repository name shows unless configured.

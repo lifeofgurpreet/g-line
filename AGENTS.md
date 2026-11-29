@@ -19,8 +19,10 @@ coding agents and for people.
    line (`TurnDuration`). The running turn's facts go on the spinner. Agents and compaction
    go on line 2 (or the footer labels in the one-line layout).
 3. **Engine figures only.** Everything comes from what Claude Code hands mods:
-   `$.session.usage()`, `session.measure`, `turn.step`, `turn.complete`, `tool.call`,
-   `agent.spawn`, `$.agent.list()`, the SessionStart hook's figures for a
+   `$.session.usage()`, `session.measure`, `turn.step` (with each response's own cache-lifetime
+   figures, `ephemeral_5m_input_tokens` and `ephemeral_1h_input_tokens`), `turn.complete`, `tool.call`,
+   `agent.spawn`, `$.agent.list()`, the machine's own time zone (`readlink /etc/localtime`, read
+   every five minutes), the SessionStart hook's figures for a
    resumed conversation (its last response's age and size, which `hooks.json`'s command leaves
    in `~/.cache/g-line/resume`), the PostCompact hook's note of a compaction (`hooks.json`'s
    command leaves it in `~/.cache/g-line/compacted`, read every beat and before each main-loop
@@ -43,8 +45,8 @@ coding agents and for people.
    configured (`account_command`, `git: true`). The share card leaves all of them out.
    Notifications don't carry agent descriptions unless `notify.agents` is on.
 5. **Observe; steer only by the person's own rules, and say so.** Tool calls are observed
-   (`await next(e)`), never gated or rewritten. The coach only suggests (`prompt.suggest`),
-   and it's off by default. The `status` tool Claude can call (opt-in) is read-only and
+   (`await next(e)`), never gated or rewritten. The coach speaks in its heads-up (it names a command, and puts nothing in the prompt box),
+   and only the compaction nudge uses `prompt.suggest`. It's off by default. The `status` tool Claude can call (opt-in) is read-only and
    returns no advice. Commands answer with toasts and return `{}`, because Claude reads a
    command's text. The one exception is the **guard** (`hooks/guard.ts`). It acts only on
    rules the person wrote under `guard` in config.json, and with none it does nothing. It
@@ -135,7 +137,7 @@ demo repository and no `account_command`, and read every frame before publishing
 ## Release
 
 1. Raise `version` in `.claude-plugin/plugin.json` and add a `CHANGELOG.md` entry.
-2. Run `claude plugin validate .` and `claude plugin test .`.
+2. Run `claude plugin validate .`, `claude plugin test .` and `bunx -p typescript tsc -p . --noEmit`.
 3. Scan the diff and every image for emails, account names, tokens, hostnames, home paths and
    customer names.
 4. Commit and push to `main`. Marketplace installs pick up the new version.

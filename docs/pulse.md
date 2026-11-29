@@ -13,14 +13,15 @@ it on, and within seconds a headline appears on a dim row of its own under line 
 
 - The row moves to the next headline every **8 seconds**. `pulse_speed` (`v` in
   `/g-line settings`) makes it every **40 seconds** (`slow`), or holds one headline (`paused`).
-- Headlines you haven't seen come first, in the feed's order (best first).
+- The newest headline you haven't seen comes first. One more than a day old shows only when
+  nothing newer is left. A headline the feed pins comes before both.
 - A headline that has been shown **rests for 30 minutes** before it can come back, and shows at
   most **3 times a day**.
 - When every headline is resting, the row **holds still** on the one it shows. It moves again
   when a new headline arrives or a rest ends.
 - The same headline never shows twice in a row, even when the feed refreshes.
 - Every session on the machine shares these counts, so two terminals don't repeat each other.
-- The feed is rebuilt every 30 minutes (up to 15 items), and g-line fetches it at most every
+- The maintainer rebuilds the feed on a schedule, and g-line fetches it at most every
   **45 minutes**. `r` in `/g-line news` fetches it now.
 
 With 15 headlines, the row shows each one once in its first two minutes, then stays on the last
@@ -40,7 +41,8 @@ so it works the same in any terminal or multiplexer. Cmd-click still opens it th
 way.
 
 On the main screen a click belongs to the terminal, so the headline is a link wherever Claude
-Code itself draws links: Ghostty, iTerm2, kitty, WezTerm, VS Code, Windows Terminal, Warp, and
+Code itself draws links: Ghostty, iTerm2, kitty, Alacritty, Hyper, WezTerm, VS Code, Windows
+Terminal, Warp, terminals built on VTE (GNOME Terminal and others), JetBrains terminals, and
 tmux 3.4 or later. Cmd-click (ctrl-click on Linux) opens it.
 
 Claude Code doesn't recognise herdr, Zellij or a session reached over SSH as terminals that
@@ -56,12 +58,14 @@ display, it copies the link instead, for your own terminal to paste.
 
 `/g-line news` lists every item in the feed, best first. The picked item is shown in full: who
 and when, likes on 𝕏 or points on Hacker News, the story a post is about, the whole post, and
-its link. The rest get one headline each.
+its link. The rest get one headline each. A long source name is shortened at a word or at a
+`/`, never in the middle of a word: `Ivan Nechepurenko / New York Times` shows as
+`New York Times`.
 
 | Key | Action |
 | --- | --- |
 | `j`, `k` | Move |
-| `o`, Enter | Open |
+| `o` | Open |
 | `d` | Open a Hacker News item's comments |
 | `c` | Copy the link |
 | `m` | Mute the picked item's source, or unmute it |

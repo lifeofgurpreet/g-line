@@ -1,6 +1,6 @@
 {
   "name": "g-line",
-  "version": "0.28.0",
+  "version": "0.29.0",
   "description": "Live status under Claude Code's prompt, and receipts on the turns themselves: context jumps, cache rebuilds and tool failures marked on the turn's own closing line; model, effort, cache countdown and usage pace on the hint line plus one coloured row; heads-up notifications before the cache goes cold; a local dashboard of usage, sessions and history. A mod: no transcript parsing.",
   "author": {
     "name": "Gurpreet"
@@ -8,6 +8,12 @@
   "homepage": "https://github.com/lifeofgurpreet/g-line",
   "repository": "https://github.com/lifeofgurpreet/g-line",
   "license": "MIT",
+  "privacyPolicyUrl": "https://github.com/lifeofgurpreet/g-line#privacy-and-what-it-runs",
+  "network": {
+    "hosts": [
+      "raw.githubusercontent.com"
+    ]
+  },
   "keywords": [
     "mod",
     "status line",

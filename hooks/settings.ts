@@ -204,7 +204,7 @@ export const SETTINGS: readonly Setting[] = [
     options: ['normal', 'slow', 'paused'], get: c => c.pulseSpeed,
     words: { normal: 'every 8 s', slow: 'every 40 s', paused: 'paused' },
     help: 'how often Pulse moves to the next headline; paused keeps one until you page in /g-line news' },
-  toggle('coach', 'Coach', 'Extras', 'o', c => c.coach, 'offers /effort or /compact for Tab to take; never changes anything'),
+  toggle('coach', 'Coach', 'Extras', 'o', c => c.coach, 'names /effort or /model in a heads-up when a window runs hot, offers /compact for Tab; never changes anything'),
   toggle('claude_reads', 'Claude reads', 'Extras', 'x', c => c.claudeReads, 'gives Claude a read-only `status` tool for these figures', ['status', 'status_tool']),
   toggle('export_state', 'Export state', 'Extras', 'e', c => c.exportState, 'writes the figures as JSON for tmux and other bars', ['export']),
 ]

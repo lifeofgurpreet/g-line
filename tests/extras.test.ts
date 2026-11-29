@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import {
-  EMPTY_TOTALS, adaptiveParts, agentsSegment, cacheHit, cardLines, coach, compactionText, contextView, costRatio, dayOf,
+  EMPTY_TOTALS, adaptiveParts, agentsSegment, cacheHit, cardLines, coach, compactionText, contextView, costRatio, dayOf, nearCompactSegment,
   forecast, forecastSegment, ledger, loopWarning, receiptFields, receiptParts, receiptText, spark, spinnerParts,
   staleKeys, target, todaySegment, turnLength, turnLineWidth, unusedServers,
 } from '../hooks/extras'
@@ -158,11 +158,11 @@ test('the day ledger sums every session per local day and forgets old days', asy
   expect(todaySegment({ ...l.today, cost: 0 })).toBeUndefined()
 })
 
-test('the coach only suggests, and says by how much', async () => {
+test('the coach only names a command, and says by how much', async () => {
   const hot = { used_percentage: 50, resets_at: NOW + 3 * 3600 }
   const high = coach('five_hour', hot, NOW, 'high')
   expect(high?.suggest).toBe('/effort medium')
-  expect(high?.text).toBe('5-hour limit: out at 10:53 at this pace, resets 11:53. To last, use ~33% less per hour: Tab takes /effort medium.')
+  expect(high?.text).toBe('5-hour limit: out at 10:53 at this pace, resets 11:53. To last, use ~33% less per hour: try /effort medium.')
   expect(high?.text.length).toBeLessThanOrEqual(120)
   expect(coach('five_hour', hot, NOW, 'low')?.suggest).toBe('/model')
   expect(coach('five_hour', { used_percentage: 10, resets_at: NOW + 3 * 3600 }, NOW, 'high')).toBeUndefined()
@@ -199,4 +199,19 @@ test('a turn the guard ended says why: the window left, or the pace when a pace 
   expect(texts({ ...RECEIPT, guardEnded: { left: 8.2, window: '5h' } })).toContain('guard: ended the turn, 8% 5h left')
   expect(texts({ ...RECEIPT, guardEnded: { left: 38, window: 'week', pace: { used: 62, allowed: 48.4 } } }))
     .toContain('guard: ended the turn, ahead of pace: 62% of the week used, 48% allowed')
+})
+
+test('0.29: close to its auto-compact point, with no turns to count by, a conversation says how much room is left', () => {
+  // 875k of a 967k threshold, idle: 88% of the window used to read like 12%.
+  expect(nearCompactSegment(875_000, 967_000)?.forms).toEqual(['92k to auto-compact', '92k to compact', 'cmp in 92k'])
+  expect(nearCompactSegment(875_000, 967_000)?.tone).toBe('warn')
+  // Under 85% of that point nothing is said: the forecast speaks once the turns give it a rate.
+  expect(nearCompactSegment(500_000, 967_000)).toBeUndefined()
+  expect(nearCompactSegment(821_000, 967_000)).toBeUndefined()
+  expect(nearCompactSegment(822_000, 967_000)?.forms[0]).toBe('145k to auto-compact')
+  // At or past it, the next turn compacts.
+  expect(nearCompactSegment(970_000, 967_000)?.forms[0]).toBe('compacts on the next turn')
+  // No threshold known (auto-compact off, or no context count yet): nothing.
+  expect(nearCompactSegment(875_000, undefined)).toBeUndefined()
+  expect(nearCompactSegment(undefined, 967_000)).toBeUndefined()
 })

@@ -29,6 +29,14 @@ export type Snap = {
      * when it started. A window filling later doesn't shorten a cache already written.
      */
     written?: '5m' | '1h'
+    /** The model `/model` showed as that request went: a cache is one model's, so a later choice of another finds none. */
+    selected?: string
+    /**
+     * The lifetime the conversation's last cache write reported for itself
+     * (Claude Code's own split of the write into five minutes and the hour):
+     * a figure, where `learned` and `written` are inferences.
+     */
+    reported?: '5m' | '1h'
     /**
      * Tokens the conversation was compacted to since that request: the cached
      * prefix is gone, and the next request writes the summary whatever the time.

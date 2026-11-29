@@ -353,3 +353,37 @@ test('a pace rule with "agents": false never changes a model: its second step on
   expect(ruleText(g.rules[0]!)).not.toMatch(/agents/)
   expect(changeText(undefined, v)).not.toMatch(/subagents/)
 })
+
+test('0.29: a pace step remembers its window though the reset reads a second off; a minute and more starts afresh', () => {
+  const three = evaluate(GUARD, week(28, MON_9))
+  expect(three.stop?.pace?.tier).toBe(3)
+  // 24% is 5 points ahead: a step 3 already in force holds on (2 points of margin), a fresh look says step 2.
+  const kept = evaluate(GUARD, week(24, MON_9, RESET + 1), three.active, three.memory)
+  expect(kept.stop?.pace?.tier).toBe(3)
+  expect(kept.memory?.r0?.reset).toBe(RESET)
+  expect(kept.active.r0).toBe(RESET)
+  expect(epochOf('team@example.com', kept.stop)).toBe(epochOf('team@example.com', three.stop))
+  const fresh = evaluate(GUARD, week(24, MON_9, RESET + 61), three.active, three.memory)
+  expect(fresh.stop).toBeUndefined()
+  expect(fresh.pace?.r0?.tier).toBe(2)
+})
+
+test('0.29: near the weekly reset, nothing is said to use an account the guard holds back or has switched off', () => {
+  const g = parseGuard({
+    groups: { team: ['team@'], kept: ['kept@example.com'] }, drain: { within: '48h', left: 20 },
+    rules: [{ groups: ['team'], window: '5h', left: 50, stop: true }, { groups: ['team'], window: 'week', left: 2, stop: true }],
+    off: [{ groups: ['kept'], why: 'reserved for the team' }],
+    windows: [{ accounts: ['later@example.com'], hours: '14:00-18:00 mon-fri', tz: 'UTC' }],
+  })
+  expect(g.errors).toEqual([])
+  const facts = (account: string, fiveLeft = 90): Facts => ({ nowMs: MON_9, account, offsetMinutes: 0,
+    windows: { week: { left: 64, resetsAt: MON_9 / 1000 + 40 * 3600 }, '5h': { left: fiveLeft, resetsAt: MON_9 / 1000 + 3600 } } })
+  expect(drainText(g, facts('team@example.com'), 'team@example.com')).toMatch(/It's yours to use: g-line keeps only the last 2%\.$/)
+  // A stop in force for these facts: nothing.
+  expect(drainText(g, facts('team@example.com', 40), 'team@example.com')).toBeUndefined()
+  // A switched-off account: nothing, and nor for a window's account outside its hours (Monday 01:00 UTC).
+  expect(drainText(g, facts('kept@example.com'), 'kept@example.com')).toBeUndefined()
+  expect(drainText(g, facts('later@example.com'), 'later@example.com')).toBeUndefined()
+  // Any other account is told as before.
+  expect(drainText(g, facts('solo@example.com'), 'solo@example.com')).toMatch(/^solo@example\.com has 64% of its week left/)
+})

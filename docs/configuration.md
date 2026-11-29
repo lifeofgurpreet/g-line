@@ -7,7 +7,7 @@ six: **Layout** (`2`, `1` or `receipts`), **One-line preset**, **Icons**, **Head
 
 To set them for every session on a machine, or every machine you manage, write
 `~/.config/g-line/config.json` (or put it under `$XDG_CONFIG_HOME`). Running sessions read it
-again within 15 seconds of an edit. Layers, lowest first: defaults, `config.json`, `/config`,
+again within 15 seconds of an edit. If the file stops being valid JSON (a trailing comma will do it), g-line keeps the last settings that read well, says so in a notice, and keeps them until you fix the file. `/g-line` lists what isn't working. Layers, lowest first: defaults, `config.json`, `/config`,
 then choices made with `/g-line`.
 
 ```json
@@ -21,7 +21,7 @@ then choices made with `/g-line`.
 
 The same from the prompt: `/g-line set pulse on`, `/g-line set receipt short`,
 `/g-line toggle git`, `/g-line reset pulse` (back to what your files say), `/g-line reset` (all of
-them) and `/g-line set all on`. Names are forgiving: `cold cache`, `cache` and `notify.cache` are
+them), `/g-line set all on` and `/g-line set all off`. `/g-line guard` and its subcommands are in [Guard](guard.md). Names are forgiving: `cold cache`, `cache` and `notify.cache` are
 the same setting.
 
 ## Settings
@@ -39,20 +39,25 @@ the same setting.
 | `spinner` | `true`, `false`: the burn on the spinner | `true` |
 | `tool_streak` | Failures in a row of the same call before the toast; `0` turns it off | `3` |
 | `today_budget` | Dollars at API prices; today's total across sessions joins line 2, and a toast says when you pass it | none |
-| `coach` | `true` offers `/effort` or `/model` for Tab to take when the 5-hour window is on pace to run out, and `/compact keep ` before a compaction. It never changes anything itself | `false` |
+| `coach` | `true` adds advice to the heads-up when the 5-hour window is on pace to run out, naming the command (`try /effort high`, or `/model` when there is no lower effort). It puts nothing in the prompt box. Before a compaction it also offers `/compact keep ` for Tab to take. It never changes anything itself | `false` |
 | `claude_reads` | `true` gives Claude a `status` tool to read these figures when you ask it to (see below) | `false` |
 | `footer_labels` | `true`, `false`: agents and compaction in the footer (one-line layout) | `true` |
-| `short_hints` | `true` draws `(shift+tab to cycle)` as `⇧⇥` | `true` |
+| `short_hints` | `true` shortens Claude Code's standing hints (`(shift+tab to cycle)` to `⇧⇥`) in the one-line layout. In the default two-line layout it does nothing: the hint stays whole | `true` |
 | `export_state` | `true` writes the figures as JSON under `~/.cache/g-line/state/` for tmux and other bars | `false` |
 | `roster` | `true` keeps a heartbeat of each g-line session on this machine in Claude Code's plugin store: whether it's working, waiting on you or idle, its context, cache and model, and the `account_command` line when you set one. Line 2 counts the others, and the pane and the dashboard list them. `false` writes and shows nothing | `true` |
 | `guard` | Your rules for a low usage window, and keep-warm (see [Guard](guard.md)). With none, g-line changes nothing | none |
-| `tz` | Your time zone (an IANA name such as `Europe/London`) for every time g-line shows: resets, projections, receipts, the guard's words. Useful on a machine in another zone, over SSH: there the first time on line 2, and the guard's refusals, add whose clock it is (`21:45 UTC+11`). `auto` is the machine's own. The pane says which zone the times are in | `auto` |
+| `tz` | Your time zone (an IANA name such as `Europe/London`) for every time g-line shows: resets, projections, receipts, the guard's words. With none, or `auto`, times follow the zone the machine's system keeps, read again every five minutes: a laptop that travels follows without a restart, and a `TZ` the session was launched with doesn't decide. With a `tz` that isn't the machine's zone, the first time on line 2 and the guard's refusals name it (`21:45 UTC+11`), and the pane names both zones. A time on the far side of a daylight-saving change takes the offset of its own moment | `auto` |
 | `account_command` | A command of yours, as a list of words, whose first line names the account (see below). Off unless set | none |
 | `usage_command` | A command of yours that prints the account's usage (see below). Only with an `account_command` | none |
 | `notices_command` | A command of yours that prints heads-ups as JSON (see [Notices](notices.md)): a toast the first time, a marker on line 2 while they stand, `/g-line notices` for the list. Off unless set | none |
 | `notices_interval_minutes` | How often g-line runs `notices_command` | `5` |
 | `notices_repeat_hours` | Hours before the same notice's toast repeats (an urgent one repeats every 2 at most) | `6` |
-| `reset_threshold`, `long_turn_seconds`, `cache_ttl`, `icons`, `segments`, `preset` | See `hooks/settings.ts` | |
+| `reset_threshold` | A percent from 0 to 100. A heads-up says a window has reset when it did so after you had used at least this much of it | `80` |
+| `long_turn_seconds` | A number, 5 or more. A turn at least this long counts as a long turn for the `long_turn` notification | `60` |
+| `cache_ttl` | `5m`, `1h` or `auto`. How long g-line takes your prompt cache to live. The figure each response reports, and a hit or miss g-line saw after an idle gap, come first. Then `5m` or `1h` here. With `auto` g-line follows Claude Code's own settings (`FORCE_PROMPT_CACHING_5M`, `CLAUDE_CODE_PROMPT_CACHE_TTL`, `promptCacheTtl`, `ENABLE_PROMPT_CACHING_1H`), then your plan's windows | `auto` |
+| `preset` | `minimal`, `default` or `full`: which figures the one-line layout shows. `minimal` is model, context, 5-hour window and cache. `default` adds the weekly window and spend. `full` adds a second row with git, pr, cost, time, lines and vim | `default` |
+| `segments` | A string that picks the one-line layout's figures yourself: keys separated by commas, `|` to start a new line, for example `"model,context,five_hour,cache"`. Keys: `model`, `context`, `five_hour`, `seven_day`, `spend`, `cache`, `git`, `pr`, `cost`, `time`, `lines`, `vim`, `agents`, `compact`, `today`. It overrides `preset`, and sets `lines` to `1` unless you set `lines` too | none |
+| `icons` | `none` or `nerd` (a Nerd Font icon before each figure) | `none` |
 
 `~/.config/glanceline/config.json` from 0.4 is still read; `g-line/config.json` wins.
 

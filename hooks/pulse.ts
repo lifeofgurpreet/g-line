@@ -8,8 +8,14 @@
 // before it can reach the terminal.
 
 import type { PulseFeed, PulseItem } from '../types'
+import { graphemeWidth, graphemes, width as cells } from './core'
 
 export type { PulseFeed, PulseItem }
+export { cells }
+
+/** What a feed may add to an item beyond the shared type: a short name for a long source, and a pin to show first. */
+type Extras = { short?: string; pinned?: boolean }
+const extras = (item: PulseItem): Extras => item as PulseItem & Extras
 
 export const PULSE_URL = 'https://raw.githubusercontent.com/lifeofgurpreet/g-line/pulse/pulse.json'
 /** How long a fetched feed is used before the next fetch. */
@@ -27,6 +33,12 @@ export function muted(item: PulseItem, mute: readonly string[]): boolean {
   const source = item.source.toLowerCase()
   return mute.some(word => source.includes(word.toLowerCase()))
 }
+/** The longest source the feed may name, in columns: kept whole at parse, shortened only when the row is drawn. */
+export const SOURCE_MAX = 60
+/** The longest `short` a feed may give for a long source (`NYT`, `New York Times`). */
+export const SOURCE_SHORT_MAX = 28
+/** The most columns the row gives a source before it shortens it: the headline keeps the rest. */
+export const SOURCE_ROW_MAX = 30
 /** The longest text the reader shows for one item. */
 export const TEXT_MAX = 600
 /** How many items the reader shows at once. */
@@ -38,18 +50,8 @@ const CONTROLS = /[\u0000-\u001f\u007f-\u009f]/g
 const FORMATS = /\p{Cf}/gu
 // Variation selectors are dropped, so a symbol draws in its one-column text form.
 const SELECTORS = /[\ufe00-\ufe0f]/g
-// Feed text, unlike the mod's own, can hold emoji and East Asian wide characters (two columns) and combining marks (none).
-const WIDE = /\p{Emoji_Presentation}|[\u1100-\u115f\u2e80-\u303e\u3041-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6\u{20000}-\u{3fffd}]/u
-const ZERO = /[\p{Mn}\p{Me}]/u
-
-const cell = (ch: string) => ZERO.test(ch) ? 0 : WIDE.test(ch) ? 2 : 1
-
-/** Display columns of feed text. */
-export function cells(text: string): number {
-  let n = 0
-  for (const ch of text) n += cell(ch)
-  return n
-}
+// Feed text, unlike the mod's own, can hold emoji and East Asian wide characters (two columns) and combining marks (none):
+// `cells` is core's `width`, the one measure of a column.
 
 /** Text safe to draw: no escapes or control characters, one line, at most `max` columns. */
 export function clean(value: unknown, max: number): string {
@@ -58,10 +60,10 @@ export function clean(value: unknown, max: number): string {
   if (cells(text) <= max) return text
   let kept = ''
   let used = 0
-  for (const ch of text) {
-    used += cell(ch)
+  for (const g of graphemes(text)) {
+    used += graphemeWidth(g)
     if (used > max - 1) break
-    kept += ch
+    kept += g
   }
   return `${kept.trimEnd()}…`
 }
@@ -102,7 +104,8 @@ export function parseFeed(raw: string, fetchedAt: number, limit = 40): PulseFeed
     const e = entry as Record<string, unknown>
     const title = clean(e.title, 100)
     const url = safeUrl(e.url)
-    const source = clean(e.source, 28)
+    const source = clean(e.source, SOURCE_MAX)
+    const short = clean(e.short, SOURCE_SHORT_MAX)
     if (!title || !url || !source) continue
     const text = clean(e.text, TEXT_MAX)
     const likes = count(e.likes)
@@ -112,6 +115,7 @@ export function parseFeed(raw: string, fetchedAt: number, limit = 40): PulseFeed
     const via = clean(e.via, 28)
     const discussion = safeUrl(e.discussion)
     items.push({ title, url, source, at: clean(e.published_at, 32) || undefined,
+      ...(short ? { short } : {}), ...(e.pinned === true ? { pinned: true } : {}),
       ...(text && text !== title ? { text } : {}), ...(likes !== undefined ? { likes } : {}), ...(author ? { author } : {}),
       ...(story ? { story } : {}), ...(via ? { via } : {}), ...(points !== undefined ? { points } : {}),
       ...(discussion ? { discussion } : {}) })
@@ -182,14 +186,36 @@ export function mergedShown(a: Shown, b: Shown): Shown {
   return out
 }
 
+/** An item older than this is shown only when nothing newer is unseen. */
+export const PULSE_STALE_MS = 24 * 3_600_000
+
 /**
- * The headline to move to after `current`, or nothing to hold still: one
- * never shown first, in the feed's order; else the one shown longest ago
- * that has rested and has shows left. Never `current` itself.
+ * How old an item is (ms); 0 when the feed gave no time, so such an item
+ * counts as new and equals keep the feed's order.
+ */
+function ageMs(item: PulseItem, nowMs: number): number {
+  const at = item.at ? Date.parse(item.at) : Number.NaN
+  return Number.isFinite(at) ? Math.max(0, nowMs - at) : 0
+}
+
+/**
+ * The headline to move to after `current`, or nothing to hold still. A
+ * pinned item the feed marks comes first; then the newest one never shown
+ * (an item over a day old only when nothing newer is unseen; equals keep the
+ * feed's order). Else the one shown longest ago that has rested and has shows
+ * left. Never `current` itself.
  */
 export function pickNext(items: readonly PulseItem[], shown: Shown, current: string | null | undefined, nowMs: number): PulseItem | undefined {
   const others = items.filter(item => item.url !== current)
-  const fresh = others.find(item => !shown[item.url])
+  const unseen = others.filter(item => !shown[item.url])
+  const pinned = unseen.find(item => extras(item).pinned)
+  if (pinned) return pinned
+  const newest = (list: PulseItem[]): PulseItem | undefined => {
+    let best: PulseItem | undefined
+    for (const item of list) if (best === undefined || ageMs(item, nowMs) < ageMs(best, nowMs)) best = item
+    return best
+  }
+  const fresh = newest(unseen.filter(item => ageMs(item, nowMs) <= PULSE_STALE_MS)) ?? newest(unseen)
   if (fresh) return fresh
   return others
     .filter(item => {
@@ -292,18 +318,42 @@ export function countOf(n: number): string {
 }
 
 /**
+ * A source shortened to `room` columns at a boundary, never mid-word: whole
+ * if it fits; else the feed's `short`; else the part after the last ` / `
+ * (`Ivan Nechepurenko / New York Times` reads `New York Times`); else whole
+ * words, then `…`. Empty when not even a word fits.
+ */
+export function shortSource(source: string, room: number, short?: string): string {
+  if (cells(source) <= room) return source
+  if (short && cells(short) <= room) return short
+  const base = source.includes(' / ') ? source.slice(source.lastIndexOf(' / ') + 3).trim() || source : source
+  if (cells(base) <= room) return base
+  let out = ''
+  for (const word of base.split(' ')) {
+    const next = out ? `${out} ${word}` : word
+    if (cells(`${next}…`) > room) break
+    out = next
+  }
+  return out ? `${out}…` : ''
+}
+
+/**
  * Pulse's row under the prompt: who, how long ago, the headline, and a dim
  * pointer to the reader when there is room. Each part is plain text: the
- * headline is drawn as a link by the caller. Nothing when too narrow.
+ * headline is drawn as a link by the caller. Nothing when too narrow. A long
+ * source is shortened (`shortSource`) so the headline keeps its room.
  */
 export function pulseRow(item: PulseItem | undefined, room: number, nowMs: number):
   { lead: string; title: string; tail: string } | undefined {
   if (!item || room < 30) return undefined
   const age = ageOf(item, nowMs)
-  const lead = `${item.source}${age ? ` · ${age}` : ''}`
+  const ageText = age ? ` · ${age}` : ''
+  const sourceRoom = Math.min(SOURCE_ROW_MAX, room - 2 - cells(ageText) - 24)
+  const source = sourceRoom >= 8 ? shortSource(item.source, sourceRoom, extras(item).short) : ''
+  const lead = source ? `${source}${ageText}` : ''
   const tailText = ' · /g-line news'
-  const tail = room - cells(lead) - 2 - cells(tailText) >= 40 ? tailText : ''
-  const titleRoom = room - cells(lead) - 2 - cells(tail)
+  const tail = lead && room - cells(lead) - 2 - cells(tailText) >= 40 ? tailText : ''
+  const titleRoom = room - (lead ? cells(lead) + 2 : 0) - cells(tail)
   if (titleRoom < 24) return { lead: '', title: clean(item.title, room), tail: '' }
   return { lead, title: clean(item.title, titleRoom), tail }
 }

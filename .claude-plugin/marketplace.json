@@ -1,6 +1,6 @@
 {
   "name": "g-line",
-  "description": "g-line: live status under the prompt and receipts on the turns, a Claude Code mod.",
+  "description": "g-line: a Claude Code mod with status under the prompt, receipts on each turn, heads-ups before the cache goes cold, and an opt-in guard for shared usage limits.",
   "owner": {
     "name": "Gurpreet"
   },
@@ -8,7 +8,7 @@
     {
       "name": "g-line",
       "source": "./",
-      "description": "Live status under the prompt. Receipts on the turns."
+      "description": "Status under the prompt, receipts on each turn, heads-ups before the cache goes cold, and an opt-in guard for shared usage limits."
     },
     {
       "name": "glanceline",

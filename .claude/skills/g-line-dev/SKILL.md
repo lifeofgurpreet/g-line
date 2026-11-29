@@ -8,10 +8,10 @@ description: Extend or fix g-line, the Claude Code mod in this repository (live 
 g-line is a **mod**: `hooks/register.tsx`, loaded by `hooks/hooks.json` (`{ "modules": ["./register.tsx"] }`),
 exporting `register(on, options)`. Every hook is `($, e, next)`. There is no `statusLine`
 script and no stdin JSON: never write one, and never read the transcript file. Read
-`AGENTS.md` for the rules (never above the prompt, at most two lines, engine figures only,
+`AGENTS.md` for the rules (never above the prompt, two lines where they fit (line 2 takes up to three rows, four under 50 columns, only where one row can't hold the figures the person needs, plus Pulse's row), engine figures only,
 private by default).
 
-Verified on Claude Code **2.1.296** (mods need 2.1.287 or later; g-line says 2.1.293). For any
+Verified on Claude Code **2.1.296** (g-line itself needs 2.1.293 or later). For any
 API detail, the types Claude Code writes for this build are the truth: run a session with
 `claude --plugin-dir .` once, then read `.claude-plugin/types/claude-code/index.d.ts`. The
 built-in `plugin-authoring` skill has the long-form reference.

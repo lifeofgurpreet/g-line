@@ -17,17 +17,17 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { AgentRow, Receipt, Snap, Totals } from '../types'
-import { SEP, alerts, clock, duration, layoutKeys, modelName, pct, segments, str, toastMs, tokens, utcLabel, width, zoneOffset } from './core'
+import { SEP, alerts, clock, duration, layoutKeys, modelName, pct, segments, str, toastMs, tokens, utcLabel, width, zoneNamed, zoneOffset } from './core'
 import type { Limit } from './roster'
 import { inForce, keepsLast, noticeRows, noticeSegment, readNotices, runFailure, toastFor, toastsDue } from './notices'
 import type { Notice, NoticeSeen, NoticesFailure } from './notices'
 import { LIMITS_PREFIX, ROSTER_PREFIX, bankedSegment, bankedWords, mergeLimits, parseBanked, parseUsage, othersSegment, rosterOf, rosterRow, staleRosterKeys } from './roster'
 import type { Banked } from './roster'
 import type { RosterEntry, RosterState } from './roster'
-import type { Options, Payload, Preset, Segment, Tone } from './core'
+import type { Offset, Options, Payload, Preset, Segment, Tone } from './core'
 import {
   EMPTY_TOTALS, RECEIPT_PRESETS, agentsSegment, cacheHit, cardLines, coach, compactionText, contextView, costRatio,
-  dayOf, fitParts, forecast, forecastSegment, isActive, isEnded, ledger, loopWarning, money, receiptSpec,
+  dayOf, fitParts, forecast, forecastSegment, isActive, isEnded, ledger, loopWarning, money, nearCompactSegment, receiptSpec,
   receiptText, spark, spinnerParts, staleKeys, target, todaySegment, turnLength, turnLineWidth, unusedServers,
 } from './extras'
 import type { ReceiptSpec } from './extras'
@@ -43,7 +43,8 @@ import type { PulseFeed, PulseItem, Shown } from './pulse'
 import { gitSegmentOf } from './core'
 import {
   AGENT_TYPE_MODELS, KEEP_WARM_DEFAULTS, accountIdentity, dateWords, accountKey, agentModel, cappedEffort, changeText, drainText, effortKeepsCache, bridgeDue, endText, epochOf, evaluate, groupOf, guardForms, liftsAt, inForceText, leaseFree, namesAccounts, readBack, ruleText, simulated, stopText,
-  resumeAt, fiveHourLeftOf, WARM_MISS, warmDue, warmForms, whyLines, cacheTtl, writtenTtl, compactDue, deferDue, idleCompactionDue, IDLE_COMPACTION_AT, OUT_OF_REREADS,
+  resumeAt, fiveHourLeftOf, WARM_MISS, warmDue, warmForms, whyLines, cacheTtl, writtenTtl, compactDue, deferDue, deferralOwed, idleCompactionDue, IDLE_COMPACTION_AT, OUT_OF_REREADS,
+  queueCache, reportedTtl, stableResets,
 } from './guard'
 import type { Effort, Facts, KeepWarm, Simulation, Verdict, WarmCode, WindowName } from './guard'
 import {
@@ -86,14 +87,6 @@ const COLORS: Record<Tone, string | undefined> = {
 
 // ----------------------------------------------------------------- config
 
-async function readJson($: EngineInterface, path: string): Promise<unknown> {
-  try {
-    return JSON.parse(String(await $.fs.read(path)))
-  } catch {
-    return undefined
-  }
-}
-
 /** The files config is read from, lowest first, each with the name `/g-line settings` gives it. */
 async function configFiles($: EngineInterface): Promise<{ name: string; path: string }[]> {
   const files = [{ name: 'plugin', path: `${$.plugin.root}/config.json` }]
@@ -123,10 +116,61 @@ function chosenOf(options: Record<string, unknown>): Record<string, unknown> {
 /** The layer of choices made with /g-line, in the pane or by command. */
 const CHOSEN = 'your choice'
 
+/** A config file that is there and isn't a JSON object: which, why, and whether its last good settings stand in. */
+type ConfigError = { name: string; why: string; kept: boolean }
+
+/** What each config file last parsed to, by path. */
+const lastGood = new Map<string, unknown>()
+/** The config files that don't read now. */
+let configErrors: ConfigError[] = []
+
+/**
+ * One config file's settings. A file that is there and doesn't parse (a
+ * trailing comma, a half-written save) is not a missing file: read as one, it
+ * dropped every setting it held, guard rules included, without a word. Its
+ * last good settings stay in force and the error is said, until it is fixed.
+ */
+async function readConfigFile($: EngineInterface, file: { name: string; path: string }, errors: ConfigError[]): Promise<unknown> {
+  let text: string
+  try {
+    text = String(await $.fs.read(file.path))
+  } catch {
+    // No such file: nothing to keep.
+    lastGood.delete(file.path)
+    return undefined
+  }
+  let why: string
+  try {
+    const raw: unknown = JSON.parse(text)
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+      lastGood.set(file.path, raw)
+      return raw
+    }
+    why = 'not a JSON object'
+  } catch (error) {
+    why = str(String(error instanceof Error ? error.message : error).replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' '), 90) ?? 'not valid JSON'
+  }
+  errors.push({ name: file.name, why, kept: lastGood.has(file.path) })
+  return lastGood.get(file.path)
+}
+
+/** What to say of the config files that don't read, or that they read again. */
+function configErrorText(errors: readonly ConfigError[]): string {
+  if (!errors.length) return 'g-line: your config reads again; its settings are in force.'
+  return errors.map(e => `g-line: ${e.name} isn't valid JSON (${e.why}). ${e.kept
+    ? 'Its last good settings stay in force until it is fixed.'
+    : 'Its settings are NOT in force, guard rules included, until it is fixed.'}`).join(' ')
+}
+
 /** Defaults, then the plugin's own config.json, the user's files, /config, then choices made with /g-line: the most recent. */
 async function loadConfig($: EngineInterface, options: Record<string, unknown>): Promise<{ config: Config; layers: Layer[] }> {
   const found: Layer[] = []
-  for (const file of await configFiles($)) found.push({ name: file.name, raw: await readJson($, file.path) })
+  const errors: ConfigError[] = []
+  for (const file of await configFiles($)) found.push({ name: file.name, raw: await readConfigFile($, file, errors) })
+  const before = JSON.stringify(configErrors)
+  configErrors = errors
+  // Said when it starts and when it ends, whatever the toast setting: a guard that isn't in force is not a detail.
+  if (JSON.stringify(errors) !== before && !(await read($, hidden).catch(() => false))) tell($, configErrorText(errors), 15_000)
   found.push({ name: '/config', raw: chosenOf(options) })
   try {
     found.push({ name: CHOSEN, raw: (await $.store.get(SETTINGS_KEY)) ?? {} })
@@ -141,7 +185,7 @@ const SETTINGS_KEY = 'settings'
 /**
  * What changes when config is read again: the files' times and the saved
  * choices (another session's pane writes them). Checked on the beat, so an
- * edit to ~/.config/g-line/config.json reaches running sessions within 30 s.
+ * edit to ~/.config/g-line/config.json reaches running sessions within 15 s.
  */
 async function configStamp($: EngineInterface): Promise<string> {
   const parts: string[] = []
@@ -170,6 +214,9 @@ async function reloadConfig($: EngineInterface): Promise<void> {
 
 /** Makes a change of settings take effect in this session, without a restart. */
 async function applied($: EngineInterface, before: Config): Promise<void> {
+  // A rule an edit just made unreadable is left out from now on: said as it happens, as at the start.
+  const unread = config.guard.errors.filter(error => !before.guard.errors.includes(error))
+  if (unread.length && !(await read($, hidden))) tell($, `g-line guard left out what it couldn't read: ${unread.join('; ')}.`, 15_000)
   if (config.cacheTtl !== before.cacheTtl) ttl = await explicitTtl($, config)
   if (config.exportState !== before.exportState) await setupLive($)
   if (config.claudeReads && !statusRegistered) await registerStatus($)
@@ -310,6 +357,7 @@ async function readResumed($: EngineInterface): Promise<void> {
       return
     }
     resumeLooks = 0
+    await hooksRan($)
     await $.process.run(['rm', '-f', path], { timeoutMs: 2000 }).catch(() => undefined)
     const now = await nowSeconds($)
     const { at, since, context, expired } = figures
@@ -422,13 +470,17 @@ export function payload(s: Snap, nowSeconds: number, ttl: '5m' | '1h' | undefine
     const expires = s.cache.lastAt + (effective === '1h' ? 3600 : 300)
     const compacted = s.cache.compactedTo !== undefined
     const moved = s.cache.accountChanged === true
-    p.prompt_cache = { caching_observed: true, ttl: effective, warm: !compacted && !moved && expires > nowSeconds, expires_at: expires,
+    // A cache belongs to the model that wrote it: after `/model` the next turn writes the new model's,
+    // and switching back before the hour is out finds the old one still there.
+    const swapped = !!s.selected && !!s.cache.selected && plainModel(s.selected) !== plainModel(s.cache.selected)
+    p.prompt_cache = { caching_observed: true, ttl: effective, warm: !compacted && !moved && !swapped && expires > nowSeconds, expires_at: expires,
       recache_tokens_if_cold: compacted ? s.cache.compactedTo || undefined : s.cache.prefix }
     if (compacted) {
       p.prompt_cache.compacted = true
       if (s.cache.compactedBy) p.prompt_cache.compacted_by = s.cache.compactedBy
     }
     else if (moved) p.prompt_cache.account_changed = true
+    else if (swapped) p.prompt_cache.model_changed = true
     else if (idle?.seen && effective === '1h' && s.cache.prefix >= idle.minTokens) p.prompt_cache.idle_compacts = true
   }
   if (s.git) p.git = s.git
@@ -462,8 +514,47 @@ let accountMissed = false
 let accountAt = 0
 /** A reading is due within two minutes of a turn, so the account its cache was written under gets confirmed. */
 let accountSoon = false
-/** The messages the next request is built from, counted once the last request's session went idle. */
+/**
+ * The messages the next request is built from, counted once when the idle
+ * stretch that began at `lastAt` was first looked at; a keep-warm re-read
+ * carries the count on with the stretch.
+ */
 let idleCount: { lastAt: number; messages: number } | undefined
+/** When the conversation's length was last counted while idle (seconds). */
+let countedAt = 0
+/**
+ * Whether hooks.json's commands run on this install: true once a note of
+ * theirs was read here in the last two weeks (the store remembers it for every
+ * session). Where they run, a compaction arrives as the PostCompact command's
+ * note, and the idle watch needn't count the conversation to find one.
+ */
+let hooksRun: boolean | undefined
+const HOOKS_SEEN = 'hooks-seen'
+const HOOKS_SEEN_MS = 14 * 86_400_000
+
+async function hooksSeen($: EngineInterface): Promise<boolean> {
+  if (hooksRun === undefined) {
+    try {
+      const at = Number(await $.store.get(HOOKS_SEEN))
+      hooksRun = at > 0 && (await nowMs($)) - at <= HOOKS_SEEN_MS
+    } catch {
+      hooksRun = false
+    }
+  }
+  return hooksRun
+}
+
+/** A note one of hooks.json's commands left was just read: they run here. */
+async function hooksRan($: EngineInterface): Promise<void> {
+  if (hooksRun) return
+  hooksRun = true
+  await $.store.set(HOOKS_SEEN, await nowMs($)).catch(() => undefined)
+}
+
+/** Within six minutes of Claude Code's idle-compaction point for the last real request. */
+function nearIdlePoint(now: number): boolean {
+  return realReq !== undefined && Math.abs(now - realReq.at - IDLE_COMPACTION_AT) < 6 * 60
+}
 /** Pulse's 8-second beats so far; the row moves on every `PULSE_BEATS[speed]` of them. */
 let pulseBeats = 0
 /** Consecutive failures per agent, tool and target. */
@@ -481,21 +572,87 @@ async function nowMs($: EngineInterface): Promise<number> {
   return $.clock.now()
 }
 
+/**
+ * What isn't working, by name: since when, how many times running, and the
+ * error's few words. A part of g-line that fails (a command of the person's
+ * that exits non-zero, a figure that throws) used to stop without a word; the
+ * `/g-line` pane now lists it, and the rest of the beat and the line go on.
+ */
+const faults = new Map<string, { since: number; count: number; why: string }>()
+
+function fault(name: string, why: unknown, at = 0): number {
+  const words = str(String(why instanceof Error ? why.message : why).replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' '), 100) ?? 'failed'
+  const was = faults.get(name)
+  const count = (was?.count ?? 0) + 1
+  faults.set(name, { since: was?.since ?? at, count, why: words })
+  return count
+}
+
+function mended(name: string): void {
+  faults.delete(name)
+}
+
+/** One step of the beat, by itself: what it throws is noted under its name, and the steps after it still run. */
+async function step($: EngineInterface, name: string, run: () => Promise<unknown>): Promise<void> {
+  try {
+    await run()
+    mended(name)
+  } catch (error) {
+    fault(name, error, await nowMs($).catch(() => 0))
+  }
+}
+
 async function nowSeconds($: EngineInterface): Promise<number> {
   return (await $.clock.now()) / 1000
 }
 
+/**
+ * The zone this machine keeps its clock in, as the system has it now. Read from
+ * the system and not from the process: a laptop that travels changes zone while
+ * a session runs, and a `TZ` the session was launched with says where it was
+ * started for, not where the machine's clock is. Undefined until read, or where
+ * the system doesn't say: then the process's own zone stands in.
+ */
+let systemZone: string | undefined
+
+async function readSystemZone($: EngineInterface): Promise<void> {
+  let found: string | undefined
+  try {
+    const run = await $.process.run(['readlink', '/etc/localtime'], { timeoutMs: 2000 })
+    if (run.exitCode === 0) found = zoneNamed(run.stdout)
+  } catch {
+    // no readlink, or no link: the file below
+  }
+  if (!found) {
+    try {
+      found = zoneNamed(String(await $.fs.read('/etc/timezone')))
+    } catch {
+      // the process's own zone stands in
+    }
+  }
+  if (found === systemZone) return
+  systemZone = found
+  await update($, tick, n => n + 1).catch(() => undefined)
+}
+
+/** Minutes east of UTC at `ms` on this machine's own clock. */
+const machineOffset = (ms: number) => zoneOffset(systemZone, ms) ?? -new Date(ms).getTimezoneOffset()
+
 /** Minutes east of UTC at `ms` where the person is: their `tz`, else the machine's zone. */
-const offsetAt = (ms: number) => zoneOffset(config.tz, ms) ?? -new Date(ms).getTimezoneOffset()
+const offsetAt = (ms: number) => zoneOffset(config.tz, ms) ?? machineOffset(ms)
+
+/** The same for a moment in Unix seconds: each clock time takes the offset of its own moment, so one past a clock change is right. */
+const zoneClock: Offset = seconds => offsetAt(seconds * 1000)
 
 /**
  * Whose clock g-line's times are on, where that could be mistaken: `UTC+11`
- * when the person's `tz` isn't this machine's zone (a box in Europe read from
- * the Pacific), so a time can't be taken for the box's own. Nothing otherwise.
+ * when the person's `tz` isn't the zone this machine's clock is in (a box in
+ * Europe read from the Pacific, a laptop carried to another zone), so a time
+ * can't be taken for the one on the wall. Nothing otherwise.
  */
 const zoneAt = (ms: number) => {
   const mine = config.tz ? zoneOffset(config.tz, ms) : undefined
-  return mine !== undefined && mine !== -new Date(ms).getTimezoneOffset() ? utcLabel(mine) : undefined
+  return mine !== undefined && mine !== machineOffset(ms) ? utcLabel(mine) : undefined
 }
 
 /** The last usage readings sessions on this machine shared for an account. */
@@ -520,6 +677,38 @@ let usageAt = 0
  * the first, the engine's figures carry no time and any timed reading wins.
  */
 let lastResponseAt: number | undefined
+
+/**
+ * The engine's usage figures count as this account's from a response at or
+ * after this moment (ms); 0 until an account switch is seen. They are as of
+ * the session's last response, which a switch that came while idle leaves on
+ * the account before: read under the new name, the old account's window showed
+ * on line 1, steered the guard, and was shared with every session on the new one.
+ */
+let ownSince = 0
+/** The account is to be read again on the next beat: a reading waits to be shared until it is. */
+let accountDue = false
+
+/** The engine's readings as this session's own, or none while they may still be another account's. */
+function ownLimits(list: readonly { kind: string; percentUsed: number; resetsAt?: string }[]): Snap['rateLimits'] {
+  if (ownSince && (lastResponseAt === undefined || lastResponseAt * 1000 < ownSince)) return []
+  return limitsOf(list, lastResponseAt)
+}
+
+/**
+ * The account changed under this session: what it knew of the old account's
+ * windows says nothing about the new one's. Its readings go, and the engine's
+ * figure waits for the next response. Nothing it shared needs taking back:
+ * a reading is shared only once the account was read again after it (`shareLimits`).
+ */
+async function forgetReadings($: EngineInterface): Promise<void> {
+  ownSince = await nowMs($)
+  shared = undefined
+  fed = undefined
+  fedBanked = undefined
+  usageAt = 0
+  steadyWindows = undefined
+}
 
 /** This session's reading with what other sessions on the same account last shared, and `usage_command` printed. */
 function withShared(account: string | null | undefined, own: Snap['rateLimits'], now: number): Snap['rateLimits'] {
@@ -550,7 +739,16 @@ async function refreshUsage($: EngineInterface): Promise<void> {
       return
     }
     const run = await $.process.run(command, { timeoutMs: 5000 })
-    if (run.exitCode !== 0) return
+    if (run.exitCode !== 0) {
+      await commandFailed($, 'usage_command', `exit ${run.exitCode}`)
+      return
+    }
+    mended('usage_command')
+    // The account changed while the command ran: its figures are for the one before.
+    if ((await read($, snap)).account !== account) {
+      usageAt = 0
+      return
+    }
     const key = accountKey(account)
     // A good run that names no banked resets clears the last count: it may have been used.
     const banked = parseBanked(run.stdout)
@@ -564,8 +762,9 @@ async function refreshUsage($: EngineInterface): Promise<void> {
     if (JSON.stringify(merged) !== JSON.stringify(s.rateLimits ?? [])) {
       await update($, snap, x => ({ ...x, rateLimits: merged, peaks: peaksOf(x, merged) }))
     }
-  } catch {
+  } catch (error) {
     // the command failed or ran out of time: the readings stand
+    await commandFailed($, 'usage_command', error)
   }
 }
 
@@ -669,7 +868,20 @@ async function shareLimits($: EngineInterface): Promise<void> {
     if (JSON.stringify(merged) !== JSON.stringify(s.rateLimits ?? [])) {
       await update($, snap, x => ({ ...x, rateLimits: merged, peaks: peaksOf(x, merged) }))
     }
-    if (merged.length) await $.store.set(`${LIMITS_PREFIX}${key}`, { at: await nowMs($), limits: merged })
+    // A reading is the account's it was taken under, and that is known only once the account has been
+    // read again after it: an account manager can switch accounts under a running turn, and its
+    // responses then carry the new account's windows while this session still holds the old name.
+    // Written under that name, they stood there for every session on the old account. So a reading
+    // newer than the last account reading waits, and that reading is asked for (two minutes on at most).
+    if (lastResponseAt !== undefined && lastResponseAt * 1000 > accountAt) {
+      if ((await nowMs($)) - accountAt > 120_000) accountDue = true
+      return
+    }
+    // Written only when it says something the store doesn't: thirty idle sessions on one account
+    // each rewrote the same readings every beat.
+    if (merged.length && JSON.stringify(merged) !== JSON.stringify(Array.isArray(theirs) ? theirs : [])) {
+      await $.store.set(`${LIMITS_PREFIX}${key}`, { at: await nowMs($), limits: merged })
+    }
   } catch {
     // the store is busy: this session's own reading stands
   }
@@ -744,10 +956,24 @@ async function watchIdle($: EngineInterface): Promise<boolean> {
   const tokens = usage.context.tokens
   // A resumed conversation has no figure of its own until its first request.
   let dropped = !cache.restored && !replaced && (tokens === undefined || tokens < cache.prefix / 2)
-  const messages = await $.session.messages({ as: 'api' }).then(m => m.length, () => undefined)
-  if (messages !== undefined) {
-    if (idleCount?.lastAt !== cache.lastAt) idleCount = { lastAt: cache.lastAt, messages }
-    else if (messages < idleCount.messages / 2) dropped = true
+  // The conversation's length is the second sign, and reading it copies the conversation: a
+  // 900k-token one, several megabytes a time. So it is counted when it can settle something:
+  // once as an idle stretch begins, when the context figure already says a compaction came, and
+  // otherwise every ten minutes (two around Claude Code's idle-compaction point), and only where
+  // hooks.json's commands have never been seen to run (with them, a compaction leaves a note).
+  // Before 0.29 an idle session counted it 77 times an hour.
+  let messages: number | undefined
+  const count = async () => {
+    countedAt = now
+    messages = await $.session.messages({ as: 'api' }).then(m => m.length, () => undefined)
+    return messages
+  }
+  if (idleCount?.lastAt !== cache.lastAt) {
+    const n = await count()
+    if (n !== undefined) idleCount = { lastAt: cache.lastAt, messages: n }
+  } else if (dropped || (!(await hooksSeen($)) && now - countedAt >= (nearIdlePoint(now) ? 120 : 600))) {
+    const n = await count()
+    if (n !== undefined && n < idleCount.messages / 2) dropped = true
   }
   if (!dropped) return false
   // The engine's own count of the conversation now: a summary is far under what was cached.
@@ -784,6 +1010,10 @@ const HOLD_DIR = '.cache/g-line/hold'
 const COMPACTED_DIR = '.cache/g-line/compacted'
 /** The second the hold file says now, when this session wrote one. */
 let holdUntil = 0
+/** The latest second any hold of this idle stretch named: past Claude Code's idle-compaction point, the stretch deferred it. */
+let heldThrough: number | undefined
+/** Where Claude Code compacts the conversation on its own (tokens), as its last context count said; unknown until one. */
+let autoCompactAt: number | undefined
 /** Claude Code's idle compaction was deferred this stretch, and said. */
 let deferredSaid = false
 /** The last real request of the main conversation: when it started and how long its answer took (seconds). */
@@ -808,13 +1038,31 @@ async function holdCache($: EngineInterface, on: boolean, now: number): Promise<
       // Whole seconds: the PreCompact command compares them with `date +%s`.
       await $.fs.write(path, `${Math.floor(now) + 120}\n`)
       holdUntil = Math.floor(now) + 120
+      heldThrough = Math.max(heldThrough ?? 0, holdUntil)
     } else if (!on && holdUntil) {
       holdUntil = 0
       await $.process.run(['rm', '-f', path], { timeoutMs: 2000 })
+      // The deferral's mark goes with the hold: left behind, the next stretch's hold said "deferred" before anything was.
+      await $.process.run(['rm', '-f', `${path}.deferred`], { timeoutMs: 2000 })
     }
   } catch {
     // unwritable home: Claude Code compacts as it would without keep-warm
   }
+}
+
+/**
+ * No hold from this session stands, whatever it remembers of one: a reload of
+ * the mod forgets `holding` while the file it wrote is good for two more
+ * minutes, and a turn that begins then may need Claude Code's own compaction.
+ * Run as a turn starts and as a session does.
+ */
+async function dropHold($: EngineInterface): Promise<void> {
+  holding = false
+  holdUntil = 0
+  const path = await homeFile($, HOLD_DIR, sessionId ?? '')
+  if (!path) return
+  await $.process.run(['rm', '-f', path], { timeoutMs: 2000 }).catch(() => undefined)
+  await $.process.run(['rm', '-f', `${path}.deferred`], { timeoutMs: 2000 }).catch(() => undefined)
 }
 
 /**
@@ -866,6 +1114,7 @@ async function watchCompaction($: EngineInterface): Promise<void> {
     return
   }
   await $.process.run(['rm', '-f', path], { timeoutMs: 2000 }).catch(() => undefined)
+  await hooksRan($)
   const cache = (await read($, snap)).cache
   const at = Number(note.at)
   // Keep-warm's own compaction notes itself (`compactIdle`).
@@ -892,7 +1141,7 @@ async function watchCompaction($: EngineInterface): Promise<void> {
 
 async function measure($: EngineInterface): Promise<void> {
   const usage = await $.session.usage()
-  const limits = withShared((await read($, snap)).account, limitsOf(usage.rateLimits, lastResponseAt), await nowSeconds($))
+  const limits = withShared((await read($, snap)).account, ownLimits(usage.rateLimits), await nowSeconds($))
   await update($, snap, s => ({
     ...s,
     startedAt: usage.startedAt,
@@ -930,15 +1179,31 @@ async function refreshGit($: EngineInterface, force = false): Promise<void> {
  * try comes a minute later.
  */
 async function refreshAccount($: EngineInterface): Promise<void> {
+  // One reading at a time: the beat, a turn's start and its end may all ask in the same moment.
+  if (accountRun) return accountRun
+  accountRun = readAccount($).finally(() => { accountRun = undefined })
+  return accountRun
+}
+
+/** The account reading in flight, if one is. */
+let accountRun: Promise<void> | undefined
+
+async function readAccount($: EngineInterface): Promise<void> {
   const command = config.accountCommand
   if (!command) return
   try {
     const run = await $.process.run(command, { timeoutMs: 5000 })
     accountMissed = run.exitCode !== 0
-    if (accountMissed) return
+    if (accountMissed) {
+      await commandFailed($, 'account_command', `exit ${run.exitCode}`)
+      return
+    }
+    mended('account_command')
     const confirmedAt = accountAt
     accountAt = await nowMs($)
-    const line = str(run.stdout.split('\n')[0], 120)
+    // A command that colours its output still names the account: the escapes go, the words stay.
+    // Read as it came, a coloured line was no account at all, and nothing said so.
+    const line = str(clean(run.stdout.split('\n')[0] ?? '', 120), 120)
     const before = (await read($, snap)).account
     // Another account: caches are kept per organization, so the cache this
     // session counted on isn't the new account's. Count it cold, but only a
@@ -947,20 +1212,53 @@ async function refreshAccount($: EngineInterface): Promise<void> {
     // idle and the turn after it ran on the new one before this reading).
     const moved = !!before && !!line && accountIdentity(before) !== accountIdentity(line)
     const cold = (c: Snap['cache']) => moved && !!c?.cached && c.lastAt * 1000 <= confirmedAt
+    if (moved) await forgetReadings($)
     await update($, snap, s => ({ ...s, account: line ?? null,
+      ...(moved ? { rateLimits: [], peaks: {} } : {}),
       cache: cold(s.cache) && s.cache ? { ...s.cache, accountChanged: true } : s.cache }))
     if (cold((await read($, snap)).cache)) {
       await toast($, '◆ account changed · the next turn starts a new cache', 10_000)
     }
-  } catch {
+    await sayUngrouped($, line)
+  } catch (error) {
     accountMissed = true
+    await commandFailed($, 'account_command', error)
   }
+}
+
+/**
+ * A command of the person's failed: noted for the pane, and said once it has
+ * failed three times running. Until 0.29 nothing said so, while every figure
+ * and rule that needs the account or the usage it reads stood still.
+ */
+async function commandFailed($: EngineInterface, name: 'account_command' | 'usage_command', why: unknown): Promise<void> {
+  const count = fault(name, why, await nowMs($).catch(() => 0))
+  if (count !== 3) return
+  const lost = name === 'account_command'
+    ? 'the account on line 2, rules and groups that name accounts, and usage shared between sessions wait for it'
+    : 'usage spent on other machines is not counted until it answers'
+  await toast($, `g-line: ${name} failed 3 times (${faults.get(name)?.why ?? 'failed'}) · ${lost} · /g-line lists what isn't working`, 12_000)
+}
+
+/**
+ * An account in none of the person's groups falls under the rules written for
+ * `other`: said once per account on this machine, so a seat nobody listed
+ * isn't held, or left unprotected, by rules the person thought were for
+ * someone else.
+ */
+async function sayUngrouped($: EngineInterface, line: string | undefined): Promise<void> {
+  if (!line || !config.guard.on || !config.guard.groups?.length) return
+  if (groupOf(config.guard.groups, line)?.name !== 'other') return
+  if (!config.guard.rules.some(rule => rule.groups?.includes('other'))) return
+  if (!(await firstAcrossSessions($, `ungrouped:${accountKey(line)}`))) return
+  if (await read($, hidden)) return
+  tell($, `◆ guard · ${accountIdentity(line)} is in none of your groups: the rules for "other" apply to it · add it to a group in config.json to change that`, 12_000)
 }
 
 function optionsAt(seconds: number): Options {
   const zone = zoneAt(seconds * 1000)
   return { now: seconds, preset: config.preset, segments: config.segments, icons: config.icons,
-    utcOffsetMinutes: offsetAt(seconds * 1000), ...(zone ? { zone } : {}) }
+    utcOffsetMinutes: zoneClock, ...(zone ? { zone } : {}) }
 }
 
 /** A heads-up that reaches you in another app, or a toast when no channel takes it. */
@@ -1004,8 +1302,18 @@ async function suggest($: EngineInterface, text: string): Promise<void> {
   if (!(await read($, hidden))) await $.prompt.suggest({ text }).catch(() => undefined)
 }
 
-/** Marks an id as handled; true the first time. */
+/** Ids this load of the mod has handled: checked and marked in one step, before anything is awaited. */
+const handled = new Set<string>()
+
+/**
+ * Marks an id as handled; true the first time. The beat and `session.measure`
+ * both ask: with the check and the mark an await apart, two askers each heard
+ * "first" and the same heads-up went out twice.
+ */
 async function once($: EngineInterface, id: string): Promise<boolean> {
+  if (handled.has(id)) return false
+  handled.add(id)
+  if (handled.size > 400) handled.delete(handled.values().next().value as string)
   if ((await read($, seen)).includes(id)) return false
   await update($, seen, list => (list.includes(id) ? list : [...list, id].slice(-100)))
   return true
@@ -1033,11 +1341,12 @@ async function nudge($: EngineInterface): Promise<void> {
       continue
     }
     // The coach speaks once per 5-hour window across every session, so a new
-    // session in a hot window doesn't offer the same command again.
+    // session in a hot window doesn't name the same command again. Its words
+    // are the heads-up: nothing goes in the prompt box, where it would stay
+    // long after the window had cooled.
     const advice = config.coach && alert.id.startsWith('five_hour:') && (await firstAcrossSessions($, `coach:${alert.id}`))
-      ? coach('five_hour', p.rate_limits?.five_hour, seconds, s.effort, offsetAt(seconds * 1000)) : undefined
+      ? coach('five_hour', p.rate_limits?.five_hour, seconds, s.effort, zoneClock) : undefined
     await toast($, advice ? advice.text : alert.text, 15_000)
-    if (advice) await suggest($, advice.suggest)
   }
   // A window that reset while you were near or at its limit.
   for (const [key, peak] of Object.entries(s.peaks ?? {})) {
@@ -1178,6 +1487,45 @@ async function receiptOf($: EngineInterface, e: { durationMs: number; usage?: { 
   }
 }
 
+/**
+ * Another conversation takes this process over (`/clear`, `/resume`), under
+ * another session id and with no `session.start`. Everything held about the
+ * one before goes with it: its cache, its forecast and context view, its idle
+ * stretch and keep-warm's count of it, the hold file under its id. Left
+ * behind, the new conversation wore the old one's "compacts in ~2 turns", and
+ * a resumed one kept writing the old id's files while its own went unread.
+ */
+async function resetConversation($: EngineInterface): Promise<void> {
+  // The hold file is named for the old id: it goes before the id changes.
+  await dropHold($)
+  // What g-line promised the old conversation is not the new one's to receive: a held prompt, a
+  // "continue" after a limit's reset.
+  queued = undefined
+  autoSaid = undefined
+  await dropResume($)
+  await update($, snap, s => ({ ...s, cache: undefined }))
+  await update($, outlook, () => null)
+  await update($, contextAtom, () => null)
+  await update($, totals, t => ({ ...t, growth: [] }))
+  await update($, turnNow, () => null)
+  idleCount = undefined
+  countedAt = 0
+  realReq = undefined
+  autoCompactAt = undefined
+  reportsDue = 0
+  effortLatch = undefined
+  endSpared = undefined
+  effortWaits = false
+  heldPrompt = undefined
+  passOnce = undefined
+  askSince = undefined
+  // Keep-warm starts over, switched on again: "off for this session" was the old conversation's.
+  await afterRealRequest($, false, true)
+  warmOff = false
+  warmOffWhy = ''
+  warmStrikes = 0
+}
+
 /** After a main-loop turn: totals, the forecast, the context view and the day's ledger. */
 async function afterTurn($: EngineInterface, r: Receipt, aborted: boolean): Promise<void> {
   let context: number | undefined
@@ -1200,7 +1548,10 @@ async function afterTurn($: EngineInterface, r: Receipt, aborted: boolean): Prom
     growth: r.context !== undefined && r.context >= 0 ? [...x.growth, r.context].slice(-8) : x.growth,
   }))
   const at = await nowMs($)
-  if (breakdown) await update($, contextAtom, () => contextView(breakdown, at))
+  if (breakdown) {
+    await update($, contextAtom, () => contextView(breakdown, at))
+    autoCompactAt = breakdown.isAutoCompactEnabled ? breakdown.autoCompactThreshold : undefined
+  }
   const f = forecast(context, breakdown?.isAutoCompactEnabled ? breakdown.autoCompactThreshold : undefined, t.growth) ?? null
   await update($, outlook, () => f)
   if (f && f.turns <= 2 && (await once($, `compact:${t.compactions.length}`))) {
@@ -1290,7 +1641,8 @@ async function resync($: EngineInterface): Promise<void> {
   } catch {
     // the first request names the model
   }
-  await Promise.all([measure($).catch(() => undefined), refreshGit($), refreshAccount($), refreshAgents($), pruneLedger($)])
+  await Promise.all([measure($).catch(() => undefined), refreshGit($), refreshAccount($), refreshAgents($), pruneLedger($),
+    readSystemZone($).catch(() => undefined)])
 }
 
 /** The main loop's model as Claude Code holds it now (`$.session.model()`), so `/model` shows before the next turn. */
@@ -1305,23 +1657,40 @@ async function readModel($: EngineInterface): Promise<void> {
 
 async function heartbeat($: EngineInterface): Promise<void> {
   beats += 1
+  // Another conversation under this process that no event announced: its id says so.
+  const id = await $.session.id().catch(() => undefined)
+  if (id && sessionId && id !== sessionId) {
+    await leaveRoster($)
+    await resetConversation($)
+    resumeLooks = 8
+    await resync($)
+  }
   await markLive($)
   await update($, tick, () => beats)
   // The picker, `/config` and a fallback change the model without a command g-line sees.
   await readModel($)
-  await nudge($)
+  await step($, 'heads-ups', () => nudge($))
   if (beats % 2 === 0) await refreshGit($)
-  if (beats % 40 === 0 || (accountMissed && beats % 4 === 0)) await refreshAccount($)
+  // The account line: every ten minutes; within a minute of a reading that failed; and every two
+  // minutes where a rule names accounts (an account manager may have switched them), whatever
+  // else the beat does. One reading a beat at most.
+  if (accountDue || beats % 40 === 0 || (accountMissed && beats % 4 === 0) || (beats % 8 === 0 && config.guard.rules.some(namesAccounts))) {
+    accountDue = false
+    await refreshAccount($)
+  }
   if (beats % 20 === 0) void refreshPulse($)
+  // The machine's own zone, every five minutes: a laptop crosses zones with its sessions open.
+  if (beats % 20 === 10) void readSystemZone($).catch(() => undefined)
   await watchCompaction($).catch(() => undefined)
   // Claude Code's context figure, every two minutes, and every beat around its idle-compaction point.
-  const nearPoint = realReq !== undefined && Math.abs((await nowSeconds($)) - realReq.at - IDLE_COMPACTION_AT) < 6 * 60
-  if (beats % 8 === 0 || nearPoint) await watchIdle($).catch(() => undefined)
+  if (beats % 8 === 0 || nearIdlePoint(await nowSeconds($))) await watchIdle($).catch(() => undefined)
   if (resumeLooks > 0) await readResumed($)
-  if ((await configStamp($)) !== stamp) await reloadConfig($)
-  if ((await read($, agents)).some(row => isActive(row.status))) await refreshAgents($)
-  // An account rule needs a fresh reading: an account manager may have switched accounts.
-  else if (beats % 8 === 0 && config.guard.rules.some(namesAccounts)) await refreshAccount($)
+  await step($, 'config reload', async () => {
+    if ((await configStamp($)) !== stamp) await reloadConfig($)
+  })
+  await step($, 'agents', async () => {
+    if ((await read($, agents)).some(row => isActive(row.status))) await refreshAgents($)
+  })
   await refreshUsage($)
   void refreshNotices($).catch(() => undefined)
   await shareLimits($)
@@ -1349,16 +1718,32 @@ function bankedFor(account: string | null | undefined): Banked | undefined {
 }
 
 async function extrasNow($: EngineInterface): Promise<Extras> {
-  const l = await read($, ledgerAtom)
+  // Each figure by itself: one that throws is left out and noted, and the line keeps the rest.
+  // Before 0.29 one bad figure took line 1's tail and all of line 2 with it, on every draw.
+  const one = async (name: string, make: () => Segment | undefined | Promise<Segment | undefined>): Promise<Segment | undefined> => {
+    try {
+      const segment = await make()
+      mended(`line: ${name}`)
+      return segment
+    } catch (error) {
+      fault(`line: ${name}`, error)
+      return undefined
+    }
+  }
   return {
-    agents: agentsSegment(await read($, agents)),
-    compact: forecastSegment(await read($, outlook)),
-    today: todaySegment(l?.today, config.budget),
-    guard: await guardSegment($),
-    resume: await resumeSegment($),
-    others: config.roster ? othersSegment(others) : undefined,
-    banked: bankedSegment(bankedFor((await read($, snap)).account), await nowSeconds($)),
-    notices: noticeSegment(await noticesNow($)),
+    agents: await one('agents', async () => agentsSegment(await read($, agents))),
+    // In how many turns it compacts, where the turns say; else, close to that point, how much room is left.
+    compact: await one('compaction', async () => {
+      const s = await read($, snap)
+      return forecastSegment(await read($, outlook))
+        ?? (s.cache?.compactedTo === undefined ? nearCompactSegment(s.context?.tokens, autoCompactAt) : undefined)
+    }),
+    today: await one('today', async () => todaySegment((await read($, ledgerAtom))?.today, config.budget)),
+    guard: await one('guard', () => guardSegment($)),
+    resume: await one('resume', () => resumeSegment($)),
+    others: await one('others', () => (config.roster ? othersSegment(others) : undefined)),
+    banked: await one('banked', async () => bankedSegment(bankedFor((await read($, snap)).account), await nowSeconds($))),
+    notices: await one('notices', async () => noticeSegment(await noticesNow($))),
   }
 }
 
@@ -1397,6 +1782,14 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
   const p = payload(s, seconds, ttl, idle)
   const opts = { ...optionsAt(seconds), preset: 'full' as const, segments: undefined }
   const rows: Row[] = segments(p, opts).flat().map(row => ({ key: row.key, text: row.forms[0] ?? '', tone: row.tone }))
+  // What isn't working, where the person will see it: a failing command of theirs, a figure that throws.
+  for (const [name, f] of faults) {
+    rows.push({ key: `fault-${name}`, tone: 'warn', text: `not working: ${name} · ${f.why}${f.count > 1 ? ` · ${f.count} times running` : ''}${f.since ? ` · since ${clock(Math.floor(f.since / 1000), seconds, zoneClock)}` : ''}` })
+  }
+  // A config file that doesn't read leads the pane: what it says may not be what is in force.
+  for (const e of configErrors) {
+    rows.unshift({ key: `cfg-${e.name}`, tone: 'bad', bold: true, text: `${e.name} isn't valid JSON (${e.why}): ${e.kept ? 'its last good settings stay in force' : 'its settings are not in force, guard rules included'}` })
+  }
   for (const l of s.rateLimits ?? []) {
     if (!['five_hour', 'seven_day', 'spend_limit'].includes(l.kind)) rows.push({ key: `limit-${l.kind}`, text: `${l.kind.replace(/_/g, ' ')} ${pct(l.percentUsed)}` })
   }
@@ -1463,7 +1856,7 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
     rows.push({ key: 'h-windows', text: 'Usage windows (your local time)', bold: true })
     for (const l of resets) {
       const at = l.resetsAt ?? 0
-      rows.push({ key: `w-${l.kind}`, text: `${l.kind === 'five_hour' ? '5-hour' : 'weekly'} ${pct(l.percentUsed)} used, resets ${clock(at, seconds, offsetAt(seconds * 1000))} (in ${ago((at - seconds) * 1000)})` })
+      rows.push({ key: `w-${l.kind}`, text: `${l.kind === 'five_hour' ? '5-hour' : 'weekly'} ${pct(l.percentUsed)} used, resets ${clock(at, seconds, zoneClock)} (in ${ago((at - seconds) * 1000)})` })
     }
   }
   const banked = bankedFor(s.account)
@@ -1473,7 +1866,7 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
     rows.push({ key: 'w-banked', ...(words.soon ? { tone: 'warn' as const } : {}), text: `${words.count}${when}` })
   }
   if (resumePlan) {
-    rows.push({ key: 'w-resume', tone: 'accent', text: `"${config.guard.resume?.text ?? 'continue'}" goes at ${clock(Math.floor(resumePlan.at / 1000), seconds, offsetAt(seconds * 1000))}, after the reset (/g-line guard cancel)` })
+    rows.push({ key: 'w-resume', tone: 'accent', text: `"${config.guard.resume?.text ?? 'continue'}" goes at ${clock(Math.floor(resumePlan.at / 1000), seconds, zoneClock)}, after the reset (/g-line guard cancel)` })
   }
   if (config.roster && others.length) {
     rows.push({ key: 'h-roster', text: 'Sessions on this machine', bold: true })
@@ -1501,7 +1894,13 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
     }
     for (const error of config.guard.errors) rows.push({ key: `g-err-${error}`, tone: 'warn', text: `not read: ${error}` })
   }
-  rows.push({ key: 'tz', tone: 'dim', text: `Times are ${config.tz ? `in ${config.tz} (${utcLabel(offsetAt(seconds * 1000))})` : `this machine's (${utcLabel(offsetAt(seconds * 1000))})`}; "tz" in config.json sets yours.` })
+  const label = utcLabel(offsetAt(seconds * 1000))
+  const wall = utcLabel(machineOffset(seconds * 1000))
+  // A zone that isn't this machine's is said in amber: a time here is not the one on the wall.
+  const foreign = zoneAt(seconds * 1000) !== undefined
+  rows.push({ key: 'tz', tone: foreign ? 'warn' : 'dim', text: config.tz
+    ? `Times are in ${config.tz} (${label})${foreign ? `; this machine's clock is on ${systemZone ? `${systemZone} (${wall})` : wall}` : ''}. "tz" in config.json sets yours; "auto" follows this machine.`
+    : `Times are this machine's (${systemZone ? `${systemZone}, ` : ''}${label}); "tz" in config.json sets yours.` })
   rows.push({ key: 'note', tone: 'dim', text: `Pace projects your average rate since each window opened. Totals count only sessions g-line ran in. Layout: ${layoutKeys(optionsAt(seconds)).map(x => x.join(',')).join(' | ')}.` })
   return rows
 }
@@ -1806,6 +2205,8 @@ async function registerStatus($: EngineInterface): Promise<void> {
 let verdict: Verdict = { active: {}, rules: [] }
 /** A paused guard lets everything through until then (ms); shared by every session on the machine. */
 const PAUSE_KEY = 'guard_pause'
+/** When a pause this session has seen in force ends (ms); 0 with none. Its end is said once. */
+let pauseSeen = 0
 let pausedUntil = 0
 /** `/g-line guard off here`: the rules leave this session alone until `/g-line guard on here` or it ends. */
 let offHere = false
@@ -1875,7 +2276,33 @@ let warmJitter = 0
 let holding = false
 /** Keep-warm's re-reads are out and Claude Code's own idle compaction may still come: it's Claude Code's turn. */
 let handed = false
-const WARM_PROMPT = 'This is an automatic keep-alive from the g-line plugin, not a message from the person. Reply with only: ok'
+/**
+ * The re-read's one message. It asks for haste in words, as the engine's notes
+ * on forks advise: at `xhigh` an "ok" could come with a paragraph of thinking,
+ * billed as output, and naming a lower effort instead can cost a rewrite of
+ * the whole conversation where effort is a setting of the whole request.
+ */
+const WARM_PROMPT = 'This is an automatic keep-alive from the g-line plugin, not a message from the person. You have no tools here: answer straight away, without thinking it over. Reply with only: ok'
+/** A re-read that has no answer after this long is given up (ms): a fork that never returned left keep-warm off for the rest of the session, unsaid. */
+const WARM_FORK_MS = 120_000
+const EFFORT_LEVELS = ['low', 'medium', 'high', 'xhigh', 'max'] as const
+
+/**
+ * The re-read itself: the main thread's last request again, at the effort that
+ * request was sent with. Under a guard rule that level is lower than the
+ * session's own, and a fork at the session's would find no entry to read: it
+ * would write the whole conversation again, the dearest thing a keep-warm can do.
+ * Undefined when no answer came in time.
+ */
+async function warmFork($: EngineInterface, s: Snap): Promise<Awaited<ReturnType<EngineInterface['model']['fork']>> | undefined> {
+  const sent = EFFORT_LEVELS.find(level => level === s.effort)
+  // Only where the guard ran the turn lower than the session is set: otherwise the fork's own default is that level.
+  const effort = sent && s.effortSet && s.effortSet !== sent ? { effort: sent } : {}
+  return Promise.race([
+    $.model.fork({ prompt: WARM_PROMPT, ...effort }),
+    $.clock.sleep(WARM_FORK_MS).then(() => undefined),
+  ])
+}
 
 async function readGuardEnv($: EngineInterface): Promise<void> {
   providerKeepsCache = effortKeepsCache('claude-opus-5-5', {
@@ -1888,6 +2315,15 @@ async function readGuardEnv($: EngineInterface): Promise<void> {
   warmJitter = Math.floor(Math.random() * 180)
 }
 
+/**
+ * The windows as the guard last read them. A window's reset reads a second
+ * apart from one response to the next; taken as a new window each time, a rule
+ * near its threshold flapped, a prompt sent again was held again, and a queued
+ * prompt was dropped "for a new window". Within a minute it is the same window,
+ * and keeps the reset it was first read with.
+ */
+let steadyWindows: Facts['windows'] | undefined
+
 /** The guard's reading of the windows and the account now. */
 function factsOf(s: Snap, nowMs: number): Facts {
   const windows: Facts['windows'] = {}
@@ -1895,7 +2331,8 @@ function factsOf(s: Snap, nowMs: number): Facts {
     const name = l.kind === 'five_hour' ? '5h' : l.kind === 'seven_day' ? 'week' : undefined
     if (name) windows[name] = { left: 100 - l.percentUsed, resetsAt: l.resetsAt }
   }
-  return { nowMs, windows, account: s.account, offsetMinutes: offsetAt(nowMs) }
+  steadyWindows = stableResets(steadyWindows, windows)
+  return { nowMs, windows: steadyWindows, account: s.account, offsetMinutes: offsetAt(nowMs) }
 }
 
 /**
@@ -1934,7 +2371,9 @@ async function pausedFor($: EngineInterface): Promise<number> {
   } catch {
     // this session's own pause
   }
-  return Math.max(0, (pausedUntil - (await nowMs($))) / 1000)
+  const left = Math.max(0, (pausedUntil - (await nowMs($))) / 1000)
+  if (left > 0) pauseSeen = pausedUntil
+  return left
 }
 
 /** Line 2's `use it: 64% of the week left` near the weekly reset, while nothing holds the account back. */
@@ -1972,6 +2411,13 @@ async function guardNow($: EngineInterface): Promise<Verdict> {
     if (!(await read($, hidden))) tell($, '◆ guard · simulation over, real readings again', 6000)
   }
   verdict = evaluate(config.guard, simulated(factsOf(await read($, snap), at), simulation), before.active, before.memory)
+  // A pause this session saw in force has run out: the rules act again from here, said like any other start.
+  if (pauseSeen && at >= pauseSeen) {
+    const over = pauseSeen
+    pauseSeen = 0
+    // Ended by hand (`/g-line guard resume`), it was already said.
+    if (pausedUntil === over && verdict.rules.length && !offHere && !(await read($, hidden))) tell($, `◆ guard · pause over · ${inForceText(verdict)}`, 10_000)
+  }
   const change = changeText(before, verdict)
   if (change && !(await read($, hidden))) {
     const paused = await pausedFor($)
@@ -1989,7 +2435,7 @@ async function guardSegment($: EngineInterface): Promise<Segment | undefined> {
   const lift = verdict.stop ? liftsAt(verdict.stop, at, offsetAt(at)) : undefined
   // An off switch can run for weeks: its end reads as a date, not a weekday.
   const until = lift === undefined ? undefined
-    : verdict.stop?.rule.off && lift - at > 20 * 3_600_000 ? dateWords(lift, offsetAt(at)) : clock(Math.ceil(lift / 1000), at / 1000, offsetAt(at))
+    : verdict.stop?.rule.off && lift - at > 20 * 3_600_000 ? dateWords(lift, offsetAt(lift)) : clock(Math.ceil(lift / 1000), at / 1000, zoneClock)
   if (offHere) return { key: 'guard', priority: 60, forms: ['guard off here', 'guard off'], tone: 'dim' }
   const words = guardForms(verdict, await pausedFor($), until, queued !== undefined)
   if (!words) return undefined
@@ -2041,15 +2487,15 @@ async function guardPrompt($: EngineInterface, e: { origin: { kind: string }; co
     queued = { text: typed, at, key: accountKey(s.account), epoch, bridges: queued?.text === typed ? queued.bridges : 0 }
     const lift = liftsAt(v.stop, at, offsetAt(at))
     const expires = payload(s, at / 1000, ttl, idle).prompt_cache?.expires_at ?? undefined
-    const cache = expires === undefined || lift === undefined ? undefined
-      : expires * 1000 >= lift ? 'warm' : v.stop.left > 1 ? 'bridge' : 'cold'
-    plan = { at: lift !== undefined ? clock(Math.floor(lift / 1000), at / 1000, offsetAt(at)) : undefined, cache }
+    // "Cache kept warm" is promised only where the two re-reads a held prompt gets can reach the lift.
+    const cache = queueCache(expires, lift !== undefined ? lift / 1000 : undefined, v.stop.left, s.cache?.prefix)
+    plan = { at: lift !== undefined ? clock(Math.floor(lift / 1000), at / 1000, zoneClock) : undefined, cache }
     void update($, tick, n => n + 1)
   }
   // A loop's or schedule's prompt held again in the same hold: one line, not the whole story.
   if (!person && autoSaid === epoch) {
     const lift = liftsAt(v.stop, at, offsetAt(at))
-    return `g-line: still held${lift !== undefined ? `, lifts about ${clock(Math.ceil(lift / 1000), at / 1000, offsetAt(at), zoneAt(at))}` : ''}.`
+    return `g-line: still held${lift !== undefined ? `, lifts about ${clock(Math.ceil(lift / 1000), at / 1000, zoneClock, zoneAt(at))}` : ''}.`
   }
   if (!person) autoSaid = epoch
   return stopText(v.stop, at, offsetAt(at), simulation !== undefined, { account, typed: person, queued: plan, zone: zoneAt(at) })
@@ -2145,13 +2591,24 @@ async function keepWarm($: EngineInterface): Promise<void> {
   if (!k) return look(config.guard.on ? 'off' : 'guard-off')
   if (await read($, hidden)) return look('hidden')
   if (warmOff) return look('stopped')
-  if (warmRested) return look(warmRestCode)
+  // An Esc, or a cache that was gone: the stretch rests, and nothing more is owed to it.
+  if (warmRested && warmRestCode !== 'failed') return look(warmRestCode)
   // A resumed conversation: until its first request, Claude Code has nothing to send again.
   if (c.restored) return look('resumed')
   // The account can change under a session; whether Claude Code compacts it while idle is the account's.
   idle = await idleCompactionOf($)
   const cacheTtlNow = cacheTtl(c, ttl, s.rateLimits, now)
   const native = nativeOf(c, cacheTtlNow, now)
+  // A stretch whose hold put off Claude Code's one idle compaction owes the conversation a compaction of
+  // its own, however its re-reads end: without one, an 875k cache that would have become a summary lapsed.
+  const owed = deferralOwed(heldThrough, realReq?.at, realReq?.answered ?? 0, deferredSaid)
+  if (warmRested) {
+    // Re-reads that failed three times: the fallback still comes, where it is owed.
+    const left = fiveHourLeftOf(s.rateLimits?.find(l => l.kind === 'five_hour'), now)
+    const waits = native ? Math.max(0, native.until - native.idle) : 0
+    if (!compactTried && compactDue(k, 'failed', idleFor, warmJitter, left, waits, owed)) await compactIdle($, c.prefix, 'failed')
+    return look(warmRestCode)
+  }
   const key = accountKey(s.account)
   const hour = `warm:${key}:${Math.floor(now / 3600)}`
   let thisHour = 0
@@ -2172,12 +2629,18 @@ async function keepWarm($: EngineInterface): Promise<void> {
   }
   const t = touched as { session?: unknown } | undefined
   const fiveHourLeft = fiveHourLeftOf(s.rateLimits?.find(l => l.kind === 'five_hour'), now)
+  // A pause, or `off here`: the person's prompts go through, so nothing is held as far as keep-warm goes.
+  // Read as held, a paused seat's conversation was compacted at 45 minutes idle while its owner worked on.
+  const stop = (await heldBack($)) ? undefined : verdict.stop
   const due = warmDue(k, {
     now, lastAt: c.lastAt, ttl: cacheTtlNow, prefix: c.prefix, compacted: c.compactedTo !== undefined,
+    // Close to its auto-compact point a conversation compacts within a few turns whatever is done:
+    // a re-read of all of it buys those turns only, and the cheapest compaction is the one that comes while idle and warm.
+    contextTokens: s.context?.tokens, autoCompactAt,
     // Without `compact` nothing is deferred: where Claude Code compacts idle conversations itself, a re-read would be spent for nothing.
     compactionCovers: !k.compact && native !== undefined && idle?.seen === true, done: warmed, thisHour,
-    fiveHourLeft, stopped: verdict.stop !== undefined, switchedOff: verdict.stop?.rule.off !== undefined,
-    ...(verdict.stop ? (lift => (lift !== undefined ? { liftsIn: Math.max(0, lift / 1000 - now) } : {}))(liftsAt(verdict.stop, now * 1000, offsetAt(now * 1000))) : {}),
+    fiveHourLeft, stopped: stop !== undefined, switchedOff: stop?.rule.off !== undefined,
+    ...(stop ? (lift => (lift !== undefined ? { liftsIn: Math.max(0, lift / 1000 - now) } : {}))(liftsAt(stop, now * 1000, offsetAt(now * 1000))) : {}),
     busy: (await read($, turnNow)) !== null, jitter: warmJitter, accountChanged: c.accountChanged === true,
     modelChanged: !!model && !!s.model && plainModel(model) !== plainModel(s.model),
     notLastTouched: typeof t?.session === 'string' && t.session !== sessionId,
@@ -2192,16 +2655,31 @@ async function keepWarm($: EngineInterface): Promise<void> {
   warmNow = due.due ? 'due now' : stageWhy(k, due, handedFor)
   if (!due.due) {
     if (handedFor > 0 && OUT_OF_REREADS.includes(due.code)) look('handed')
-    if (!compactTried && compactDue(k, due.code, idleFor, warmJitter, fiveHourLeft, handedFor)) await compactIdle($, c.prefix, due.code)
+    if (!compactTried && compactDue(k, due.code, idleFor, warmJitter, fiveHourLeft, handedFor, owed)) await compactIdle($, c.prefix, due.code)
     return
   }
   // One session per account re-reads at a time; the lease outlives a slow answer.
   if (!(await takeLease($, `lease:warm:${key}`, (now + 600) * 1000))) return
+  // The count as it stands with the lease held: two sessions that looked in the same beat don't both write `n + 1`.
+  thisHour = Number(await $.store.get(hour).catch(() => thisHour)) || thisHour
   warming = true
+  // The stretch this re-read belongs to: one still in flight when the person's next turn starts is that turn's, not this one's.
+  const stretch = realReq?.at
   try {
     const quiet = !(await read($, agents)).some(row => isActive(row.status))
     const before = quiet ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
-    const r = await $.model.fork({ prompt: WARM_PROMPT })
+    const r = await warmFork($, s)
+    if (!r || realReq?.at !== stretch || (await read($, turnNow)) !== null) {
+      // No answer in two minutes, or a turn began meanwhile: nothing is counted, and the next beat looks again.
+      if (!r) {
+        warmFailures += 1
+        if (warmFailures >= WARM_TRIES) {
+          warmRested = true
+          warmRestCode = 'failed'
+        }
+      }
+      return
+    }
     const after = before !== undefined ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
     // What the re-read cost, where the session's own ledger counted it and nothing else ran beside it.
     const cost = before !== undefined && after !== undefined && after > before ? after - before : undefined
@@ -2215,6 +2693,8 @@ async function keepWarm($: EngineInterface): Promise<void> {
       warmSeen = undefined
       if (cost !== undefined) warmCost += cost
       await update($, snap, x => (x.cache && x.cache.lastAt === c.lastAt ? { ...x, cache: { ...x.cache, lastAt: now } } : x))
+      // The stretch goes on: its count of the conversation stands.
+      if (idleCount?.lastAt === c.lastAt) idleCount = { ...idleCount, lastAt: now }
       await $.store.set(hour, thisHour + 1).catch(() => undefined)
       await addWarmToDay($, cost, now * 1000)
       // The first of a stretch is said; line 2's `kept warm 2×` counts the rest.
@@ -2261,12 +2741,16 @@ async function compactIdle($: EngineInterface, prefix: number, code: WarmCode): 
   compactingIdle = true
   try {
     const r = await $.session.compact()
-    // A hook vetoed it, and the engine says why.
-    if (r.messages === undefined) return
+    // A hook vetoed it, and the engine says why: said, because the cache now lapses with nothing done about it.
+    if (r.messages === undefined) {
+      await toast($, `◆ couldn't compact the idle conversation before its cache lapses · another plugin's hook refused it · the next turn rebuilds ${tokens(prefix)}`, 10_000)
+      return
+    }
     if ((await read($, snap)).cache?.compactedTo === undefined) {
       await noteCompaction($, { at: await nowMs($), trigger: 'plugin', before: r.tokensBefore, after: r.tokensAfter }, false, 'g-line')
     }
-    await toast($, `◆ idle conversation compacted before its cache lapsed · ${tokens(r.tokensBefore ?? prefix)}${r.tokensAfter ? ` → ${tokens(r.tokensAfter)}` : ''} · keep-warm ${WARM_MISS[code]}`, 10_000)
+    const why = code === 'near-full' ? WARM_MISS[code] : `keep-warm ${WARM_MISS[code]}`
+    await toast($, `◆ idle conversation compacted before its cache lapsed · ${tokens(r.tokensBefore ?? prefix)}${r.tokensAfter ? ` → ${tokens(r.tokensAfter)}` : ''} · ${why}`, 10_000)
   } catch {
     // A turn started, or the engine refused: the cache lapses as it would have.
   } finally {
@@ -2335,12 +2819,13 @@ async function queueTick($: EngineInterface): Promise<void> {
     left: v.stop.left, bridges: q.bridges, prefix: c.prefix })) return
   bridging = true
   try {
-    const r = await $.model.fork({ prompt: WARM_PROMPT })
-    const usage = 'usage' in r ? r.usage : undefined
+    const r = await warmFork($, s)
+    const usage = r && 'usage' in r ? r.usage : undefined
     q.bridges += 1
     if (readBack(c.prefix, usage)) {
       const now = Math.floor(at / 1000)
       await update($, snap, x => (x.cache && x.cache.lastAt === c.lastAt ? { ...x, cache: { ...x.cache, lastAt: now } } : x))
+      if (idleCount?.lastAt === c.lastAt) idleCount = { ...idleCount, lastAt: now }
       await toast($, `◆ cache kept warm for your held prompt · ${tokens(usage?.cache_read_input_tokens ?? 0)} re-read`, 8000)
     } else {
       q.bridges = 2
@@ -2371,7 +2856,18 @@ async function touch($: EngineInterface): Promise<void> {
 function warmSegment(): Segment | undefined {
   const max = config.guard.on ? config.guard.keepWarm?.max : undefined
   const forms = warmForms(warmed, warmCost || undefined, max)
-  if (handed) return { key: 'warm', priority: 42, forms: [...forms.map(f => `${f}, handed to Claude Code`), 'handed to Claude Code'] }
+  // While g-line holds off Claude Code's own compaction, or has handed the conversation to it, the line
+  // says so at every width: it is acting for the person, and before 0.29 a full row dropped these words first.
+  if (handed) {
+    const said = [...forms.map(f => `${f}, handed to Claude Code`), 'handed to Claude Code']
+    return { key: 'warm', priority: 42, keep: said.length - 1, forms: said }
+  }
+  if (holding && forms.length) {
+    // On hold: Claude Code's idle compaction would be put off if it came. Deferred: it came, and was.
+    const stage = deferredSaid ? 'compaction deferred' : 'compaction on hold'
+    const said = [...forms.map(f => `${f}, ${stage}`), forms[forms.length - 1] ?? '']
+    return { key: 'warm', priority: 42, keep: said.length - 1, forms: said }
+  }
   return forms.length ? { key: 'warm', priority: 42, forms } : undefined
 }
 
@@ -2398,6 +2894,7 @@ async function afterRealRequest($: EngineInterface, rebuilt: boolean, explained:
   compactTried = false
   deferredSaid = false
   handed = false
+  heldThrough = undefined
 }
 
 /** Why keep-warm didn't keep the cache a turn just rebuilt, from what it saw while the conversation sat idle. */
@@ -2448,6 +2945,8 @@ async function guardCommandRun($: EngineInterface, action: string, pause?: numbe
   }
   if (action === 'pause' || action === 'resume') {
     pausedUntil = action === 'pause' ? (await nowMs($)) + (pause ?? 3600) * 1000 : 0
+    // Its end is said even where line 2 isn't drawn while it runs.
+    pauseSeen = pausedUntil
     try {
       await $.store.set(PAUSE_KEY, pausedUntil)
     } catch {
@@ -2481,6 +2980,7 @@ async function guardCommandRun($: EngineInterface, action: string, pause?: numbe
     none ? 'g-line guard has no rules (README: Guard).' : !config.guard.on ? 'g-line guard is off (/g-line guard on).' : '',
     !none && !(await read($, snap)).rateLimits?.length ? 'No usage readings yet (an API key, a cloud provider, or no request so far): the rules wait.' : '',
     simulation ? `Simulating ${simulation.used}% used of the ${simulation.window} window.` : '',
+    ...configErrors.map(e => `${e.name} isn't valid JSON (${e.why}): ${e.kept ? 'its last good settings stand' : 'its settings are not in force'}.`),
     ...config.guard.errors.map(error => `Not read: ${error}.`),
     config.guard.rules.some(namesAccounts) && !config.accountCommand ? 'Rules naming accounts never apply: no account_command is set.' : '',
     config.guard.groups?.length ? (g => (g ? `This account is in group ${g.name}.` : 'No account reading yet, so no group.'))(groupOf(config.guard.groups, (await read($, snap)).account)) : '',
@@ -2525,8 +3025,9 @@ async function heartbeatRoster($: EngineInterface): Promise<void> {
       ...(config.accountCommand && s.account ? { account: s.account } : {}),
     })
     const keys = (await $.store.keys()).filter(key => key.startsWith(ROSTER_PREFIX))
-    const entries = await Promise.all(keys.map(async key => ({ key, value: await $.store.get(key) })))
-    for (const key of staleRosterKeys(entries, at)) await $.store.delete(key)
+    // Each entry by itself: one that can't be read is left out, and the others still show.
+    const entries = await Promise.all(keys.map(async key => ({ key, value: await $.store.get(key).catch(() => undefined) })))
+    for (const key of staleRosterKeys(entries, at)) await $.store.delete(key).catch(() => undefined)
     others = rosterOf(entries, at).filter(entry => entry.id !== sessionId)
   } catch {
     // the store is busy or full: the line goes on without the others
@@ -2560,7 +3061,7 @@ async function limitStopped($: EngineInterface): Promise<void> {
   const r = config.guard.resume
   const plan = resumeAt(s.rateLimits ?? [], at, r && config.guard.on ? Math.random() * r.jitter : 0)
   if (!plan) return
-  const when = clock(Math.floor(plan.at / 1000), at / 1000, offsetAt(at))
+  const when = clock(Math.floor(plan.at / 1000), at / 1000, zoneClock)
   const name = plan.window === '5h' ? '5-hour' : 'weekly'
   if (!r || !config.guard.on || resumePlan) {
     // Keyed by the reset itself, not the jittered plan, so one limit is said once.
@@ -2620,7 +3121,7 @@ async function cancelResume($: EngineInterface): Promise<void> {
 async function resumeSegment($: EngineInterface): Promise<Segment | undefined> {
   if (!resumePlan) return undefined
   const at = await nowMs($)
-  const when = clock(Math.floor(resumePlan.at / 1000), at / 1000, offsetAt(at))
+  const when = clock(Math.floor(resumePlan.at / 1000), at / 1000, zoneClock)
   return { key: 'resume', priority: 70, tone: 'accent', forms: [`resumes ${when}`] }
 }
 
@@ -2704,7 +3205,7 @@ async function openDashboard($: EngineInterface): Promise<void> {
 
 // ---------------------------------------------------------------- command
 
-const HELP = 'Open the g-line pane; `dashboard` writes a local page with usage, sessions, history and guard; `news` reads Pulse, `notices` lists the heads-ups your notices_command printed, `open` opens the headline shown, `settings` lists every setting, `set <name> on|off`, `reset [name]`, `card`, `off`/`on`'
+const HELP = 'Open the g-line pane; `dashboard` writes a local page with usage, sessions, history and guard; `guard` says what your rules are doing (`guard why`, `guard once`, `guard pause 2h`, `guard off here`); `news` reads Pulse, `notices` lists the heads-ups your notices_command printed, `open` opens the headline shown, `settings` lists every setting, `set <name> on|off`, `reset [name]`, `card`, `off`/`on`'
 
 /** `/g-line [settings|set|reset|card|off|on]`, and the 0.4 name for one release. Nothing goes back into the conversation. */
 async function runCommand($: EngineInterface, e: { command: string; args: string }): Promise<Record<string, never>> {
@@ -2796,7 +3297,7 @@ export const register: Register = (on, options) => {
       [OLD_COMMAND, 'Renamed to /g-line; this name works until the next release'],
     ] as const) {
       try {
-        await $.command.register({ name, description, argumentHint: '[dashboard|news|notices|open|settings|set <name> on|off|reset|card|off|on]' })
+        await $.command.register({ name, description, argumentHint: '[dashboard|guard|news|notices|open|settings|set <name> on|off|reset|card|off|on]' })
       } catch {
         // the line and toasts work without the command
       }
@@ -2810,6 +3311,9 @@ export const register: Register = (on, options) => {
     }
     await loadShown($)
     await resync($)
+    // A reload of the mod starts here again with nothing remembered, while a hold file an earlier load
+    // wrote is good for two more minutes: it goes, and the next beat writes one again if keep-warm holds.
+    if (config.guard.keepWarm) await dropHold($)
     await readResumed($)
     $.clock.every(TICK_MS, () => void heartbeat($))
     $.clock.every(PULSE_EVERY_MS, () => void turnPulse($))
@@ -2824,16 +3328,18 @@ export const register: Register = (on, options) => {
     // not the one a /clear starts, and not a session that has ended.
     await dropResume($)
     queued = undefined
-    if (e.reason === 'clear') {
-      // The cleared conversation's cache says nothing about the next one.
-      await update($, snap, s => ({ ...s, cache: undefined }))
+    // A `/clear` and a `/resume` both put another conversation in this process, under another id.
+    if (e.reason === 'clear' || e.reason === 'resume') {
+      await resetConversation($)
+      // A resumed conversation's figures come from hooks.json's SessionStart command, as at a start.
+      if (e.reason === 'resume') resumeLooks = 8
       $.clock.after(300, () => void resync($))
     }
     return next(e)
   })
 
   on('session.measure', async ($, e, next) => {
-    const limits = withShared((await read($, snap)).account, limitsOf(e.rateLimits, lastResponseAt), await nowSeconds($))
+    const limits = withShared((await read($, snap)).account, ownLimits(e.rateLimits), await nowSeconds($))
     await update($, snap, s => ({
       ...s,
       context: { tokens: e.context.tokens, window: e.context.window, percent: e.context.percent },
@@ -2861,8 +3367,12 @@ export const register: Register = (on, options) => {
       // the receipt leaves cost and context out
     }
     coldThisTurn = false
+    // The account, read as the turn starts when its last reading is over a minute old: an account
+    // manager switches accounts between turns, and read now the switch is known before this turn's
+    // first response, so that response's windows are never taken for the old account's.
+    if (config.accountCommand && (await nowMs($)) - accountAt > 60_000) void refreshAccount($)
     // A turn: Claude Code compacts as it needs to; keep-warm's hold is over.
-    if (holding) await holdCache($, false, await nowSeconds($)).catch(() => undefined)
+    if (holding || holdUntil) await dropHold($)
     if (config.guard.on && config.guard.rules.some(rule => rule.endTurn)) {
       endSpared = (await guardNow($).catch(() => undefined))?.end ? e.turnId : undefined
     }
@@ -2921,6 +3431,10 @@ export const register: Register = (on, options) => {
         await update($, turnNow, live => (live ? { ...live, servedBy: served } : live))
       }
       const coldBefore = coldThisTurn
+      // The model `/model` shows as this request went: the cache it wrote is that choice's.
+      const chosen = await $.session.model().then(id => (typeof id === 'string' && id ? id : undefined), () => undefined)
+      // The lifetime the response reports for its own cache write: the figure the countdown and keep-warm stand on.
+      const wrote = reportedTtl(u)
       await update($, snap, s => {
         let learned = s.cache?.learned
         // After a compaction the old prefix is gone: this write is the summary,
@@ -2935,7 +3449,7 @@ export const register: Register = (on, options) => {
           if (u.cache_read_input_tokens > s.cache.prefix * 0.5) learned = '1h'
           else if (u.cache_creation_input_tokens > s.cache.prefix * 0.5) learned = '5m'
         }
-        const life = cacheTtl({ learned, written: s.cache?.written }, ttl, s.rateLimits, started) === '1h' ? 3600 : 300
+        const life = cacheTtl({ reported: s.cache?.reported, learned, written: s.cache?.written }, ttl, s.rateLimits, started) === '1h' ? 3600 : 300
         if (s.cache?.cached && gap > life && u.cache_creation_input_tokens > s.cache.prefix * 0.5) coldThisTurn = true
         if (s.cache?.accountChanged && u.cache_creation_input_tokens > s.cache.prefix * 0.5) coldThisTurn = true
         // The level a turn's first request names stands for the whole turn: Claude Code holds it
@@ -2945,9 +3459,26 @@ export const register: Register = (on, options) => {
         return { ...s, model: e.model,
           effort: first ? (typeof step.effort === 'string' ? step.effort : undefined) : s.effort,
           effortSet: first ? (capped && typeof e.effort === 'string' && e.effort !== capped ? e.effort : undefined) : s.effortSet,
-          cache: { lastAt: started, cached, prefix, learned, written: writtenTtl(s.rateLimits, started) } }
+          cache: { lastAt: started, cached, prefix, learned,
+            // Just after an account switch the new account's windows aren't read yet: with none, the plan
+            // rule would call this cache a five-minute one. It keeps the lifetime the last one had until they are.
+            written: writtenTtl(s.rateLimits, started) ?? (ownSince && !s.rateLimits?.length ? s.cache?.written : undefined),
+            ...(chosen ? { selected: chosen } : {}),
+            // What this response says its write will live; one that wrote nothing read an entry that keeps the lifetime it had.
+            ...(wrote ?? (fresh ? undefined : s.cache?.reported) ? { reported: wrote ?? s.cache?.reported } : {}) } }
       })
       const cold = coldThisTurn
+      // The guard's own check on itself: this turn ran at a lower effort than the one before, on a cache
+      // that hadn't lapsed, and the response wrote most of the conversation again. On this model and
+      // provider a change of effort costs the cache, whatever the rule of thumb says: from here the
+      // guard lowers effort only once the cache is cold, and says why.
+      if (capped && e.index === 0 && rebuilt && !explained && !cold && providerKeepsCache
+        && typeof before.effort === 'string' && before.effort !== capped) {
+        providerKeepsCache = false
+        if (!(await read($, hidden))) {
+          tell($, `◆ guard · lowering the effort rewrote the cache here (${tokens(u.cache_creation_input_tokens)}) · from now it lowers effort only once the cache is cold`, 12_000)
+        }
+      }
       // Why keep-warm didn't keep it, from what it saw while idle: on the receipt and in the day's tally.
       const missed = cold && !coldBefore && !was?.accountChanged ? warmMiss(started) : undefined
       await afterRealRequest($, rebuilt, explained)
@@ -3183,6 +3714,10 @@ export const register: Register = (on, options) => {
         {pulse}
       </Box>
     )
+  }).catch(($, e, next) => {
+    // The drawing failed: Claude Code's own line stands, and the pane says g-line's didn't draw.
+    fault('drawing', 'the lines under the prompt')
+    return next(e)
   })
 
   // The footer's mode labels: agents at work and when the context compacts,
@@ -3192,6 +3727,10 @@ export const register: Register = (on, options) => {
     const labels = footerLabels(await extrasNow($))
     if (!labels.length) return next(e)
     return next({ ...e, props: { ...e.props, modes: [...e.props.modes, ...labels] } })
+  }).catch(($, e, next) => {
+    // The drawing failed: Claude Code's own line stands, and the pane says g-line's didn't draw.
+    fault('drawing', 'the footer labels')
+    return next(e)
   })
 
   // The spinner: what the running turn has cost and done so far.
@@ -3219,6 +3758,10 @@ export const register: Register = (on, options) => {
     }
     if (!suffix) return next(e)
     return next({ ...e, props: { ...e.props, suffix } })
+  }).catch(($, e, next) => {
+    // The drawing failed: Claude Code's own line stands, and the pane says g-line's didn't draw.
+    fault('drawing', 'the spinner')
+    return next(e)
   })
 
   // The line that closes each turn: Claude Code's own words, then the turn's
@@ -3261,6 +3804,10 @@ export const register: Register = (on, options) => {
         </Box>
       </Box>
     )
+  }).catch(($, e, next) => {
+    // The drawing failed: Claude Code's own line stands, and the pane says g-line's didn't draw.
+    fault('drawing', 'a turn receipt')
+    return next(e)
   })
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {

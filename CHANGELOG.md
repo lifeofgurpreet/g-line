@@ -1,5 +1,129 @@
 # Changelog
 
+## 0.29.0 (2026-11-30): the clock on your wall, and a read of every line
+
+Every part of g-line was read against what it claims, and the faults that turned up are fixed
+here. Three of them showed in one screenshot: a reset time three hours off the clock on the
+wall, a command left in the prompt box hours after its reason had passed, and a week at 23%
+by hour ten with no warning.
+
+### Times
+
+- **Times follow the machine's own clock, wherever it is.** g-line now reads the zone the system
+  keeps (`/etc/localtime`) and reads it again every five minutes, so a laptop that crosses time
+  zones with its sessions open shows the new local time without a restart. Before, the zone was
+  the one the process started with: a session launched with `TZ` set, or opened before a flight,
+  kept the old zone.
+- **A `tz` that isn't the wall clock says so.** With `tz` set to a zone the machine isn't in, the
+  first time on line 2 names it, `(02:10 UTC+11)`. That check used the process's zone too, so
+  under a launcher that sets `TZ` the label could never show, and a time three hours off the wall
+  clock read as local. The `/g-line` pane names both zones.
+- **A reset on the far side of a clock change is right.** Each time takes the offset of its own
+  moment. A weekly reset shown across the start or end of daylight saving used to be an hour out.
+
+### Warnings that come when they help
+
+- **A week that burns fast says so in its first hours.** The weekly projection waited twelve hours
+  whatever had been spent. It now speaks from hour three once a tenth of the week is gone:
+  `wk 23%! full in ~1d 9h, back Sun 16:00`.
+- **A 5-hour window waits out its first half hour.** Its first request is often one large cache
+  write, and a projection from it warned of a limit that was never near.
+- **A conversation close to compacting says how much room is left**: `92k to auto-compact`, from
+  85% of the point where Claude Code compacts on its own. `ctx 88%` used to read like `ctx 12%`.
+- **The coach no longer leaves a command in your prompt box.** A suggestion there can be replaced
+  but never taken back, so `/effort high` from a window that had since cooled sat in the box for
+  hours with nothing saying why. The advice is the heads-up alone now: `try /effort high`.
+- `999.5k` reads `1M`, never `1000k`; `99.6%` reads `99%`, since only a full window is `100%`.
+
+### Accounts
+
+- **After an account switch, the old account's figures are gone at once.** They used to stay on
+  line 1, steer the guard, and get written into the new account's shared readings, where every
+  session on it picked them up until that window reset: up to a week. The engine's own figure now
+  waits for the first response on the new account, and of two readings the one observed last wins.
+  The account is read as each turn starts, so a switch between turns is known before the turn's
+  first response, and a reading is shared with other sessions only once the account has been read
+  again after it. During a long turn that makes shared figures up to two minutes old.
+- **Account names match whole.** `me@` no longer matches `acme@corp.com`, and switching off
+  `lab@example.com` no longer switches off `collab@example.com`. A name ending in `@` (`team@`)
+  still matches that name at any domain. **If a rule of yours relied on the end of a name
+  matching, write the name in full.**
+- **An account in none of your groups is said, once**: the rules written for `other` apply to it.
+- An `account_command` that colours its output still names the account. Its escape codes used to
+  make the line unreadable, and g-line showed no account without saying why.
+
+### The guard
+
+- **A window is the same window a second later.** Its reset reads a second apart from one
+  response to the next; taken for a new window, a rule near its threshold flapped between held and
+  free, a prompt sent again was held again, and a queued prompt was dropped "for a new window".
+- **The lift time is the real one.** A hold from a rule with `unless_reset_within` said it lifted
+  at the reset; it lifts that long before it.
+- **A pause is said when it ends**, and while one runs keep-warm no longer treats your
+  conversation as held (it compacted a paused seat's conversation at 45 minutes idle).
+- **The guard checks its own effort rule.** If lowering the effort is seen to rewrite the cache
+  (on a model or provider where effort is a setting of the whole request), it says so once and from
+  then on lowers effort only when the cache is cold.
+- A held prompt, or a "continue" planned for after a limit's reset, is dropped when another
+  conversation takes the session over (`/clear`, `/resume`): it was never sent into the wrong one
+  after a `/clear`, and now isn't after a `/resume` either.
+- **"Cache kept warm" is promised only when it can be kept**: a held prompt whose hold lifts days
+  away is told its cache will be cold.
+- **"It's yours to use" is not said of an account that is held or switched off.**
+
+### The cache
+
+- **How long the cache lives is now Claude Code's own figure.** Each response reports whether its
+  cache write was for five minutes or the hour, and the countdown and keep-warm stand on that
+  instead of inferring it from your plan's windows.
+- **A big conversation about to compact is not re-read.** At or past 80% of its auto-compact
+  point, keeping all of it warm buys a few turns at the price of the whole conversation each time.
+  Keep-warm now stands aside there: Claude Code's idle compaction runs while the cache is warm, and
+  g-line compacts it if that never comes. An 875k conversation used to be re-read three times.
+  `"near_full": false` under `keep_warm` keeps such a conversation warm as before.
+- **A stretch that held off Claude Code's compaction always gets one of its own.** When the
+  re-reads ended because you typed in another session, or failed, nothing compacted and the whole
+  cache lapsed.
+- **Later re-reads wait until the cache is near its end**, so three now cover about half an hour
+  more idle time for the same spend. The first still comes early, ahead of Claude Code's own point.
+- **A re-read costs what it should.** It asks for an answer without thinking it over, runs at the
+  effort the last turn was sent with (under a guard rule a re-read at the session's own effort
+  rewrote the whole conversation), and one with no answer after two minutes is given up, where it
+  used to leave keep-warm silently off for the rest of the session.
+- **Line 2 says what keep-warm is doing at every width**: `kept warm 1/3, compaction on hold`,
+  then `compaction deferred`, then `handed to Claude Code`. A full row used to drop those words
+  first.
+- **After `/model`, the cache reads cold**: `cache cold (model changed), next turn rebuilds 212k`.
+  A cache is one model's; switch back before the hour is out and it reads warm again.
+
+### Sturdier
+
+- **A config.json that stops being valid JSON keeps its last good settings, and says so.** One
+  trailing comma used to drop every setting in the file, guard rules included, without a word. A
+  rule an edit makes unreadable is said as it happens, not only at the next start.
+- **`/clear` and `/resume` start clean.** The new conversation no longer wears the old one's
+  "compacts in ~2 turns", and a resumed one no longer writes the old session's files while its own
+  go unread.
+- **What isn't working is listed.** A command of yours that fails three times running is said
+  once, and the `/g-line` pane lists everything that isn't working, with the reason. Before, a
+  failing `account_command` stopped every figure and rule that depends on the account, in silence.
+- **One bad figure no longer blanks the line**, and a step of the 15-second update that fails no
+  longer skips the steps after it.
+- **An idle session is light.** It used to copy the whole conversation 77 times an hour to count
+  its messages; now a few times, and once where the compaction hooks are seen to run. Shared
+  readings are written only when they change, and `account_command` runs once per update at most.
+- A heads-up raised by two paths in the same moment shows once.
+
+### Pulse
+
+- **A source name is never cut mid-word**: `Ivan Nechepurenko / New York Times` shows as
+  `New York Times`, not `Ivan Nechepurenko / New Yor…`.
+- **The newest unseen headline comes first.** One more than a day old shows only when nothing
+  newer is left.
+- Widths are measured as the terminal draws them: an account, branch or headline in Chinese,
+  Japanese or Korean, or with emoji, no longer makes a row wider than its room, and a cut never
+  lands inside a character.
+
 ## 0.28.0 (2026-11-26): an account off for some hours of some days
 
 - **A switch can start later and hold only in certain hours.** `guard.windows` takes the same
@@ -14,7 +138,7 @@
 - `guard.off` reads `from`, `hours` and `tz` too. Entries with them belong in `windows` when a
   config is shared with machines on an older g-line: a version before 0.28 ignores the three
   keys, so in `off` it would hold the account at once and all day. In `windows` it holds nothing.
-- The cases are a file (`tests/fixtures/off-windows.json`) that other readers of the same policy
+- The cases are a file (`tests/fixtures/off-windows.ts`) that other readers of the same policy
   can run.
 
 ## 0.27.0 (2026-11-23): banked resets on line 2

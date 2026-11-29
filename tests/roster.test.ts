@@ -133,3 +133,23 @@ test('line 2 says how many resets are banked and when the next one expires; high
   expect(bankedSegment({ count: 0 }, now)).toBeUndefined()
   expect(bankedSegment(undefined, now)).toBeUndefined()
 })
+
+test('0.29: of two windows, both readings timed, the one observed last is the account\'s; a later reset alone doesn\'t win', () => {
+  const now = 1_800_000_000
+  // This session's own reading, just now: 81%, resetting in an hour. The shared entry holds another
+  // account's window (30%, resetting in four hours), written under this name while a switch went unnoticed.
+  const own = [{ kind: 'five_hour', percentUsed: 81, resetsAt: now + 3600, at: now }]
+  const stale = [{ kind: 'five_hour', percentUsed: 30, resetsAt: now + 4 * 3600, at: now - 900 }]
+  expect(mergeLimits(own, stale, now)).toEqual(own)
+  // The other way round the same reading wins: sessions converge whoever writes last.
+  expect(mergeLimits(stale, own, now)).toEqual(own)
+  // A window that rolled over is read later than the one before it, and wins as it did.
+  const rolled = [{ kind: 'five_hour', percentUsed: 2, resetsAt: now + 5 * 3600, at: now + 30 }]
+  expect(mergeLimits(own, rolled, now + 30)).toEqual(rolled)
+  // A reset the provider gave early: the newer reading resets sooner, and it is still the one that's right.
+  const early = [{ kind: 'seven_day', percentUsed: 1, resetsAt: now + 6 * 86400, at: now }]
+  const before = [{ kind: 'seven_day', percentUsed: 93, resetsAt: now + 7 * 86400, at: now - 3600 }]
+  expect(mergeLimits(before, early, now)).toEqual(early)
+  // With a reading that carries no time, the later window still wins, as before 0.29.
+  expect(mergeLimits([{ kind: 'five_hour', percentUsed: 81, resetsAt: now + 3600 }], stale, now)).toEqual(stale)
+})

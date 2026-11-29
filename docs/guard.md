@@ -26,7 +26,7 @@ Read top to bottom:
 1. At 20% left, the conversation runs at effort `medium`.
 2. At 10%, new subagents start on Sonnet.
 3. At 5%, new prompts stop, unless the window resets within the hour.
-4. On a shared account (one whose `account_command` line contains `team@`), prompts stop at 10%
+4. On a shared account (one whose `account_command` line names `team@`), prompts stop at 10%
    during London office hours, and a turn running then ends too, so teammates keep some of the
    window.
 
@@ -65,12 +65,16 @@ Read top to bottom:
   turn ended this way; type `continue` and press Enter twice to carry on. Without `end_turn`, a
   stop only refuses new prompts, so one long agentic turn can still run a window down.
 - **`unless_reset_within`**: the rule waits while the window resets within that time. Times take
-  `d`, `h`, `m` and `s` (`3d`, `72h`, `1h30m`).
-- **`accounts`**: the rule applies only when the `account_command` line contains one of these
-  words, in any case. With no account reading it doesn't apply, and with no `account_command`
-  at all, g-line says so when the session starts and in `/g-line guard`.
-- **`except_accounts`**: every account except those whose line contains one of these words
-  (`["me@"]` for every shared account). With no account reading it doesn't apply either.
+  `d`, `h`, `m` and `s` (`3d`, `72h`, `1h30m`); a plain number is minutes. A hold from such a
+  rule says it lifts that long before the reset, since that is when the rule lets go: a weekly
+  stop with `"unless_reset_within": "72h"` and the reset five days away reads `Lifts at Thu
+  12:00, in 2d`.
+- **`accounts`**: the rule applies only when the `account_command` line names one of these
+  accounts (see [How an account is matched](#how-an-account-is-matched)). With no account
+  reading it doesn't apply, and with no `account_command` at all, g-line says so when the
+  session starts and in `/g-line guard`.
+- **`except_accounts`**: every account except those named (`["me@"]` for every shared
+  account). With no account reading it doesn't apply either.
 - **`hours`** (`09:00-17:00 mon-fri`, `22:00-06:00`, `9-17 sat,sun`) in **`tz`** (an IANA zone;
   the machine's own when left out).
 - **`groups`**: the rule applies to every account in these groups (see [Account groups](#account-groups)).
@@ -139,9 +143,23 @@ so it lasts for the team. Lifts about Sun 12:00, in 2d 1h.
 ```
 
 A `pace` rule takes the same `groups`, `accounts`, `except_accounts`, `hours` and
-`unless_reset_within` as any other, and no `left`, `effort`, `agents` or `stop` of its own.
-`reserve` is 0 to 50, `burst` 0 to `100 - reserve`, `office_weight` 0.1 to 20, and the `tiers`
-rise.
+`unless_reset_within` as any other, and no `left`, `effort`, `agents` or `stop` of its own. Its
+settings and their defaults:
+
+| Setting | Default | Range |
+| --- | --- | --- |
+| `reserve` | 10 | 0 to 50 |
+| `burst` | 8 | 0 to `100 - reserve` |
+| `office` | none (the allowance rises in a straight line) | hours like a rule's |
+| `office_weight` | 4 with `office`, 1 without | 0.1 to 20 |
+| `tz` | the rule's `tz`, else the machine's zone | an IANA zone |
+| `buffer` | 2 | 0 to 20 |
+| `tiers` | `[0, 3, 6]` | three rising points, -20 to 50 |
+| `effort` | `medium` | a level |
+| `agents` | `sonnet` | a model family, or `false` |
+
+With `"agents": false` the guard never changes a model: the second step changes nothing and only
+marks the way to the stop.
 
 **Pace a 5-hour window** with `"window": "5h"` on a `pace` rule. The allowance then rises from
 `burst` to `100 - reserve` across the five hours before the 5-hour reset, so a seat isn't spent
@@ -156,7 +174,8 @@ day, and outside them it's yours to spend.
 **The end of the week is for using.** With `"drain": { "within": "48h", "left": 20 }` in
 `guard` (or `"drain": true`), when the weekly reset is that close and that much is left, g-line
 says so once per account and week, and line 2 reads `use it: 64% of the week left` while nothing
-holds the account back:
+holds the account back. It says nothing for an account a stop holds now, or one an off switch
+names (in the switch's hours or not):
 
 ```text
 team@example.com has 64% of its week left, and it resets at Sun 05:00, in 1d 19h.
@@ -174,7 +193,7 @@ A floor that loosens near the end pairs with it:
 
 Rules can name groups of accounts instead of listing accounts, so you bucket your accounts once
 and give each bucket its rules. An account belongs to the first group, in the order written,
-whose words its `account_command` line contains, and to `other` when it's in none:
+that names it, and to `other` when it's in none:
 
 ```json
 "guard": {
@@ -196,7 +215,30 @@ A group is a list of words, or `{ "accounts": [...], "for": "..." }`, where `for
 reserve is kept for in the refusal (`g-line keeps the last 40% of it for its owner`). Line 2
 names the group (`guard: people reserve, 35% 5h left till 13:00`), and the `/g-line` pane lists
 the groups with the session's own marked. Change a group's rules and every account in it
-follows.
+follows. A rule or an off switch that names one group can write `"group": "team"` in place of
+`"groups": ["team"]`.
+
+### How an account is matched
+
+`accounts`, `except_accounts`, a group's accounts and an off switch's accounts are read against
+the account itself: the `account_command` line without a leading `account` and without a
+trailing note in brackets, in any case. So `account Team@Example.com (via my-accounts)` is the
+account `team@example.com`, and a word in the note picks nothing.
+
+- **A name with an `@` is a whole name.** `team@` matches `team@example.com` and
+  `team@other.dev`, but not `steam@example.com` or `myteam@example.com`. `me@` matches
+  `me@example.com`, not `acme@example.com`.
+- **A whole address matches only itself.** `team@example.com` matches `Team@Example.com`, but
+  not `ops-team@example.com` or `team@example.com.au`.
+- **A name that starts with `@` is a domain.** `@example.com` matches every account at
+  `example.com`, and not one at `example.com.au`.
+- **Anything without an `@` is a piece of text** found anywhere in the account, as before:
+  `"not logged in"`.
+
+Before 0.29 every name was a piece of text found anywhere in the line, so `me@` also matched
+`acme@example.com`, and an off switch for `lab@example.com` also held `collab@example.com`. If a
+config counted on that (`team@` meant to cover `myteam@` as well), list each account by its own
+name.
 
 ## Switch an account off
 
@@ -271,8 +313,10 @@ will send it when the guard lets it through, about 08:21`), line 2 adds `1 queue
 
 If the prompt cache would lapse before then, g-line re-reads it once, a few minutes before it
 would, so the prompt lands on a warm cache. It does this at most twice, and only with room left
-in the window; a window that's used up can't be read from, and the refusal then says the cache
-will be cold. Enter again still sends the prompt straight away. A prompt you type that goes
+in the window; a window that's used up can't be read from. The refusal promises `cache kept
+warm` only when two such re-reads can reach the time the hold lifts (about an hour and fifty
+minutes past the cache's own end); for a longer hold, a weekly one say, it says the cache will
+be cold by then. Enter again still sends the prompt straight away. A prompt you type that goes
 through, `/clear`, an account change, or a stop that comes back for a different window drops
 the queued one. `/g-line guard once` and Enter again each apply to the account and window the
 prompt was held in, and lapse if either has changed.
@@ -285,12 +329,25 @@ question and no tools (`$.model.fork`); nothing is added to the conversation. Th
 counts toward your usage like any cached read. `"keep_warm": true` takes the defaults. Its
 limits:
 
-- It runs only after `after` idle (45 minutes by default, 10 to 55), plus up to 3 minutes so
-  sessions that went quiet together don't all run at once.
+- The first re-read of an idle stretch runs after `after` idle (45 minutes by default, 10 to
+  55), plus up to 3 minutes so sessions that went quiet together don't all run at once. That
+  puts it before Claude Code's own idle compaction, so keep-warm can hold that off. Each later
+  re-read only has to beat the cache's lapse, so it waits until a few minutes before the hour is
+  up (about 52 to 55 minutes after the last one): every re-read buys close to a whole hour, and
+  three of them keep a conversation warm about a quarter of an hour longer than at 45-minute
+  steps.
 - `"sessions": "last"` (the default) keeps only the session you last typed in on each account;
   `"all"` keeps every idle one. One session per account re-reads at a time.
-- It runs at most `max` times per idle stretch (2 by default), and `per_hour` times an hour per
-  account across the machine's sessions (6).
+- It runs at most `max` times per idle stretch (2 by default, 6 at most), and `per_hour` times
+  an hour per account across the machine's sessions (6).
+- It doesn't re-read a conversation that is close to Claude Code's automatic compaction (80% or
+  more of the size at which Claude Code compacts it, when g-line knows that size): such a
+  conversation is summarised within a few turns anyway, so keeping all of it warm buys little.
+  Nothing is deferred for it either, so Claude Code's idle compaction takes it while its cache
+  is warm, and g-line's fallback compaction does if Claude Code's doesn't. A cold turn's
+  receipt reads `close to compacting anyway`. `"near_full": false` under `keep_warm` keeps such
+  a conversation warm like any other, and with `"compact": false` the rule never applies, since
+  nothing would compact it.
 - It needs a cache of at least `min_context` (50k), an hour-long cache, and `min_left` percent of
   the 5-hour window left (20). A window that has reset since its last reading counts as full,
   and no reading yet (or an account without a 5-hour window) doesn't hold it back. Past your
@@ -333,7 +390,11 @@ limits:
      warm. Your next prompt then sends the summary, not the whole conversation rebuilt. It says
      so in a toast (`◆ idle conversation compacted before its cache lapsed · 250k → 20k ·
      keep-warm out of re-reads`) and line 2 reads `compacted by g-line`. It doesn't when the
-     5-hour window is spent, since the compaction is a request too.
+     5-hour window is spent, since the compaction is a request too. A stretch in which keep-warm
+     held Claude Code's compaction off always gets this fallback, however its re-reads end: you
+     typed in another session (`"sessions": "last"`), another session's re-read on the account
+     outlasted this one's chance, or the re-reads kept failing. Only Esc, a model or account
+     change, or a switched-off account leaves the cache to lapse.
 - Claude Code tries its idle compaction once per idle stretch, about 54 minutes after your last
   turn, and on 2.1.317 doesn't try again after a deferral until your next turn: a re-read
   doesn't restart its clock. So a conversation keep-warm held past that point is compacted by
@@ -416,8 +477,15 @@ request), the rules can't act: `/g-line guard` says so, and a headless run logs 
 ## Changing the rules
 
 Every rule lives in `~/.config/g-line/config.json` under `guard`. Edit it and running sessions
-follow within 30 seconds. A mistake is named in a toast and that rule is left out, never
+follow within 15 seconds. A mistake is named in a toast and that rule is left out, never
 half-applied.
+
+- `"on": false` in the `guard` block keeps the rules written but switched off, as
+  `/g-line guard off` does.
+- `"guard": false` (or `true`) in place of the block switches off (or back on) the rules another
+  config file wrote, without repeating them; `/g-line guard off` and `on` write just that.
+- `/g-line guard pause` takes a time up to a day (`pause 30m`, `pause 8h`); an hour if none.
+- `resume.jitter` is up to 30 minutes (5 by default); a larger one counts as 30.
 
 ## Usage from other machines
 

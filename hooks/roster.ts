@@ -179,7 +179,15 @@ export function mergeLimits(own: readonly Limit[] | undefined, shared: unknown, 
     // Resets read a fraction apart from one request to the next: within a minute is the same window.
     if (Math.abs(mine.resetsAt - s.resetsAt) <= 60) {
       if (replaces(theirs, mine)) out.set(s.kind, { ...mine, percentUsed: s.percentUsed, ...at })
-    } else if (s.resetsAt > mine.resetsAt || mine.resetsAt <= nowSeconds) {
+    } else if (mine.resetsAt <= nowSeconds) {
+      out.set(s.kind, theirs)
+    } else if (mine.at !== undefined && theirs.at !== undefined && mine.at !== theirs.at) {
+      // Two windows, both readings timed: the one observed last is the window the account is in now.
+      // A later reset alone doesn't say so: a reading that isn't this account's (written under its
+      // name while an account switch went unnoticed) resets whenever the other account's does, and
+      // with "the later reset wins" it stood until then, up to a week, on every session.
+      if (theirs.at > mine.at) out.set(s.kind, theirs)
+    } else if (s.resetsAt > mine.resetsAt) {
       out.set(s.kind, theirs)
     }
   }

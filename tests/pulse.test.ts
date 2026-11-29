@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import {
-  cells, clean, countOf, itemNow, keptShown, linksDrawn, mergedShown, muted, opensHere, pageOf, parseFeed, pickNext, pulseRow,
+  cells, clean, countOf, itemNow, keptShown, linksDrawn, mergedShown, muted, opensHere, pageOf, parseFeed, pickNext, pulseRow, shortSource,
   tickerText, withShow,
 } from '../hooks/pulse'
 import type { Shown } from '../hooks/pulse'
@@ -151,4 +151,43 @@ test('a gift link with a long token still parses', () => {
   const long = `https://www.example.com/news/articles/2026-10-20/story?accessToken=${'eyJhbGciOiJIUzI1NiJ9'.repeat(20)}`
   expect(long.length).toBeGreaterThan(400)
   expect(parseFeed(JSON.stringify({ schema: 1, items: [{ title: 'Deal', url: long, source: 'Wire' }] }), 0)?.items.length).toBe(1)
+})
+
+const HOUR = 3_600_000
+const dated = (name: string, hoursAgo: number | undefined) => ({ title: name, url: url(name), source: 's',
+  ...(hoursAgo === undefined ? {} : { at: new Date(AT - hoursAgo * HOUR).toISOString() }) })
+
+test('the cycle prefers the newest headline never shown; one over a day old only when nothing newer is unseen', () => {
+  const feed = [dated('old', 72), dated('mid', 5), dated('new', 0.2), dated('stale2', 30)]
+  expect(pickNext(feed, {}, null, AT)?.title).toBe('new')
+  let shown = withShow({}, url('new'), AT)
+  expect(pickNext(feed, shown, url('new'), AT)?.title).toBe('mid')
+  shown = withShow(shown, url('mid'), AT)
+  // Only the stale ones are left: the newer of them first.
+  expect(pickNext(feed, shown, url('mid'), AT)?.title).toBe('stale2')
+  // Equal ages keep the feed's order; an item with no time counts as new.
+  expect(pickNext([dated('x', 2), dated('y', 2)], {}, null, AT)?.title).toBe('x')
+  expect(pickNext([dated('x', 2), dated('unknown', undefined)], {}, null, AT)?.title).toBe('unknown')
+  // A pinned item the feed marks goes first, however old; the 30-minute rest still applies after.
+  const pinned = { ...dated('pin', 90), pinned: true }
+  expect(pickNext([dated('fresh', 0.1), pinned], {}, null, AT)?.title).toBe('pin')
+  expect(pickNext([dated('fresh', 0.1), pinned], withShow({}, url('pin'), AT), null, AT)?.title).toBe('fresh')
+})
+
+test('a source is kept whole at parse and shortened at a boundary when the row is drawn', () => {
+  const long = 'Ivan Nechepurenko / New York Times'
+  const feed = parseFeed(JSON.stringify({ schema: 1, items: [{ title: 'A headline long enough to show', url: 'https://a.com/1', source: long, short: 'NYT', published_at: '2026-10-14T05:00:00Z' }] }), 0)
+  expect(feed?.items[0]?.source).toBe(long)
+  const item = feed!.items[0]!
+  expect(pulseRow(item, 120, AT)?.lead).toBe('NYT · 7h')
+  const bare = { ...item, short: undefined }
+  expect(pulseRow(bare, 120, AT)?.lead).toBe('New York Times · 7h')
+  expect(shortSource('Some Quite Long Publication Name Here', 20)).toBe('Some Quite Long…')
+  expect(shortSource('Hacker News', 30)).toBe('Hacker News')
+  for (const room of [30, 40, 60, 80, 155]) {
+    const row = pulseRow({ ...bare, source: 'Extraordinarily Verbose Newsroom / Another Remarkably Lengthy Outlet Name' }, room, AT)
+    expect(cells(`${row?.lead ? `${row.lead}: ` : ''}${row?.title}${row?.tail}`)).toBeLessThanOrEqual(room)
+    // No word is cut: every word of the lead is a whole word of the source (or the age).
+    for (const w of (row?.lead ?? '').replace('…', '').split(/[ ·]+/).filter(Boolean)) expect(`Extraordinarily Verbose Newsroom / Another Remarkably Lengthy Outlet Name 7h`.split(' ')).toContain(w)
+  }
 })

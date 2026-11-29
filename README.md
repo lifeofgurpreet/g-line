@@ -98,7 +98,8 @@ a phone held upright), and Pulse's headline row gives way first. Only past that 
 lose its clock time.
 
 With `tz` set to a zone the machine isn't in (a box in another country, read over SSH), the
-first clock time on line 2 says whose it is: `(21:45 UTC+11)`.
+first clock time on line 2 says whose it is: `(21:45 UTC+11)`. With no `tz`, times follow the
+zone the machine's system keeps, so a laptop that travels follows it without a restart.
 
 ![Line 1 and line 2 at 100 columns](docs/line-100.png)
 ![At 80 columns](docs/line-80.png)
@@ -121,7 +122,8 @@ heads-ups.
 own clock (`5-hour 62% used, resets 14:12 (in 2h 47m)`), warnings, agents, the last turns'
 receipts, what fills the context, tools used and failed, the other sessions on this machine, and
 today's and this week's totals. Its top row flips common settings with one key (`l` layout,
-`r` receipt, `p` Pulse); `s` opens all settings, `n` the news reader and `b` the dashboard.
+`r` receipt, `p` Pulse); `s` opens all settings, `n` the news reader, `b` the dashboard and `c`
+the share card. In the settings, `z` clears the choices you made with `/g-line`.
 
 ![The /g-line pane](docs/details-pane.png)
 
@@ -136,7 +138,8 @@ machine's sessions, and two weeks of history. It loads nothing from the network.
 [the dashboard](docs/dashboard.md).
 
 `/g-line card` shows a share card of the session, without your repository, branch, paths or
-account. `/g-line off` hides everything g-line draws until `/g-line on`.
+account. `/g-line off` hides everything g-line draws until `/g-line on`. `/g-line set all off`
+turns every on/off setting off. `/g-line guard` and its subcommands are in [Guard](docs/guard.md).
 
 ## Optional features
 
@@ -150,6 +153,11 @@ account. `/g-line off` hides everything g-line draws until `/g-line on`.
   cost.
 - **[Pulse](docs/pulse.md).** AI news headlines on a dim row under the prompt, from one static
   file fetched at most every 45 minutes, with a reader at `/g-line news`.
+- **[Notices](docs/notices.md).** A command of yours prints heads-ups as JSON: a toast the first
+  time, a marker on line 2 while they stand, and the full list at `/g-line notices`.
+- **[Banked resets](docs/configuration.md#usage_command).** If your `usage_command` reports them,
+  line 2 shows how many rate-limit resets you have banked and when the next expires
+  (`3 resets banked · next expires in 16d 3h`). g-line never redeems one.
 
 ## Configure
 
@@ -202,16 +210,23 @@ can't be done.
 ## Privacy and what it runs
 
 - **Reads:** the figures Claude Code hands every mod (usage, turns, tool calls and whether they
-  succeeded, subagents, compactions). It doesn't read the transcript file.
+  succeeded, subagents, compactions, and each response's own cache-lifetime figures), and the
+  machine's time zone. It doesn't read the transcript file.
 - **Keeps:** per session per day, numbers only (cost at API prices, turns, tool calls, cold
   rebuilds, keep-warm re-reads, agents) in Claude Code's plugin store, deleted after 35 days;
   your choices made with `/g-line`; when you last opened the news reader; with Pulse on, the
   last feed and which headlines it showed today; and, with `roster` on (the default), each
   running session's heartbeat (state, context, cache, model, and the `account_command` line only
   if you set one), cleared when the session ends.
-- **Runs:** `git status` only with `git: true` or while the pane is open; your `account_command`
-  and `usage_command` only if you set them; `uname -s` once per session, to know whether a
-  browser can open; `open` (or `xdg-open`) when you ask to open a link or the dashboard.
+- **Runs:** your own `account_command`, `usage_command` and `notices_command`, only if you set
+  them; `git status` only with `git` on (`git: true`, or a layout that names it) or while the pane
+  is open; `readlink /etc/localtime`, every five minutes, for the machine's time zone; `uname -s`,
+  to know how to open a link; `open` (or `xdg-open`) only when you open a link or the dashboard;
+  `rm -f` and `find` with `-delete` on g-line's own files under `~/.cache/g-line` and
+  `~/.cache/glanceline/live`; and the three shell commands in `hooks/hooks.json`. SessionStart
+  writes `~/.cache/g-line/resume/` for a resumed conversation (and adds `unset FORCE_HYPERLINK`
+  to Claude Code's session environment file). PreCompact reads `~/.cache/g-line/hold/`. PostCompact
+  writes `~/.cache/g-line/compacted/`.
 - **Sends:** nothing, unless Pulse is on (one GET of a static file) or you turn on
   `claude_reads` (the snapshot goes into your conversation). With keep-warm in your `guard`,
   Claude Code sends your conversation again, through its own client, to re-read the cache.
@@ -219,8 +234,10 @@ can't be done.
   new subagents, a held prompt, or with `resume` one prompt after a limit's reset, each as your
   rule says and each shown.
 - **Writes:** a one-line timestamp at `~/.cache/glanceline/live/<session id>` so an older status
-  line command can step aside; with `export_state`, a JSON file for other bars; and
-  `~/.cache/g-line/dashboard.html` when you ask for the dashboard.
+  line command can step aside; with `export_state`, `~/.cache/g-line/state/<session id>.json` for
+  other bars; `~/.cache/g-line/hold/<session id>` only while keep-warm holds a cache;
+  `~/.cache/g-line/resume/` and `~/.cache/g-line/compacted/`, the notes the hook commands above
+  leave; and `~/.cache/g-line/dashboard.html` when you ask for the dashboard.
 
 Claude Code already notifies you when it waits for a permission answer or for your input, so
 g-line adds no "Claude is waiting" notifications of its own.

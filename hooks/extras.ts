@@ -5,7 +5,7 @@
 // words, and the tests call them directly.
 
 import { SEP, clock, duration, modelName, pace, pct, tokens, width } from './core'
-import type { Segment, Tone, Window } from './core'
+import type { Offset, Segment, Tone, Window } from './core'
 import type { AgentRow, ContextView, Day, Forecast, Ledger, Receipt, Totals } from '../types'
 
 export const EMPTY_TOTALS: Totals = {
@@ -261,6 +261,20 @@ export function forecast(contextTokens: number | undefined, threshold: number | 
   return turns > 30 ? undefined : { turns, percent, threshold }
 }
 
+/**
+ * Close to where Claude Code compacts on its own, with no rate of growth to
+ * say in how many turns (an idle conversation, the first turn after a resume):
+ * the room left before it does. From 85% of that point, so a conversation at
+ * 88% of its window no longer reads like one at 12%.
+ */
+export function nearCompactSegment(contextTokens: number | undefined, threshold: number | undefined): Segment | undefined {
+  if (!contextTokens || !threshold || threshold <= 0 || contextTokens / threshold < 0.85) return undefined
+  const left = threshold - contextTokens
+  if (left <= 0) return { key: 'compact', priority: 72, tone: 'warn', forms: ['compacts on the next turn', 'compacts next turn', 'cmp next'] }
+  return { key: 'compact', priority: 72, tone: 'warn',
+    forms: [`${tokens(left)} to auto-compact`, `${tokens(left)} to compact`, `cmp in ${tokens(left)}`] }
+}
+
 export function forecastSegment(f?: Forecast | null): Segment | undefined {
   if (!f) return undefined
   const tone: Tone | undefined = f.turns <= 2 ? 'warn' : undefined
@@ -409,11 +423,14 @@ const LOWER: Record<string, string> = { max: 'xhigh', xhigh: 'high', high: 'medi
 /**
  * Advice for a usage window on pace to run out: how much slower the rest of
  * the window would have to go to last until it resets, and the one command
- * that usually gets there (a lower effort, else a lighter model), offered
- * for Tab to take. It changes nothing itself.
+ * that usually gets there (a lower effort, else a lighter model), named in
+ * the heads-up. It changes nothing itself, and it leaves the prompt box
+ * alone: a suggestion there can be replaced but never taken back, so one
+ * left by a window that has since cooled would sit in the box for hours
+ * with nothing saying why.
  */
 export function coach(kind: 'five_hour' | 'seven_day', window: Window | undefined, now: number,
-  effort?: string, offsetMinutes = 0): { text: string; suggest: string } | undefined {
+  effort?: string, offsetMinutes: Offset = 0): { text: string; suggest: string } | undefined {
   const state = pace(kind, window, now)
   const used = window?.used_percentage
   const resets = window?.resets_at
@@ -430,7 +447,7 @@ export function coach(kind: 'five_hour' | 'seven_day', window: Window | undefine
   // Short enough for a toast's three lines.
   return {
     suggest,
-    text: `${name} limit: out at ${at(state.eta)} at this pace, resets ${at(resets)}. To last, use ~${cut}% less per hour: Tab takes ${suggest}.`,
+    text: `${name} limit: out at ${at(state.eta)} at this pace, resets ${at(resets)}. To last, use ~${cut}% less per hour: try ${suggest}.`,
   }
 }
 

@@ -37,6 +37,8 @@ export type Payload = {
     idle_compacts?: boolean
     /** The account changed since the cache was written: caches don't carry across organizations. */
     account_changed?: boolean
+    /** `/model` chose another model since the cache was written: a cache is one model's. */
+    model_changed?: boolean
   }
   cost?: {
     total_cost_usd?: number
@@ -68,8 +70,8 @@ export type Options = {
   /** Custom layout: segment keys, `|` starts a new line. Overrides preset. */
   segments?: string
   icons?: 'none' | 'nerd'
-  /** Minutes east of UTC for clock times; the caller's local offset. */
-  utcOffsetMinutes?: number
+  /** Minutes east of UTC for clock times: the caller's local offset, or the zone's own answer for each moment. */
+  utcOffsetMinutes?: Offset
   /**
    * Whose clock the times are on, said where it could be mistaken: `UTC+11`
    * when the person set a `tz` this machine isn't in. The widest form of an
@@ -131,23 +133,44 @@ export function duration(seconds: number): string {
 
 export function tokens(count: number): string {
   const n = Math.floor(count)
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`
+  // 999,500 rounds to a thousand thousands: `1M`, never `1000k`.
+  if (n >= 999_500) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`
   if (n >= 1000) return `${Math.round(n / 1000)}k`
   return String(n)
 }
 
+/** A whole percent. Only a window that is full reads `100%`: 99.6 is `99%`, as its pace still says "not full". */
 export function pct(value: number): string {
-  return `${Math.round(value)}%`
+  return `${value > 99 && value < 100 ? 99 : Math.round(value)}%`
 }
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+
+/** One formatter per zone: building one costs far more than using it, and every clock time asks. `null`: a zone this runtime doesn't know. */
+const ZONE_FORMATS = new Map<string, Intl.DateTimeFormat | null>()
+
+function zoneFormat(tz: string): Intl.DateTimeFormat | null {
+  let format = ZONE_FORMATS.get(tz)
+  if (format === undefined) {
+    try {
+      format = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric',
+        hour: 'numeric', minute: 'numeric' })
+    } catch {
+      format = null
+    }
+    if (ZONE_FORMATS.size > 64) ZONE_FORMATS.clear()
+    ZONE_FORMATS.set(tz, format)
+  }
+  return format
+}
 
 /** Minutes east of UTC in IANA zone `tz` at `ms`; undefined for no zone or one this runtime doesn't know. */
 export function zoneOffset(tz: string | undefined, ms: number): number | undefined {
   if (!tz) return undefined
   try {
-    const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric',
-      hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(ms))
+    const format = zoneFormat(tz)
+    if (!format) return undefined
+    const parts = format.formatToParts(new Date(ms))
     const n = (type: string) => Number(parts.find(p => p.type === type)?.value)
     const local = Date.UTC(n('year'), n('month') - 1, n('day'), n('hour') % 24, n('minute'))
     const minute = Math.floor(ms / 60_000) * 60_000
@@ -155,6 +178,20 @@ export function zoneOffset(tz: string | undefined, ms: number): number | undefin
   } catch {
     return undefined
   }
+}
+
+/**
+ * The IANA zone a machine keeps its clock in, from where the system says so:
+ * `/etc/localtime`'s link target (`/var/db/timezone/zoneinfo/Europe/Lisbon`,
+ * `/usr/share/zoneinfo/Europe/Berlin`), or a bare name (`/etc/timezone`).
+ * Undefined for anything this runtime doesn't know as a zone.
+ */
+export function zoneNamed(text: unknown): string | undefined {
+  if (typeof text !== 'string') return undefined
+  const line = text.split('\n')[0]?.trim() ?? ''
+  const name = line.includes('zoneinfo/') ? line.slice(line.lastIndexOf('zoneinfo/') + 9).replace(/^(posix|right)\//, '') : line
+  if (!/^[A-Za-z0-9_+-]+(\/[A-Za-z0-9_+-]+){0,2}$/.test(name)) return undefined
+  return zoneOffset(name, 0) !== undefined ? name : undefined
 }
 
 /** `UTC+11`, `UTC+5:45`, `UTC-3`: an offset in minutes, for saying which zone times are in. */
@@ -165,13 +202,26 @@ export function utcLabel(offsetMinutes: number): string {
 }
 
 /**
+ * Minutes east of UTC: one figure, or the zone's own answer for each moment
+ * (Unix seconds). A zone with daylight saving has two offsets a year, so a
+ * reset on the far side of a clock change is an hour out on a single figure.
+ */
+export type Offset = number | ((atSeconds: number) => number)
+
+/** The offset at `atSeconds`. */
+export function offsetOf(offset: Offset | undefined, atSeconds: number): number {
+  return typeof offset === 'function' ? offset(atSeconds) : offset ?? 0
+}
+
+/**
  * 16:40 today, else Thu 16:40, in the caller's zone. A time on another day
  * always names it: `08:45` at 23:50 would read as nine hours ago, or as
  * minutes away. With `zone`, the clock's owner follows: `Thu 16:40 UTC+11`.
+ * Each moment takes its own offset, so a time past a clock change is right.
  */
-export function clock(at: number, now: number, offsetMinutes = 0, zone?: string): string {
-  const local = new Date((Math.floor(at) + offsetMinutes * 60) * 1000)
-  const today = new Date((Math.floor(now) + offsetMinutes * 60) * 1000)
+export function clock(at: number, now: number, offset: Offset = 0, zone?: string): string {
+  const local = new Date((Math.floor(at) + offsetOf(offset, at) * 60) * 1000)
+  const today = new Date((Math.floor(now) + offsetOf(offset, now) * 60) * 1000)
   const hh = String(local.getUTCHours()).padStart(2, '0')
   const mm = String(local.getUTCMinutes()).padStart(2, '0')
   const sameDay = local.getUTCFullYear() === today.getUTCFullYear() && local.getUTCMonth() === today.getUTCMonth()
@@ -205,12 +255,24 @@ export function roundEta(eta: number, now: number): number {
 export type Pace = { kind: 'full' } | { kind: 'hot'; eta: number } | { kind: 'ok' }
 
 const WINDOW_SECONDS: Record<string, number> = { five_hour: 5 * 3600, seven_day: 7 * 86400 }
-const MIN_ELAPSED: Record<string, number> = { five_hour: 15 * 60, seven_day: 12 * 3600 }
+/**
+ * How long a window runs before its average rate means something. A 5-hour
+ * window opens on its first request, often a large cache write, so its first
+ * half hour says little about the rest.
+ */
+const MIN_ELAPSED: Record<string, number> = { five_hour: 30 * 60, seven_day: 12 * 3600 }
+/**
+ * A week is judged sooner once a tenth of it has gone in its first hours: 23%
+ * by hour ten is the burst a projection is for, and waiting for hour twelve
+ * to say so helps nobody.
+ */
+const EARLY: Record<string, { elapsed: number; used: number }> = { seven_day: { elapsed: 3 * 3600, used: 10 } }
 
 /**
  * Where the average rate since the window opened lands: past 100% before the
  * reset (`hot`, with the moment it would), or not (`ok`). Undefined until the
- * window has run long enough for the rate to mean something.
+ * window has run long enough, or enough of it is spent, for the rate to mean
+ * something.
  */
 export function pace(kind: string, window: Window | undefined, now: number): Pace | undefined {
   const used = num(window?.used_percentage)
@@ -219,7 +281,9 @@ export function pace(kind: string, window: Window | undefined, now: number): Pac
   if (used === undefined || resets === undefined || length === undefined || resets <= now) return undefined
   if (used >= 100) return { kind: 'full' }
   const elapsed = now - (resets - length)
-  if (elapsed < (MIN_ELAPSED[kind] ?? 0) || used < 1) return undefined
+  const early = EARLY[kind]
+  const judged = elapsed >= (MIN_ELAPSED[kind] ?? 0) || (early !== undefined && elapsed >= early.elapsed && used >= early.used)
+  if (!judged || used < 1) return undefined
   const eta = now + ((100 - used) * elapsed) / used
   return eta < resets - 60 ? { kind: 'hot', eta } : { kind: 'ok' }
 }
@@ -316,7 +380,7 @@ function cacheSegment(p: Payload, now: number): Segment | undefined {
       forms: left < 60 ? ['cache warm (<1m left)', 'cache <1m'] : [`cache warm (~${duration(left)} left)`, `cache ~${duration(left)}`] }
   }
   const recache = num(cache.recache_tokens_if_cold)
-  const why = cache.account_changed === true ? ', account changed' : ''
+  const why = cache.account_changed === true ? ', account changed' : cache.model_changed === true ? ', model changed' : ''
   const forms = recache && recache > 0 ? [`cache cold (next turn rebuilds ${tokens(recache)}${why})`, 'cache cold'] : ['cache cold']
   return { key: 'cache', priority: 80, tone: 'warn', forms }
 }
@@ -401,15 +465,75 @@ export function segments(p: Payload, o: Options): Segment[][] {
 
 // ---------------------------------------------------------------- layout
 
-/** Display columns. Everything glanceline prints is one column per code point. */
-export function width(text: string): number {
-  return [...text].length
+// Display columns. A terminal draws a grapheme cluster (a letter and its accents, a flag, an emoji with
+// a skin tone, a ZWJ family) in one cell group: two columns for a wide or emoji one, one for any other
+// base, none for a mark alone. The symbols g-line prints itself (`⚠ ✦ ◆ ▰ ▱ ▸ ⇧ ⇥ − → ·`, nerd-font icons)
+// are one column; they are text-presentation characters, not emoji.
+const WIDE = /\p{Emoji_Presentation}|[\u1100-\u115f\u2e80-\u303e\u3041-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6\u{20000}-\u{3fffd}]/u
+const ZERO = /^[\p{Mn}\p{Me}\p{Cf}]$/u
+const PICTOGRAPH = /^\p{Extended_Pictographic}/u
+let segmenter: Intl.Segmenter | undefined
+
+/** The grapheme clusters of `text`, as the terminal groups them. */
+export function graphemes(text: string): string[] {
+  segmenter ??= new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+  return Array.from(segmenter.segment(text), part => part.segment)
 }
 
+/** Columns one grapheme cluster takes. */
+export function graphemeWidth(g: string): number {
+  if (WIDE.test(g)) return 2
+  // An emoji asked for in its picture form (`\ufe0f`) or a keycap is drawn two columns wide.
+  if (g.includes('\ufe0f') && (PICTOGRAPH.test(g) || g.includes('\u20e3'))) return 2
+  for (const ch of g) if (!ZERO.test(ch)) return 1
+  return 0
+}
+
+/** Latin text and punctuation: one column per code unit, the cheap test every call tries first. */
+const LATIN = /^[\u0000-\u02ff]*$/
+/**
+ * Also nothing for the segmenter: arrows, geometric symbols and the like (`⚠ ▰ ⇧ → ·`), none an emoji
+ * picture, no marks, no joiners: one column per code unit.
+ */
+const PLAIN = /^(?:(?!\p{Emoji_Presentation})[\u0000-\u02ff\u2010-\u2027\u2030-\u205e\u2190-\u2bff])*$/u
+/** Widths of the strings recently measured: a line is measured many times a beat, with the same text. */
+const WIDTHS = new Map<string, { n: number; plain: boolean }>()
+
+function measured(text: string): { n: number; plain: boolean } {
+  const known = WIDTHS.get(text)
+  if (known) return known
+  let found: { n: number; plain: boolean }
+  if (PLAIN.test(text)) found = { n: text.length, plain: true }
+  else {
+    let n = 0
+    for (const g of graphemes(text)) n += graphemeWidth(g)
+    found = { n, plain: false }
+  }
+  if (WIDTHS.size >= 512) WIDTHS.clear()
+  WIDTHS.set(text, found)
+  return found
+}
+
+/** Display columns of `text`: ASCII and Latin text exactly its length, wide and emoji graphemes two, marks none. */
+export function width(text: string): number {
+  return LATIN.test(text) ? text.length : measured(text).n
+}
+
+/** `text` cut to `room` columns with `…`, on a grapheme boundary: never inside an emoji, a flag or a letter and its accent. */
 export function truncate(text: string, room: number): string {
   if (room <= 0) return ''
-  const chars = [...text]
-  return chars.length <= room ? text : chars.slice(0, Math.max(room - 1, 0)).join('') + '…'
+  const m = LATIN.test(text) ? { n: text.length, plain: true } : measured(text)
+  if (m.n <= room) return text
+  if (m.plain) return text.slice(0, Math.max(room - 1, 0)) + '…'
+  let used = 0
+  let kept = ''
+  for (const g of graphemes(text)) {
+    const w = graphemeWidth(g)
+    if (used + w > room - 1) break
+    used += w
+    kept += g
+  }
+  return kept + '…'
 }
 
 /**

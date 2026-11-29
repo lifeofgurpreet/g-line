@@ -3,7 +3,7 @@ import { expect, test } from 'claude-code/testing'
 import { accountSegment, joined, tailRoom } from '../hooks/inline'
 import { deck, nextRoom, nextRows } from '../hooks/deck'
 import { bankedSegment } from '../hooks/roster'
-import { width } from '../hooks/core'
+import { fit, fitRows, keepOf, truncate, width } from '../hooks/core'
 import type { Payload, Segment } from '../hooks/core'
 
 // Every width a person reads g-line at: a phone held upright through mosh (36, 44),
@@ -154,4 +154,96 @@ test('banked resets show where there is room and never cost a window its timing 
   expect(joined(full.next)).toContain('3 resets banked')
   const wide = deck(calm, MINE, { now: tailRoom(220, HINT), next: nextRoom(220), rows: nextRows(220) }, [banked])
   expect(joined(wide.next)).toContain('3 resets banked · next expires in 16d 3h')
+})
+
+// ---------------------------------------------------------------- columns, not code points
+
+// The terminal's measure, written apart from g-line's: a grapheme cluster is two columns when it is an emoji
+// picture, a flag or an East Asian wide character, none when it is only marks, else one.
+const ORACLE = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+const WIDE_CHAR = /\p{Extended_Pictographic}|\p{Regional_Indicator}|[ᄀ-ᅟ⺀-〾ぁ-꓏가-힣＀-｠\u{20000}-\u{3fffd}]/u
+const columnsOf = (text: string) => {
+  let n = 0
+  for (const { segment: g } of ORACLE.segment(text)) {
+    const first = [...g][0] ?? ''
+    // `⚠` and the symbols g-line prints are text-presentation characters: one column unless an emoji selector follows.
+    const picture = /\p{Emoji_Presentation}/u.test(g) || (g.includes('️') && (/\p{Extended_Pictographic}/u.test(first) || g.includes('⃣'))) || /\p{Regional_Indicator}/u.test(g) || /[ᄀ-ᅟ⺀-〾ぁ-꓏가-힣＀-｠\u{20000}-\u{3fffd}]/u.test(g)
+    n += picture ? 2 : /^[\p{Mn}\p{Me}\p{Cf}]+$/u.test(g) ? 0 : 1
+  }
+  return n
+}
+const boundaries = (text: string) => new Set([0, ...[...ORACLE.segment(text)].map(s => s.index + s.segment.length)])
+
+let seed = 20261129
+const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32)
+const choose = <T,>(list: readonly T[]) => list[Math.floor(rand() * list.length)] as T
+const PIECES = ['cache warm', '~57m', '5h 34%', '(02:10)', '⚠ 3', '中文账号', '日本語', '👍🏽', '🇲🇾', '🇯🇵', 'éclair', 'ñ', '👨‍👩‍👧', '❤️', '1️⃣', '🚀', 'ạ̈', 'main*', 'pat@example.com', '한국어', '✦ ◆ ▰▱ ⇧⇥']
+const phrase = () => Array.from({ length: 1 + Math.floor(rand() * 4) }, () => choose(PIECES)).join(choose([' ', '', ' · ']))
+const TONES = [undefined, 'ok', 'warn', 'bad', 'dim', 'accent'] as const
+
+test('width counts terminal columns: wide and emoji graphemes two, marks none, g-line\'s own symbols and ASCII as before', () => {
+  expect(width('abc')).toBe(3)
+  expect(width('⚠ 3 · ✦ ◆ ▰▱ ▸ ⇧⇥ − → …')).toBe([...'⚠ 3 · ✦ ◆ ▰▱ ▸ ⇧⇥ − → …'].length)
+  expect(width('⚠')).toBe(1)
+  expect(width('中文')).toBe(4)
+  expect(width('é')).toBe(1)
+  expect(width('👍🏽')).toBe(2)
+  expect(width('🇲🇾')).toBe(2)
+  expect(width('👨‍👩‍👧')).toBe(2)
+  expect(width('\u{f06a9} model')).toBe(7)
+  expect(truncate('中文账号', 4)).toBe('中…')
+  expect(truncate('ab́cd', 3)).toBe('ab́…')
+  expect(truncate('🇲🇾🇯🇵🇲🇾', 5)).toBe('🇲🇾🇯🇵…')
+  expect(truncate('👍🏽👍🏽', 2)).toBe('…')
+})
+
+test('property: width agrees with the terminal\'s measure and truncate never exceeds its room or cuts inside a grapheme', () => {
+  for (let n = 0; n < 3000; n++) {
+    const text = phrase() + choose(['', ' ', ' ']) + phrase()
+    expect(width(text)).toBe(columnsOf(text))
+    const room = 1 + Math.floor(rand() * 40)
+    const cut = truncate(text, room)
+    expect(columnsOf(cut)).toBeLessThanOrEqual(room)
+    if (cut !== text) {
+      expect(cut.endsWith('…')).toBe(true)
+      const kept = cut.slice(0, -1)
+      expect(text.startsWith(kept)).toBe(true)
+      expect(boundaries(text).has(kept.length)).toBe(true)
+    }
+  }
+})
+
+test('property: with CJK, emoji, flags, marks and ZWJ in the figures, no row is wider than its room by the terminal\'s measure, no cut splits a grapheme, no needed figure goes', () => {
+  for (let n = 0; n < 1500; n++) {
+    const items: Segment[] = Array.from({ length: 2 + Math.floor(rand() * 6) }, (_, i) => {
+      const forms = Array.from({ length: 1 + Math.floor(rand() * 3) }, phrase).sort((a, b) => columnsOf(b) - columnsOf(a))
+      const seg: Segment = { key: `k${i}`, priority: Math.floor(rand() * 100), forms, tone: choose(TONES) }
+      // A needed figure whose narrowest form is short enough to fit any room tried.
+      if (rand() < 0.3) { seg.forms = [...forms, 'ok']; seg.keep = seg.forms.length - 1 }
+      return seg
+    })
+    const room = 20 + Math.floor(rand() * 221)
+    const rows = fitRows(items, room, 3)
+    const placed = new Set(rows.flat().map(p => p.key))
+    for (const row of rows) {
+      expect(columnsOf(row.map(p => p.text).join(' · '))).toBeLessThanOrEqual(room)
+      for (const part of row) {
+        const item = items.find(i => i.key === part.key)!
+        if (!part.text.endsWith('…')) continue
+        const kept = part.text.slice(0, -1)
+        // The form this text was cut from: the one `truncate` turns into it.
+        const source = item.forms.find(f => truncate(f, room) === part.text)
+        expect(source).toBeDefined()
+        if (source) expect(boundaries(source).has(kept.length)).toBe(true)
+      }
+    }
+    const one = fit(items, room)
+    expect(columnsOf(one.map(p => p.text).join(' · '))).toBeLessThanOrEqual(room)
+    // A needed figure survives where every needed figure fits a row at its narrowest form (a segment wider than the
+    // room itself is the one case `fitRows` gives up the others for: reported, not asserted here).
+    const needed = items.filter(i => keepOf(i) !== undefined)
+    if (needed.every(i => width(i.forms[keepOf(i) ?? 0] ?? '') <= room) && needed.length <= 3) {
+      for (const item of needed) expect(placed.has(item.key)).toBe(true)
+    }
+  }
 })
