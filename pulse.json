@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T19:05:00Z",
+ "generated_at": "2026-11-29T19:36:22Z",
  "items": [
   {
    "title": "Leopold Aschenbrenner's leaked Q3 letter goes viral: Gavin Baker praises it while Musk and others d…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-29T00:40:19Z",
    "text": "It is surprising to most people because of how good it is, but Neon is not a large model. Google's current large model is Carbon. What he's teasing here is their next large model, which I assume will be named Krypton. If Neon is any indication, this will be quite an arrival.",
    "author_name": "Andrew Curran",
-   "likes": 1666,
+   "likes": 1675,
    "story": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of the AI lab, which released four Gemini models in recent months"
   },
   {
@@ -28,24 +28,21 @@
    "text": "Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names · Added a PreSkillShellCommand hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start · Added \"Always deliver\" to the prompt for held messages from other sessions · Added a footer line that stays while a flagged message has your session on a different model, until you pick one with /model"
   },
   {
-   "title": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Ant…",
-   "url": "https://x.com/simonw/status/2126735062469370191",
-   "source": "𝕏 @simonw",
-   "published_at": "2026-11-28T17:48:46Z",
-   "text": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images They closed it: their text-output models got really good at design through code",
-   "author_name": "Simon Willison",
-   "likes": 903,
-   "story": "Frontier LLMs' code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive",
-   "links": [
-    "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
-   ]
+   "title": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and t…",
+   "url": "https://x.com/KobeissiLetter/status/2126651808328396947",
+   "source": "𝕏 @KobeissiLetter",
+   "published_at": "2026-11-28T12:17:57Z",
+   "text": "BREAKING: The Trump Family’s World Liberty Financial token, $WLFI, falls over -50% in minutes and their stablecoin depegs from the US Dollar.",
+   "author_name": "The Kobeissi Letter",
+   "likes": 6944,
+   "story": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it"
   },
   {
-   "title": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automaticall…",
-   "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
-   "source": "Robin Respaut / Reuters",
-   "published_at": "2026-11-28T17:26:01Z",
-   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it. The cryptocurrency token of Trump family-backed World Liberty Financial lost around 50% of its value overnight, highlighting volatility in politically linked crypto assets.",
+   "title": "Internal OpenAI doc: ~15% of ChatGPT chats seek life advice, of which ~50% concern “interpersonal c…",
+   "url": "https://www.nytimes.com/2026/11/29/technology/ai-dating-chatgpt-claude.html?unlocked_article_code=1.UFE.fMTh.OXH-0n8IJ9h1&smid=nytcore-ios-share",
+   "source": "Kashmir Hill / New York Tim…",
+   "published_at": "2026-11-29T18:51:01Z",
+   "text": "Internal OpenAI doc: ~15% of ChatGPT chats seek life advice, of which ~50% concern “interpersonal challenges”, and relationship advice can inflame user emotions. Kyle wanted to meet the woman he could spend the rest of his life with. He thought A.I. could help.",
    "via": "Techmeme"
   },
   {
@@ -53,9 +50,22 @@
    "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
    "source": "Hacker News",
    "published_at": "2026-11-29T16:24:27Z",
-   "text": "131 points and 30 comments on Hacker News.",
-   "points": 131,
+   "text": "156 points and 39 comments on Hacker News.",
+   "points": 156,
    "discussion": "https://news.ycombinator.com/item?id=50689389"
+  },
+  {
+   "title": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Ant…",
+   "url": "https://x.com/simonw/status/2126735062469370191",
+   "source": "𝕏 @simonw",
+   "published_at": "2026-11-28T17:48:46Z",
+   "text": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images They closed it: their text-output models got really good at design through code",
+   "author_name": "Simon Willison",
+   "likes": 906,
+   "story": "Frontier LLMs' code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive",
+   "links": [
+    "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+   ]
   },
   {
    "title": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before al…",
@@ -70,33 +80,16 @@
    "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
    "source": "Hacker News",
    "published_at": "2026-11-29T10:46:31Z",
-   "text": "502 points and 251 comments on Hacker News.",
-   "points": 502,
+   "text": "510 points and 259 comments on Hacker News.",
+   "points": 510,
    "discussion": "https://news.ycombinator.com/item?id=50686688"
   },
   {
-   "title": "Internal OpenAI doc: ~15% of ChatGPT chats are about life advice, nearly half on interpersonal issu…",
-   "url": "https://www.nytimes.com/2026/11/29/technology/ai-dating-chatgpt-claude.html?unlocked_article_code=1.UFE.fMTh.OXH-0n8IJ9h1&smid=nytcore-ios-share",
-   "source": "Kashmir Hill / New York Tim…",
-   "published_at": "2026-11-29T18:51:01Z",
-   "text": "Internal OpenAI doc: ~15% of ChatGPT chats are about life advice, nearly half on interpersonal issues, and its relationship advice can inflame users' emotions. Kyle wanted to meet the woman he could spend the rest of his life with. He thought A.I. could help.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Perplexity and Cloudflare decision models carry China bias",
-   "url": "https://www.hirundo.io/blog/perplexity-and-cloudflare-decision-models-carry-china-bias",
-   "source": "Hacker News",
-   "published_at": "2026-11-29T15:38:02Z",
-   "text": "96 points and 76 comments on Hacker News.",
-   "points": 96,
-   "discussion": "https://news.ycombinator.com/item?id=50688934"
-  },
-  {
-   "title": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed…",
-   "url": "https://www.scmp.com/tech/article/3376058/deepseek-chinas-latest-developer-worry-about-losing-control-ai",
-   "source": "Chong Ming Lee / South Chin…",
-   "published_at": "2026-11-29T06:30:44Z",
-   "text": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed “limited ability” to self-replicate or deceive its creators",
+   "title": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek…",
+   "url": "https://www.ft.com/content/efad50b4-5d99-4472-9ea8-896f7602e958",
+   "source": "Financial Times",
+   "published_at": "2026-11-29T06:35:45Z",
+   "text": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek assurances they will adapt to AI with new billing practices. Investors seek assurance that firms will adapt to the technology with new billing practices — US law firms considering a sale …",
    "via": "Techmeme"
   },
   {
@@ -109,11 +102,11 @@
    "discussion": "https://news.ycombinator.com/item?id=50676390"
   },
   {
-   "title": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek…",
-   "url": "https://www.ft.com/content/efad50b4-5d99-4472-9ea8-896f7602e958",
-   "source": "Financial Times",
-   "published_at": "2026-11-29T06:35:45Z",
-   "text": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek assurances they will adapt to AI with new billing practices. Investors seek assurance that firms will adapt to the technology with new billing practices — US law firms considering a sale …",
+   "title": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed…",
+   "url": "https://www.scmp.com/tech/article/3376058/deepseek-chinas-latest-developer-worry-about-losing-control-ai",
+   "source": "Chong Ming Lee / South Chin…",
+   "published_at": "2026-11-29T06:30:44Z",
+   "text": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed “limited ability” to self-replicate or deceive its creators",
    "via": "Techmeme"
   },
   {
@@ -125,11 +118,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps star…",
-   "url": "https://www.theinformation.com/articles/google-triggers-backlash-changes-agent-access-gmail-apps",
-   "source": "The Information",
-   "published_at": "2026-11-28T19:30:45Z",
-   "text": "Google will require that AI agents use MCP servers, not the REST API, to access Workspace apps starting in February, drawing developer backlash",
+   "title": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's…",
+   "url": "https://www.nytimes.com/2026/11/27/world/europe/russia-ai-journey-conference.html?unlocked_article_code=1.T1E.8bjf.M3H3TV1ZBJRu&smid=url-share",
+   "source": "Ivan Nechepurenko / New Yor…",
+   "published_at": "2026-11-29T07:01:38Z",
+   "text": "At Russia's AI Journey conference, Putin pushed for AI in “all spheres of the economy and people's lives”, but labor shortages and war undercut Russia's AI aims",
+   "via": "Techmeme"
+  },
+  {
+   "title": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and f…",
+   "url": "https://www.ft.com/content/76143592-b1c8-42d2-bf4c-17aa87255467?accessToken=zwAAAaIgiLyjkc92FDWSschC0tO_TBeqhyVUZw.MEQCIBmgVqJJzHOv1Qe-PIiWUFFtTF5ylTNetqBdlwsyHc7_AiAChLJ-vCeIaMVO5WUFLlz5TOaszBKx430YqEkEKnp9BA&sharetype=gift&token=838699d9-46f1-4d5e-8012-243438eac6c0",
+   "source": "Christian Davies / Financia…",
+   "published_at": "2026-11-28T16:16:04Z",
+   "text": "The US aerospace and defense sector is struggling to secure memory chips, labor, land, power, and factory infrastructure amid the AI data center boom",
    "via": "Techmeme"
   }
  ],
