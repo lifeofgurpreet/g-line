@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T08:38:43Z",
+ "generated_at": "2026-11-30T09:11:07Z",
  "items": [
   {
    "title": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI l…",
@@ -9,6 +9,16 @@
    "published_at": "2026-11-29T22:26:02Z",
    "text": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI lab breakthroughs; Anthropic's Steve Weis announced its launch. Cryptography Incident Review Group's launch follows online speculation about possible AI advances in encryption, though no public evidence has confirmed a practical break.",
    "via": "Techmeme"
+  },
+  {
+   "title": "It is surprising to most people because of how good it is, but Neon is not a large model. Google's…",
+   "url": "https://x.com/AndrewCurran_/status/2126838631231021073",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-11-29T00:40:19Z",
+   "text": "It is surprising to most people because of how good it is, but Neon is not a large model. Google's current large model is Carbon. What he's teasing here is their next large model, which I assume will be named Krypton. If Neon is any indication, this will be quite an arrival.",
+   "author_name": "Andrew Curran",
+   "likes": 1834,
+   "story": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of the AI lab, which released four Gemini models in recent months"
   },
   {
    "title": "Claude Code 2.1.332 released",
@@ -30,8 +40,8 @@
    "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
    "source": "Hacker News",
    "published_at": "2026-11-29T23:39:37Z",
-   "text": "332 points and 137 comments on Hacker News.",
-   "points": 332,
+   "text": "349 points and 142 comments on Hacker News.",
+   "points": 349,
    "discussion": "https://news.ycombinator.com/item?id=50693649"
   },
   {
@@ -42,11 +52,11 @@
    "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
-   "title": "Indian vibe-coding startup Rocket.new will shut down on Dec. 31, saying its CEO's illness led inves…",
+   "title": "Indian AI coding startup Rocket will shut down on December 31, saying its CEO's illness led investo…",
    "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
    "source": "Jagmeet Singh / TechCrunch",
    "published_at": "2026-11-30T00:50:57Z",
-   "text": "Indian vibe-coding startup Rocket.new will shut down on Dec. 31, saying its CEO's illness led investors to cancel a round; a report cites revenue discrepancies. Rocket, an Indian AI startup that sought to compete with the likes of Lovable and Replit in the vibe-coding tools market …",
+   "text": "Indian AI coding startup Rocket will shut down on December 31, saying its CEO's illness led investors to cancel a round; a report cites revenue discrepancies. Rocket, an Indian AI startup that sought to compete with the likes of Lovable and Replit in the vibe-coding tools market …",
    "via": "Techmeme"
   },
   {
@@ -54,8 +64,8 @@
    "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
    "source": "Hacker News",
    "published_at": "2026-11-29T19:54:02Z",
-   "text": "413 points and 364 comments on Hacker News.",
-   "points": 413,
+   "text": "428 points and 371 comments on Hacker News.",
+   "points": 428,
    "discussion": "https://news.ycombinator.com/item?id=50691466"
   },
   {
@@ -71,8 +81,8 @@
    "url": "https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4",
    "source": "Hacker News",
    "published_at": "2026-11-30T00:53:27Z",
-   "text": "168 points and 94 comments on Hacker News.",
-   "points": 168,
+   "text": "180 points and 106 comments on Hacker News.",
+   "points": 180,
    "discussion": "https://news.ycombinator.com/item?id=50694304"
   },
   {
@@ -80,7 +90,7 @@
    "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
    "source": "Robin Respaut / Reuters",
    "published_at": "2026-11-28T17:26:01Z",
-   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it. The cryptocurrency token of Trump family-backed World Liberty Financial lost around 50% of its value overnight, highlighting volatility in politically linked crypto assets.",
+   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it",
    "via": "Techmeme"
   },
   {
@@ -93,11 +103,19 @@
    "discussion": "https://news.ycombinator.com/item?id=50676390"
   },
   {
-   "title": "Report: AI companies accounted for 8%+ of new Manhattan office leasing in H1 2026, as the city's of…",
+   "title": "Analysis: Japan overtakes the US in cyberattacks per capita amid a surge in AI-assisted attacks, wi…",
+   "url": "https://www.ft.com/content/5928d2f1-b351-420e-a871-ec6f178ed084",
+   "source": "Financial Times",
+   "published_at": "2026-11-30T08:48:22Z",
+   "text": "Analysis: Japan overtakes the US in cyberattacks per capita amid a surge in AI-assisted attacks, with 600M+ personal records potentially breached this year. Hundreds of AI-enhanced data breaches take popular apps and websites offline as per capita rate eclipses US",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Savills and CompStak: AI companies accounted for 8%+ of new Manhattan office leasing in H1 2026, as…",
    "url": "https://www.nytimes.com/2026/11/28/business/ai-offices-nyc-perplexity.html?unlocked_article_code=1",
    "source": "Jane Margolies / New York T…",
    "published_at": "2026-11-30T06:36:21Z",
-   "text": "Report: AI companies accounted for 8%+ of new Manhattan office leasing in H1 2026, as the city's office market is on track for its strongest year since 2000. The artificial intelligence boom is on track to help lift Manhattan's office market to its strongest year since 2000.",
+   "text": "Savills and CompStak: AI companies accounted for 8%+ of new Manhattan office leasing in H1 2026, as the city's market is on track for its best year since 2000. The artificial intelligence boom is on track to help lift Manhattan's office market to its strongest year since 2000.",
    "via": "Techmeme"
   },
   {
@@ -106,22 +124,6 @@
    "source": "Juro Osawa / The Information",
    "published_at": "2026-11-30T03:40:48Z",
    "text": "Sources: Mercor has been in talks with Chinese AI companies to gauge demand for its AI training data and services, ahead of plans to open an Asia office in 2027. AI data startup Mercor is planning to open an office in Asia next year as it seeks to expand its clientele in the region …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Arizona-based chipmaker Microchip Technology will spin off its data center unit as PMC Solutions, w…",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-29/microchip-technology-to-spin-off-list-data-center-focused-unit",
-   "source": "Kelcee Griffis / Bloomberg",
-   "published_at": "2026-11-30T03:10:37Z",
-   "text": "Arizona-based chipmaker Microchip Technology will spin off its data center unit as PMC Solutions, which will begin operating in April ahead of a planned IPO. Microchip Technology Inc. said Sunday it will spin off its data center-focused business unit as a separate, publicly traded company.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "AI-driven corporate spending on software, alongside data center construction, is boosting UK busine…",
-   "url": "https://www.ft.com/content/1c6c31d9-8d0f-41bb-87d7-0d86bd04bae3?accessToken=zwAAAaImT7gFkc8cbDHZjQ9Bu9OH1w2GvQS64w.MEQCIAsuTEZaMpvNgxaVmn-2qvNZsHdSi283qhUKULmtmeMiAiAcrKXBsSWQWmGABn3lFINJKDlzGBG_l5msXQ1PuU4rmA&sharetype=gift&token=0c59b2c4-1278-4d0d-acdf-590f9f3a2848",
-   "source": "Financial Times",
-   "published_at": "2026-11-30T02:25:58Z",
-   "text": "AI-driven corporate spending on software, alongside data center construction, is boosting UK business investment, ending stagnation since the 2016 Brexit vote. Spending on software and research is part of a broader jump in corporate investment that has wrongfooted economists and stoked longer-term hopes of a productivity revival",
    "via": "Techmeme"
   }
  ],
