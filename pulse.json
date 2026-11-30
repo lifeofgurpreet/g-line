@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T10:49:10Z",
+ "generated_at": "2026-11-30T11:21:56Z",
  "items": [
   {
    "title": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI l…",
@@ -11,14 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "It is surprising to most people because of how good it is, but Neon is not a large model. Google's…",
-   "url": "https://x.com/AndrewCurran_/status/2126838631231021073",
-   "source": "𝕏 @AndrewCurran_",
-   "published_at": "2026-11-29T00:40:19Z",
-   "text": "It is surprising to most people because of how good it is, but Neon is not a large model. Google's current large model is Carbon. What he's teasing here is their next large model, which I assume will be named Krypton. If Neon is any indication, this will be quite an arrival.",
-   "author_name": "Andrew Curran",
-   "likes": 1838,
-   "story": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of the AI lab, which released four Gemini models in recent months"
+   "title": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models…",
+   "url": "https://x.com/GergelyOrosz/status/2126936537774645439",
+   "source": "𝕏 @GergelyOrosz",
+   "published_at": "2026-11-29T07:09:21Z",
+   "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
+   "author_name": "Gergely Orosz",
+   "likes": 5326,
+   "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
   },
   {
    "title": "Claude Code 2.1.332 released",
@@ -40,8 +40,8 @@
    "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
    "source": "Hacker News",
    "published_at": "2026-11-29T23:39:37Z",
-   "text": "381 points and 150 comments on Hacker News.",
-   "points": 381,
+   "text": "389 points and 151 comments on Hacker News.",
+   "points": 389,
    "discussion": "https://news.ycombinator.com/item?id=50693649"
   },
   {
@@ -52,23 +52,6 @@
    "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
-   "title": "Indian AI coding startup Rocket will shut down on December 31, saying its CEO's illness led investo…",
-   "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
-   "source": "Jagmeet Singh / TechCrunch",
-   "published_at": "2026-11-30T00:50:57Z",
-   "text": "Indian AI coding startup Rocket will shut down on December 31, saying its CEO's illness led investors to cancel a round; a report cites revenue discrepancies. Rocket, an Indian AI startup that sought to compete with the likes of Lovable and Replit in the vibe-coding tools market …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
-   "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
-   "source": "Hacker News",
-   "published_at": "2026-11-29T19:54:02Z",
-   "text": "457 points and 398 comments on Hacker News.",
-   "points": 457,
-   "discussion": "https://news.ycombinator.com/item?id=50691466"
-  },
-  {
    "title": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in previ…",
    "url": "https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/",
    "source": "Todd Bishop / GeekWire",
@@ -77,12 +60,29 @@
    "via": "Techmeme"
   },
   {
+   "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
+   "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
+   "source": "Hacker News",
+   "published_at": "2026-11-29T19:54:02Z",
+   "text": "469 points and 405 comments on Hacker News.",
+   "points": 469,
+   "discussion": "https://news.ycombinator.com/item?id=50691466"
+  },
+  {
+   "title": "Indian AI coding startup Rocket will shut down on December 31, saying its CEO's illness led investo…",
+   "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+   "source": "Jagmeet Singh / TechCrunch",
+   "published_at": "2026-11-30T00:50:57Z",
+   "text": "Indian AI coding startup Rocket will shut down on December 31, saying its CEO's illness led investors to cancel a round; a report cites revenue discrepancies. Rocket, an Indian AI startup that sought to compete with the likes of Lovable and Replit in the vibe-coding tools market …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Nvidia reportedly cuts gaming GPU supply by another 20-30% for Q4",
    "url": "https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4",
    "source": "Hacker News",
    "published_at": "2026-11-30T00:53:27Z",
-   "text": "203 points and 138 comments on Hacker News.",
-   "points": 203,
+   "text": "211 points and 159 comments on Hacker News.",
+   "points": 211,
    "discussion": "https://news.ycombinator.com/item?id=50694304"
   },
   {
@@ -94,13 +94,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "New York Ban AI Chatbot Toys for 5 Years",
-   "url": "https://www.governor.ny.gov/news/consumers-begin-their-holiday-shopping-season-governor-hochul-signs-five-year-ban-ai-chatbot",
+   "title": "Looped Models are Fast Multi-Token Predictors",
+   "url": "https://arxiv.org/abs/2611.33896",
    "source": "Hacker News",
-   "published_at": "2026-11-24T21:49:50Z",
-   "text": "167 points and 120 comments on Hacker News.",
-   "points": 167,
-   "discussion": "https://news.ycombinator.com/item?id=50635246"
+   "published_at": "2026-11-30T01:08:47Z",
+   "text": "106 points and 15 comments on Hacker News.",
+   "points": 106,
+   "discussion": "https://news.ycombinator.com/item?id=50694426"
   },
   {
    "title": "A look at Amazon's decade-long push to develop and rent out its AI chips, as it prepares to sell th…",
@@ -111,19 +111,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "Internal OpenAI doc: ~15% of ChatGPT chats seek life advice, of which ~50% concern “interpersonal c…",
-   "url": "https://www.nytimes.com/2026/11/29/technology/ai-dating-chatgpt-claude.html?unlocked_article_code=1.UFE.fMTh.OXH-0n8IJ9h1&smid=nytcore-ios-share",
-   "source": "Kashmir Hill / New York Tim…",
-   "published_at": "2026-11-29T18:51:01Z",
-   "text": "Internal OpenAI doc: ~15% of ChatGPT chats seek life advice, of which ~50% concern “interpersonal challenges”, and relationship advice can inflame user emotions. Kyle wanted to meet the woman he could spend the rest of his life with. He thought A.I. could help.",
-   "via": "Techmeme"
-  },
-  {
    "title": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automaticall…",
    "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
    "source": "Robin Respaut / Reuters",
    "published_at": "2026-11-28T17:26:01Z",
    "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Internal OpenAI doc: ~15% of ChatGPT chats seek life advice, of which ~50% concern “interpersonal c…",
+   "url": "https://www.nytimes.com/2026/11/29/technology/ai-dating-chatgpt-claude.html?unlocked_article_code=1.UFE.fMTh.OXH-0n8IJ9h1&smid=nytcore-ios-share",
+   "source": "Kashmir Hill / New York Tim…",
+   "published_at": "2026-11-29T18:51:01Z",
+   "text": "Internal OpenAI doc: ~15% of ChatGPT chats seek life advice, of which ~50% concern “interpersonal challenges”, and relationship advice can inflame user emotions",
    "via": "Techmeme"
   }
  ],
