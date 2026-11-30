@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T15:10:51Z",
+ "generated_at": "2026-11-30T15:44:00Z",
  "items": [
   {
-   "title": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI l…",
-   "url": "https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/",
-   "source": "Greg Otto / CyberScoop",
-   "published_at": "2026-11-29T22:26:02Z",
-   "text": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI lab breakthroughs; Anthropic's Steve Weis announced its launch. Cryptography Incident Review Group's launch follows online speculation about possible AI advances in encryption, though no public evidence has confirmed a practical break.",
+   "title": "Dario Amodei releases a new “pacing the frontier” essay, urging Congress to pass laws on risk asses…",
+   "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+   "source": "Dario Amodei",
+   "published_at": "2026-11-30T13:42:43Z",
+   "text": "Dario Amodei releases a new “pacing the frontier” essay, urging Congress to pass laws on risk assessments and preventing full RSI, and details Anthropic's moves. I started my career as a biologist, hoping to find better treatments for major diseases, including those which had affected my family and me.",
    "via": "Techmeme"
   },
   {
-   "title": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safe…",
-   "url": "https://x.com/DarioAmodei/status/2127395811915145423",
-   "source": "𝕏 @DarioAmodei",
-   "published_at": "2026-11-30T13:34:21Z",
-   "text": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safety to keep up. I’ve now written a second part that lays out five principles for AI legislation, including a speed limit on recursive self-improvement to make sure humans stay in the…",
-   "author_name": "Dario Amodei",
-   "likes": 6051,
-   "story": "Dario Amodei releases a new “pacing the frontier” essay, urging Congress to pass laws on risk assessments and preventing full RSI, and details Anthropic's moves"
+   "title": "I've obtained a copy of the cryptanalytic result that Anthropic plans to publish this week. Yes, th…",
+   "url": "https://x.com/kaepora/status/2127356379153211694",
+   "source": "𝕏 @kaepora",
+   "published_at": "2026-11-30T10:57:39Z",
+   "text": "I've obtained a copy of the cryptanalytic result that Anthropic plans to publish this week. Yes, there is a result. Yes, it's very significant. Perhaps uncharacteristically, and as much as I would honestly like to, I won't share more until Anthropic publishes the result, which…",
+   "author_name": "Nadim Kobeissi",
+   "likes": 9432,
+   "story": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI lab breakthroughs; Anthropic's Steve Weis announced its launch"
   },
   {
    "title": "Claude Code 2.1.332 released",
@@ -34,7 +34,7 @@
    "published_at": "2026-11-29T07:09:21Z",
    "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
    "author_name": "Gergely Orosz",
-   "likes": 5376,
+   "likes": 5380,
    "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "461 points and 153 comments on Hacker News.",
-   "points": 461,
+   "text": "539 points and 180 comments on Hacker News.",
+   "points": 539,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -74,8 +74,8 @@
    "url": "https://weights-as-code.pages.dev/",
    "source": "Hacker News",
    "published_at": "2026-11-30T13:00:19Z",
-   "text": "183 points and 44 comments on Hacker News.",
-   "points": 183,
+   "text": "221 points and 60 comments on Hacker News.",
+   "points": 221,
    "discussion": "https://news.ycombinator.com/item?id=50699217"
   },
   {
@@ -91,8 +91,8 @@
    "url": "https://github.com/QuixiAI/nvdriver",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:24:47Z",
-   "text": "204 points and 177 comments on Hacker News.",
-   "points": 204,
+   "text": "225 points and 196 comments on Hacker News.",
+   "points": 225,
    "discussion": "https://news.ycombinator.com/item?id=50698903"
   },
   {
@@ -108,9 +108,17 @@
    "url": "https://ncase.me/alexnot-paper/AlexNot2026.pdf",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:41:57Z",
-   "text": "61 points and 12 comments on Hacker News.",
-   "points": 61,
+   "text": "81 points and 14 comments on Hacker News.",
+   "points": 81,
    "discussion": "https://news.ycombinator.com/item?id=50699057"
+  },
+  {
+   "title": "UK PM Andy Burnham says a cyber attack on the Department for Work and Pensions last week was “AI-en…",
+   "url": "https://www.ft.com/content/0729dd21-af59-4f59-a1ad-aca66967012f",
+   "source": "Financial Times",
+   "published_at": "2026-11-30T15:41:00Z",
+   "text": "UK PM Andy Burnham says a cyber attack on the Department for Work and Pensions last week was “AI-enabled” and he is “drawing a line in the sand” on AI control. Prime minister warns development of the technology without human controls poses ‘potentially significant consequences for harm’",
+   "via": "Techmeme"
   },
   {
    "title": "An internal Google roadmap outlines plans to transform Search into a proactive “personal knowledge…",
@@ -118,14 +126,6 @@
    "source": "Hugh Langley / Business Ins…",
    "published_at": "2026-11-30T13:36:11Z",
    "text": "An internal Google roadmap outlines plans to transform Search into a proactive “personal knowledge agent” starting in 2027, moving beyond information retrieval. - AI has already transformed Google Search. Expect even bigger changes. — An internal roadmap shows …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Nuvacore, which is developing powerful, energy-efficient general-purpose CPUs to work alongside AI…",
-   "url": "https://www.axios.com/2026/11/30/ex-apple-founders-nuvacore-funding-arm",
-   "source": "Ina Fried / Axios",
-   "published_at": "2026-11-30T13:21:16Z",
-   "text": "Nuvacore, which is developing powerful, energy-efficient general-purpose CPUs to work alongside AI chips, is finalizing a $200M+ Series A at a $2.2B+ valuation. A group of chip industry veterans who left Apple to form Nuvia, which they sold to Qualcomm, is back with another startup.",
    "via": "Techmeme"
   }
  ],
