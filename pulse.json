@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T00:23:11Z",
+ "generated_at": "2026-11-30T00:55:52Z",
  "items": [
   {
    "title": "Leopold Aschenbrenner's leaked Q3 letter goes viral: Gavin Baker praises it while Musk and others d…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-29T19:49:39Z",
    "text": "Anthropic has made a major breakthrough in theoretical cryptanalysis. The results were presented less than two weeks ago, on November 17th, at an invitation-only gathering called the Lattice Frontier Workshop - convened behind closed doors at MIT CSAIL, with NIST’s post-quantum…",
    "author_name": "Andrew Curran",
-   "likes": 9046,
+   "likes": 9734,
    "story": "21 prominent cryptographers form an incident review group amid rumors of AI lab breakthroughs; Anthropic's Steve Weis was among the first to share the news"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-11-28T17:48:46Z",
    "text": "Code-driven AI illustrations are more useful than images from dedicated image models: I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images They closed it: their text-output models got really good at design through code",
    "author_name": "Simon Willison",
-   "likes": 921,
+   "likes": 922,
    "story": "Frontier LLMs' code-driven AI illustrations are more useful than images from models like ChatGPT Images and can be aesthetically impressive",
    "links": [
     "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
@@ -49,29 +49,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "MIT cryptography workshop had a panel on \"Understanding the Anthropic results\"",
-   "url": "https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3",
-   "source": "Hacker News",
-   "published_at": "2026-11-29T21:46:02Z",
-   "text": "260 points and 151 comments on Hacker News.",
-   "points": 260,
-   "discussion": "https://news.ycombinator.com/item?id=50692564"
-  },
-  {
-   "title": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automaticall…",
-   "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
-   "source": "Robin Respaut / Reuters",
-   "published_at": "2026-11-28T17:26:01Z",
-   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it. The cryptocurrency token of Trump family-backed World Liberty Financial lost around 50% of its value overnight, highlighting volatility in politically linked crypto assets.",
-   "via": "Techmeme"
-  },
-  {
    "title": "Four federal cases trace $974M in Nvidia chips and servers to China",
    "url": "https://ailately.com/articles/chip-smuggling-route-to-china",
    "source": "Hacker News",
    "published_at": "2026-11-29T18:28:11Z",
-   "text": "196 points and 84 comments on Hacker News.",
-   "points": 196,
+   "text": "207 points and 87 comments on Hacker News.",
+   "points": 207,
    "discussion": "https://news.ycombinator.com/item?id=50690625"
   },
   {
@@ -83,13 +66,30 @@
    "via": "Techmeme"
   },
   {
-   "title": "Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors Allege",
-   "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
+   "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+   "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
    "source": "Hacker News",
-   "published_at": "2026-11-29T16:24:27Z",
-   "text": "292 points and 81 comments on Hacker News.",
-   "points": 292,
-   "discussion": "https://news.ycombinator.com/item?id=50689389"
+   "published_at": "2026-11-29T10:46:31Z",
+   "text": "590 points and 294 comments on Hacker News.",
+   "points": 590,
+   "discussion": "https://news.ycombinator.com/item?id=50686688"
+  },
+  {
+   "title": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automaticall…",
+   "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
+   "source": "Robin Respaut / Reuters",
+   "published_at": "2026-11-28T17:26:01Z",
+   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it. The cryptocurrency token of Trump family-backed World Liberty Financial lost around 50% of its value overnight, highlighting volatility in politically linked crypto assets.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+   "source": "Hacker News",
+   "published_at": "2026-11-28T10:37:40Z",
+   "text": "984 points and 391 comments on Hacker News.",
+   "points": 984,
+   "discussion": "https://news.ycombinator.com/item?id=50676390"
   },
   {
    "title": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before al…",
@@ -100,13 +100,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
-   "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
-   "source": "Hacker News",
-   "published_at": "2026-11-29T10:46:31Z",
-   "text": "585 points and 291 comments on Hacker News.",
-   "points": 585,
-   "discussion": "https://news.ycombinator.com/item?id=50686688"
+   "title": "Indian vibe-coding startup Rocket.new will shut down on Dec. 31, saying its CEO's illness led inves…",
+   "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+   "source": "Jagmeet Singh / TechCrunch",
+   "published_at": "2026-11-30T00:50:57Z",
+   "text": "Indian vibe-coding startup Rocket.new will shut down on Dec. 31, saying its CEO's illness led investors to cancel a round; a report cites revenue discrepancies. Rocket, an Indian AI startup that sought to compete with the likes of Lovable and Replit in the vibe-coding tools market …",
+   "via": "Techmeme"
   },
   {
    "title": "A DeepSeek-commissioned evaluation by Chinese AI safety consultancy Concordia AI says V4 Pro showed…",
@@ -117,19 +116,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "The oil and gas industry's AI adoption is accelerating automation, helping companies reduce team si…",
-   "url": "https://www.ft.com/content/da45883c-6612-4071-b363-a826c6edb085",
-   "source": "Stephanie Findlay / Financi…",
-   "published_at": "2026-11-29T12:02:10Z",
-   "text": "The oil and gas industry's AI adoption is accelerating automation, helping companies reduce team sizes and replace workers in some of the most dangerous jobs. Artificial intelligence is helping to drill wells faster and replacing workers in some of the most dangerous jobs",
-   "via": "Techmeme"
-  },
-  {
    "title": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek…",
    "url": "https://www.ft.com/content/efad50b4-5d99-4472-9ea8-896f7602e958",
    "source": "Financial Times",
    "published_at": "2026-11-29T06:35:45Z",
    "text": "Sources: US law firms considering sales to private equity have delayed decisions as investors seek assurances they will adapt to AI with new billing practices. Investors seek assurance that firms will adapt to the technology with new billing practices — US law firms considering a sale …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "The oil and gas industry's AI adoption is accelerating automation, helping companies reduce team si…",
+   "url": "https://www.ft.com/content/da45883c-6612-4071-b363-a826c6edb085",
+   "source": "Stephanie Findlay / Financi…",
+   "published_at": "2026-11-29T12:02:10Z",
+   "text": "The oil and gas industry's AI adoption is accelerating automation, helping companies reduce team sizes and replace workers in some of the most dangerous jobs",
    "via": "Techmeme"
   }
  ],
