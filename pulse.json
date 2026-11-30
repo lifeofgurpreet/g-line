@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T20:03:00Z",
+ "generated_at": "2026-11-30T20:35:14Z",
  "items": [
   {
    "title": "In a new “pacing the frontier” essay, Dario Amodei urges Congress to pass laws on risk assessments…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T18:50:41Z",
    "text": "We need limits on how smart superintelligence can get relative to people; these limits can increase over time as confidence in safety measures increases and as human capabilities grow. We need this because we must ensure that people remain in control of the future. AI systems…",
    "author_name": "Sam Altman",
-   "likes": 4416,
+   "likes": 5299,
    "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
@@ -28,58 +28,24 @@
    "text": "Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names · Added a PreSkillShellCommand hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start · Added \"Always deliver\" to the prompt for held messages from other sessions · Added a footer line that stays while a flagged message has your session on a different model, until you pick one with /model"
   },
   {
-   "title": "We have found the first truly bipartisan issue in UK politics: preventing loss of control to AGI",
-   "url": "https://x.com/NeelNanda5/status/2127462452690587855",
-   "source": "𝕏 @NeelNanda5",
-   "published_at": "2026-11-30T17:59:09Z",
-   "text": "We have found the first truly bipartisan issue in UK politics: preventing loss of control to AGI",
-   "author_name": "Neel Nanda",
-   "likes": 221,
-   "story": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months"
-  },
-  {
-   "title": "I've obtained a copy of the cryptanalytic result that Anthropic plans to publish this week. Yes, th…",
-   "url": "https://x.com/kaepora/status/2127356379153211694",
-   "source": "𝕏 @kaepora",
-   "published_at": "2026-11-30T10:57:39Z",
-   "text": "I've obtained a copy of the cryptanalytic result that Anthropic plans to publish this week. Yes, there is a result. Yes, it's very significant. Perhaps uncharacteristically, and as much as I would honestly like to, I won't share more until Anthropic publishes the result, which…",
-   "author_name": "Nadim Kobeissi",
-   "likes": 13520,
-   "story": "A cryptographer says he “obtained a copy of the cryptanalytic result that Anthropic plans to publish this week” and “the result does not concern RSA”"
-  },
-  {
-   "title": "Nvidia says three new oversight roles, including compliance chief, will report to Jensen Huang, aft…",
-   "url": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
-   "source": "Reuters",
-   "published_at": "2026-11-30T18:51:00Z",
-   "text": "Nvidia says three new oversight roles, including compliance chief, will report to Jensen Huang, after previously saying the chief would report to a committee. Nvidia's new compliance chief will report to CEO Jensen Huang and the board, it said on Monday, updating a prior plan to route …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "People report Claude sabotages any ML-related projects/tasks",
-   "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
-   "source": "Hacker News",
-   "published_at": "2026-11-30T12:09:28Z",
-   "text": "987 points and 327 comments on Hacker News.",
-   "points": 987,
-   "discussion": "https://news.ycombinator.com/item?id=50698797"
-  },
-  {
-   "title": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models…",
-   "url": "https://x.com/GergelyOrosz/status/2126936537774645439",
+   "title": "It’s done: SpaceX has officially thrown away the Cursor brand It was always a matter of time - stil…",
+   "url": "https://x.com/GergelyOrosz/status/2127483428991914294",
    "source": "𝕏 @GergelyOrosz",
-   "published_at": "2026-11-29T07:09:21Z",
-   "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
+   "published_at": "2026-11-30T19:22:30Z",
+   "text": "It’s done: SpaceX has officially thrown away the Cursor brand It was always a matter of time - still don’t know why they did it, given Grok a much more negative dev brand than Cursor",
    "author_name": "Gergely Orosz",
-   "likes": 5398,
-   "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
+   "likes": 725,
+   "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
   },
   {
-   "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
-   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-11-28T17:45:40Z",
-   "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
+   "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis. The results were presented le…",
+   "url": "https://x.com/AndrewCurran_/status/2127127873802911864",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-11-29T19:49:39Z",
+   "text": "Anthropic has made a major breakthrough in theoretical cryptanalysis. The results were presented less than two weeks ago, on November 17th, at an invitation-only gathering called the Lattice Frontier Workshop - convened behind closed doors at MIT CSAIL, with NIST’s post-quantum…",
+   "author_name": "Andrew Curran",
+   "likes": 16418,
+   "story": "A cryptographer says he “obtained a copy of the cryptanalytic result that Anthropic plans to publish this week” and “the result does not concern RSA”"
   },
   {
    "title": "Nvidia expands its national security and export control compliance programs, including requiring no…",
@@ -90,12 +56,56 @@
    "via": "Techmeme"
   },
   {
+   "title": "People report Claude sabotages any ML-related projects/tasks",
+   "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
+   "source": "Hacker News",
+   "published_at": "2026-11-30T12:09:28Z",
+   "text": "992 points and 328 comments on Hacker News.",
+   "points": 992,
+   "discussion": "https://news.ycombinator.com/item?id=50698797"
+  },
+  {
+   "title": "Today, I am announcing that Restore Britain is calling for an internationally coordinated pause in…",
+   "url": "https://x.com/RupertLowe10/status/2127395419156046172",
+   "source": "𝕏 @RupertLowe10",
+   "published_at": "2026-11-30T13:32:47Z",
+   "text": "Today, I am announcing that Restore Britain is calling for an internationally coordinated pause in frontier AI development. We cannot afford to discover the limits of our control by losing it.",
+   "author_name": "Rupert Lowe MP",
+   "likes": 5633,
+   "story": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months"
+  },
+  {
+   "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-11-28T17:45:40Z",
+   "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
+  },
+  {
+   "title": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in previ…",
+   "url": "https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/",
+   "source": "Todd Bishop / GeekWire",
+   "published_at": "2026-11-30T10:45:37Z",
+   "text": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in preview in December and January, taking on Microsoft and Google. LAS VEGAS — Amazon Web Services is pushing further than ever into the everyday software of office work, unveiling its own AI-native documents …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Day 2 of \"AI corporations with 1T+ market cap explaining on twitter how they don't actually fuck up…",
+   "url": "https://x.com/teortaxesTex/status/2127230335561716120",
+   "source": "𝕏 @teortaxesTex",
+   "published_at": "2026-11-30T02:36:48Z",
+   "text": "Day 2 of \"AI corporations with 1T+ market cap explaining on twitter how they don't actually fuck up their user in the specific narrow alleged way\" good. some real accountability",
+   "author_name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+   "likes": 559,
+   "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
+  },
+  {
    "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
    "url": "https://github.com/QuixiAI/nvdriver",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:24:47Z",
-   "text": "632 points and 348 comments on Hacker News.",
-   "points": 632,
+   "text": "667 points and 358 comments on Hacker News.",
+   "points": 667,
    "discussion": "https://news.ycombinator.com/item?id=50698903"
   },
   {
@@ -107,30 +117,21 @@
    "via": "Techmeme"
   },
   {
-   "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
-   "url": "https://weights-as-code.pages.dev/",
-   "source": "Hacker News",
-   "published_at": "2026-11-30T13:00:19Z",
-   "text": "414 points and 141 comments on Hacker News.",
-   "points": 414,
-   "discussion": "https://news.ycombinator.com/item?id=50699217"
-  },
-  {
-   "title": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in previ…",
-   "url": "https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/",
-   "source": "Todd Bishop / GeekWire",
-   "published_at": "2026-11-30T10:45:37Z",
-   "text": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in preview in December and January, taking on Microsoft and Google. LAS VEGAS — Amazon Web Services is pushing further than ever into the everyday software of office work, unveiling its own AI-native documents …",
-   "via": "Techmeme"
-  },
-  {
    "title": "Cryptanalytic result from Anthropic: paper title leaked",
    "url": "https://twitter.com/justalexoki/status/2127397764250456277",
    "source": "Hacker News",
    "published_at": "2026-11-30T15:41:36Z",
-   "text": "182 points and 293 comments on Hacker News.",
-   "points": 182,
+   "text": "267 points and 388 comments on Hacker News.",
+   "points": 267,
    "discussion": "https://news.ycombinator.com/item?id=50701252"
+  },
+  {
+   "title": "Nvidia announces an AI infrastructure buildout in Israel, working with Crusoe, Highrise AI, Nebius,…",
+   "url": "https://apnews.com/article/nvidia-israel-blackwell-ai-eb8da43ddb57206f53777f53a6b877fe",
+   "source": "Associated Press",
+   "published_at": "2026-11-30T18:15:44Z",
+   "text": "Nvidia announces an AI infrastructure buildout in Israel, working with Crusoe, Highrise AI, Nebius, and SDS AI to deploy 200,000+ advanced chips by 2030. Nvidia on Monday announced a “massive” build-out of its artificial intelligence infrastructure in Israel, deepening the chipmaker's already-expansive reach in the country.",
+   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
