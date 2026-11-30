@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T16:16:15Z",
+ "generated_at": "2026-11-30T16:48:36Z",
  "items": [
   {
    "title": "Dario Amodei releases a new “pacing the frontier” essay, urging Congress to pass laws on risk asses…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T10:57:39Z",
    "text": "I've obtained a copy of the cryptanalytic result that Anthropic plans to publish this week. Yes, there is a result. Yes, it's very significant. Perhaps uncharacteristically, and as much as I would honestly like to, I won't share more until Anthropic publishes the result, which…",
    "author_name": "Nadim Kobeissi",
-   "likes": 10128,
+   "likes": 10756,
    "story": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI lab breakthroughs; Anthropic's Steve Weis announced its launch"
   },
   {
@@ -38,11 +38,11 @@
    "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
   },
   {
-   "title": "Nvidia expands its national security and export control compliance programs, including requiring no…",
-   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
-   "source": "Nvidia Newsroom",
-   "published_at": "2026-11-30T14:12:35Z",
-   "text": "Nvidia expands its national security and export control compliance programs, including requiring non-US neoclouds to deploy verification tool Fleet Intelligence. NVIDIA (NASDAQ: NVDA) today announced an expansion of its national security and export control compliance programs …",
+   "title": "Sources: Nvidia weighs overhauling its board by expanding or replacing current members, in response…",
+   "url": "https://x.com/rogoswami/status/2127432715947610396",
+   "source": "Rohan Goswami / @rogoswami",
+   "published_at": "2026-11-30T16:15:39Z",
+   "text": "Sources: Nvidia weighs overhauling its board by expanding or replacing current members, in response to criticism about its handling of Huang's ouster and affair. News @semafor: Nvidia weighing sweeping changes to board, either expanding or replacing current board members, as response to criticism about company's handling of Jensen's ouster, return, and extramarital affair — sources $NVDA",
    "via": "Techmeme"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "623 points and 198 comments on Hacker News.",
-   "points": 623,
+   "text": "718 points and 228 comments on Hacker News.",
+   "points": 718,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -62,11 +62,11 @@
    "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
-   "title": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their repo…",
-   "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
-   "source": "Apple",
-   "published_at": "2026-11-30T14:15:37Z",
-   "text": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their reporting into Siri AI responses with source attribution links. Apple today announced commercial partnerships with a broad range of news publishers to help deliver news content within Siri AI responses.",
+   "title": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI find…",
+   "url": "https://www.reuters.com/legal/litigation/uk-pm-burnham-highlight-huge-risks-frontier-ai-2026-11-30/",
+   "source": "Reuters",
+   "published_at": "2026-11-30T15:35:48Z",
+   "text": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months. British Prime Minister Andy Burnham warned on Monday that AI capabilities could advance faster than humans' ability to control them …",
    "via": "Techmeme"
   },
   {
@@ -74,8 +74,8 @@
    "url": "https://weights-as-code.pages.dev/",
    "source": "Hacker News",
    "published_at": "2026-11-30T13:00:19Z",
-   "text": "258 points and 76 comments on Hacker News.",
-   "points": 258,
+   "text": "304 points and 92 comments on Hacker News.",
+   "points": 304,
    "discussion": "https://news.ycombinator.com/item?id=50699217"
   },
   {
@@ -91,16 +91,16 @@
    "url": "https://github.com/QuixiAI/nvdriver",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:24:47Z",
-   "text": "260 points and 207 comments on Hacker News.",
-   "points": 260,
+   "text": "310 points and 216 comments on Hacker News.",
+   "points": 310,
    "discussion": "https://news.ycombinator.com/item?id=50698903"
   },
   {
-   "title": "Leopold Aschenbrenner's leaked Q3 letter goes viral: Gavin Baker praises it while Musk and others d…",
-   "url": "https://www.businessinsider.com/leopold-aschenbrenner-investor-letter-reaction-tech-investors-elon-musk-2026-11",
-   "source": "Truman Dickerson / Business…",
-   "published_at": "2026-11-29T17:36:50Z",
-   "text": "Leopold Aschenbrenner's leaked Q3 letter goes viral: Gavin Baker praises it while Musk and others doubt its timelines, its claim that AI erases moats, and more",
+   "title": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their repo…",
+   "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+   "source": "Apple",
+   "published_at": "2026-11-30T14:15:37Z",
+   "text": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their reporting into Siri AI responses with source attribution links. Apple today announced commercial partnerships with a broad range of news publishers to help deliver news content within Siri AI responses.",
    "via": "Techmeme"
   },
   {
@@ -108,17 +108,9 @@
    "url": "https://ncase.me/alexnot-paper/AlexNot2026.pdf",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:41:57Z",
-   "text": "94 points and 17 comments on Hacker News.",
-   "points": 94,
+   "text": "114 points and 19 comments on Hacker News.",
+   "points": 114,
    "discussion": "https://news.ycombinator.com/item?id=50699057"
-  },
-  {
-   "title": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI find…",
-   "url": "https://www.reuters.com/legal/litigation/uk-pm-burnham-highlight-huge-risks-frontier-ai-2026-11-30/",
-   "source": "Reuters",
-   "published_at": "2026-11-30T15:35:48Z",
-   "text": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months. British Prime Minister Andy Burnham warned on Monday that AI capabilities could advance faster than humans' ability to control them …",
-   "via": "Techmeme"
   },
   {
    "title": "An internal Google roadmap outlines plans to transform Search into a proactive “personal knowledge…",
@@ -126,6 +118,14 @@
    "source": "Hugh Langley / Business Ins…",
    "published_at": "2026-11-30T13:36:11Z",
    "text": "An internal Google roadmap outlines plans to transform Search into a proactive “personal knowledge agent” starting in 2027, moving beyond information retrieval. - AI has already transformed Google Search. Expect even bigger changes. — An internal roadmap shows …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "A look at Amazon's decade-long push to develop and rent out its AI chips, as it prepares to sell th…",
+   "url": "https://www.bloomberg.com/news/features/2026-11-29/amazon-s-ai-chip-ambitions-set-it-on-a-course-to-compete-with-nvidia",
+   "source": "Matt Day / Bloomberg",
+   "published_at": "2026-11-30T09:45:32Z",
+   "text": "A look at Amazon's decade-long push to develop and rent out its AI chips, as it prepares to sell them directly by 2027 in a business that could reach $100B. The cloud-computing giant is gearing up to sell chips to other companies but must persuade them its silicon is good enough.",
    "via": "Techmeme"
   }
  ],
