@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T19:29:53Z",
+ "generated_at": "2026-11-30T20:03:00Z",
  "items": [
   {
-   "title": "Dario Amodei releases a new “pacing the frontier” essay, urging Congress to pass laws on risk asses…",
+   "title": "In a new “pacing the frontier” essay, Dario Amodei urges Congress to pass laws on risk assessments…",
    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
    "source": "Dario Amodei",
    "published_at": "2026-11-30T13:42:43Z",
-   "text": "Dario Amodei releases a new “pacing the frontier” essay, urging Congress to pass laws on risk assessments and preventing full RSI, and details Anthropic's moves. I started my career as a biologist, hoping to find better treatments for major diseases, including those which had affected my family and me.",
+   "text": "In a new “pacing the frontier” essay, Dario Amodei urges Congress to pass laws on risk assessments and preventing full RSI, and details Anthropic's moves. I started my career as a biologist, hoping to find better treatments for major diseases, including those which had affected my family and me.",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T18:50:41Z",
    "text": "We need limits on how smart superintelligence can get relative to people; these limits can increase over time as confidence in safety measures increases and as human capabilities grow. We need this because we must ensure that people remain in control of the future. AI systems…",
    "author_name": "Sam Altman",
-   "likes": 3072,
+   "likes": 4416,
    "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-11-30T17:59:09Z",
    "text": "We have found the first truly bipartisan issue in UK politics: preventing loss of control to AGI",
    "author_name": "Neel Nanda",
-   "likes": 189,
+   "likes": 221,
    "story": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months"
   },
   {
@@ -44,15 +44,15 @@
    "published_at": "2026-11-30T10:57:39Z",
    "text": "I've obtained a copy of the cryptanalytic result that Anthropic plans to publish this week. Yes, there is a result. Yes, it's very significant. Perhaps uncharacteristically, and as much as I would honestly like to, I won't share more until Anthropic publishes the result, which…",
    "author_name": "Nadim Kobeissi",
-   "likes": 13145,
+   "likes": 13520,
    "story": "A cryptographer says he “obtained a copy of the cryptanalytic result that Anthropic plans to publish this week” and “the result does not concern RSA”"
   },
   {
-   "title": "Nvidia expands its national security and export control compliance programs, including requiring no…",
-   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
-   "source": "Nvidia Newsroom",
-   "published_at": "2026-11-30T14:12:35Z",
-   "text": "Nvidia expands its national security and export control compliance programs, including requiring non-US neoclouds to deploy verification tool Fleet Intelligence. NVIDIA (NASDAQ: NVDA) today announced an expansion of its national security and export control compliance programs …",
+   "title": "Nvidia says three new oversight roles, including compliance chief, will report to Jensen Huang, aft…",
+   "url": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
+   "source": "Reuters",
+   "published_at": "2026-11-30T18:51:00Z",
+   "text": "Nvidia says three new oversight roles, including compliance chief, will report to Jensen Huang, after previously saying the chief would report to a committee. Nvidia's new compliance chief will report to CEO Jensen Huang and the board, it said on Monday, updating a prior plan to route …",
    "via": "Techmeme"
   },
   {
@@ -60,8 +60,8 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "977 points and 315 comments on Hacker News.",
-   "points": 977,
+   "text": "987 points and 327 comments on Hacker News.",
+   "points": 987,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -71,7 +71,7 @@
    "published_at": "2026-11-29T07:09:21Z",
    "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
    "author_name": "Gergely Orosz",
-   "likes": 5397,
+   "likes": 5398,
    "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
   },
   {
@@ -82,6 +82,23 @@
    "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
+   "title": "Nvidia expands its national security and export control compliance programs, including requiring no…",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+   "source": "Nvidia Newsroom",
+   "published_at": "2026-11-30T14:12:35Z",
+   "text": "Nvidia expands its national security and export control compliance programs, including requiring non-US neoclouds to deploy verification tool Fleet Intelligence. NVIDIA (NASDAQ: NVDA) today announced an expansion of its national security and export control compliance programs …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+   "url": "https://github.com/QuixiAI/nvdriver",
+   "source": "Hacker News",
+   "published_at": "2026-11-30T12:24:47Z",
+   "text": "632 points and 348 comments on Hacker News.",
+   "points": 632,
+   "discussion": "https://news.ycombinator.com/item?id=50698903"
+  },
+  {
    "title": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their repo…",
    "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
    "source": "Apple",
@@ -90,13 +107,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
-   "url": "https://github.com/QuixiAI/nvdriver",
+   "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
+   "url": "https://weights-as-code.pages.dev/",
    "source": "Hacker News",
-   "published_at": "2026-11-30T12:24:47Z",
-   "text": "597 points and 332 comments on Hacker News.",
-   "points": 597,
-   "discussion": "https://news.ycombinator.com/item?id=50698903"
+   "published_at": "2026-11-30T13:00:19Z",
+   "text": "414 points and 141 comments on Hacker News.",
+   "points": 414,
+   "discussion": "https://news.ycombinator.com/item?id=50699217"
   },
   {
    "title": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in previ…",
@@ -107,29 +124,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
-   "url": "https://weights-as-code.pages.dev/",
-   "source": "Hacker News",
-   "published_at": "2026-11-30T13:00:19Z",
-   "text": "404 points and 138 comments on Hacker News.",
-   "points": 404,
-   "discussion": "https://news.ycombinator.com/item?id=50699217"
-  },
-  {
-   "title": "An internal Google roadmap outlines plans to transform Search into a proactive “personal knowledge…",
-   "url": "https://www.businessinsider.com/google-search-ai-personal-knowledge-agent-vision-2026-11",
-   "source": "Hugh Langley / Business Ins…",
-   "published_at": "2026-11-30T13:36:11Z",
-   "text": "An internal Google roadmap outlines plans to transform Search into a proactive “personal knowledge agent” starting in 2027, moving beyond information retrieval. - AI has already transformed Google Search. Expect even bigger changes. — An internal roadmap shows …",
-   "via": "Techmeme"
-  },
-  {
    "title": "Cryptanalytic result from Anthropic: paper title leaked",
    "url": "https://twitter.com/justalexoki/status/2127397764250456277",
    "source": "Hacker News",
    "published_at": "2026-11-30T15:41:36Z",
-   "text": "115 points and 201 comments on Hacker News.",
-   "points": 115,
+   "text": "182 points and 293 comments on Hacker News.",
+   "points": 182,
    "discussion": "https://news.ycombinator.com/item?id=50701252"
   }
  ],
