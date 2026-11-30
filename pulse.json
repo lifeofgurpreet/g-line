@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T06:33:57Z",
+ "generated_at": "2026-11-30T07:12:49Z",
  "items": [
   {
    "title": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI l…",
@@ -9,16 +9,6 @@
    "published_at": "2026-11-29T22:26:02Z",
    "text": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI lab breakthroughs; Anthropic's Steve Weis announced its launch. Cryptography Incident Review Group's launch follows online speculation about possible AI advances in encryption, though no public evidence has confirmed a practical break.",
    "via": "Techmeme"
-  },
-  {
-   "title": "It is surprising to most people because of how good it is, but Neon is not a large model. Google's…",
-   "url": "https://x.com/AndrewCurran_/status/2126838631231021073",
-   "source": "𝕏 @AndrewCurran_",
-   "published_at": "2026-11-29T00:40:19Z",
-   "text": "It is surprising to most people because of how good it is, but Neon is not a large model. Google's current large model is Carbon. What he's teasing here is their next large model, which I assume will be named Krypton. If Neon is any indication, this will be quite an arrival.",
-   "author_name": "Andrew Curran",
-   "likes": 1822,
-   "story": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of the AI lab, which released four Gemini models in recent months"
   },
   {
    "title": "Claude Code 2.1.332 released",
@@ -40,8 +30,8 @@
    "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
    "source": "Hacker News",
    "published_at": "2026-11-29T23:39:37Z",
-   "text": "275 points and 118 comments on Hacker News.",
-   "points": 275,
+   "text": "309 points and 131 comments on Hacker News.",
+   "points": 309,
    "discussion": "https://news.ycombinator.com/item?id=50693649"
   },
   {
@@ -64,8 +54,8 @@
    "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
    "source": "Hacker News",
    "published_at": "2026-11-29T19:54:02Z",
-   "text": "368 points and 324 comments on Hacker News.",
-   "points": 368,
+   "text": "394 points and 345 comments on Hacker News.",
+   "points": 394,
    "discussion": "https://news.ycombinator.com/item?id=50691466"
   },
   {
@@ -81,8 +71,8 @@
    "url": "https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4",
    "source": "Hacker News",
    "published_at": "2026-11-30T00:53:27Z",
-   "text": "136 points and 68 comments on Hacker News.",
-   "points": 136,
+   "text": "156 points and 77 comments on Hacker News.",
+   "points": 156,
    "discussion": "https://news.ycombinator.com/item?id=50694304"
   },
   {
@@ -90,7 +80,7 @@
    "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
    "source": "Robin Respaut / Reuters",
    "published_at": "2026-11-28T17:26:01Z",
-   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it",
+   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it. The cryptocurrency token of Trump family-backed World Liberty Financial lost around 50% of its value overnight, highlighting volatility in politically linked crypto assets.",
    "via": "Techmeme"
   },
   {
@@ -98,9 +88,17 @@
    "url": "https://arxiv.org/abs/2611.33896",
    "source": "Hacker News",
    "published_at": "2026-11-30T01:08:47Z",
-   "text": "86 points and 14 comments on Hacker News.",
-   "points": 86,
+   "text": "91 points and 14 comments on Hacker News.",
+   "points": 91,
    "discussion": "https://news.ycombinator.com/item?id=50694426"
+  },
+  {
+   "title": "Report: AI companies accounted for 8%+ of new Manhattan office leasing in H1 2026, as the city's of…",
+   "url": "https://www.nytimes.com/2026/11/28/business/ai-offices-nyc-perplexity.html?unlocked_article_code=1",
+   "source": "Jane Margolies / New York T…",
+   "published_at": "2026-11-30T06:36:21Z",
+   "text": "Report: AI companies accounted for 8%+ of new Manhattan office leasing in H1 2026, as the city's office market is on track for its strongest year since 2000. The artificial intelligence boom is on track to help lift Manhattan's office market to its strongest year since 2000.",
+   "via": "Techmeme"
   },
   {
    "title": "Sources: Mercor has been in talks with Chinese AI companies to gauge demand for its AI training dat…",
@@ -111,19 +109,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "Arizona-based chipmaker Microchip Technology will spin off its data center unit as PMC Solutions, w…",
-   "url": "https://www.bloomberg.com/news/articles/2026-11-29/microchip-technology-to-spin-off-list-data-center-focused-unit",
-   "source": "Kelcee Griffis / Bloomberg",
-   "published_at": "2026-11-30T03:10:37Z",
-   "text": "Arizona-based chipmaker Microchip Technology will spin off its data center unit as PMC Solutions, which will begin operating in April ahead of a planned IPO. Microchip Technology Inc. said Sunday it will spin off its data center-focused business unit as a separate, publicly traded company.",
-   "via": "Techmeme"
-  },
-  {
    "title": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before al…",
    "url": "https://www.theinformation.com/articles/unpacking-mystery-getting-chip-allocation-nvidia",
    "source": "The Information",
    "published_at": "2026-11-29T18:11:18Z",
    "text": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before allocating chips, and can pull chips if a data center runs late. Good morning! Phoebe and Qianer here. As Nvidia CEO, Jensen Huang has always kept a close eye on how Nvidia chips are doled …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Arizona-based chipmaker Microchip Technology will spin off its data center unit as PMC Solutions, w…",
+   "url": "https://www.bloomberg.com/news/articles/2026-11-29/microchip-technology-to-spin-off-list-data-center-focused-unit",
+   "source": "Kelcee Griffis / Bloomberg",
+   "published_at": "2026-11-30T03:10:37Z",
+   "text": "Arizona-based chipmaker Microchip Technology will spin off its data center unit as PMC Solutions, which will begin operating in April ahead of a planned IPO. Microchip Technology Inc. said Sunday it will spin off its data center-focused business unit as a separate, publicly traded company.",
    "via": "Techmeme"
   }
  ],
