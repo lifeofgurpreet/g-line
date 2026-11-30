@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T17:53:29Z",
+ "generated_at": "2026-11-30T18:25:37Z",
  "items": [
   {
    "title": "Dario Amodei releases a new “pacing the frontier” essay, urging Congress to pass laws on risk asses…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T10:57:39Z",
    "text": "I've obtained a copy of the cryptanalytic result that Anthropic plans to publish this week. Yes, there is a result. Yes, it's very significant. Perhaps uncharacteristically, and as much as I would honestly like to, I won't share more until Anthropic publishes the result, which…",
    "author_name": "Nadim Kobeissi",
-   "likes": 11826,
+   "likes": 12299,
    "story": "A cryptographer says he “obtained a copy of the cryptanalytic result that Anthropic plans to publish this week” and “the result does not concern RSA”"
   },
   {
@@ -28,13 +28,23 @@
    "text": "Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names · Added a PreSkillShellCommand hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start · Added \"Always deliver\" to the prompt for held messages from other sessions · Added a footer line that stays while a flagged message has your session on a different model, until you pick one with /model"
   },
   {
+   "title": "We have found the first truly bipartisan issue in UK politics: preventing loss of control to AGI",
+   "url": "https://x.com/NeelNanda5/status/2127462452690587855",
+   "source": "𝕏 @NeelNanda5",
+   "published_at": "2026-11-30T17:59:09Z",
+   "text": "We have found the first truly bipartisan issue in UK politics: preventing loss of control to AGI",
+   "author_name": "Neel Nanda",
+   "likes": 86,
+   "story": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months"
+  },
+  {
    "title": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models…",
    "url": "https://x.com/GergelyOrosz/status/2126936537774645439",
    "source": "𝕏 @GergelyOrosz",
    "published_at": "2026-11-29T07:09:21Z",
    "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
    "author_name": "Gergely Orosz",
-   "likes": 5392,
+   "likes": 5394,
    "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
   },
   {
@@ -50,8 +60,8 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "825 points and 264 comments on Hacker News.",
-   "points": 825,
+   "text": "884 points and 278 comments on Hacker News.",
+   "points": 884,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -62,11 +72,11 @@
    "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
-   "title": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI find…",
-   "url": "https://www.reuters.com/legal/litigation/uk-pm-burnham-highlight-huge-risks-frontier-ai-2026-11-30/",
-   "source": "Reuters",
-   "published_at": "2026-11-30T15:35:48Z",
-   "text": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months. British Prime Minister Andy Burnham warned on Monday that AI capabilities could advance faster than humans' ability to control them …",
+   "title": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their repo…",
+   "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+   "source": "Apple",
+   "published_at": "2026-11-30T14:15:37Z",
+   "text": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their reporting into Siri AI responses with source attribution links. Apple today announced commercial partnerships with a broad range of news publishers to help deliver news content within Siri AI responses.",
    "via": "Techmeme"
   },
   {
@@ -74,8 +84,8 @@
    "url": "https://github.com/QuixiAI/nvdriver",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:24:47Z",
-   "text": "420 points and 248 comments on Hacker News.",
-   "points": 420,
+   "text": "509 points and 277 comments on Hacker News.",
+   "points": 509,
    "discussion": "https://news.ycombinator.com/item?id=50698903"
   },
   {
@@ -91,26 +101,9 @@
    "url": "https://weights-as-code.pages.dev/",
    "source": "Hacker News",
    "published_at": "2026-11-30T13:00:19Z",
-   "text": "353 points and 121 comments on Hacker News.",
-   "points": 353,
+   "text": "378 points and 125 comments on Hacker News.",
+   "points": 378,
    "discussion": "https://news.ycombinator.com/item?id=50699217"
-  },
-  {
-   "title": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their repo…",
-   "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
-   "source": "Apple",
-   "published_at": "2026-11-30T14:15:37Z",
-   "text": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their reporting into Siri AI responses with source attribution links. Apple today announced commercial partnerships with a broad range of news publishers to help deliver news content within Siri AI responses.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "AlexNot is a pure-symbolic ARC-AGI-1/2 solver",
-   "url": "https://ncase.me/alexnot-paper/AlexNot2026.pdf",
-   "source": "Hacker News",
-   "published_at": "2026-11-30T12:41:57Z",
-   "text": "134 points and 21 comments on Hacker News.",
-   "points": 134,
-   "discussion": "https://news.ycombinator.com/item?id=50699057"
   },
   {
    "title": "An internal Google roadmap outlines plans to transform Search into a proactive “personal knowledge…",
@@ -121,11 +114,20 @@
    "via": "Techmeme"
   },
   {
-   "title": "OpenRouter says users spent more on Google models than on Anthropic's on Nov. 29, for the first tim…",
-   "url": "https://x.com/openrouter/status/2127441848339988867",
-   "source": "@openrouter",
-   "published_at": "2026-11-30T17:15:40Z",
-   "text": "OpenRouter says users spent more on Google models than on Anthropic's on Nov. 29, for the first time in 2026, and Google was the top model maker by total spend. Yesterday, OpenRouter users spent more on models from Google than from Anthropic for the first time in 2026. Google was also the top model maker by total spend across the platform. If you'd like to try Gemini 4 Neon, you can get started here:",
+   "title": "AlexNot is a pure-symbolic ARC-AGI-1/2 solver",
+   "url": "https://ncase.me/alexnot-paper/AlexNot2026.pdf",
+   "source": "Hacker News",
+   "published_at": "2026-11-30T12:41:57Z",
+   "text": "145 points and 22 comments on Hacker News.",
+   "points": 145,
+   "discussion": "https://news.ycombinator.com/item?id=50699057"
+  },
+  {
+   "title": "Nvidia announces an AI infrastructure buildout in Israel, working with Crusoe, Highrise AI, Nebius,…",
+   "url": "https://apnews.com/article/nvidia-israel-blackwell-ai-eb8da43ddb57206f53777f53a6b877fe",
+   "source": "Associated Press",
+   "published_at": "2026-11-30T18:15:44Z",
+   "text": "Nvidia announces an AI infrastructure buildout in Israel, working with Crusoe, Highrise AI, Nebius, and SDS AI to deploy 200,000+ advanced chips by 2030. Nvidia on Monday announced a “massive” build-out of its artificial intelligence infrastructure in Israel, deepening the chipmaker's already-expansive reach in the country.",
    "via": "Techmeme"
   }
  ],
