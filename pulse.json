@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T15:44:00Z",
+ "generated_at": "2026-11-30T16:16:15Z",
  "items": [
   {
    "title": "Dario Amodei releases a new “pacing the frontier” essay, urging Congress to pass laws on risk asses…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T10:57:39Z",
    "text": "I've obtained a copy of the cryptanalytic result that Anthropic plans to publish this week. Yes, there is a result. Yes, it's very significant. Perhaps uncharacteristically, and as much as I would honestly like to, I won't share more until Anthropic publishes the result, which…",
    "author_name": "Nadim Kobeissi",
-   "likes": 9432,
+   "likes": 10128,
    "story": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI lab breakthroughs; Anthropic's Steve Weis announced its launch"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-11-29T07:09:21Z",
    "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
    "author_name": "Gergely Orosz",
-   "likes": 5380,
+   "likes": 5385,
    "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "539 points and 180 comments on Hacker News.",
-   "points": 539,
+   "text": "623 points and 198 comments on Hacker News.",
+   "points": 623,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -62,23 +62,6 @@
    "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
-   "title": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in previ…",
-   "url": "https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/",
-   "source": "Todd Bishop / GeekWire",
-   "published_at": "2026-11-30T10:45:37Z",
-   "text": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in preview in December and January, taking on Microsoft and Google. LAS VEGAS — Amazon Web Services is pushing further than ever into the everyday software of office work, unveiling its own AI-native documents …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "I built an LLM where Gemini 4 wrote the initial weights as code (97% of bytes)",
-   "url": "https://weights-as-code.pages.dev/",
-   "source": "Hacker News",
-   "published_at": "2026-11-30T13:00:19Z",
-   "text": "221 points and 60 comments on Hacker News.",
-   "points": 221,
-   "discussion": "https://news.ycombinator.com/item?id=50699217"
-  },
-  {
    "title": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their repo…",
    "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
    "source": "Apple",
@@ -87,12 +70,29 @@
    "via": "Techmeme"
   },
   {
+   "title": "I built an LLM where Gemini 4 wrote the initial weights as code (97% of bytes)",
+   "url": "https://weights-as-code.pages.dev/",
+   "source": "Hacker News",
+   "published_at": "2026-11-30T13:00:19Z",
+   "text": "258 points and 76 comments on Hacker News.",
+   "points": 258,
+   "discussion": "https://news.ycombinator.com/item?id=50699217"
+  },
+  {
+   "title": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in previ…",
+   "url": "https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/",
+   "source": "Todd Bishop / GeekWire",
+   "published_at": "2026-11-30T10:45:37Z",
+   "text": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in preview in December and January, taking on Microsoft and Google. LAS VEGAS — Amazon Web Services is pushing further than ever into the everyday software of office work, unveiling its own AI-native documents …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
    "url": "https://github.com/QuixiAI/nvdriver",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:24:47Z",
-   "text": "225 points and 196 comments on Hacker News.",
-   "points": 225,
+   "text": "260 points and 207 comments on Hacker News.",
+   "points": 260,
    "discussion": "https://news.ycombinator.com/item?id=50698903"
   },
   {
@@ -108,16 +108,16 @@
    "url": "https://ncase.me/alexnot-paper/AlexNot2026.pdf",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:41:57Z",
-   "text": "81 points and 14 comments on Hacker News.",
-   "points": 81,
+   "text": "94 points and 17 comments on Hacker News.",
+   "points": 94,
    "discussion": "https://news.ycombinator.com/item?id=50699057"
   },
   {
-   "title": "UK PM Andy Burnham says a cyber attack on the Department for Work and Pensions last week was “AI-en…",
-   "url": "https://www.ft.com/content/0729dd21-af59-4f59-a1ad-aca66967012f",
-   "source": "Financial Times",
-   "published_at": "2026-11-30T15:41:00Z",
-   "text": "UK PM Andy Burnham says a cyber attack on the Department for Work and Pensions last week was “AI-enabled” and he is “drawing a line in the sand” on AI control. Prime minister warns development of the technology without human controls poses ‘potentially significant consequences for harm’",
+   "title": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI find…",
+   "url": "https://www.reuters.com/legal/litigation/uk-pm-burnham-highlight-huge-risks-frontier-ai-2026-11-30/",
+   "source": "Reuters",
+   "published_at": "2026-11-30T15:35:48Z",
+   "text": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months. British Prime Minister Andy Burnham warned on Monday that AI capabilities could advance faster than humans' ability to control them …",
    "via": "Techmeme"
   },
   {
