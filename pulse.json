@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T12:59:04Z",
+ "generated_at": "2026-11-30T13:31:47Z",
  "items": [
   {
    "title": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI l…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-29T07:09:21Z",
    "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
    "author_name": "Gergely Orosz",
-   "likes": 5350,
+   "likes": 5356,
    "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
   },
   {
@@ -40,8 +40,8 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "96 points and 32 comments on Hacker News.",
-   "points": 96,
+   "text": "180 points and 64 comments on Hacker News.",
+   "points": 180,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -60,13 +60,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude and I found a dwarf planet candidate",
-   "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+   "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+   "url": "https://github.com/QuixiAI/nvdriver",
    "source": "Hacker News",
-   "published_at": "2026-11-29T23:39:37Z",
-   "text": "419 points and 158 comments on Hacker News.",
-   "points": 419,
-   "discussion": "https://news.ycombinator.com/item?id=50693649"
+   "published_at": "2026-11-30T12:24:47Z",
+   "text": "99 points and 61 comments on Hacker News.",
+   "points": 99,
+   "discussion": "https://news.ycombinator.com/item?id=50698903"
   },
   {
    "title": "Jensen Huang is set to testify about Alice Huang and Nvidia's China sales at closed-door House hear…",
@@ -77,12 +77,29 @@
    "via": "Techmeme"
   },
   {
+   "title": "Claude and I found a dwarf planet candidate",
+   "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+   "source": "Hacker News",
+   "published_at": "2026-11-29T23:39:37Z",
+   "text": "425 points and 161 comments on Hacker News.",
+   "points": 425,
+   "discussion": "https://news.ycombinator.com/item?id=50693649"
+  },
+  {
+   "title": "Belfort Labs launches Bel-0, the first LLM powered by fully homomorphic encryption to enable E2EE q…",
+   "url": "https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/",
+   "source": "Andy Greenberg / Wired",
+   "published_at": "2026-11-30T11:40:53Z",
+   "text": "Belfort Labs launches Bel-0, the first LLM powered by fully homomorphic encryption to enable E2EE queries, in research preview, running at two words per second. Bel-0, the first large language model to offer so-called fully homomorphic encryption, is comically slow and has limited capabilities.",
+   "via": "Techmeme"
+  },
+  {
    "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
    "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
    "source": "Hacker News",
    "published_at": "2026-11-29T19:54:02Z",
-   "text": "505 points and 436 comments on Hacker News.",
-   "points": 505,
+   "text": "514 points and 450 comments on Hacker News.",
+   "points": 514,
    "discussion": "https://news.ycombinator.com/item?id=50691466"
   },
   {
@@ -91,14 +108,6 @@
    "source": "Matt Day / Bloomberg",
    "published_at": "2026-11-30T09:45:32Z",
    "text": "A look at Amazon's decade-long push to develop and rent out its AI chips, as it prepares to sell them directly by 2027 in a business that could reach $100B. The cloud-computing giant is gearing up to sell chips to other companies but must persuade them its silicon is good enough.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Belfort Labs launches Bel-0, the first LLM powered by fully homomorphic encryption to enable E2EE q…",
-   "url": "https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/",
-   "source": "Andy Greenberg / Wired",
-   "published_at": "2026-11-30T11:40:53Z",
-   "text": "Belfort Labs launches Bel-0, the first LLM powered by fully homomorphic encryption to enable E2EE queries, in research preview, running at two words per second. Bel-0, the first large language model to offer so-called fully homomorphic encryption, is comically slow and has limited capabilities.",
    "via": "Techmeme"
   },
   {
@@ -115,14 +124,6 @@
    "source": "Jonathan Vanian / CNBC",
    "published_at": "2026-11-30T09:36:07Z",
    "text": "The AI data center boom in Abilene, Texas, has drawn thousands of construction workers while local homebuilders and contractors struggle to retain skilled labor. President Donald Trump said last week that American companies will face a “tremendous tax” for building data centers outside of the U.S.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Internal OpenAI doc: ~15% of ChatGPT chats seek life advice, of which ~50% concern “interpersonal c…",
-   "url": "https://www.nytimes.com/2026/11/29/technology/ai-dating-chatgpt-claude.html?unlocked_article_code=1.UFE.fMTh.OXH-0n8IJ9h1&smid=nytcore-ios-share",
-   "source": "Kashmir Hill / New York Tim…",
-   "published_at": "2026-11-29T18:51:01Z",
-   "text": "Internal OpenAI doc: ~15% of ChatGPT chats seek life advice, of which ~50% concern “interpersonal challenges”, and relationship advice can inflame user emotions",
    "via": "Techmeme"
   }
  ],
