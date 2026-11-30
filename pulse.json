@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T13:31:47Z",
+ "generated_at": "2026-11-30T14:04:41Z",
  "items": [
   {
    "title": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI l…",
@@ -11,14 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models…",
-   "url": "https://x.com/GergelyOrosz/status/2126936537774645439",
-   "source": "𝕏 @GergelyOrosz",
-   "published_at": "2026-11-29T07:09:21Z",
-   "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
-   "author_name": "Gergely Orosz",
-   "likes": 5356,
-   "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
+   "title": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safe…",
+   "url": "https://x.com/DarioAmodei/status/2127395811915145423",
+   "source": "𝕏 @DarioAmodei",
+   "published_at": "2026-11-30T13:34:21Z",
+   "text": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safety to keep up. I’ve now written a second part that lays out five principles for AI legislation, including a speed limit on recursive self-improvement to make sure humans stay in the…",
+   "author_name": "Dario Amodei",
+   "likes": 2047,
+   "story": "Dario Amodei releases a new “pacing the frontier” essay, urging Congress to pass laws on risk assessments and preventing full RSI, and details Anthropic's moves"
   },
   {
    "title": "Claude Code 2.1.332 released",
@@ -26,6 +26,16 @@
    "source": "Claude Code releases",
    "published_at": "2026-11-25T01:32:14Z",
    "text": "Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names · Added a PreSkillShellCommand hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start · Added \"Always deliver\" to the prompt for held messages from other sessions · Added a footer line that stays while a flagged message has your session on a different model, until you pick one with /model"
+  },
+  {
+   "title": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models…",
+   "url": "https://x.com/GergelyOrosz/status/2126936537774645439",
+   "source": "𝕏 @GergelyOrosz",
+   "published_at": "2026-11-29T07:09:21Z",
+   "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
+   "author_name": "Gergely Orosz",
+   "likes": 5362,
+   "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
   },
   {
    "title": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in previ…",
@@ -40,8 +50,8 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "180 points and 64 comments on Hacker News.",
-   "points": 180,
+   "text": "250 points and 91 comments on Hacker News.",
+   "points": 250,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -64,8 +74,8 @@
    "url": "https://github.com/QuixiAI/nvdriver",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:24:47Z",
-   "text": "99 points and 61 comments on Hacker News.",
-   "points": 99,
+   "text": "149 points and 115 comments on Hacker News.",
+   "points": 149,
    "discussion": "https://news.ycombinator.com/item?id=50698903"
   },
   {
@@ -77,30 +87,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude and I found a dwarf planet candidate",
-   "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+   "title": "I built an LLM where Gemini 4 wrote the initial weights as code (97% of bytes)",
+   "url": "https://weights-as-code.pages.dev/",
    "source": "Hacker News",
-   "published_at": "2026-11-29T23:39:37Z",
-   "text": "425 points and 161 comments on Hacker News.",
-   "points": 425,
-   "discussion": "https://news.ycombinator.com/item?id=50693649"
-  },
-  {
-   "title": "Belfort Labs launches Bel-0, the first LLM powered by fully homomorphic encryption to enable E2EE q…",
-   "url": "https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/",
-   "source": "Andy Greenberg / Wired",
-   "published_at": "2026-11-30T11:40:53Z",
-   "text": "Belfort Labs launches Bel-0, the first LLM powered by fully homomorphic encryption to enable E2EE queries, in research preview, running at two words per second. Bel-0, the first large language model to offer so-called fully homomorphic encryption, is comically slow and has limited capabilities.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
-   "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
-   "source": "Hacker News",
-   "published_at": "2026-11-29T19:54:02Z",
-   "text": "514 points and 450 comments on Hacker News.",
-   "points": 514,
-   "discussion": "https://news.ycombinator.com/item?id=50691466"
+   "published_at": "2026-11-30T13:00:19Z",
+   "text": "82 points and 17 comments on Hacker News.",
+   "points": 82,
+   "discussion": "https://news.ycombinator.com/item?id=50699217"
   },
   {
    "title": "A look at Amazon's decade-long push to develop and rent out its AI chips, as it prepares to sell th…",
@@ -111,19 +104,28 @@
    "via": "Techmeme"
   },
   {
-   "title": "Indian AI coding startup Rocket will shut down on December 31, saying its CEO's illness led investo…",
-   "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
-   "source": "Jagmeet Singh / TechCrunch",
-   "published_at": "2026-11-30T00:50:57Z",
-   "text": "Indian AI coding startup Rocket will shut down on December 31, saying its CEO's illness led investors to cancel a round; a report cites revenue discrepancies",
+   "title": "Claude and I found a dwarf planet candidate",
+   "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+   "source": "Hacker News",
+   "published_at": "2026-11-29T23:39:37Z",
+   "text": "429 points and 162 comments on Hacker News.",
+   "points": 429,
+   "discussion": "https://news.ycombinator.com/item?id=50693649"
+  },
+  {
+   "title": "An internal Google roadmap outlines plans to transform Search into a proactive “personal knowledge…",
+   "url": "https://www.businessinsider.com/google-search-ai-personal-knowledge-agent-vision-2026-11",
+   "source": "Hugh Langley / Business Ins…",
+   "published_at": "2026-11-30T13:36:11Z",
+   "text": "An internal Google roadmap outlines plans to transform Search into a proactive “personal knowledge agent” starting in 2027, moving beyond information retrieval. - AI has already transformed Google Search. Expect even bigger changes. — An internal roadmap shows …",
    "via": "Techmeme"
   },
   {
-   "title": "The AI data center boom in Abilene, Texas, has drawn thousands of construction workers while local…",
-   "url": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html",
-   "source": "Jonathan Vanian / CNBC",
-   "published_at": "2026-11-30T09:36:07Z",
-   "text": "The AI data center boom in Abilene, Texas, has drawn thousands of construction workers while local homebuilders and contractors struggle to retain skilled labor. President Donald Trump said last week that American companies will face a “tremendous tax” for building data centers outside of the U.S.",
+   "title": "Nuvacore, which is developing powerful, energy-efficient general-purpose CPUs to work alongside AI…",
+   "url": "https://www.axios.com/2026/11/30/ex-apple-founders-nuvacore-funding-arm",
+   "source": "Ina Fried / Axios",
+   "published_at": "2026-11-30T13:21:16Z",
+   "text": "Nuvacore, which is developing powerful, energy-efficient general-purpose CPUs to work alongside AI chips, is finalizing a $200M+ Series A at a $2.2B+ valuation. A group of chip industry veterans who left Apple to form Nuvia, which they sold to Qualcomm, is back with another startup.",
    "via": "Techmeme"
   }
  ],
