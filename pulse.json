@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T22:11:12Z",
+ "generated_at": "2026-11-30T22:43:23Z",
  "items": [
   {
    "title": "Source: Anthropic plans to announce a quantum algorithm that can break ML-KEM, or Kyber, a widely u…",
@@ -17,15 +17,15 @@
    "published_at": "2026-11-30T13:34:21Z",
    "text": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safety to keep up. I’ve now written a second part that lays out five principles for AI legislation, including a speed limit on recursive self-improvement to make sure humans stay in the…",
    "author_name": "Dario Amodei",
-   "likes": 13319,
+   "likes": 13523,
    "story": "In a new “pacing the frontier” essay, Dario Amodei urges Congress to pass laws on risk assessments and preventing full RSI, and details Anthropic's moves"
   },
   {
-   "title": "Claude Code 2.1.332 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332",
+   "title": "Claude Code 2.1.333 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
    "source": "Claude Code releases",
-   "published_at": "2026-11-25T01:32:14Z",
-   "text": "Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names · Added a PreSkillShellCommand hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start · Added \"Always deliver\" to the prompt for held messages from other sessions · Added a footer line that stays while a flagged message has your session on a different model, until you pick one with /model"
+   "published_at": "2026-11-30T22:30:49Z",
+   "text": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch · Added the ability for Claude to stop one running agent of a workflow while the others continue · Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit · Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don't run together"
   },
   {
    "title": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & s…",
@@ -34,7 +34,7 @@
    "published_at": "2026-11-30T21:12:23Z",
    "text": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & security standards are critical to manage potential risks while unlocking AI’s incredible potential. Looking forward to working with governments to get this balance right.",
    "author_name": "Demis Hassabis",
-   "likes": 930,
+   "likes": 1104,
    "story": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months"
   },
   {
@@ -44,7 +44,7 @@
    "published_at": "2026-11-30T18:50:41Z",
    "text": "We need limits on how smart superintelligence can get relative to people; these limits can increase over time as confidence in safety measures increases and as human capabilities grow. We need this because we must ensure that people remain in control of the future. AI systems…",
    "author_name": "Sam Altman",
-   "likes": 6964,
+   "likes": 7359,
    "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
@@ -60,8 +60,8 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "1009 points and 339 comments on Hacker News.",
-   "points": 1009,
+   "text": "1010 points and 342 comments on Hacker News.",
+   "points": 1010,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -71,21 +71,8 @@
    "published_at": "2026-11-30T18:30:20Z",
    "text": "Today, Cursor becomes Grok Build. We also rewrote it from scratch. It’s 3-10x faster and uses less memory.",
    "author_name": "Grok Build",
-   "likes": 18708,
+   "likes": 19771,
    "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
-  },
-  {
-   "title": "Is there a chip glut? Increasing signs are pointing to yes: one inference provider told us that mul…",
-   "url": "https://x.com/steph_palazzolo/status/2127486394515751106",
-   "source": "𝕏 @steph_palazzolo",
-   "published_at": "2026-11-30T19:34:17Z",
-   "text": "Is there a chip glut? Increasing signs are pointing to yes: one inference provider told us that multiyear contracts for some of Nvidia’s advanced chips have fallen as much as 30%-40% in recent weeks.",
-   "author_name": "Stephanie Palazzolo",
-   "likes": 39,
-   "story": "Sources: GPU server sellers offer faster delivery and discounts, and some multiyear Nvidia GPU rental rates fell 20%+, amid US curbs on Chinese remote access",
-   "links": [
-    "https://www.theinformation.com/articles/nvidias-next-test-servers-pile-up-rental-rates-slide?shared=fec30d6d8d0b6ea2"
-   ]
   },
   {
    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
@@ -103,33 +90,33 @@
    "via": "Techmeme"
   },
   {
-   "title": "According to OpenRouter, Google models overtook Anthropic models in usage for the first time in 202…",
-   "url": "https://x.com/testingcatalog/status/2127462323585761339",
-   "source": "𝕏 @testingcatalog",
-   "published_at": "2026-11-30T17:58:38Z",
-   "text": "According to OpenRouter, Google models overtook Anthropic models in usage for the first time in 2026. A good indicator showing that Gemini 4 Neon was a move in the right direction. Yet, I am sure that the majority of this usage was \"testing\"!",
-   "author_name": "🚨 AI News | TestingCatalog",
-   "likes": 361,
-   "story": "OpenRouter says users spent more on Google models than on Anthropic's on Nov. 29, for the first time in 2026, and Google was the top model maker by total spend"
-  },
-  {
-   "title": "Cryptanalytic result from Anthropic: paper title leaked",
-   "url": "https://twitter.com/justalexoki/status/2127397764250456277",
-   "source": "Hacker News",
-   "published_at": "2026-11-30T15:41:36Z",
-   "text": "412 points and 548 comments on Hacker News.",
-   "points": 412,
-   "discussion": "https://news.ycombinator.com/item?id=50701252"
-  },
-  {
    "title": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models…",
    "url": "https://x.com/GergelyOrosz/status/2126936537774645439",
    "source": "𝕏 @GergelyOrosz",
    "published_at": "2026-11-29T07:09:21Z",
    "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
    "author_name": "Gergely Orosz",
-   "likes": 5401,
+   "likes": 5402,
    "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
+  },
+  {
+   "title": "CrowdGPT – A Collaboratively Trained AI",
+   "url": "https://www.crowdgpt.net/",
+   "source": "Hacker News",
+   "published_at": "2026-11-30T19:48:01Z",
+   "text": "174 points and 72 comments on Hacker News.",
+   "points": 174,
+   "discussion": "https://news.ycombinator.com/item?id=50705136"
+  },
+  {
+   "title": "According to OpenRouter, Google models overtook Anthropic models in usage for the first time in 202…",
+   "url": "https://x.com/testingcatalog/status/2127462323585761339",
+   "source": "𝕏 @testingcatalog",
+   "published_at": "2026-11-30T17:58:38Z",
+   "text": "According to OpenRouter, Google models overtook Anthropic models in usage for the first time in 2026. A good indicator showing that Gemini 4 Neon was a move in the right direction. Yet, I am sure that the majority of this usage was \"testing\"!",
+   "author_name": "🚨 AI News | TestingCatalog",
+   "likes": 374,
+   "story": "OpenRouter says users spent more on Google models than on Anthropic's on Nov. 29, for the first time in 2026, and Google was the top model maker by total spend"
   },
   {
    "title": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their repo…",
@@ -138,6 +125,15 @@
    "published_at": "2026-11-30T14:15:37Z",
    "text": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their reporting into Siri AI responses with source attribution links. Apple today announced commercial partnerships with a broad range of news publishers to help deliver news content within Siri AI responses.",
    "via": "Techmeme"
+  },
+  {
+   "title": "Cryptanalytic result from Anthropic: paper title leaked",
+   "url": "https://twitter.com/justalexoki/status/2127397764250456277",
+   "source": "Hacker News",
+   "published_at": "2026-11-30T15:41:36Z",
+   "text": "439 points and 574 comments on Hacker News.",
+   "points": 439,
+   "discussion": "https://news.ycombinator.com/item?id=50701252"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
