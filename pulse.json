@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T21:07:19Z",
+ "generated_at": "2026-11-30T21:39:53Z",
  "items": [
   {
    "title": "In a new “pacing the frontier” essay, Dario Amodei urges Congress to pass laws on risk assessments…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T18:50:41Z",
    "text": "We need limits on how smart superintelligence can get relative to people; these limits can increase over time as confidence in safety measures increases and as human capabilities grow. We need this because we must ensure that people remain in control of the future. AI systems…",
    "author_name": "Sam Altman",
-   "likes": 6004,
+   "likes": 6514,
    "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
@@ -28,17 +28,14 @@
    "text": "Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names · Added a PreSkillShellCommand hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start · Added \"Always deliver\" to the prompt for held messages from other sessions · Added a footer line that stays while a flagged message has your session on a different model, until you pick one with /model"
   },
   {
-   "title": "Is there a chip glut? Increasing signs are pointing to yes: one inference provider told us that mul…",
-   "url": "https://x.com/steph_palazzolo/status/2127486394515751106",
-   "source": "𝕏 @steph_palazzolo",
-   "published_at": "2026-11-30T19:34:17Z",
-   "text": "Is there a chip glut? Increasing signs are pointing to yes: one inference provider told us that multiyear contracts for some of Nvidia’s advanced chips have fallen as much as 30%-40% in recent weeks.",
-   "author_name": "Stephanie Palazzolo",
-   "likes": 37,
-   "story": "Sources: GPU server sellers offer faster delivery and discounts, and some multiyear Nvidia GPU rental rates fell 20%+, amid US curbs on Chinese remote access",
-   "links": [
-    "https://www.theinformation.com/articles/nvidias-next-test-servers-pile-up-rental-rates-slide?shared=fec30d6d8d0b6ea2"
-   ]
+   "title": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & s…",
+   "url": "https://x.com/demishassabis/status/2127511081652568507",
+   "source": "𝕏 @demishassabis",
+   "published_at": "2026-11-30T21:12:23Z",
+   "text": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & security standards are critical to manage potential risks while unlocking AI’s incredible potential. Looking forward to working with governments to get this balance right.",
+   "author_name": "Demis Hassabis",
+   "likes": 586,
+   "story": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months"
   },
   {
    "title": "Today, Cursor becomes Grok Build. We also rewrote it from scratch. It’s 3-10x faster and uses less…",
@@ -47,15 +44,15 @@
    "published_at": "2026-11-30T18:30:20Z",
    "text": "Today, Cursor becomes Grok Build. We also rewrote it from scratch. It’s 3-10x faster and uses less memory.",
    "author_name": "Grok Build",
-   "likes": 15848,
+   "likes": 17369,
    "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
   },
   {
-   "title": "A cryptographer says he “obtained a copy of the cryptanalytic result that Anthropic plans to publis…",
-   "url": "https://x.com/kaepora/status/2127356379153211694",
-   "source": "Nadim Kobeissi / @kaepora",
-   "published_at": "2026-11-30T12:10:54Z",
-   "text": "A cryptographer says he “obtained a copy of the cryptanalytic result that Anthropic plans to publish this week” and “the result does not concern RSA”. I've obtained a copy of the cryptanalytic result that Anthropic plans to publish this week. Yes, there is a result. Yes, it's very significant. Perhaps uncharacteristically, and as much as I would honestly like to, I won't share more until Anthropic publishes the result, whi...",
+   "title": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI l…",
+   "url": "https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/",
+   "source": "Greg Otto / CyberScoop",
+   "published_at": "2026-11-29T22:26:02Z",
+   "text": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI lab breakthroughs; Anthropic's Steve Weis announced its launch. Cryptography Incident Review Group's launch follows online speculation about possible AI advances in encryption, though no public evidence has confirmed a practical break.",
    "via": "Techmeme"
   },
   {
@@ -63,19 +60,32 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "995 points and 331 comments on Hacker News.",
-   "points": 995,
+   "text": "1005 points and 334 comments on Hacker News.",
+   "points": 1005,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
-   "title": "Today, I am announcing that Restore Britain is calling for an internationally coordinated pause in…",
-   "url": "https://x.com/RupertLowe10/status/2127395419156046172",
-   "source": "𝕏 @RupertLowe10",
-   "published_at": "2026-11-30T13:32:47Z",
-   "text": "Today, I am announcing that Restore Britain is calling for an internationally coordinated pause in frontier AI development. We cannot afford to discover the limits of our control by losing it.",
-   "author_name": "Rupert Lowe MP",
-   "likes": 5828,
-   "story": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months"
+   "title": "New details from The Guardian. The new Anthropic algorithm affects ML-KEM. We should have the offic…",
+   "url": "https://x.com/AndrewCurran_/status/2127488117431218559",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-11-30T19:41:08Z",
+   "text": "New details from The Guardian. The new Anthropic algorithm affects ML-KEM. We should have the official announcement shortly if details like this are being leaked.",
+   "author_name": "Andrew Curran",
+   "likes": 698,
+   "story": "Source: Anthropic plans to announce a quantum algorithm that can break ML-KEM, or Kyber, a widely used NIST post-quantum encryption standard"
+  },
+  {
+   "title": "Is there a chip glut? Increasing signs are pointing to yes: one inference provider told us that mul…",
+   "url": "https://x.com/steph_palazzolo/status/2127486394515751106",
+   "source": "𝕏 @steph_palazzolo",
+   "published_at": "2026-11-30T19:34:17Z",
+   "text": "Is there a chip glut? Increasing signs are pointing to yes: one inference provider told us that multiyear contracts for some of Nvidia’s advanced chips have fallen as much as 30%-40% in recent weeks.",
+   "author_name": "Stephanie Palazzolo",
+   "likes": 39,
+   "story": "Sources: GPU server sellers offer faster delivery and discounts, and some multiyear Nvidia GPU rental rates fell 20%+, amid US curbs on Chinese remote access",
+   "links": [
+    "https://www.theinformation.com/articles/nvidias-next-test-servers-pile-up-rental-rates-slide?shared=fec30d6d8d0b6ea2"
+   ]
   },
   {
    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
@@ -85,11 +95,11 @@
    "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
-   "title": "Nvidia expands its national security and export control compliance programs, including requiring no…",
-   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
-   "source": "Nvidia Newsroom",
-   "published_at": "2026-11-30T14:12:35Z",
-   "text": "Nvidia expands its national security and export control compliance programs, including requiring non-US neoclouds to deploy verification tool Fleet Intelligence. NVIDIA (NASDAQ: NVDA) today announced an expansion of its national security and export control compliance programs …",
+   "title": "A cryptographer says he “obtained a copy of the cryptanalytic result that Anthropic plans to publis…",
+   "url": "https://x.com/kaepora/status/2127356379153211694",
+   "source": "Nadim Kobeissi / @kaepora",
+   "published_at": "2026-11-30T12:10:54Z",
+   "text": "A cryptographer says he “obtained a copy of the cryptanalytic result that Anthropic plans to publish this week” and “the result does not concern RSA”. I've obtained a copy of the cryptanalytic result that Anthropic plans to publish this week. Yes, there is a result. Yes, it's very significant. Perhaps uncharacteristically, and as much as I would honestly like to, I won't share more until Anthropic publishes the result, whi...",
    "via": "Techmeme"
   },
   {
@@ -107,16 +117,16 @@
    "url": "https://github.com/QuixiAI/nvdriver",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:24:47Z",
-   "text": "682 points and 367 comments on Hacker News.",
-   "points": 682,
+   "text": "705 points and 372 comments on Hacker News.",
+   "points": 705,
    "discussion": "https://news.ycombinator.com/item?id=50698903"
   },
   {
-   "title": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in previ…",
-   "url": "https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/",
-   "source": "Todd Bishop / GeekWire",
-   "published_at": "2026-11-30T10:45:37Z",
-   "text": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in preview in December and January, taking on Microsoft and Google. LAS VEGAS — Amazon Web Services is pushing further than ever into the everyday software of office work, unveiling its own AI-native documents …",
+   "title": "Nvidia expands its national security and export control compliance programs, including requiring no…",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+   "source": "Nvidia Newsroom",
+   "published_at": "2026-11-30T14:12:35Z",
+   "text": "Nvidia expands its national security and export control compliance programs, including requiring non-US neoclouds to deploy verification tool Fleet Intelligence. NVIDIA (NASDAQ: NVDA) today announced an expansion of its national security and export control compliance programs …",
    "via": "Techmeme"
   },
   {
@@ -124,17 +134,9 @@
    "url": "https://twitter.com/justalexoki/status/2127397764250456277",
    "source": "Hacker News",
    "published_at": "2026-11-30T15:41:36Z",
-   "text": "325 points and 449 comments on Hacker News.",
-   "points": 325,
+   "text": "374 points and 496 comments on Hacker News.",
+   "points": 374,
    "discussion": "https://news.ycombinator.com/item?id=50701252"
-  },
-  {
-   "title": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their repo…",
-   "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
-   "source": "Apple",
-   "published_at": "2026-11-30T14:15:37Z",
-   "text": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their reporting into Siri AI responses with source attribution links. Apple today announced commercial partnerships with a broad range of news publishers to help deliver news content within Siri AI responses.",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
