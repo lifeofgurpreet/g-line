@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T04:56:00Z",
+ "generated_at": "2026-11-30T05:28:58Z",
  "items": [
   {
    "title": "Leopold Aschenbrenner's leaked Q3 letter goes viral: Gavin Baker praises it while Musk and others d…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-29T19:49:39Z",
    "text": "Anthropic has made a major breakthrough in theoretical cryptanalysis. The results were presented less than two weeks ago, on November 17th, at an invitation-only gathering called the Lattice Frontier Workshop - convened behind closed doors at MIT CSAIL, with NIST’s post-quantum…",
    "author_name": "Andrew Curran",
-   "likes": 12988,
+   "likes": 13203,
    "story": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI lab breakthroughs; Anthropic's Steve Weis announced its launch"
   },
   {
@@ -40,8 +40,8 @@
    "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
    "source": "Hacker News",
    "published_at": "2026-11-29T23:39:37Z",
-   "text": "226 points and 101 comments on Hacker News.",
-   "points": 226,
+   "text": "239 points and 105 comments on Hacker News.",
+   "points": 239,
    "discussion": "https://news.ycombinator.com/item?id=50693649"
   },
   {
@@ -52,40 +52,6 @@
    "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
-   "title": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automaticall…",
-   "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
-   "source": "Robin Respaut / Reuters",
-   "published_at": "2026-11-28T17:26:01Z",
-   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Nvidia reportedly cuts gaming GPU supply by another 20-30% for Q4",
-   "url": "https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4",
-   "source": "Hacker News",
-   "published_at": "2026-11-30T00:53:27Z",
-   "text": "101 points and 50 comments on Hacker News.",
-   "points": 101,
-   "discussion": "https://news.ycombinator.com/item?id=50694304"
-  },
-  {
-   "title": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of th…",
-   "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?accessToken=zwAAAaImUMRNkdPznKpW3KxKAdOD0mSXnlcJsQ.MEQCIBrofyJzrvBdv_H15RUfPfyMrLNXYb7pDjDGvvViTqMAAiA9Llkp9bD0qtVokpFSu1FBYxhCu6QYAU641vxpHGzR-g&sharetype=gift&token=e0aff548-6e0d-425b-9fb2-e66b3e125716",
-   "source": "Stephen Morris / Financial…",
-   "published_at": "2026-11-29T05:56:01Z",
-   "text": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of the AI lab, which released four Gemini models in recent months. Kavukcuoglu tells the FT the success of its latest models has put the group back on the map as a leader in frontier AI",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Four federal cases trace $974M in Nvidia chips and servers to China",
-   "url": "https://ailately.com/articles/chip-smuggling-route-to-china",
-   "source": "Hacker News",
-   "published_at": "2026-11-29T18:28:11Z",
-   "text": "268 points and 114 comments on Hacker News.",
-   "points": 268,
-   "discussion": "https://news.ycombinator.com/item?id=50690625"
-  },
-  {
    "title": "Indian vibe-coding startup Rocket.new will shut down on Dec. 31, saying its CEO's illness led inves…",
    "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
    "source": "Jagmeet Singh / TechCrunch",
@@ -94,19 +60,37 @@
    "via": "Techmeme"
   },
   {
-   "title": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before al…",
-   "url": "https://www.theinformation.com/articles/unpacking-mystery-getting-chip-allocation-nvidia",
-   "source": "The Information",
-   "published_at": "2026-11-29T18:11:18Z",
-   "text": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before allocating chips, and can pull chips if a data center runs late. Good morning! Phoebe and Qianer here. As Nvidia CEO, Jensen Huang has always kept a close eye on how Nvidia chips are doled …",
+   "title": "Nvidia reportedly cuts gaming GPU supply by another 20-30% for Q4",
+   "url": "https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4",
+   "source": "Hacker News",
+   "published_at": "2026-11-30T00:53:27Z",
+   "text": "116 points and 58 comments on Hacker News.",
+   "points": 116,
+   "discussion": "https://news.ycombinator.com/item?id=50694304"
+  },
+  {
+   "title": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automaticall…",
+   "url": "https://www.reuters.com/legal/government/trump-backed-world-liberty-crypto-token-falls-around-50-overnight-2026-11-28/",
+   "source": "Robin Respaut / Reuters",
+   "published_at": "2026-11-28T17:26:01Z",
+   "text": "Trump-backed World Liberty's WLFI token falls ~50% overnight; the company says Binance automatically closed perpetual futures positions tied to it. The cryptocurrency token of Trump family-backed World Liberty Financial lost around 50% of its value overnight, highlighting volatility in politically linked crypto assets.",
    "via": "Techmeme"
   },
   {
-   "title": "AI-driven corporate spending on software, alongside data center construction, is boosting UK busine…",
-   "url": "https://www.ft.com/content/1c6c31d9-8d0f-41bb-87d7-0d86bd04bae3?accessToken=zwAAAaImT7gFkc8cbDHZjQ9Bu9OH1w2GvQS64w.MEQCIAsuTEZaMpvNgxaVmn-2qvNZsHdSi283qhUKULmtmeMiAiAcrKXBsSWQWmGABn3lFINJKDlzGBG_l5msXQ1PuU4rmA&sharetype=gift&token=0c59b2c4-1278-4d0d-acdf-590f9f3a2848",
-   "source": "Financial Times",
-   "published_at": "2026-11-30T02:25:58Z",
-   "text": "AI-driven corporate spending on software, alongside data center construction, is boosting UK business investment, ending stagnation since the 2016 Brexit vote. Spending on software and research is part of a broader jump in corporate investment that has wrongfooted economists and stoked longer-term hopes of a productivity revival",
+   "title": "Looped Models are Fast Multi-Token Predictors",
+   "url": "https://arxiv.org/abs/2611.33896",
+   "source": "Hacker News",
+   "published_at": "2026-11-30T01:08:47Z",
+   "text": "75 points and 12 comments on Hacker News.",
+   "points": 75,
+   "discussion": "https://news.ycombinator.com/item?id=50694426"
+  },
+  {
+   "title": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of th…",
+   "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?accessToken=zwAAAaImUMRNkdPznKpW3KxKAdOD0mSXnlcJsQ.MEQCIBrofyJzrvBdv_H15RUfPfyMrLNXYb7pDjDGvvViTqMAAiA9Llkp9bD0qtVokpFSu1FBYxhCu6QYAU641vxpHGzR-g&sharetype=gift&token=e0aff548-6e0d-425b-9fb2-e66b3e125716",
+   "source": "Stephen Morris / Financial…",
+   "published_at": "2026-11-29T05:56:01Z",
+   "text": "Google DeepMind SVP Koray Kavukcuoglu credits RSI advancements for the recent capability leap of the AI lab, which released four Gemini models in recent months. Kavukcuoglu tells the FT the success of its latest models has put the group back on the map as a leader in frontier AI",
    "via": "Techmeme"
   },
   {
@@ -123,6 +107,22 @@
    "source": "Juro Osawa / The Information",
    "published_at": "2026-11-30T03:40:48Z",
    "text": "Sources: Mercor has been in talks with Chinese AI companies to gauge demand for its AI training data and services, ahead of plans to open an Asia office in 2027. AI data startup Mercor is planning to open an office in Asia next year as it seeks to expand its clientele in the region …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before al…",
+   "url": "https://www.theinformation.com/articles/unpacking-mystery-getting-chip-allocation-nvidia",
+   "source": "The Information",
+   "published_at": "2026-11-29T18:11:18Z",
+   "text": "Sources: Nvidia asks neoclouds for lists of their customers and each one's capacity needs before allocating chips, and can pull chips if a data center runs late. Good morning! Phoebe and Qianer here. As Nvidia CEO, Jensen Huang has always kept a close eye on how Nvidia chips are doled …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "AI-driven corporate spending on software, alongside data center construction, is boosting UK busine…",
+   "url": "https://www.ft.com/content/1c6c31d9-8d0f-41bb-87d7-0d86bd04bae3?accessToken=zwAAAaImT7gFkc8cbDHZjQ9Bu9OH1w2GvQS64w.MEQCIAsuTEZaMpvNgxaVmn-2qvNZsHdSi283qhUKULmtmeMiAiAcrKXBsSWQWmGABn3lFINJKDlzGBG_l5msXQ1PuU4rmA&sharetype=gift&token=0c59b2c4-1278-4d0d-acdf-590f9f3a2848",
+   "source": "Financial Times",
+   "published_at": "2026-11-30T02:25:58Z",
+   "text": "AI-driven corporate spending on software, alongside data center construction, is boosting UK business investment, ending stagnation since the 2016 Brexit vote. Spending on software and research is part of a broader jump in corporate investment that has wrongfooted economists and stoked longer-term hopes of a productivity revival",
    "via": "Techmeme"
   }
  ],
