@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T11:55:03Z",
+ "generated_at": "2026-11-30T12:27:29Z",
  "items": [
   {
    "title": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI l…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-29T07:09:21Z",
    "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
    "author_name": "Gergely Orosz",
-   "likes": 5335,
+   "likes": 5344,
    "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
   },
   {
@@ -40,8 +40,8 @@
    "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
    "source": "Hacker News",
    "published_at": "2026-11-29T23:39:37Z",
-   "text": "396 points and 152 comments on Hacker News.",
-   "points": 396,
+   "text": "411 points and 154 comments on Hacker News.",
+   "points": 411,
    "discussion": "https://news.ycombinator.com/item?id=50693649"
   },
   {
@@ -64,8 +64,8 @@
    "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
    "source": "Hacker News",
    "published_at": "2026-11-29T19:54:02Z",
-   "text": "479 points and 409 comments on Hacker News.",
-   "points": 479,
+   "text": "494 points and 422 comments on Hacker News.",
+   "points": 494,
    "discussion": "https://news.ycombinator.com/item?id=50691466"
   },
   {
@@ -81,33 +81,16 @@
    "url": "https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4",
    "source": "Hacker News",
    "published_at": "2026-11-30T00:53:27Z",
-   "text": "218 points and 167 comments on Hacker News.",
-   "points": 218,
+   "text": "229 points and 187 comments on Hacker News.",
+   "points": 229,
    "discussion": "https://news.ycombinator.com/item?id=50694304"
   },
   {
-   "title": "Belfort Labs launches Bel-0, the first LLM powered by fully homomorphic encryption to enable E2EE q…",
-   "url": "https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/",
-   "source": "Andy Greenberg / Wired",
-   "published_at": "2026-11-30T11:40:53Z",
-   "text": "Belfort Labs launches Bel-0, the first LLM powered by fully homomorphic encryption to enable E2EE queries, in research preview, running at two words per second. Bel-0, the first large language model to offer so-called fully homomorphic encryption, is comically slow and has limited capabilities.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Looped Models are Fast Multi-Token Predictors",
-   "url": "https://arxiv.org/abs/2611.33896",
-   "source": "Hacker News",
-   "published_at": "2026-11-30T01:08:47Z",
-   "text": "110 points and 16 comments on Hacker News.",
-   "points": 110,
-   "discussion": "https://news.ycombinator.com/item?id=50694426"
-  },
-  {
-   "title": "A look at Amazon's decade-long push to develop and rent out its AI chips, as it prepares to sell th…",
-   "url": "https://www.bloomberg.com/news/features/2026-11-29/amazon-s-ai-chip-ambitions-set-it-on-a-course-to-compete-with-nvidia",
-   "source": "Matt Day / Bloomberg",
-   "published_at": "2026-11-30T09:45:32Z",
-   "text": "A look at Amazon's decade-long push to develop and rent out its AI chips, as it prepares to sell them directly by 2027 in a business that could reach $100B. The cloud-computing giant is gearing up to sell chips to other companies but must persuade them its silicon is good enough.",
+   "title": "Jensen Huang is set to testify about Alice Huang and Nvidia's China sales at closed-door House hear…",
+   "url": "https://www.ft.com/content/ceb9b791-b771-44d5-9b79-39f11c67af47",
+   "source": "Financial Times",
+   "published_at": "2026-11-30T12:25:38Z",
+   "text": "Jensen Huang is set to testify about Alice Huang and Nvidia's China sales at closed-door House hearings on Tuesday and a public Senate hearing on Thursday. Chief executive will be grilled by Congress about alleged affair with Chinese spy and China obtaining company's advanced AI chips",
    "via": "Techmeme"
   },
   {
@@ -116,6 +99,22 @@
    "source": "Jonathan Vanian / CNBC",
    "published_at": "2026-11-30T09:36:07Z",
    "text": "The AI data center boom in Abilene, Texas, has drawn thousands of construction workers while local homebuilders and contractors struggle to retain skilled labor. President Donald Trump said last week that American companies will face a “tremendous tax” for building data centers outside of the U.S.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Belfort Labs launches Bel-0, the first LLM powered by fully homomorphic encryption to enable E2EE q…",
+   "url": "https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/",
+   "source": "Andy Greenberg / Wired",
+   "published_at": "2026-11-30T11:40:53Z",
+   "text": "Belfort Labs launches Bel-0, the first LLM powered by fully homomorphic encryption to enable E2EE queries, in research preview, running at two words per second",
+   "via": "Techmeme"
+  },
+  {
+   "title": "A look at Amazon's decade-long push to develop and rent out its AI chips, as it prepares to sell th…",
+   "url": "https://www.bloomberg.com/news/features/2026-11-29/amazon-s-ai-chip-ambitions-set-it-on-a-course-to-compete-with-nvidia",
+   "source": "Matt Day / Bloomberg",
+   "published_at": "2026-11-30T09:45:32Z",
+   "text": "A look at Amazon's decade-long push to develop and rent out its AI chips, as it prepares to sell them directly by 2027 in a business that could reach $100B. The cloud-computing giant is gearing up to sell chips to other companies but must persuade them its silicon is good enough.",
    "via": "Techmeme"
   },
   {
