@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T14:04:41Z",
+ "generated_at": "2026-11-30T15:10:51Z",
  "items": [
   {
    "title": "Twenty-one prominent cryptographers form the Cryptography Incident Review Group amid rumors of AI l…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T13:34:21Z",
    "text": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safety to keep up. I’ve now written a second part that lays out five principles for AI legislation, including a speed limit on recursive self-improvement to make sure humans stay in the…",
    "author_name": "Dario Amodei",
-   "likes": 2047,
+   "likes": 6051,
    "story": "Dario Amodei releases a new “pacing the frontier” essay, urging Congress to pass laws on risk assessments and preventing full RSI, and details Anthropic's moves"
   },
   {
@@ -34,15 +34,15 @@
    "published_at": "2026-11-29T07:09:21Z",
    "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
    "author_name": "Gergely Orosz",
-   "likes": 5362,
+   "likes": 5376,
    "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
   },
   {
-   "title": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in previ…",
-   "url": "https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/",
-   "source": "Todd Bishop / GeekWire",
-   "published_at": "2026-11-30T10:45:37Z",
-   "text": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in preview in December and January, taking on Microsoft and Google. LAS VEGAS — Amazon Web Services is pushing further than ever into the everyday software of office work, unveiling its own AI-native documents …",
+   "title": "Nvidia expands its national security and export control compliance programs, including requiring no…",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+   "source": "Nvidia Newsroom",
+   "published_at": "2026-11-30T14:12:35Z",
+   "text": "Nvidia expands its national security and export control compliance programs, including requiring non-US neoclouds to deploy verification tool Fleet Intelligence. NVIDIA (NASDAQ: NVDA) today announced an expansion of its national security and export control compliance programs …",
    "via": "Techmeme"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "250 points and 91 comments on Hacker News.",
-   "points": 250,
+   "text": "461 points and 153 comments on Hacker News.",
+   "points": 461,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -62,6 +62,40 @@
    "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
+   "title": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in previ…",
+   "url": "https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/",
+   "source": "Todd Bishop / GeekWire",
+   "published_at": "2026-11-30T10:45:37Z",
+   "text": "AWS unveils AI-native document, spreadsheet, and presentation apps in AWS Quick, launching in preview in December and January, taking on Microsoft and Google. LAS VEGAS — Amazon Web Services is pushing further than ever into the everyday software of office work, unveiling its own AI-native documents …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "I built an LLM where Gemini 4 wrote the initial weights as code (97% of bytes)",
+   "url": "https://weights-as-code.pages.dev/",
+   "source": "Hacker News",
+   "published_at": "2026-11-30T13:00:19Z",
+   "text": "183 points and 44 comments on Hacker News.",
+   "points": 183,
+   "discussion": "https://news.ycombinator.com/item?id=50699217"
+  },
+  {
+   "title": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their repo…",
+   "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+   "source": "Apple",
+   "published_at": "2026-11-30T14:15:37Z",
+   "text": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their reporting into Siri AI responses with source attribution links. Apple today announced commercial partnerships with a broad range of news publishers to help deliver news content within Siri AI responses.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+   "url": "https://github.com/QuixiAI/nvdriver",
+   "source": "Hacker News",
+   "published_at": "2026-11-30T12:24:47Z",
+   "text": "204 points and 177 comments on Hacker News.",
+   "points": 204,
+   "discussion": "https://news.ycombinator.com/item?id=50698903"
+  },
+  {
    "title": "Leopold Aschenbrenner's leaked Q3 letter goes viral: Gavin Baker praises it while Musk and others d…",
    "url": "https://www.businessinsider.com/leopold-aschenbrenner-investor-letter-reaction-tech-investors-elon-musk-2026-11",
    "source": "Truman Dickerson / Business…",
@@ -70,47 +104,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
-   "url": "https://github.com/QuixiAI/nvdriver",
+   "title": "AlexNot is a pure-symbolic ARC-AGI-1/2 solver",
+   "url": "https://ncase.me/alexnot-paper/AlexNot2026.pdf",
    "source": "Hacker News",
-   "published_at": "2026-11-30T12:24:47Z",
-   "text": "149 points and 115 comments on Hacker News.",
-   "points": 149,
-   "discussion": "https://news.ycombinator.com/item?id=50698903"
-  },
-  {
-   "title": "Jensen Huang is set to testify about Alice Huang and Nvidia's China sales at closed-door House hear…",
-   "url": "https://www.ft.com/content/ceb9b791-b771-44d5-9b79-39f11c67af47",
-   "source": "Financial Times",
-   "published_at": "2026-11-30T12:25:38Z",
-   "text": "Jensen Huang is set to testify about Alice Huang and Nvidia's China sales at closed-door House hearings on Tuesday and a public Senate hearing on Thursday. Chief executive will be grilled by Congress about alleged affair with Chinese spy and China obtaining company's advanced AI chips",
-   "via": "Techmeme"
-  },
-  {
-   "title": "I built an LLM where Gemini 4 wrote the initial weights as code (97% of bytes)",
-   "url": "https://weights-as-code.pages.dev/",
-   "source": "Hacker News",
-   "published_at": "2026-11-30T13:00:19Z",
-   "text": "82 points and 17 comments on Hacker News.",
-   "points": 82,
-   "discussion": "https://news.ycombinator.com/item?id=50699217"
-  },
-  {
-   "title": "A look at Amazon's decade-long push to develop and rent out its AI chips, as it prepares to sell th…",
-   "url": "https://www.bloomberg.com/news/features/2026-11-29/amazon-s-ai-chip-ambitions-set-it-on-a-course-to-compete-with-nvidia",
-   "source": "Matt Day / Bloomberg",
-   "published_at": "2026-11-30T09:45:32Z",
-   "text": "A look at Amazon's decade-long push to develop and rent out its AI chips, as it prepares to sell them directly by 2027 in a business that could reach $100B. The cloud-computing giant is gearing up to sell chips to other companies but must persuade them its silicon is good enough.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Claude and I found a dwarf planet candidate",
-   "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
-   "source": "Hacker News",
-   "published_at": "2026-11-29T23:39:37Z",
-   "text": "429 points and 162 comments on Hacker News.",
-   "points": 429,
-   "discussion": "https://news.ycombinator.com/item?id=50693649"
+   "published_at": "2026-11-30T12:41:57Z",
+   "text": "61 points and 12 comments on Hacker News.",
+   "points": 61,
+   "discussion": "https://news.ycombinator.com/item?id=50699057"
   },
   {
    "title": "An internal Google roadmap outlines plans to transform Search into a proactive “personal knowledge…",
