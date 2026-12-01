@@ -65,8 +65,9 @@ coding agents and for people.
    is a request the person authorized, counted, and said, and none goes out when its account, its
    capacity or its conversation is in doubt (another account now, a window used up, another
    conversation in the session, another session's lease on the account, or a lease that can't be
-   read). Every such re-read takes the account's one lock file (`~/.cache/g-line/lease/`) and
-   counts toward the same hourly limit, whatever made it.
+   read). Every such re-read takes the account's one lock file (`.cache/g-line/lease/` in the
+   user's own home as the system names it, so every Claude Code profile on the machine shares it)
+   and counts toward the same hourly limit beside it (`<lock>.hour`), whatever made it.
    Everything it does is said: a toast when a rule starts or stops, line 2 while one is in
    force, the turn's receipt, and `/g-line guard`. A new guard action needs all four, and a
    test that it does nothing without a rule.

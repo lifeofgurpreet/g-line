@@ -1604,39 +1604,48 @@ async function afterTurn($: EngineInterface, r: Receipt, aborted: boolean): Prom
   await addToDay($, r, cold, at)
 }
 
-/** Adds the turn to this session's entry for the day, then sums every session's. */
-async function addToDay($: EngineInterface, r: Receipt, cold: boolean, at: number): Promise<void> {
-  if (!sessionId) return
-  const today = dayOf(at, offsetAt(at))
-  const key = `d:${today}:${sessionId}`
-  try {
-    const old = ((await $.store.get(key)) ?? {}) as Record<string, number> & { coldWhy?: Record<string, number> }
-    // Why each cold rebuild happened, counted by keep-warm's few words: the dashboard's tally.
-    const why = cold && r.coldWhy ? { coldWhy: { ...(old.coldWhy ?? {}), [r.coldWhy]: (old.coldWhy?.[r.coldWhy] ?? 0) + 1 } } : {}
-    await $.store.set(key, {
-      ...old, cost: (old.cost ?? 0) + (r.cost ?? 0), turns: (old.turns ?? 0) + 1, tools: (old.tools ?? 0) + r.tools,
-      colds: (old.colds ?? 0) + (cold ? 1 : 0), agents: (old.agents ?? 0) + r.agents, ...why,
-    })
-    await refreshLedger($, at)
-  } catch {
-    // the store is full or unwritable: the line and pane go on without it
-  }
+type DayEntry = Partial<Record<'cost' | 'turns' | 'tools' | 'colds' | 'agents' | 'warms' | 'warmCost' | 'compacts', number>> & { coldWhy?: Record<string, number> }
+
+/**
+ * The day's entries are each session's own (`d:<day>:<session>`), so sessions
+ * never write over one another. Within a session, a turn's receipt and a
+ * re-read that answers late can land together: each change waits for the one
+ * before, so neither reads the entry before the other's write and loses it.
+ */
+let dayWrites: Promise<void> = Promise.resolve()
+
+/** Changes this session's entry for the day `at` falls on, after any change still being written, then sums every session's. */
+function changeDay($: EngineInterface, at: number, change: (old: DayEntry) => DayEntry): Promise<void> {
+  const id = sessionId
+  if (!id) return Promise.resolve()
+  const key = `d:${dayOf(at, offsetAt(at))}:${id}`
+  const write = dayWrites.then(async () => {
+    try {
+      await $.store.set(key, change(((await $.store.get(key)) ?? {}) as DayEntry))
+      await refreshLedger($, at)
+    } catch {
+      // the store is full or unwritable: the line and pane go on without it
+    }
+  })
+  dayWrites = write
+  return write
 }
 
-/** A keep-warm re-read in today's entry: one more, and its cost when the engine counted one. */
+/** Adds the turn to this session's entry for the day. */
+function addToDay($: EngineInterface, r: Receipt, cold: boolean, at: number): Promise<void> {
+  return changeDay($, at, old => ({
+    ...old, cost: (old.cost ?? 0) + (r.cost ?? 0), turns: (old.turns ?? 0) + 1, tools: (old.tools ?? 0) + r.tools,
+    colds: (old.colds ?? 0) + (cold ? 1 : 0), agents: (old.agents ?? 0) + r.agents,
+    // Why each cold rebuild happened, counted by keep-warm's few words: the dashboard's tally.
+    ...(cold && r.coldWhy ? { coldWhy: { ...(old.coldWhy ?? {}), [r.coldWhy]: (old.coldWhy?.[r.coldWhy] ?? 0) + 1 } } : {}),
+  }))
+}
+
 /** A request g-line made between turns, into the day's ledger: a re-read counts as one (`warms`), a compaction only by its cost. */
-async function addWarmToDay($: EngineInterface, cost: number | undefined, at: number, kind: 'warm' | 'compact' = 'warm'): Promise<void> {
-  if (!sessionId) return
-  const key = `d:${dayOf(at, offsetAt(at))}:${sessionId}`
-  try {
-    const old = ((await $.store.get(key)) ?? {}) as Record<string, number>
-    await $.store.set(key, kind === 'compact'
-      ? { ...old, cost: (old.cost ?? 0) + (cost ?? 0), compacts: (old.compacts ?? 0) + 1 }
-      : { ...old, cost: (old.cost ?? 0) + (cost ?? 0), warms: (old.warms ?? 0) + 1, warmCost: (old.warmCost ?? 0) + (cost ?? 0) })
-    await refreshLedger($, at)
-  } catch {
-    // the store is full or unwritable
-  }
+function addWarmToDay($: EngineInterface, cost: number | undefined, at: number, kind: 'warm' | 'compact' = 'warm'): Promise<void> {
+  return changeDay($, at, old => kind === 'compact'
+    ? { ...old, cost: (old.cost ?? 0) + (cost ?? 0), compacts: (old.compacts ?? 0) + 1 }
+    : { ...old, cost: (old.cost ?? 0) + (cost ?? 0), warms: (old.warms ?? 0) + 1, warmCost: (old.warmCost ?? 0) + (cost ?? 0) })
 }
 
 async function refreshLedger($: EngineInterface, at: number): Promise<void> {
@@ -2417,12 +2426,69 @@ function factsOf(s: Snap, nowMs: number): Facts {
  * whole or not at all, so of two sessions taking a free lease at once one
  * wins; the plugin store can't say that (a read, a write and a read back let
  * both through, and an error let anyone through).
+ *
+ * They live in the user's own home directory, the one the system names for
+ * them, not `$HOME`: a launcher that gives each Claude Code profile a home of
+ * its own (one per account seat) would otherwise give each a lock of its own,
+ * and two profiles on one account would re-read at once.
  */
 const LEASE_DIR = '.cache/g-line/lease'
 
+/** The user's home as the system names it (resolved once a load), else `$HOME`. */
+let ownHome: Promise<string | undefined> | undefined
+
+function userHome($: EngineInterface): Promise<string | undefined> {
+  ownHome ??= (async () => {
+    try {
+      // perl is part of every macOS and Debian or Ubuntu base system; its getpwuid reads the account database.
+      const r = await $.process.run(['perl', '-e', 'print +(getpwuid $<)[7]'], { timeoutMs: 2000 })
+      const home = r.exitCode === 0 ? r.stdout.trim() : ''
+      if (/^\/[^\n]*$/.test(home) && home !== '/') return home
+    } catch {
+      // no perl, or no answer: the session's own home
+    }
+    return (await $.env.get('HOME')) || undefined
+  })()
+  return ownHome
+}
+
 async function leasePath($: EngineInterface, key: string): Promise<string | undefined> {
-  const home = await $.env.get('HOME')
+  const home = await userHome($)
   return home ? `${home}/${LEASE_DIR}/${leaseFile(key)}` : undefined
+}
+
+/**
+ * Re-reads made on the account this hour, as the count beside its lock file
+ * says (`<lock>.hour`, a link to `h<hour>@<count>`): every profile on the
+ * machine counts into the one file. Written only with the lease held. 0 when
+ * there's no count for this hour; undefined when it can't be read.
+ */
+async function hourCount($: EngineInterface, key: string, hour: number): Promise<number | undefined> {
+  const path = await leasePath($, `lease:warm:${key}`)
+  if (!path) return undefined
+  const held = await linkLease($, `${path}.hour`)
+  if (held === undefined) return undefined
+  return held && held.holder === `h${hour}` ? held.until : 0
+}
+
+/** Sets the account's count for this hour, with its lease held: a new link renamed over the old, read back. */
+async function setHourCount($: EngineInterface, key: string, hour: number, count: number): Promise<boolean> {
+  const path = await leasePath($, `lease:warm:${key}`)
+  const me = sessionId ?? ''
+  if (!path || !/^[A-Za-z0-9_.-]+$/.test(me)) return false
+  const run = (argv: string[]) => $.process.run(argv, { timeoutMs: 2000 })
+  const spare = `${path}.hour.${me}`
+  try {
+    await run(['rm', '-f', spare])
+    if ((await run(['ln', '-s', leaseText(`h${hour}`, count), spare])).exitCode !== 0) return false
+    if ((await run(['mv', '-f', spare, `${path}.hour`])).exitCode !== 0) {
+      await run(['rm', '-f', spare])
+      return false
+    }
+    return (await hourCount($, key, hour)) === count
+  } catch {
+    return false
+  }
 }
 
 /** Who holds the lease now: `null` when nobody does, undefined when it can't be read (then nobody may take it). */
@@ -2838,16 +2904,10 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
     warmNow = 'due, waiting for the account\'s lock file (another session took it, or it can\'t be made)'
     return
   }
-  // The count as it stands with the lease held: another session may have re-read since this one looked.
-  thisHour = Math.max(thisHour, Number(await $.store.get(hour).catch(() => thisHour)) || 0)
-  if (thisHour >= k.perHour) {
+  const claim = await claimHour($, key, Math.floor(now / 3600), thisHour, k.perHour)
+  if (claim !== 'claimed') {
     await releaseLease($, `lease:warm:${key}`)
-    look('hourly')
-    return
-  }
-  // Reserved before it goes, whatever comes back (an answer, none, a late one): a reservation that can't be written sends nothing.
-  if (!(await reserveHour($, hour, thisHour))) {
-    await releaseLease($, `lease:warm:${key}`)
+    if (claim === 'full') look('hourly')
     return
   }
   // The stretch this re-read belongs to: one still in flight when the person's next turn starts is that turn's, not this one's.
@@ -2914,14 +2974,38 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
   }
 }
 
-/** Keep-warm's hour on the account, one more: taken with the lease held, before the request goes. False when it can't be written. */
-async function reserveHour($: EngineInterface, hour: string, counted: number): Promise<boolean> {
-  try {
-    await $.store.set(hour, counted + 1)
-    return Number(await $.store.get(hour)) === counted + 1
-  } catch {
-    return false
-  }
+/**
+ * Re-reads made on the account this hour (`hour`: hours since the epoch), read
+ * with its lease held: the most of what this session saw, this profile's store
+ * and the machine's count beside the lock file. Undefined when that count
+ * can't be read: nothing goes out on a count nobody knows.
+ */
+async function hourNow($: EngineInterface, key: string, hour: number, seen: number): Promise<number | undefined> {
+  const counted = await hourCount($, key, hour)
+  if (counted === undefined) return undefined
+  const stored = Number(await $.store.get(`warm:${key}:${hour}`).catch(() => 0)) || 0
+  return Math.max(seen, stored, counted)
+}
+
+/**
+ * The account's hour, one more, with its lease held and before the request
+ * goes, whatever comes back (an answer, none, a late one). Counted beside the
+ * lock file, for every profile on the machine, and in this profile's store,
+ * which keep-warm looks at every beat without starting a process. False when
+ * the machine's count can't be written: then nothing is sent.
+ */
+async function reserveHour($: EngineInterface, key: string, hour: number, counted: number): Promise<boolean> {
+  if (!(await setHourCount($, key, hour, counted + 1))) return false
+  await $.store.set(`warm:${key}:${hour}`, counted + 1).catch(() => undefined)
+  return true
+}
+
+/** Keep-warm's claim on the hour, its lease held: `full` at the hourly limit, `failed` when the count can't be read or written. */
+async function claimHour($: EngineInterface, key: string, hour: number, seen: number, perHour: number): Promise<'claimed' | 'full' | 'failed'> {
+  const n = await hourNow($, key, hour, seen)
+  if (n === undefined) return 'failed'
+  if (n >= perHour) return 'full'
+  return (await reserveHour($, key, hour, n)) ? 'claimed' : 'failed'
 }
 
 /** Set while keep-warm's own compaction runs: its PostCompact note mustn't be taken for Claude Code's. */
@@ -3053,7 +3137,7 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
   const k = config.guard.keepWarm ?? KEEP_WARM_DEFAULTS
   const key = accountKey(s.account)
   const hour = `warm:${key}:${Math.floor(at / 3_600_000)}`
-  let thisHour = Number(await $.store.get(hour).catch(() => 0)) || 0
+  const thisHour = Number(await $.store.get(hour).catch(() => 0)) || 0
   const facts = { now: at / 1000, expiresAt: expires, sendAt: lift !== undefined ? lift / 1000 : undefined, left: v.stop.left, bridges: q.bridges,
     prefix: c?.prefix ?? 0, thisHour, fiveHourLeft: fiveHourLeftOf(s.rateLimits?.find(l => l.kind === 'five_hour'), at / 1000),
     weekLeft: fiveHourLeftOf(s.rateLimits?.find(l => l.kind === 'seven_day'), at / 1000) }
@@ -3062,11 +3146,11 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
   const lease = `lease:warm:${key}`
   if (!(await takeLease($, lease, at + 600_000))) return
   try {
-    // The count as it stands with the lease held: another session may have re-read since this one looked.
-    thisHour = Math.max(thisHour, Number(await $.store.get(hour).catch(() => thisHour)) || 0)
-    if (!bridgeDue({ ...facts, thisHour }, k) || queued !== q) return
+    // The count as it stands with the lease held: another session, in any profile, may have re-read since this one looked.
+    const counted = await hourNow($, key, Math.floor(at / 3_600_000), thisHour)
+    if (counted === undefined || !bridgeDue({ ...facts, thisHour: counted }, k) || queued !== q) return
     // Reserved before it goes: a reservation that can't be written sends nothing.
-    if (!(await reserveHour($, hour, thisHour))) return
+    if (!(await reserveHour($, key, Math.floor(at / 3_600_000), counted))) return
     const quiet = !(await read($, agents)).some(row => isActive(row.status))
     const before = quiet ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
     const r = await warmFork($, s)

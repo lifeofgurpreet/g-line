@@ -351,7 +351,9 @@ limits:
   steps.
 - `"sessions": "last"` (the default) keeps only the session you last typed in on each account;
   `"all"` keeps every idle one. One session per account re-reads at a time: it holds a lock file
-  in `~/.cache/g-line/lease/` while it does. A lock left by a session that died is taken over
+  in `~/.cache/g-line/lease/` while it does. That's your own home as the system names it, even
+  where a launcher gives each Claude Code profile a `HOME` of its own, so profiles on one account
+  share the lock and the hourly count kept beside it (`<lock>.hour`). A lock left by a session that died is taken over
   by whichever session first makes the break lock beside it (`<lock>.break`, good for ten
   seconds). When the lock can't be read, nobody re-reads, and `/g-line guard why` says so.
 - It runs at most `max` times per idle stretch (2 by default, 6 at most), and `per_hour` times

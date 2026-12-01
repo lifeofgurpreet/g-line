@@ -32,6 +32,8 @@ type World = {
   run?: (argv: readonly string[]) => unknown
   /** Symbolic links by path, as `ln -s`, `readlink`, `mv -f` and `rm -f` see them: the leases' lock files. */
   links?: Record<string, string>
+  /** The home the system names for this user (`getpwuid`), where it differs from `$HOME`. */
+  userHome?: string
 }
 
 /** Where a lease's lock file lives in these worlds (`lease:resume:machine` → `resume_machine`). */
@@ -49,6 +51,7 @@ function shell(w: World, argv: readonly string[]): unknown {
   const [cmd, ...rest] = argv
   const last = String(argv[argv.length - 1])
   if (cmd === 'mkdir') return ok()
+  if (cmd === 'perl') return w.userHome ? ok(w.userHome) : no
   if (cmd === 'ln' && rest[0] === '-s') return links[last] !== undefined ? no : ((links[last] = String(rest[1])), ok())
   if (cmd === 'readlink' && links[last] !== undefined) return ok(`${links[last]}\n`)
   if (cmd === 'readlink' && last.includes('/.cache/g-line/lease/')) return no
@@ -3861,4 +3864,32 @@ test('0.31: readings say where they came from: a usage_command\'s old figure rea
     props: { bodyColumns: 160 } as never, viewport: { columns: 180, rows: 80 } })
   expect(await pane.find({ type: 'Text', text: /^5-hour 64% used, .* · read 5\dm ago \(\d\d:\d\d\) by your usage_command, so the figure may be behind$/ })).toBeDefined()
   await pane.unmount()
+})
+
+test('0.31: profiles with homes of their own share one lock and one hourly count per account, in the user\'s own home', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on, {}, undefined, { HOME: '/home/someone/profiles/seat-1' })
+  w.userHome = '/home/owner'
+  w.config = { guard: { keep_warm: { after: '45m', max: 2, min_context: '50k', per_hour: 2 } } }
+  engineBelow(on)
+  let forks = 0
+  on('model.fork', () => {
+    forks += 1
+    return READ_BACK as never
+  })
+  const OWNER_LOCK = '/home/owner/.cache/g-line/lease/warm_machine'
+  await start($)
+  await measure($, w, 40)
+  await oneTurn($, 't1')
+  // Another profile on the account already made this hour's two re-reads: its count sits beside the lock file.
+  const hour = Math.floor((w.clock.now() + 50 * 60_000) / 3_600_000)
+  ;(w.links ??= {})[`${OWNER_LOCK}.hour`] = `h${hour}@2`
+  await w.clock.advance(54 * 60_000)
+  expect(forks).toBe(0)
+  // Nothing was made under the profile's own home.
+  expect(Object.keys(w.links).filter(path => path.startsWith('/home/someone/profiles/'))).toEqual([])
+  // A new hour: the count starts over, the re-read goes, and it is counted beside the lock file.
+  delete w.links[`${OWNER_LOCK}.hour`]
+  await w.clock.advance(4 * 60_000)
+  expect(forks).toBe(1)
+  expect(w.links[`${OWNER_LOCK}.hour`]).toMatch(/^h\d+@1$/)
 })
