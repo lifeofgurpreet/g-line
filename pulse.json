@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T07:43:30Z",
+ "generated_at": "2026-12-01T08:14:59Z",
  "items": [
   {
-   "title": "In a new “pacing the frontier” essay, Dario Amodei urges Congress to pass laws on risk assessments…",
-   "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
-   "source": "Dario Amodei",
-   "published_at": "2026-11-30T13:42:43Z",
-   "text": "In a new “pacing the frontier” essay, Dario Amodei urges Congress to pass laws on risk assessments and preventing full RSI, and details Anthropic's moves. I started my career as a biologist, hoping to find better treatments for major diseases, including those which had affected my family and me.",
+   "title": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cr…",
+   "url": "https://x.com/anthropicai/status/2127538548119339339",
+   "source": "@anthropicai",
+   "published_at": "2026-11-30T23:26:14Z",
+   "text": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cryptography, saying the results have no practical consequences. Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making cryp...",
    "via": "Techmeme"
   },
   {
-   "title": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data…",
-   "url": "https://x.com/AnthropicAI/status/2127538548119339339",
-   "source": "𝕏 @AnthropicAI",
-   "published_at": "2026-11-30T23:01:32Z",
-   "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
-   "author_name": "Anthropic",
-   "likes": 34519,
-   "story": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cryptography, saying the results have no practical consequences"
+   "title": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview.…",
+   "url": "https://x.com/sama/status/2127481816756216165",
+   "source": "𝕏 @sama",
+   "published_at": "2026-11-30T19:16:06Z",
+   "text": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview. Society has something genuinely great. I'm excited for the next 4 years too, but with more reservations. We must proceed with some limits that ensure people remain in control.",
+   "author_name": "Sam Altman",
+   "likes": 21007,
+   "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
    "title": "Claude Code 2.1.333 released",
@@ -28,14 +28,14 @@
    "text": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch · Added the ability for Claude to stop one running agent of a workflow while the others continue · Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit · Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don't run together"
   },
   {
-   "title": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview.…",
-   "url": "https://x.com/sama/status/2127481816756216165",
-   "source": "𝕏 @sama",
-   "published_at": "2026-11-30T19:16:06Z",
-   "text": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview. Society has something genuinely great. I'm excited for the next 4 years too, but with more reservations. We must proceed with some limits that ensure people remain in control.",
-   "author_name": "Sam Altman",
-   "likes": 20717,
-   "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
+   "title": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safe…",
+   "url": "https://x.com/DarioAmodei/status/2127395811915145423",
+   "source": "𝕏 @DarioAmodei",
+   "published_at": "2026-11-30T13:34:21Z",
+   "text": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safety to keep up. I’ve now written a second part that lays out five principles for AI legislation, including a speed limit on recursive self-improvement to make sure humans stay in the…",
+   "author_name": "Dario Amodei",
+   "likes": 15653,
+   "story": "In a new “pacing the frontier” essay, Dario Amodei urges Congress to pass laws on risk assessments and preventing full RSI, and details Anthropic's moves"
   },
   {
    "title": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack on NIST PQC standards needs f…",
@@ -50,8 +50,8 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "1057 points and 353 comments on Hacker News.",
-   "points": 1057,
+   "text": "1060 points and 353 comments on Hacker News.",
+   "points": 1060,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-11-30T18:30:20Z",
    "text": "Today, Cursor becomes Grok Build. We also rewrote it from scratch. It’s 3-10x faster and uses less memory.",
    "author_name": "Grok Build",
-   "likes": 31354,
+   "likes": 31634,
    "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
   },
   {
@@ -86,7 +86,7 @@
    "published_at": "2026-11-30T21:12:23Z",
    "text": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & security standards are critical to manage potential risks while unlocking AI’s incredible potential. Looking forward to working with governments to get this balance right.",
    "author_name": "Demis Hassabis",
-   "likes": 2114,
+   "likes": 2153,
    "story": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months"
   },
   {
@@ -94,8 +94,8 @@
    "url": "https://www.crowdgpt.net/",
    "source": "Hacker News",
    "published_at": "2026-11-30T19:48:01Z",
-   "text": "422 points and 156 comments on Hacker News.",
-   "points": 422,
+   "text": "426 points and 162 comments on Hacker News.",
+   "points": 426,
    "discussion": "https://news.ycombinator.com/item?id=50705136"
   },
   {
@@ -105,7 +105,7 @@
    "published_at": "2026-11-29T07:09:21Z",
    "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
    "author_name": "Gergely Orosz",
-   "likes": 5410,
+   "likes": 5411,
    "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
   },
   {
@@ -115,7 +115,7 @@
    "published_at": "2026-11-30T17:58:38Z",
    "text": "According to OpenRouter, Google models overtook Anthropic models in usage for the first time in 2026. A good indicator showing that Gemini 4 Neon was a move in the right direction. Yet, I am sure that the majority of this usage was \"testing\"!",
    "author_name": "🚨 AI News | TestingCatalog",
-   "likes": 520,
+   "likes": 522,
    "story": "OpenRouter says users spent more on Google models than on Anthropic's on Nov. 29, for the first time in 2026, and Google was the top model maker by total spend"
   },
   {
@@ -131,8 +131,8 @@
    "url": "https://blog.cloudflare.com/open-clairic/",
    "source": "Hacker News",
    "published_at": "2026-12-01T03:08:58Z",
-   "text": "105 points and 24 comments on Hacker News.",
-   "points": 105,
+   "text": "117 points and 28 comments on Hacker News.",
+   "points": 117,
    "discussion": "https://news.ycombinator.com/item?id=50710269"
   }
  ],
