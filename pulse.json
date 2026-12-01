@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T12:34:15Z",
+ "generated_at": "2026-12-01T13:00:20Z",
  "items": [
   {
    "title": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cr…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T19:16:06Z",
    "text": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview. Society has something genuinely great. I'm excited for the next 4 years too, but with more reservations. We must proceed with some limits that ensure people remain in control.",
    "author_name": "Sam Altman",
-   "likes": 22651,
+   "likes": 22813,
    "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
@@ -28,14 +28,14 @@
    "text": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch · Added the ability for Claude to stop one running agent of a workflow while the others continue · Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit · Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don't run together"
   },
   {
-   "title": "Holy Shit. There was so much Ai slop in this last fest that they canceled the next one.",
-   "url": "https://x.com/JesseCox/status/2127541105973752178",
-   "source": "𝕏 @JesseCox",
-   "published_at": "2026-11-30T23:11:42Z",
-   "text": "Holy Shit. There was so much Ai slop in this last fest that they canceled the next one.",
-   "author_name": "Jesse Cox",
-   "likes": 18726,
-   "story": "Valve cancels Steam Next Fest in February 2027 due to “the recent substantial increase in games”; the October 2026 event had 7,240 free demos, up 65% from June"
+   "title": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safe…",
+   "url": "https://x.com/DarioAmodei/status/2127395811915145423",
+   "source": "𝕏 @DarioAmodei",
+   "published_at": "2026-11-30T13:34:21Z",
+   "text": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safety to keep up. I’ve now written a second part that lays out five principles for AI legislation, including a speed limit on recursive self-improvement to make sure humans stay in the…",
+   "author_name": "Dario Amodei",
+   "likes": 16143,
+   "story": "OpenRouter says users spent more on Google models than on Anthropic's on November 29, a first in 2026, and Google was the top model maker by total spend"
   },
   {
    "title": "The Cryptography Incident Review Group says Anthropic's attack on NIST PQC standards needs far more…",
@@ -50,19 +50,19 @@
    "url": "https://www.hetzner.com/ai/inference-api/",
    "source": "Hacker News",
    "published_at": "2026-12-01T08:51:47Z",
-   "text": "251 points and 92 comments on Hacker News.",
-   "points": 251,
+   "text": "271 points and 96 comments on Hacker News.",
+   "points": 271,
    "discussion": "https://news.ycombinator.com/item?id=50712416"
   },
   {
-   "title": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW an…",
-   "url": "https://x.com/steipete/status/2127518604203864384",
-   "source": "𝕏 @steipete",
-   "published_at": "2026-11-30T21:42:17Z",
-   "text": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW anime Annie, not a serious enterprise product.",
-   "author_name": "Peter Steinberger",
-   "likes": 6862,
-   "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
+   "title": "Holy Shit. There was so much Ai slop in this last fest that they canceled the next one.",
+   "url": "https://x.com/JesseCox/status/2127541105973752178",
+   "source": "𝕏 @JesseCox",
+   "published_at": "2026-11-30T23:11:42Z",
+   "text": "Holy Shit. There was so much Ai slop in this last fest that they canceled the next one.",
+   "author_name": "Jesse Cox",
+   "likes": 19024,
+   "story": "Valve cancels Steam Next Fest in February 2027 due to “the recent substantial increase in games”; the October 2026 event had 7,240 free demos, up 65% from June"
   },
   {
    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
@@ -80,12 +80,22 @@
    "via": "Techmeme"
   },
   {
+   "title": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW an…",
+   "url": "https://x.com/steipete/status/2127518604203864384",
+   "source": "𝕏 @steipete",
+   "published_at": "2026-11-30T21:42:17Z",
+   "text": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW anime Annie, not a serious enterprise product.",
+   "author_name": "Peter Steinberger",
+   "likes": 6960,
+   "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
+  },
+  {
    "title": "People report Claude sabotages any ML-related projects/tasks",
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "1074 points and 364 comments on Hacker News.",
-   "points": 1074,
+   "text": "1075 points and 364 comments on Hacker News.",
+   "points": 1075,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -101,8 +111,8 @@
    "url": "https://www.crowdgpt.net/",
    "source": "Hacker News",
    "published_at": "2026-11-30T19:48:01Z",
-   "text": "500 points and 193 comments on Hacker News.",
-   "points": 500,
+   "text": "508 points and 195 comments on Hacker News.",
+   "points": 508,
    "discussion": "https://news.ycombinator.com/item?id=50705136"
   },
   {
@@ -119,14 +129,6 @@
    "source": "Financial Times",
    "published_at": "2026-12-01T05:42:55Z",
    "text": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, having cut its $30B target at $1.4T+ and extended the deadline for investors. ChatGPT maker has struggled to complete funding round even after scaling back price tag and fundraising target",
-   "via": "Techmeme"
-  },
-  {
-   "title": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY 2026 and is likely to face con…",
-   "url": "https://www.wsj.com/tech/he-was-jensen-huangs-pit-bull-in-d-c-now-hes-playing-defense-9c504366?st=uiEDB4&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-01T04:16:08Z",
-   "text": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY 2026 and is likely to face congressional scrutiny over chip exports and Asian partners. As Nvidia faces inquiries over chip exports and affairs, its top lawyer finds himself defending the company he helped steer in Washington",
    "via": "Techmeme"
   }
  ],
