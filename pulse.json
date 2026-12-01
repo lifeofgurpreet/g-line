@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T11:29:08Z",
+ "generated_at": "2026-12-01T12:01:44Z",
  "items": [
   {
    "title": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cr…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T19:16:06Z",
    "text": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview. Society has something genuinely great. I'm excited for the next 4 years too, but with more reservations. We must proceed with some limits that ensure people remain in control.",
    "author_name": "Sam Altman",
-   "likes": 22350,
+   "likes": 22501,
    "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
@@ -28,14 +28,14 @@
    "text": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch · Added the ability for Claude to stop one running agent of a workflow while the others continue · Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit · Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don't run together"
   },
   {
-   "title": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safe…",
-   "url": "https://x.com/DarioAmodei/status/2127395811915145423",
-   "source": "𝕏 @DarioAmodei",
-   "published_at": "2026-11-30T13:34:21Z",
-   "text": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safety to keep up. I’ve now written a second part that lays out five principles for AI legislation, including a speed limit on recursive self-improvement to make sure humans stay in the…",
-   "author_name": "Dario Amodei",
-   "likes": 15979,
-   "story": "OpenRouter says users spent more on Google models than on Anthropic's on November 29, a first in 2026, and Google was the top model maker by total spend"
+   "title": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW an…",
+   "url": "https://x.com/steipete/status/2127518604203864384",
+   "source": "𝕏 @steipete",
+   "published_at": "2026-11-30T21:42:17Z",
+   "text": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW anime Annie, not a serious enterprise product.",
+   "author_name": "Peter Steinberger",
+   "likes": 6763,
+   "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
   },
   {
    "title": "The Cryptography Incident Review Group says Anthropic's attack on NIST PQC standards needs far more…",
@@ -50,19 +50,9 @@
    "url": "https://www.hetzner.com/ai/inference-api/",
    "source": "Hacker News",
    "published_at": "2026-12-01T08:51:47Z",
-   "text": "197 points and 68 comments on Hacker News.",
-   "points": 197,
+   "text": "234 points and 85 comments on Hacker News.",
+   "points": 234,
    "discussion": "https://news.ycombinator.com/item?id=50712416"
-  },
-  {
-   "title": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW an…",
-   "url": "https://x.com/steipete/status/2127518604203864384",
-   "source": "𝕏 @steipete",
-   "published_at": "2026-11-30T21:42:17Z",
-   "text": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW anime Annie, not a serious enterprise product.",
-   "author_name": "Peter Steinberger",
-   "likes": 6693,
-   "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
   },
   {
    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
@@ -72,30 +62,20 @@
    "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
-   "title": "At GTC in Washington, DC, Nvidia touts new AI servers designed for space, a deal to have Foxconn ma…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-01/nvidia-to-tout-space-computers-us-production-at-washington-expo",
-   "source": "Bloomberg",
-   "published_at": "2026-12-01T10:10:49Z",
-   "text": "At GTC in Washington, DC, Nvidia touts new AI servers designed for space, a deal to have Foxconn make some systems in Houston, new AI safety software, and more. Nvidia Corp. is set to unveil a raft of artificial intelligence advances, including data center computers designed for outer space …",
+   "title": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs i…",
+   "url": "https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html",
+   "source": "Kif Leswing / CNBC",
+   "published_at": "2026-12-01T10:37:11Z",
+   "text": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027. Nvidia announced Tuesday that it has developed an artificial intelligence system that's designed to be launched into space.",
    "via": "Techmeme"
-  },
-  {
-   "title": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & s…",
-   "url": "https://x.com/demishassabis/status/2127511081652568507",
-   "source": "𝕏 @demishassabis",
-   "published_at": "2026-11-30T21:12:23Z",
-   "text": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & security standards are critical to manage potential risks while unlocking AI’s incredible potential. Looking forward to working with governments to get this balance right.",
-   "author_name": "Demis Hassabis",
-   "likes": 2308,
-   "story": "Canada takes a government web service temporarily offline to apply security patches and warns others could follow after a cyberattack involving AI-enabled tools"
   },
   {
    "title": "People report Claude sabotages any ML-related projects/tasks",
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "1072 points and 362 comments on Hacker News.",
-   "points": 1072,
+   "text": "1073 points and 364 comments on Hacker News.",
+   "points": 1073,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -111,24 +91,40 @@
    "url": "https://www.crowdgpt.net/",
    "source": "Hacker News",
    "published_at": "2026-11-30T19:48:01Z",
-   "text": "481 points and 187 comments on Hacker News.",
-   "points": 481,
+   "text": "491 points and 193 comments on Hacker News.",
+   "points": 491,
    "discussion": "https://news.ycombinator.com/item?id=50705136"
   },
   {
-   "title": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went…",
-   "url": "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html?unlocked_article_code=1.UlE.DsXL.ngWRmGfgfQfo&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-01T10:52:11Z",
-   "text": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went to Megaspeed after Nvidia added it to a “block list” in 2025. The Silicon Valley A.I. chip maker favored business as usual over U.S. policies designed to limit China, according to an examination by The New York Times.",
+   "title": "Nvidia expands its national security and export control compliance programs, including requiring no…",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+   "source": "Nvidia Newsroom",
+   "published_at": "2026-11-30T14:12:35Z",
+   "text": "Nvidia expands its national security and export control compliance programs, including requiring non-US neoclouds to deploy verification tool Fleet Intelligence. NVIDIA (NASDAQ: NVDA) today announced an expansion of its national security and export control compliance programs …",
    "via": "Techmeme"
   },
   {
-   "title": "Nvidia says three new oversight roles, including compliance chief, will report to Jensen Huang, aft…",
-   "url": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
-   "source": "Reuters",
-   "published_at": "2026-11-30T18:51:00Z",
-   "text": "Nvidia says three new oversight roles, including compliance chief, will report to Jensen Huang, after previously saying the chief would report to a committee. Nvidia's new compliance chief will report to CEO Jensen Huang and the board, it said on Monday, updating a prior plan to route …",
+   "title": "Canada takes a government web service temporarily offline to apply security patches and warns other…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-01/canada-took-government-web-service-offline-after-ai-cyber-breach",
+   "source": "Thomas Seal / Bloomberg",
+   "published_at": "2026-12-01T04:06:15Z",
+   "text": "Canada takes a government web service temporarily offline to apply security patches and warns others could follow after a cyberattack involving AI-enabled tools. Canada took down a government web service and warned others could follow as it tackled a cybersecurity breach that the country …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, having cut its $30…",
+   "url": "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26",
+   "source": "Financial Times",
+   "published_at": "2026-12-01T05:42:55Z",
+   "text": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, having cut its $30B target at $1.4T+ and extended the deadline for investors. ChatGPT maker has struggled to complete funding round even after scaling back price tag and fundraising target",
+   "via": "Techmeme"
+  },
+  {
+   "title": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY 2026 and is likely to face con…",
+   "url": "https://www.wsj.com/tech/he-was-jensen-huangs-pit-bull-in-d-c-now-hes-playing-defense-9c504366?st=uiEDB4&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-01T04:16:08Z",
+   "text": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY 2026 and is likely to face congressional scrutiny over chip exports and Asian partners. As Nvidia faces inquiries over chip exports and affairs, its top lawyer finds himself defending the company he helped steer in Washington",
    "via": "Techmeme"
   }
  ],
