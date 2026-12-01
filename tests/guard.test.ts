@@ -884,6 +884,14 @@ test('0.30: a held prompt\'s bridge keeps to keep-warm\'s limits: its 5-hour flo
   expect(bridgeDue({ ...f, weekLeft: 0 }, k)).toBe(false)
 })
 
+test('0.30.1: the fallback compaction is a request too: none from a used-up week', () => {
+  const k = parseGuard({ keep_warm: true }).keepWarm
+  expect(compactDue(k, 'max', 50 * 60, 0, 60)).toBe(true)
+  expect(compactDue(k, 'max', 50 * 60, 0, 60, 0, false, 30)).toBe(true)
+  expect(compactDue(k, 'max', 50 * 60, 0, 60, 0, false, 0)).toBe(false)
+  expect(compactDue(k, 'near-full', 50 * 60, 0, 60, 0, false, 0)).toBe(false)
+})
+
 test('0.30: a lease is spelt as a lock file\'s link target, and read back only in that form', () => {
   expect(leaseText('session-1', 1_760_000_000_123.7)).toBe('session-1@1760000000123')
   expect(leaseOf('session-1@1760000000123\n')).toEqual({ holder: 'session-1', until: 1_760_000_000_123 })

@@ -324,10 +324,13 @@ another still holds (the 5-hour window resets, the week is still at its stop), i
 goes when the guard lets go. `/g-line guard once` and Enter again each apply to the account and
 window the prompt was held in, and lapse if either has changed.
 
-The prompt goes as your own words, as if you'd typed it, not as a message from g-line. It stays
+The prompt goes as your own words, exactly as typed, not as a message from g-line. It stays
 queued until Claude Code takes it; if Claude Code refuses it, or the account changes, it goes
-back into your prompt box when that's empty, and a toast says so. It's sent only while no turn
-runs, and a toast says what became of it. A prompt with a pasted image or file, or an `@file`
+back into your prompt box when that's empty (it never replaces what's there), otherwise onto
+your clipboard, and a toast says which. It's sent only while no turn runs, and a toast says what
+became of it. g-line doesn't clear your own copy from the box after sending; the toast says it's
+still there. A prompt you type that goes through replaces the held one; a new prompt that can't
+be queued (below) puts the held one on your clipboard rather than leaving it to go later. A prompt with a pasted image or file, or an `@file`
 mention, isn't queued, since a plugin can send text only: a toast says to send it when the hold
 lifts. If the hold turns into an account switched off, the prompt goes back into your box.
 

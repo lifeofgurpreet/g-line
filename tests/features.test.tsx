@@ -3348,20 +3348,21 @@ async function idleUnder($: Engine, on: On, guard: unknown, opts: { read?: numbe
   return { w, kept, run }
 }
 
-test('0.29: a re-read that never answers is given up after two minutes and tried again', { timeoutMs: 30_000 }, async ($, on) => {
+test('0.30.1: a re-read past its two-minute deadline still runs and is paid for: nothing goes beside it until it settles', { timeoutMs: 30_000 }, async ($, on) => {
   let calls = 0
+  let answer: ((v: unknown) => void) | undefined
   const { w, run } = await idleUnder($, on, { keep_warm: { after: '45m', max: 2, min_context: '50k' } }, {
-    fork: () => (++calls === 1 ? new Promise(() => undefined) : undefined),
+    fork: () => (++calls === 1 ? new Promise(resolve => { answer = resolve }) : undefined),
   })
   for (let i = 0; i < 300 && run.forks.length === 0; i++) await w.clock.advance(15_000)
   expect(run.forks).toHaveLength(1)
-  // Still waiting on it a minute and a half in: no second re-read beside it.
-  await w.clock.advance(90_000)
+  // Past the deadline and well beyond: until 0.30.1 a second re-read went out here, beside the first.
+  await w.clock.advance(5 * 60_000)
   expect(run.forks).toHaveLength(1)
-  // Given up at two minutes; the next beat tries again, and that one answers.
-  await w.clock.advance(60_000)
-  expect(run.forks).toHaveLength(2)
-  expect(w.toasts.some(t => t.startsWith('◆ cache kept warm'))).toBe(true)
+  // It answers late; its lease is given back, and a later re-read may go.
+  answer?.(READ_BACK)
+  await w.clock.advance(15_000)
+  expect(w.links?.[LEASE('warm_machine')]).toBeUndefined()
 })
 
 test('0.29: the re-read asks for haste in words, and names an effort only when the guard ran the turn lower', { timeoutMs: 30_000 }, async ($, on) => {
@@ -3550,7 +3551,7 @@ async function oneTurn($: Engine, id: string) {
 
 const READ_BACK = { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 100_000, cache_creation_input_tokens: 0 } } }
 
-test('0.30: a held prompt goes as the person\'s own words once the guard lets go, and their copy leaves the box', { timeoutMs: 30_000 }, async ($, on) => {
+test('0.30: a held prompt goes as the person\'s own words once the guard lets go, and their own copy stays theirs', { timeoutMs: 30_000 }, async ($, on) => {
   const w = world(on)
   w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
   const subs: { text: string; origin: unknown }[] = []
@@ -3568,8 +3569,9 @@ test('0.30: a held prompt goes as the person\'s own words once the guard lets go
   await w.clock.advance(15_000)
   expect(subs.map(x => x.text)).toEqual(['finish the report'])
   expect(subs[0]?.origin).toMatchObject({ kind: 'plugin', asUser: true })
-  expect(box.text).toBe('')
-  expect(w.toasts).toContain('◆ sent the prompt g-line was holding')
+  // The person's copy is theirs to clear: emptying the box could take an edit made a moment before.
+  expect(box.text).toBe('finish the report')
+  expect(w.toasts).toContain('◆ sent the prompt g-line was holding · your copy is still in the prompt box')
 })
 
 test('0.30: a held prompt Claude Code won\'t take is never lost: it goes back into an empty prompt box, said', { timeoutMs: 30_000 }, async ($, on) => {
@@ -3614,6 +3616,49 @@ test('0.30: a prompt with an image isn\'t queued, since a plugin can only send t
   await measure($, w, 3, 5 * 3600)
   await w.clock.advance(30_000)
   expect(seen.prompts).toEqual([])
+})
+
+test('0.30.1: a new prompt that can\'t be queued disarms the held one, which goes to the clipboard rather than being sent behind your back', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  const seen = engineBelow(on)
+  const box = boxBelow(on)
+  await start($)
+  await measure($, w, 95)
+  await w.clock.advance(15_000)
+  expect((await $.prompt.submit(typed('finish the report'))).drop).toBeDefined()
+  box.text = 'what is wrong here'
+  await w.clock.advance(5000)
+  expect((await $.prompt.submit({ text: 'what is wrong here', wait: false, origin: { kind: 'composer' },
+    attachments: [{ type: 'image', mediaType: 'image/png' }] } as never)).drop).toBeDefined()
+  expect(w.copied).toContain('finish the report')
+  expect(w.toasts).toContain('◆ didn\'t send the held prompt · you sent another · copied to your clipboard')
+  await measure($, w, 3, 5 * 3600)
+  await w.clock.advance(30_000)
+  expect(seen.prompts).toEqual([])
+})
+
+test('0.30.1: the held prompt is kept, exactly as typed, until a prompt you type is taken; one refused below leaves it queued', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  const subs: string[] = []
+  let refuseYours = true
+  on('prompt.submit', ($, e) => {
+    if (e.origin?.kind !== 'plugin' && refuseYours) return { drop: 'another plugin refused it' }
+    subs.push(e.text)
+    return { text: e.text }
+  })
+  boxBelow(on)
+  await start($)
+  await measure($, w, 95)
+  await w.clock.advance(15_000)
+  expect((await $.prompt.submit(typed('  indented line\n'))).drop).toBeDefined()
+  // Paused, so yours would go; a hook below refuses it. The held one stays queued.
+  await $.command.run({ command: 'g-line', args: 'guard pause 1m' } as never)
+  expect((await $.prompt.submit(typed('something else'))).drop).toBe('another plugin refused it')
+  refuseYours = false
+  await w.clock.advance(15_000)
+  expect(subs).toEqual(['  indented line\n'])
 })
 
 test('0.30: an email address is text: a prompt naming one is queued as usual', { timeoutMs: 30_000 }, async ($, on) => {

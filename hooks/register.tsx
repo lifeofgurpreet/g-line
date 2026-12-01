@@ -2303,10 +2303,31 @@ async function warmFork($: EngineInterface, s: Snap): Promise<Awaited<ReturnType
   const sent = EFFORT_LEVELS.find(level => level === s.effort)
   // Only where the guard ran the turn lower than the session is set: otherwise the fork's own default is that level.
   const effort = sent && s.effortSet && s.effortSet !== sent ? { effort: sent } : {}
-  return Promise.race([
-    $.model.fork({ prompt: WARM_PROMPT, ...effort }),
-    $.clock.sleep(WARM_FORK_MS).then(() => undefined),
-  ])
+  const fork = $.model.fork({ prompt: WARM_PROMPT, ...effort })
+  const r = await Promise.race([fork, $.clock.sleep(WARM_FORK_MS).then(() => undefined)])
+  // Past the deadline the request still runs and is still paid for: nothing else goes out until it settles
+  // (`forkInFlight`), and its lease is given back then (`afterFork`). The deadline was a free slot until 0.30.1.
+  if (r === undefined) forkInFlight = fork.then(x => x, () => undefined).finally(() => { forkInFlight = undefined })
+  return r
+}
+
+/** A re-read or bridge that outran its deadline and hasn't settled yet. */
+let forkInFlight: Promise<Awaited<ReturnType<EngineInterface['model']['fork']>> | undefined> | undefined
+
+/**
+ * Gives the lease back once the request it guarded has settled: now, or when
+ * a request that outran its deadline answers, which then goes into the day's
+ * ledger (its hour was reserved before it went).
+ */
+async function afterFork($: EngineInterface, lease: string): Promise<void> {
+  const late = forkInFlight
+  if (!late) {
+    await releaseLease($, lease)
+    return
+  }
+  void late.then(async r => {
+    if (r && 'usage' in r && r.usage) await addWarmToDay($, undefined, await nowMs($))
+  }).finally(() => releaseLease($, lease).catch(() => undefined))
 }
 
 async function readGuardEnv($: EngineInterface): Promise<void> {
@@ -2561,11 +2582,17 @@ async function guardPrompt($: EngineInterface, e: { origin: { kind: string }; co
   // An `@file` mention isn't expanded for a plugin's prompt either: it would go without the file.
   const media = (e.attachments?.length ?? 0) > 0 || /(^|\s)@[^\s@]/.test(typed)
   if (person && typed && config.guard.queue && !v.stop.rule.off && media) {
+    // A new prompt is a new task: the one held before it isn't sent behind its back.
+    const old = queued
+    queued = undefined
+    if (old && old.text.trim() !== typed) await giveBack($, old.text, 'you sent another')
     tell($, '◆ not held for later · g-line can send text only, not an attachment or @file; send it when the hold lifts', 8000)
   }
   if (person && typed && config.guard.queue && !v.stop.rule.off && !media) {
-    if (queued && queued.text !== typed) tell($, '◆ this prompt replaces the one g-line was holding', 6000)
-    queued = { text: typed, at, key: accountKey(s.account), epoch, bridges: queued?.text === typed ? queued.bridges : 0 }
+    if (queued && queued.text.trim() !== typed) tell($, '◆ this prompt replaces the one g-line was holding', 6000)
+    // The text exactly as typed: leading spaces and the last newline can matter in code.
+    const raw = typeof e.text === 'string' ? e.text : typed
+    queued = { text: raw, at, key: accountKey(s.account), epoch, bridges: queued?.text.trim() === typed ? queued.bridges : 0 }
     const lift = liftsAt(v.stop, at, offsetAt(at))
     const expires = payload(s, at / 1000, ttl, idle).prompt_cache?.expires_at ?? undefined
     // "Cache kept warm" is promised only where the two re-reads a held prompt gets can reach the lift.
@@ -2660,7 +2687,7 @@ async function keepWarm($: EngineInterface): Promise<void> {
   warmLookAt = now
   // Beats can overlap (a slow command, a compaction): one of keep-warm and the queue's bridge at a time, from
   // before the first wait to the end, its compaction included. The lease can't tell a session's own two apart.
-  if (warming || bridging || compactingIdle) return
+  if (warming || bridging || compactingIdle || forkInFlight) return
   warming = true
   try {
     await warmLook($, now)
@@ -2698,7 +2725,7 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
     // Re-reads that failed three times: the fallback still comes, where it is owed.
     const left = fiveHourLeftOf(s.rateLimits?.find(l => l.kind === 'five_hour'), now)
     const waits = native ? Math.max(0, native.until - native.idle) : 0
-    if (!compactTried && compactDue(k, 'failed', idleFor, warmJitter, left, waits, owed)) await compactIdle($, c.prefix, 'failed')
+    if (!compactTried && compactDue(k, 'failed', idleFor, warmJitter, left, waits, owed, fiveHourLeftOf(s.rateLimits?.find(l => l.kind === 'seven_day'), now))) await compactIdle($, c.prefix, 'failed')
     return look(warmRestCode)
   }
   const key = accountKey(s.account)
@@ -2753,7 +2780,7 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
   warmNow = due.due ? 'due now' : stageWhy(k, due, handedFor)
   if (!due.due) {
     if (handedFor > 0 && OUT_OF_REREADS.includes(due.code)) look('handed')
-    if (!compactTried && compactDue(k, due.code, idleFor, warmJitter, fiveHourLeft, handedFor, owed)) await compactIdle($, c.prefix, due.code)
+    if (!compactTried && compactDue(k, due.code, idleFor, warmJitter, fiveHourLeft, handedFor, owed, facts.weekLeft)) await compactIdle($, c.prefix, due.code)
     return
   }
   // One session per account re-reads at a time; the lease outlives a slow answer.
@@ -2766,6 +2793,11 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
   if (thisHour >= k.perHour) {
     await releaseLease($, `lease:warm:${key}`)
     look('hourly')
+    return
+  }
+  // Reserved before it goes, whatever comes back (an answer, none, a late one): a reservation that can't be written sends nothing.
+  if (!(await reserveHour($, hour, thisHour))) {
+    await releaseLease($, `lease:warm:${key}`)
     return
   }
   // The stretch this re-read belongs to: one still in flight when the person's next turn starts is that turn's, not this one's.
@@ -2781,7 +2813,7 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
     const overlapped = realReq?.at !== stretch || (await read($, turnNow)) !== null
     const cost = !overlapped && before !== undefined && after !== undefined && after > before ? after - before : undefined
     // An answered re-read was spent, whatever it found and whenever it ended: the hour counts it and the day's ledger has it.
-    if (usage) await spentOnWarm($, hour, thisHour, cost, now)
+    if (usage) await addWarmToDay($, cost, now * 1000)
     if (!r || overlapped) {
       // No answer in two minutes, or a turn began meanwhile: the stretch's count stands, and the next beat looks again.
       if (!r) {
@@ -2828,19 +2860,18 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
       warmRestCode = 'failed'
     }
   } finally {
-    await releaseLease($, `lease:warm:${key}`)
+    await afterFork($, `lease:warm:${key}`)
   }
 }
 
-/**
- * A request g-line made on the account's behalf (a re-read, a held prompt's
- * bridge) was answered: counted against keep-warm's hour on the account (the
- * lease is held, so the count is this session's to raise) and in the day's ledger.
- */
-async function spentOnWarm($: EngineInterface, hour: string, counted: number, cost: number | undefined, now: number): Promise<void> {
-  const stands = Number(await $.store.get(hour).catch(() => counted)) || counted
-  await $.store.set(hour, Math.max(stands, counted) + 1).catch(() => undefined)
-  await addWarmToDay($, cost, now * 1000)
+/** Keep-warm's hour on the account, one more: taken with the lease held, before the request goes. False when it can't be written. */
+async function reserveHour($: EngineInterface, hour: string, counted: number): Promise<boolean> {
+  try {
+    await $.store.set(hour, counted + 1)
+    return Number(await $.store.get(hour)) === counted + 1
+  } catch {
+    return false
+  }
 }
 
 /** Set while keep-warm's own compaction runs: its PostCompact note mustn't be taken for Claude Code's. */
@@ -2899,12 +2930,22 @@ async function warmStrike($: EngineInterface, why: string): Promise<void> {
 
 /**
  * The queued prompt (`guard.queue`): sent as soon as the guard would let it
- * through and no turn runs, taken out of the prompt box if it's still there.
- * Before then, if the cache would lapse first, one re-read keeps it warm.
+ * through and no turn runs. Before then, if the cache would lapse first and a
+ * re-read can carry it to the lift, one re-read keeps it warm.
  */
 async function queueTick($: EngineInterface): Promise<void> {
   const q = queued
-  if (!q || bridging || warming || compactingIdle) return
+  // Claimed before the first wait: two beats that both saw the prompt sent it twice until 0.30.1.
+  if (!q || bridging || warming || compactingIdle || forkInFlight) return
+  bridging = true
+  try {
+    await queueStep($, q)
+  } finally {
+    bridging = false
+  }
+}
+
+async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Promise<void> {
   if (!config.guard.on || !config.guard.queue) {
     queued = undefined
     return
@@ -2913,6 +2954,8 @@ async function queueTick($: EngineInterface): Promise<void> {
   const at = await nowMs($)
   const v = verdict
   const s = await read($, snap)
+  // Cancelled, replaced or sent while this beat waited: nothing more is done with it.
+  if (queued !== q) return
   if (accountKey(s.account) !== q.key) {
     queued = undefined
     await giveBack($, q.text, 'the account changed')
@@ -2932,34 +2975,31 @@ async function queueTick($: EngineInterface): Promise<void> {
     await update($, tick, n => n + 1)
   }
   if (!v.stop || (await heldBack($))) {
+    // A plugin's prompt runs once the session is idle: sent only into an idle one, so it can't wait behind a turn
+    // while the person types another or clears the conversation. Checked last, right before the send.
+    if ((await read($, turnNow)) || queued !== q) return
     // Kept until Claude Code takes it: cleared before the send until 0.30, a refused send lost it.
-    bridging = true
-    try {
-      // A plugin's prompt runs once the session is idle: sent only into an idle one, so it can't wait behind a turn
-      // while the person types another or clears the conversation.
-      if (await read($, turnNow)) return
-      const sent = await $.prompt.submit({ text: q.text, asUser: true }).catch((err: unknown) => ({ drop: err instanceof Error ? err.message : 'refused' }))
-      // Said whatever happened meanwhile: a `/clear` or a prompt you typed cleared the queue, and this one went or didn't.
-      if (queued === q) queued = undefined
-      if (sent && !('drop' in sent && sent.drop)) {
-        // The person's own copy, if they left it in the box, would send it twice.
-        try {
-          const box = await $.prompt.read()
-          if (box.text.trim() === q.text) await $.prompt.fill({ text: '', mode: 'replace' })
-        } catch {
-          // the box is the person's
-        }
-        tell($, '◆ sent the prompt g-line was holding', 8000)
-      } else await giveBack($, q.text, 'drop' in sent && sent.drop ? String(sent.drop) : 'Claude Code refused it')
-    } finally {
-      bridging = false
-    }
+    const sent = await $.prompt.submit({ text: q.text, asUser: true }).catch((err: unknown) => ({ drop: err instanceof Error ? err.message : 'refused' }))
+    // Said whatever happened meanwhile: a `/clear` or a prompt you typed cleared the queue, and this one went or didn't.
+    if (queued === q) queued = undefined
+    if (sent && !('drop' in sent && sent.drop)) {
+      // The person's own copy is theirs to clear: emptying the box could take an edit made a moment before.
+      let copy = false
+      try {
+        copy = (await $.prompt.read()).text.trim() === q.text.trim()
+      } catch {
+        // the box is the person's
+      }
+      tell($, `◆ sent the prompt g-line was holding${copy ? ' · your copy is still in the prompt box' : ''}`, 8000)
+    } else await giveBack($, q.text, 'drop' in sent && sent.drop ? String(sent.drop) : 'Claude Code refused it')
     await update($, tick, n => n + 1)
     return
   }
   const c = s.cache
   const expires = payload(s, at / 1000, ttl, idle).prompt_cache?.expires_at ?? undefined
   const lift = liftsAt(v.stop, at, offsetAt(at))
+  // A bridge only where the re-reads a held prompt gets can reach the lift: what the refusal promised, and nothing past it.
+  if (queueCache(expires, lift !== undefined ? lift / 1000 : undefined, v.stop.left, c?.prefix) !== 'bridge') return
   const k = config.guard.keepWarm ?? KEEP_WARM_DEFAULTS
   const key = accountKey(s.account)
   const hour = `warm:${key}:${Math.floor(at / 3_600_000)}`
@@ -2970,16 +3010,13 @@ async function queueTick($: EngineInterface): Promise<void> {
   if (!c?.cached || c.restored || !bridgeDue(facts, k)) return
   // One way in for every request g-line makes on an account: keep-warm's lease, so a bridge and a re-read never go together.
   const lease = `lease:warm:${key}`
-  // Busy before the lease is asked for: the lease is this session's either way, so it can't tell two of its own beats apart.
-  bridging = true
-  if (!(await takeLease($, lease, at + 600_000))) {
-    bridging = false
-    return
-  }
+  if (!(await takeLease($, lease, at + 600_000))) return
   try {
     // The count as it stands with the lease held: another session may have re-read since this one looked.
     thisHour = Math.max(thisHour, Number(await $.store.get(hour).catch(() => thisHour)) || 0)
-    if (!bridgeDue({ ...facts, thisHour }, k)) return
+    if (!bridgeDue({ ...facts, thisHour }, k) || queued !== q) return
+    // Reserved before it goes: a reservation that can't be written sends nothing.
+    if (!(await reserveHour($, hour, thisHour))) return
     const quiet = !(await read($, agents)).some(row => isActive(row.status))
     const before = quiet ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
     const r = await warmFork($, s)
@@ -2988,42 +3025,46 @@ async function queueTick($: EngineInterface): Promise<void> {
     // A turn that began meanwhile has the spend since in its own receipt.
     const overlapped = (await read($, turnNow)) !== null
     const cost = !overlapped && before !== undefined && after !== undefined && after > before ? after - before : undefined
-    if (usage) await spentOnWarm($, hour, thisHour, cost, Math.floor(at / 1000))
+    if (usage) await addWarmToDay($, cost, at)
     q.bridges += 1
     if (readBack(c.prefix, usage)) {
       const now = Math.floor(at / 1000)
       await update($, snap, x => (x.cache && x.cache.lastAt === c.lastAt ? { ...x, cache: { ...x.cache, lastAt: now } } : x))
       if (idleCount?.lastAt === c.lastAt) idleCount = { ...idleCount, lastAt: now }
       await toast($, `◆ cache kept warm for your held prompt · ${tokens(usage?.cache_read_input_tokens ?? 0)} re-read`, 8000)
-    } else {
+    } else if (r) {
       q.bridges = 2
       await toast($, '◆ couldn\'t keep the cache warm for your held prompt · it was gone', 8000)
     }
   } catch {
     q.bridges = 2
   } finally {
-    await releaseLease($, lease)
-    bridging = false
+    await afterFork($, lease)
   }
 }
 
 /**
- * A held prompt g-line won't send after all goes back where the person typed
- * it: into the prompt box when that's empty, so it's never lost; said either way.
+ * A held prompt g-line won't send after all is never lost: it goes back into
+ * the prompt box when that's empty (added, never replacing what's there), and
+ * otherwise, or if that fails, onto the clipboard. Said either way.
  */
 async function giveBack($: EngineInterface, text: string, why: string): Promise<void> {
-  let restored = false
+  let where = ''
   try {
     const box = await $.prompt.read()
-    if (box.text.trim() === text) restored = true
-    else if (!box.text.trim()) {
-      await $.prompt.fill({ text, mode: 'replace' })
-      restored = true
-    }
+    if (box.text.trim() === text.trim()) where = ' · it\'s in your prompt box'
+    else if (!box.text.trim() && (await $.prompt.fill({ text, mode: 'append' })).isFilled) where = ' · it\'s in your prompt box'
   } catch {
     // the box is the person's
   }
-  tell($, `◆ didn't send the held prompt · ${why}${restored ? ' · it\'s in your prompt box' : ''}`, 10_000)
+  if (!where) {
+    try {
+      if ((await $.ui.copy({ text })).isCopied) where = ' · copied to your clipboard'
+    } catch {
+      // nowhere else to put it
+    }
+  }
+  tell($, `◆ didn't send the held prompt · ${why}${where || ` · it read: ${text.length > 60 ? `${text.slice(0, 59)}…` : text}`}`, 12_000)
 }
 
 /** The person typed in this session: on its account, it's the one keep-warm keeps (`sessions: last`). */
@@ -3834,8 +3875,13 @@ export const register: Register = (on, options) => {
     }
     if (!config.guard.rules.some(rule => rule.stop)) return next(e)
     const refused = await guardPrompt($, e, report)
-    if (!refused && queued && (e.origin?.kind === 'composer' || e.origin?.kind === 'bridge') && !e.command) queued = undefined
-    return refused ? { drop: refused } : next(e)
+    if (refused) return { drop: refused }
+    // A prompt you typed that goes through replaces the held one, once Claude Code takes it: cleared before
+    // until 0.30.1, a hook below that refused yours left you with neither.
+    const held = queued
+    const out = await next(e)
+    if (held && queued === held && (e.origin?.kind === 'composer' || e.origin?.kind === 'bridge') && !e.command && !('drop' in out && out.drop)) queued = undefined
+    return out
   }).catch(($, e, next) => next(e))
 
   // Observed, never changed: a command that replaces the conversation, so its shrink isn't read as idle compaction;

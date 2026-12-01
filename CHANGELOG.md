@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.30.1 (2026-12-01): a second reader on 0.30
+
+The independent reader went through 0.30.0 the same day. What it found and is fixed here:
+
+- **A held prompt can't go twice.** Two heartbeats could both pick it up before either marked it
+  taken. Now one claims it before anything else happens, and checks again, just before sending,
+  that it's still the one you queued.
+- **A prompt you typed that another plugin refused leaves the held one queued.** It was dropped
+  before your prompt was accepted, leaving you with neither.
+- **Your prompt box is yours.** After sending the held prompt, g-line no longer empties the box
+  (it could have taken an edit made a moment before); the toast says your copy is still there. A
+  prompt g-line can't send goes back into an empty box without replacing anything; otherwise, or
+  if that fails, it's copied to your clipboard. It's sent exactly as typed, spaces and newlines
+  included.
+- **A new prompt that can't be queued disarms the old one.** Sending an image while an earlier
+  prompt was queued left the earlier one to go later; now it's put on your clipboard instead.
+- **A re-read that outran its two-minute wait is still paid for.** The wait ended, but the
+  request didn't: its lock was given back and another re-read could go beside it. Now nothing
+  goes until it answers, and its answer is entered in the day's ledger.
+- **The hour is reserved before the request goes.** Counted after the answer, a request with no
+  answer used capacity without using the limit.
+- **A bridge only where it can reach the lift.** For a hold longer than two re-reads can carry,
+  bridges went out anyway, and the cache was cold by the lift regardless.
+- **No fallback compaction from a used-up week.**
+
 ## 0.30.0 (2026-12-01): your held prompt arrives, and every request g-line makes is counted
 
 The second half of the independent reader's findings. What g-line does for you now happens

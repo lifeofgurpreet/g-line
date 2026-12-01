@@ -1438,8 +1438,10 @@ export function deferDue(k: KeepWarm | undefined, f: { code: WarmCode; done: num
  * own idle compaction may still come in; g-line's is the fallback after it.
  */
 export function compactDue(k: KeepWarm | undefined, code: WarmCode, idle: number, jitter: number, fiveHourLeft: number | undefined,
-  handedFor = 0, owed = false): boolean {
+  handedFor = 0, owed = false, weekLeft?: number): boolean {
   if (!k?.compact) return false
+  // A compaction is a request too: a week that is used up has nothing to spend it from.
+  if (weekLeft !== undefined && !(weekLeft > 0)) return false
   const ownLimit = OUT_OF_REREADS.includes(code)
   // A stretch that held off Claude Code's compaction owes one however its re-reads end.
   if (!ownLimit && !(owed && OWED_REREADS.includes(code))) return false
