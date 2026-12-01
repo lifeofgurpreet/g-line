@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T19:26:25Z",
+ "generated_at": "2026-12-01T19:58:07Z",
  "items": [
   {
-   "title": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack on NIST PQC standards needs f…",
-   "url": "https://cirg.org/statements/1/",
-   "source": "Cryptography Incident Revie…",
-   "published_at": "2026-12-01T00:16:01Z",
-   "text": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack on NIST PQC standards needs far more computation than prior ones, but urges alternatives. By the Cryptography Incident Review Group (cirg.org) — On November 16th, Anthropic shared with several of us a collection …",
+   "title": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't…",
+   "url": "https://www.fastcompany.com/91650570/chaotic-rollout-anthropic-cryptographic-breakthrough",
+   "source": "Chris Stokel-Walker / Fast…",
+   "published_at": "2026-12-01T19:21:01Z",
+   "text": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later. The AI findings that gave the world's cryptographers conniptions and stoked a multi-day cycle of panic were dumped into a Slack channel …",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 12797,
+   "likes": 14368,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-01T18:23:03Z",
    "text": "The hardware looks like a cross between an oversized Apple Watch and a Tamagotchi: a translucent case, a roughly 2-inch OLED screen, cameras on both sides and a fingerprint sensor that doubles as the button for summoning Muse. It stole the show at Thanksgiving.",
    "author_name": "Mark Gurman",
-   "likes": 171,
+   "likes": 200,
    "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app"
   },
   {
@@ -44,25 +44,25 @@
    "published_at": "2026-12-01T18:12:06Z",
    "text": "Ergo is a new open model from Amazon. 1.1 trillion parameter mixture-of-experts model, 55 billion active parameters per token. Fine-tune it, modify it, and build it into your commercial products. Run it on your hardware or on Bedrock. (1 of 4)",
    "author_name": "Jeff Bezos",
-   "likes": 12074,
+   "likes": 22893,
    "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens"
   },
   {
-   "title": "At GTC in Washington, DC, Nvidia touts new AI servers designed for space, a deal to have Foxconn ma…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-01/nvidia-to-tout-space-computers-us-production-at-washington-expo",
-   "source": "Bloomberg",
-   "published_at": "2026-12-01T10:10:49Z",
-   "text": "At GTC in Washington, DC, Nvidia touts new AI servers designed for space, a deal to have Foxconn make some systems in Houston, new AI safety software, and more. Nvidia Corp. is set to unveil a raft of artificial intelligence advances, including data center computers designed for outer space …",
+   "title": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs i…",
+   "url": "https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html",
+   "source": "Kif Leswing / CNBC",
+   "published_at": "2026-12-01T10:37:11Z",
+   "text": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027. Nvidia announced Tuesday that it has developed an artificial intelligence system that's designed to be launched into space.",
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic suspended us in the most critical time of the year",
-   "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+   "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
    "source": "Hacker News",
-   "published_at": "2026-12-01T15:41:50Z",
-   "text": "313 points and 224 comments on Hacker News.",
-   "points": 313,
-   "discussion": "https://news.ycombinator.com/item?id=50716345"
+   "published_at": "2026-12-01T17:52:30Z",
+   "text": "182 points and 103 comments on Hacker News.",
+   "points": 182,
+   "discussion": "https://news.ycombinator.com/item?id=50718402"
   },
   {
    "title": "Resetting Gemini quota on AGY for all users 🚀 Some of the models like Gemini 3.8 Flash and Argon ar…",
@@ -71,52 +71,15 @@
    "published_at": "2026-12-01T06:19:52Z",
    "text": "Resetting Gemini quota on AGY for all users 🚀 Some of the models like Gemini 3.8 Flash and Argon are leaving AGY. This allows us to simplify the options we provide in the model selector and consolidate capacity around the models you love like Neon. Keep swarming with Neon 🐝",
    "author_name": "Varun Mohan",
-   "likes": 15352,
+   "likes": 15417,
    "story": "Google updates Antigravity's ToS after a developer's Google account ban went viral, saying Antigravity violations won't trigger broader Google account bans"
   },
   {
-   "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
-   "url": "https://punchbowl.news/2026-12-01-statement-of-jensen-huang/",
-   "source": "Punchbowl News",
-   "published_at": "2026-12-01T13:59:27Z",
-   "text": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did not divert chips to China, to the best of my knowledge”. 1 Statement of Jensen Huang Chairman Mast, Ranking Member Meeks, Chairman Moolenaar, Ranking Member Khanna …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It…",
-   "url": "https://x.com/AndrewCurran_/status/2127692526157230567",
-   "source": "𝕏 @AndrewCurran_",
-   "published_at": "2026-12-01T09:13:23Z",
-   "text": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It's going to suck up all the river water to cool the GPUs. I'd like to live on it. I bet it's got a real peaceful constant background hum that gives you a great night's sleep.",
-   "author_name": "Andrew Curran",
-   "likes": 793,
-   "story": "Samsung Heavy Industries is nearing completion on the basic design of a Texas-based floating data center with two 50MW units, targeting a US hyperscaler client"
-  },
-  {
-   "title": "Claude's 5-minute timer is 23% of your coding bill",
-   "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
-   "source": "Hacker News",
-   "published_at": "2026-12-01T16:27:59Z",
-   "text": "189 points and 80 comments on Hacker News.",
-   "points": 189,
-   "discussion": "https://news.ycombinator.com/item?id=50717029"
-  },
-  {
-   "title": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY2026 and is set to face Congres…",
-   "url": "https://www.wsj.com/tech/he-was-jensen-huangs-pit-bull-in-d-c-now-hes-playing-defense-9c504366?st=uiEDB4&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-01T04:16:08Z",
-   "text": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY2026 and is set to face Congressional scrutiny over chip exports and Nvidia's Asian partners. As Nvidia faces inquiries over chip exports and affairs, its top lawyer finds himself defending the company he helped steer in Washington",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Amazon Ergo: A fast, cost-effective open-weights model",
-   "url": "https://www.aboutamazon.com/amazon-ergo",
-   "source": "Hacker News",
-   "published_at": "2026-12-01T17:52:30Z",
-   "text": "87 points and 63 comments on Hacker News.",
-   "points": 87,
-   "discussion": "https://news.ycombinator.com/item?id=50718402"
+   "title": "Anthropic commits $10 million to Canadian AI research",
+   "url": "https://www.anthropic.com/news/canadian-ai-research",
+   "source": "Anthropic",
+   "published_at": "2026-12-01T19:44:04Z",
+   "text": "Anthropic is committing $10M to Canadian research institutions to fund the next generation of AI research."
   },
   {
    "title": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went…",
@@ -127,12 +90,47 @@
    "via": "Techmeme"
   },
   {
-   "title": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't…",
-   "url": "https://www.fastcompany.com/91650570/chaotic-rollout-anthropic-cryptographic-breakthrough",
-   "source": "Chris Stokel-Walker / Fast…",
-   "published_at": "2026-12-01T19:21:01Z",
-   "text": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later. The AI findings that gave the world's cryptographers conniptions and stoked a multi-day cycle of panic were dumped into a Slack channel …",
+   "title": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It…",
+   "url": "https://x.com/AndrewCurran_/status/2127692526157230567",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-12-01T09:13:23Z",
+   "text": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It's going to suck up all the river water to cool the GPUs. I'd like to live on it. I bet it's got a real peaceful constant background hum that gives you a great night's sleep.",
+   "author_name": "Andrew Curran",
+   "likes": 814,
+   "story": "Samsung Heavy Industries is nearing completion on the basic design of a Texas-based floating data center with two 50MW units, targeting a US hyperscaler client"
+  },
+  {
+   "title": "Anthropic suspended us in the busiest week of the year",
+   "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+   "source": "Hacker News",
+   "published_at": "2026-12-01T15:41:50Z",
+   "text": "351 points and 255 comments on Hacker News.",
+   "points": 351,
+   "discussion": "https://news.ycombinator.com/item?id=50716345"
+  },
+  {
+   "title": "Nvidia CFO Colette Kress, who served as interim CEO during Jensen Huang's ouster, says the company'…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-01/nvidia-cfo-says-company-momentum-intact-after-jensen-drama",
+   "source": "Bloomberg",
+   "published_at": "2026-12-01T16:15:48Z",
+   "text": "Nvidia CFO Colette Kress, who served as interim CEO during Jensen Huang's ouster, says the company's momentum and revenue growth remain intact after the scandal. Nvidia Corp. Chief Financial Officer Colette Kress said the company's momentum remains intact after weeks of upheaval …",
    "via": "Techmeme"
+  },
+  {
+   "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+   "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+   "source": "Hacker News",
+   "published_at": "2026-12-01T16:27:59Z",
+   "text": "230 points and 97 comments on Hacker News.",
+   "points": 230,
+   "discussion": "https://news.ycombinator.com/item?id=50717029"
+  },
+  {
+   "title": "Funding better evaluations of AI’s impact on wellbeing",
+   "url": "https://www.anthropic.com/news/wellbeing-research-grants",
+   "source": "Anthropic",
+   "published_at": "2026-12-01T19:44:02Z",
+   "text": "Anthropic is launching a $5 million grant program to fund independent research into how AI impacts users’ wellbeing."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
