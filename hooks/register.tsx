@@ -1769,7 +1769,10 @@ async function heartbeat($: EngineInterface): Promise<void> {
   // The picker, `/config` and a fallback change the model without a command g-line sees.
   await readModel($)
   await step($, 'heads-ups', () => nudge($))
-  if (beats % 2 === 0) await refreshGit($)
+  // The branch: every 30 seconds while the session works or just has, every two minutes once it has
+  // sat idle five; a turn's own end reads it at once. 30 idle sessions ran 3,600 git processes an hour.
+  const quiet = (await read($, turnNow)) === null && (lastResponseAt === undefined || (await nowSeconds($)) - lastResponseAt > 300)
+  if (beats % (quiet ? 8 : 2) === 0) await refreshGit($)
   // The account line: every ten minutes; within a minute of a reading that failed; and every two
   // minutes where a rule names accounts (an account manager may have switched them), whatever
   // else the beat does. One reading a beat at most.
