@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T21:03:45Z",
+ "generated_at": "2026-12-01T21:36:29Z",
  "items": [
   {
    "title": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 17030,
+   "likes": 18150,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
@@ -28,14 +28,17 @@
    "text": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch · Added the ability for Claude to stop one running agent of a workflow while the others continue · Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit · Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don't run together"
   },
   {
-   "title": "First impression is a surprising step forward from Amazon. Honestly, between all the big tech compa…",
-   "url": "https://x.com/xlr8harder/status/2127844953287958635",
-   "source": "𝕏 @xlr8harder",
-   "published_at": "2026-12-01T19:19:04Z",
-   "text": "First impression is a surprising step forward from Amazon. Honestly, between all the big tech companies, I'd actually be pretty happy to buy Amazon Basics AGI. Possibly the best aligned big tech company tbh",
-   "author_name": "xlr8harder",
-   "likes": 186,
-   "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens"
+   "title": "Amazon has joined the open frontier 🔥 they released Ergo, 55B active 1.1T total parameter LLM for S…",
+   "url": "https://x.com/mervenoyann/status/2127849972024672539",
+   "source": "𝕏 @mervenoyann",
+   "published_at": "2026-12-01T19:39:01Z",
+   "text": "Amazon has joined the open frontier 🔥 they released Ergo, 55B active 1.1T total parameter LLM for SWE with 1M context 🙌🏼 they ship in BF16, MXFP8 and MXFP4, as well as DSpark to speed-up generation! Comes with day-0 support for transformers 🤗 htt",
+   "author_name": "merve",
+   "likes": 69,
+   "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens",
+   "links": [
+    "https://huggingface.co/Amazon-FMR/Ergo"
+   ]
   },
   {
    "title": "The most economically compelling place to put compute will be space. We are excited to partner with…",
@@ -44,7 +47,7 @@
    "published_at": "2026-12-01T12:59:06Z",
    "text": "The most economically compelling place to put compute will be space. We are excited to partner with NVIDIA to lay the foundation for space-based compute at massive scale.",
    "author_name": "SpaceX Super Intelligence",
-   "likes": 9336,
+   "likes": 9623,
    "story": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027"
   },
   {
@@ -60,8 +63,8 @@
    "url": "https://www.aboutamazon.com/amazon-ergo",
    "source": "Hacker News",
    "published_at": "2026-12-01T17:52:30Z",
-   "text": "382 points and 179 comments on Hacker News.",
-   "points": 382,
+   "text": "504 points and 224 comments on Hacker News.",
+   "points": 504,
    "discussion": "https://news.ycombinator.com/item?id=50718402"
   },
   {
@@ -71,7 +74,7 @@
    "published_at": "2026-12-01T17:31:48Z",
    "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
    "author_name": "Mark Gurman",
-   "likes": 1073,
+   "likes": 1144,
    "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
@@ -92,11 +95,11 @@
    "text": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April . We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what are the trade-offs in these things that we decide to go ahead and build?"
   },
   {
-   "title": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went…",
-   "url": "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html?unlocked_article_code=1.UlE.DsXL.ngWRmGfgfQfo&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-01T10:52:11Z",
-   "text": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went to Megaspeed after Nvidia added it to a “block list” in 2025. The Silicon Valley A.I. chip maker favored business as usual over U.S. policies designed to limit China, according to an examination by The New York Times.",
+   "title": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY2026 and is set to face Congres…",
+   "url": "https://www.wsj.com/tech/he-was-jensen-huangs-pit-bull-in-d-c-now-hes-playing-defense-9c504366?st=uiEDB4&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-01T04:16:08Z",
+   "text": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY2026 and is set to face Congressional scrutiny over chip exports and Nvidia's Asian partners",
    "via": "Techmeme"
   },
   {
@@ -106,7 +109,7 @@
    "published_at": "2026-12-01T09:13:23Z",
    "text": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It's going to suck up all the river water to cool the GPUs. I'd like to live on it. I bet it's got a real peaceful constant background hum that gives you a great night's sleep.",
    "author_name": "Andrew Curran",
-   "likes": 858,
+   "likes": 870,
    "story": "Samsung Heavy Industries is nearing completion on the basic design of a Texas-based floating data center with two 50MW units, targeting a US hyperscaler client"
   },
   {
@@ -114,16 +117,16 @@
    "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
    "source": "Hacker News",
    "published_at": "2026-12-01T15:41:50Z",
-   "text": "391 points and 287 comments on Hacker News.",
-   "points": 391,
+   "text": "411 points and 298 comments on Hacker News.",
+   "points": 411,
    "discussion": "https://news.ycombinator.com/item?id=50716345"
   },
   {
-   "title": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, after cutting its…",
-   "url": "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26?accessToken=zwAAAaIyR4SVkdOEJrq3ajpHS9OpAOnPw6ebJg.MEUCIQC1W903F2vKelyNNq4_-q6opR2LTcIe7DC_U7_ik3EMpAIgaAXMOpi5r1YRJsbUSTqf4NJsSdFKE7HdqaonSwst0oY&sharetype=gift&token=94664e68-2792-4bce-a99f-abbb27b3cc23&syn-25a6b1a6=1&ref=wheresyoured.at",
-   "source": "Financial Times",
-   "published_at": "2026-12-01T05:42:55Z",
-   "text": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, after cutting its $30B target at $1.4T+, and extends the deadline for investors. ChatGPT maker has struggled to complete funding round even after scaling back price tag and fundraising target",
+   "title": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went…",
+   "url": "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html?unlocked_article_code=1.UlE.DsXL.ngWRmGfgfQfo&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-01T10:52:11Z",
+   "text": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went to Megaspeed after Nvidia added it to a “block list” in 2025. The Silicon Valley A.I. chip maker favored business as usual over U.S. policies designed to limit China, according to an examination by The New York Times.",
    "via": "Techmeme"
   },
   {
@@ -131,8 +134,8 @@
    "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
    "source": "Hacker News",
    "published_at": "2026-12-01T16:27:59Z",
-   "text": "260 points and 112 comments on Hacker News.",
-   "points": 260,
+   "text": "272 points and 114 comments on Hacker News.",
+   "points": 272,
    "discussion": "https://news.ycombinator.com/item?id=50717029"
   }
  ],
