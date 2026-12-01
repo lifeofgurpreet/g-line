@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.32.0 (2026-12-02): see everything g-line did, and fewer processes while you're away
+
+- **`/g-line audit` lists what g-line itself did in this session.** You can also press `a` in the pane.
+  Every request it made and every prompt it sent is listed one by one, with what came of it:
+  - a keep-warm re-read: `kept warm, 211k re-read · $0.12`;
+  - the fallback compaction;
+  - your held prompt;
+  - the "continue" after a reset.
+
+  Everything else it started is counted by purpose: `git status · 40×`,
+  `your usage_command · 12×`, the lock files, the hold file, the Pulse fetch (its only network
+  request). It also says what it can't see: what your own commands do inside, and the command hooks
+  Claude Code runs for it. It never shows a prompt's text, nor an engine's refusal, which can quote one.
+- **Idle sessions check the branch every two minutes instead of every 30 seconds.** With 30 sessions
+  open that was 3,600 `git status` runs an hour. A working session still checks every 30 seconds, and
+  the end of a turn reads it at once.
+- **`usage_shared`: one `usage_command` run per account, shared.** With it on, a session that finds
+  another's run of the same command for the same account, under two minutes old, uses it. Only when
+  there is none does it run the command, and it leaves the result for the others. It's opt-in,
+  because a command whose answer depends on where it runs mustn't stand in for another session's.
+  See `docs/configuration.md`.
+
 ## 0.31.0 (2026-12-02): every figure says where it came from and how old it is
 
 ### Figures you can trust at a glance
