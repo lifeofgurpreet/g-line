@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T19:58:07Z",
+ "generated_at": "2026-12-01T20:31:07Z",
  "items": [
   {
    "title": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 14368,
+   "likes": 15755,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
@@ -28,31 +28,31 @@
    "text": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch · Added the ability for Claude to stop one running agent of a workflow while the others continue · Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit · Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don't run together"
   },
   {
-   "title": "The hardware looks like a cross between an oversized Apple Watch and a Tamagotchi: a translucent ca…",
-   "url": "https://x.com/markgurman/status/2127830854793875770",
-   "source": "𝕏 @markgurman",
-   "published_at": "2026-12-01T18:23:03Z",
-   "text": "The hardware looks like a cross between an oversized Apple Watch and a Tamagotchi: a translucent case, a roughly 2-inch OLED screen, cameras on both sides and a fingerprint sensor that doubles as the button for summoning Muse. It stole the show at Thanksgiving.",
-   "author_name": "Mark Gurman",
-   "likes": 200,
-   "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app"
-  },
-  {
-   "title": "Ergo is a new open model from Amazon. 1.1 trillion parameter mixture-of-experts model, 55 billion a…",
-   "url": "https://x.com/JeffBezos/status/2127828099622695164",
-   "source": "𝕏 @JeffBezos",
-   "published_at": "2026-12-01T18:12:06Z",
-   "text": "Ergo is a new open model from Amazon. 1.1 trillion parameter mixture-of-experts model, 55 billion active parameters per token. Fine-tune it, modify it, and build it into your commercial products. Run it on your hardware or on Bedrock. (1 of 4)",
-   "author_name": "Jeff Bezos",
-   "likes": 22893,
+   "title": "First impression is a surprising step forward from Amazon. Honestly, between all the big tech compa…",
+   "url": "https://x.com/xlr8harder/status/2127844953287958635",
+   "source": "𝕏 @xlr8harder",
+   "published_at": "2026-12-01T19:19:04Z",
+   "text": "First impression is a surprising step forward from Amazon. Honestly, between all the big tech companies, I'd actually be pretty happy to buy Amazon Basics AGI. Possibly the best aligned big tech company tbh",
+   "author_name": "xlr8harder",
+   "likes": 130,
    "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens"
   },
   {
-   "title": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs i…",
-   "url": "https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html",
-   "source": "Kif Leswing / CNBC",
-   "published_at": "2026-12-01T10:37:11Z",
-   "text": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027. Nvidia announced Tuesday that it has developed an artificial intelligence system that's designed to be launched into space.",
+   "title": "The most economically compelling place to put compute will be space. We are excited to partner with…",
+   "url": "https://x.com/SpaceXSI/status/2127749329909911850",
+   "source": "𝕏 @SpaceXSI",
+   "published_at": "2026-12-01T12:59:06Z",
+   "text": "The most economically compelling place to put compute will be space. We are excited to partner with NVIDIA to lay the foundation for space-based compute at massive scale.",
+   "author_name": "SpaceX Super Intelligence",
+   "likes": 9006,
+   "story": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027"
+  },
+  {
+   "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
+   "url": "https://punchbowl.news/2026-12-01-statement-of-jensen-huang/",
+   "source": "Punchbowl News",
+   "published_at": "2026-12-01T13:59:27Z",
+   "text": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did not divert chips to China, to the best of my knowledge”. 1 Statement of Jensen Huang Chairman Mast, Ranking Member Meeks, Chairman Moolenaar, Ranking Member Khanna …",
    "via": "Techmeme"
   },
   {
@@ -60,19 +60,22 @@
    "url": "https://www.aboutamazon.com/amazon-ergo",
    "source": "Hacker News",
    "published_at": "2026-12-01T17:52:30Z",
-   "text": "182 points and 103 comments on Hacker News.",
-   "points": 182,
+   "text": "298 points and 151 comments on Hacker News.",
+   "points": 298,
    "discussion": "https://news.ycombinator.com/item?id=50718402"
   },
   {
-   "title": "Resetting Gemini quota on AGY for all users 🚀 Some of the models like Gemini 3.8 Flash and Argon ar…",
-   "url": "https://x.com/_mohansolo/status/2127648858826223888",
-   "source": "𝕏 @_mohansolo",
-   "published_at": "2026-12-01T06:19:52Z",
-   "text": "Resetting Gemini quota on AGY for all users 🚀 Some of the models like Gemini 3.8 Flash and Argon are leaving AGY. This allows us to simplify the options we provide in the model selector and consolidate capacity around the models you love like Neon. Keep swarming with Neon 🐝",
-   "author_name": "Varun Mohan",
-   "likes": 15417,
-   "story": "Google updates Antigravity's ToS after a developer's Google account ban went viral, saying Antigravity violations won't trigger broader Google account bans"
+   "title": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for a…",
+   "url": "https://x.com/markgurman/status/2127817958038949948",
+   "source": "𝕏 @markgurman",
+   "published_at": "2026-12-01T17:31:48Z",
+   "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
+   "author_name": "Mark Gurman",
+   "likes": 1004,
+   "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
+   "links": [
+    "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
+   ]
   },
   {
    "title": "Anthropic commits $10 million to Canadian AI research",
@@ -80,6 +83,33 @@
    "source": "Anthropic",
    "published_at": "2026-12-01T19:44:04Z",
    "text": "Anthropic is committing $10M to Canadian research institutions to fund the next generation of AI research."
+  },
+  {
+   "title": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY2026 and is set to face Congres…",
+   "url": "https://www.wsj.com/tech/he-was-jensen-huangs-pit-bull-in-d-c-now-hes-playing-defense-9c504366?st=uiEDB4&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-01T04:16:08Z",
+   "text": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY2026 and is set to face Congressional scrutiny over chip exports and Nvidia's Asian partners. As Nvidia faces inquiries over chip exports and affairs, its top lawyer finds himself defending the company he helped steer in Washington",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It…",
+   "url": "https://x.com/AndrewCurran_/status/2127692526157230567",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-12-01T09:13:23Z",
+   "text": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It's going to suck up all the river water to cool the GPUs. I'd like to live on it. I bet it's got a real peaceful constant background hum that gives you a great night's sleep.",
+   "author_name": "Andrew Curran",
+   "likes": 835,
+   "story": "Samsung Heavy Industries is nearing completion on the basic design of a Texas-based floating data center with two 50MW units, targeting a US hyperscaler client"
+  },
+  {
+   "title": "Anthropic suspended us in the busiest week of the year",
+   "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+   "source": "Hacker News",
+   "published_at": "2026-12-01T15:41:50Z",
+   "text": "371 points and 275 comments on Hacker News.",
+   "points": 371,
+   "discussion": "https://news.ycombinator.com/item?id=50716345"
   },
   {
    "title": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went…",
@@ -90,39 +120,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It…",
-   "url": "https://x.com/AndrewCurran_/status/2127692526157230567",
-   "source": "𝕏 @AndrewCurran_",
-   "published_at": "2026-12-01T09:13:23Z",
-   "text": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It's going to suck up all the river water to cool the GPUs. I'd like to live on it. I bet it's got a real peaceful constant background hum that gives you a great night's sleep.",
-   "author_name": "Andrew Curran",
-   "likes": 814,
-   "story": "Samsung Heavy Industries is nearing completion on the basic design of a Texas-based floating data center with two 50MW units, targeting a US hyperscaler client"
-  },
-  {
-   "title": "Anthropic suspended us in the busiest week of the year",
-   "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
-   "source": "Hacker News",
-   "published_at": "2026-12-01T15:41:50Z",
-   "text": "351 points and 255 comments on Hacker News.",
-   "points": 351,
-   "discussion": "https://news.ycombinator.com/item?id=50716345"
-  },
-  {
-   "title": "Nvidia CFO Colette Kress, who served as interim CEO during Jensen Huang's ouster, says the company'…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-01/nvidia-cfo-says-company-momentum-intact-after-jensen-drama",
-   "source": "Bloomberg",
-   "published_at": "2026-12-01T16:15:48Z",
-   "text": "Nvidia CFO Colette Kress, who served as interim CEO during Jensen Huang's ouster, says the company's momentum and revenue growth remain intact after the scandal. Nvidia Corp. Chief Financial Officer Colette Kress said the company's momentum remains intact after weeks of upheaval …",
-   "via": "Techmeme"
-  },
-  {
    "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
    "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
    "source": "Hacker News",
    "published_at": "2026-12-01T16:27:59Z",
-   "text": "230 points and 97 comments on Hacker News.",
-   "points": 230,
+   "text": "250 points and 105 comments on Hacker News.",
+   "points": 250,
    "discussion": "https://news.ycombinator.com/item?id=50717029"
   },
   {
