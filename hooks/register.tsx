@@ -556,8 +556,8 @@ let pulseBeats = 0
 /** Consecutive failures per agent, tool and target. */
 const streaks = new Map<string, number>()
 
-const UNREADABLE = JSON.stringify({ schema: 1, state: 'unavailable' })
-const STATUS_OFF = JSON.stringify({ schema: 1, state: 'disabled', note: 'The person turned this tool off (/g-line set claude_reads on turns it back on).' })
+const UNREADABLE = JSON.stringify({ schema: 2, state: 'unavailable' })
+const STATUS_OFF = JSON.stringify({ schema: 2, state: 'disabled', note: 'The person turned this tool off (/g-line set claude_reads on turns it back on).' })
 const BACKGROUND = /\b\d+ (?:shells?|monitors?|tasks?|agents?|workflows?|background)\b/i
 /** Columns a receipt leaves for Claude Code's own words on a closing line that reports background work. */
 const BACKGROUND_ROOM = 64
