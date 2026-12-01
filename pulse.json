@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T01:14:49Z",
+ "generated_at": "2026-12-01T01:47:10Z",
  "items": [
   {
    "title": "In a new “pacing the frontier” essay, Dario Amodei urges Congress to pass laws on risk assessments…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T23:01:32Z",
    "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
    "author_name": "Anthropic",
-   "likes": 17045,
+   "likes": 19345,
    "story": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cryptography, saying the results have no practical consequences"
   },
   {
@@ -28,24 +28,58 @@
    "text": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch · Added the ability for Claude to stop one running agent of a workflow while the others continue · Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit · Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don't run together"
   },
   {
-   "title": "AI will break cryptography before quantum computers even arrive.",
-   "url": "https://x.com/Yuchenj_UW/status/2127542768193188064",
-   "source": "𝕏 @Yuchenj_UW",
-   "published_at": "2026-11-30T23:18:18Z",
-   "text": "AI will break cryptography before quantum computers even arrive.",
-   "author_name": "Yuchen Jin",
-   "likes": 152,
-   "story": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack needs far more computation than known attacks on NIST's PQC standards, urges alternatives"
+   "title": "\"We would rather never build superintelligence than build it in a way that surrenders humanity’s co…",
+   "url": "https://x.com/NeelNanda5/status/2127543180656799967",
+   "source": "𝕏 @NeelNanda5",
+   "published_at": "2026-11-30T23:19:56Z",
+   "text": "\"We would rather never build superintelligence than build it in a way that surrenders humanity’s control over its own future. This is a commitment every frontier lab should be willing to make.\" This is a great commitment, and I think every frontier lab should make it",
+   "author_name": "Neel Nanda",
+   "likes": 290,
+   "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
-   "title": "We need limits on how smart superintelligence can get relative to people; these limits can increase…",
-   "url": "https://x.com/sama/status/2127475421830852976",
-   "source": "𝕏 @sama",
-   "published_at": "2026-11-30T18:50:41Z",
-   "text": "We need limits on how smart superintelligence can get relative to people; these limits can increase over time as confidence in safety measures increases and as human capabilities grow. We need this because we must ensure that people remain in control of the future. AI systems…",
-   "author_name": "Sam Altman",
-   "likes": 8779,
-   "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
+   "title": "Today, Cursor becomes Grok Build. We also rewrote it from scratch. It’s 3-10x faster and uses less…",
+   "url": "https://x.com/build/status/2127470300136964424",
+   "source": "𝕏 @build",
+   "published_at": "2026-11-30T18:30:20Z",
+   "text": "Today, Cursor becomes Grok Build. We also rewrote it from scratch. It’s 3-10x faster and uses less memory.",
+   "author_name": "Grok Build",
+   "likes": 25456,
+   "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
+  },
+  {
+   "title": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack needs far more computation th…",
+   "url": "https://cirg.org/statements/1/",
+   "source": "Cryptography Incident Revie…",
+   "published_at": "2026-12-01T00:16:01Z",
+   "text": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack needs far more computation than known attacks on NIST's structured-lattice PQC standards. By the Cryptography Incident Review Group (cirg.org) — On November 16th, Anthropic shared with several of us a collection …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography (CIRG)",
+   "url": "https://cirg.org/statements/1/?dedupe",
+   "source": "Hacker News",
+   "published_at": "2026-11-30T22:55:32Z",
+   "text": "297 points and 193 comments on Hacker News.",
+   "points": 297,
+   "discussion": "https://news.ycombinator.com/item?id=50707834"
+  },
+  {
+   "title": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & s…",
+   "url": "https://x.com/demishassabis/status/2127511081652568507",
+   "source": "𝕏 @demishassabis",
+   "published_at": "2026-11-30T21:12:23Z",
+   "text": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & security standards are critical to manage potential risks while unlocking AI’s incredible potential. Looking forward to working with governments to get this balance right.",
+   "author_name": "Demis Hassabis",
+   "likes": 1646,
+   "story": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months"
+  },
+  {
+   "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-11-28T17:45:40Z",
+   "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
    "title": "Nvidia expands its national security and export control compliance programs, including requiring no…",
@@ -56,57 +90,23 @@
    "via": "Techmeme"
   },
   {
-   "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography (CIRG)",
-   "url": "https://cirg.org/statements/1/?dedupe",
-   "source": "Hacker News",
-   "published_at": "2026-11-30T22:55:32Z",
-   "text": "257 points and 167 comments on Hacker News.",
-   "points": 257,
-   "discussion": "https://news.ycombinator.com/item?id=50707834"
-  },
-  {
-   "title": "Today, Cursor becomes Grok Build. We also rewrote it from scratch. It’s 3-10x faster and uses less…",
-   "url": "https://x.com/build/status/2127470300136964424",
-   "source": "𝕏 @build",
-   "published_at": "2026-11-30T18:30:20Z",
-   "text": "Today, Cursor becomes Grok Build. We also rewrote it from scratch. It’s 3-10x faster and uses less memory.",
-   "author_name": "Grok Build",
-   "likes": 24684,
-   "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
-  },
-  {
-   "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
-   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-11-28T17:45:40Z",
-   "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
-  },
-  {
-   "title": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI find…",
-   "url": "https://www.reuters.com/legal/litigation/uk-pm-burnham-highlight-huge-risks-frontier-ai-2026-11-30/",
-   "source": "Reuters",
-   "published_at": "2026-11-30T15:35:48Z",
-   "text": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months. British Prime Minister Andy Burnham warned on Monday that AI capabilities could advance faster than humans' ability to control them …",
-   "via": "Techmeme"
-  },
-  {
    "title": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models…",
    "url": "https://x.com/GergelyOrosz/status/2126936537774645439",
    "source": "𝕏 @GergelyOrosz",
    "published_at": "2026-11-29T07:09:21Z",
    "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
    "author_name": "Gergely Orosz",
-   "likes": 5406,
+   "likes": 5407,
    "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
   },
   {
-   "title": "GPT-6 Astra sabotages AI safety efforts",
-   "url": "https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/",
+   "title": "People report Claude sabotages any ML-related projects/tasks",
+   "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
-   "published_at": "2026-12-01T00:22:15Z",
-   "text": "76 points and 25 comments on Hacker News.",
-   "points": 76,
-   "discussion": "https://news.ycombinator.com/item?id=50708911"
+   "published_at": "2026-11-30T12:09:28Z",
+   "text": "1032 points and 348 comments on Hacker News.",
+   "points": 1032,
+   "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
    "title": "According to OpenRouter, Google models overtook Anthropic models in usage for the first time in 202…",
@@ -115,7 +115,7 @@
    "published_at": "2026-11-30T17:58:38Z",
    "text": "According to OpenRouter, Google models overtook Anthropic models in usage for the first time in 2026. A good indicator showing that Gemini 4 Neon was a move in the right direction. Yet, I am sure that the majority of this usage was \"testing\"!",
    "author_name": "🚨 AI News | TestingCatalog",
-   "likes": 424,
+   "likes": 435,
    "story": "OpenRouter says users spent more on Google models than on Anthropic's on Nov. 29, for the first time in 2026, and Google was the top model maker by total spend"
   },
   {
@@ -131,8 +131,8 @@
    "url": "https://www.crowdgpt.net/",
    "source": "Hacker News",
    "published_at": "2026-11-30T19:48:01Z",
-   "text": "292 points and 115 comments on Hacker News.",
-   "points": 292,
+   "text": "301 points and 117 comments on Hacker News.",
+   "points": 301,
    "discussion": "https://news.ycombinator.com/item?id=50705136"
   }
  ],
