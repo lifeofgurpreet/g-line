@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import {
-  KEEP_WARM_DEFAULTS, accountIdentity, accountKey, agentModel, cappedEffort, changeText, effortKeepsCache, bridgeDue, endText, evaluate, groupOf, hoursWords, liftsAt, guardForms, inHours, leaseFree,
+  KEEP_WARM_DEFAULTS, accountIdentity, accountKey, agentModel, cappedEffort, changeText, effortKeepsCache, bridgeDue, endText, evaluate, groupOf, hoursWords, liftsAt, guardForms, inHours, leaseFile, leaseFree, leaseOf, leaseText,
   fiveHourLeftOf, localTime, parseGuard, parseHours, readBack, ruleText, seconds, simulated, stopText, tokenCount, WARM_MISS, warmDue, warmForms,
   automaticTtl, cacheTtl, writtenTtl, compactDue, idleCompactionDue, IDLE_COMPACTION_AT, whyLines, span,
 } from '../hooks/guard'
@@ -421,6 +421,8 @@ test('0.7.1: keep-warm stands down after an account or model change, and keeps o
   expect(warmDue(k, { ...base, notLastTouched: true }).why).toBe('you typed in another session on this account last')
   expect(warmDue({ ...k, sessions: 'all' }, { ...base, notLastTouched: true }).due).toBe(true)
   expect(warmDue(k, { ...base, leased: true }).why).toBe('another session on this account is re-reading')
+  expect(warmDue(k, { ...base, leaseUnknown: true }).code).toBe('unsure')
+  expect(warmDue(k, { ...base, leaseUnknown: true }).why).toMatch(/lock file can't be read/)
   expect(parseGuard({ keep_warm: { sessions: 'all' } }).keepWarm?.sessions).toBe('all')
 })
 
@@ -869,4 +871,24 @@ test('0.29.1: a week that is used up gets no re-read; one with anything left, or
   // Nothing stands in for it: with the week gone a compaction couldn't run either.
   expect(OUT_OF_REREADS.includes('week')).toBe(false)
   expect(WARM_MISS.week).toBe('the week was used up')
+})
+
+test('0.30: a held prompt\'s bridge keeps to keep-warm\'s limits: its 5-hour floor, its hourly count and a used-up week', () => {
+  const f = { now: 1000, expiresAt: 1100, sendAt: 5000, left: 50, bridges: 0, prefix: 100_000 }
+  const k = { minLeft: 20, perHour: 6 }
+  expect(bridgeDue(f)).toBe(true)
+  expect(bridgeDue({ ...f, fiveHourLeft: 50, weekLeft: 40, thisHour: 5 }, k)).toBe(true)
+  expect(bridgeDue({ ...f, fiveHourLeft: 10 }, k)).toBe(false)
+  expect(bridgeDue({ ...f, fiveHourLeft: Number.NaN }, k)).toBe(false)
+  expect(bridgeDue({ ...f, thisHour: 6 }, k)).toBe(false)
+  expect(bridgeDue({ ...f, weekLeft: 0 }, k)).toBe(false)
+})
+
+test('0.30: a lease is spelt as a lock file\'s link target, and read back only in that form', () => {
+  expect(leaseText('session-1', 1_760_000_000_123.7)).toBe('session-1@1760000000123')
+  expect(leaseOf('session-1@1760000000123\n')).toEqual({ holder: 'session-1', until: 1_760_000_000_123 })
+  for (const bad of ['', 'session-1', '@123', 'a b@123', 'session-1@', 'session-1@12x', '../x@1']) expect(leaseOf(bad)).toBeUndefined()
+  expect(leaseFile('lease:warm:me@example.com')).toBe('warm_me@example.com')
+  expect(leaseFile('lease:resume:machine')).toBe('resume_machine')
+  expect(leaseFile('lease:warm:../../etc')).not.toContain('/')
 })

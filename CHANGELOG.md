@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.30.0 (2026-12-01): your held prompt arrives, and every request g-line makes is counted
+
+The second half of the independent reader's findings. What g-line does for you now happens
+once, reaches you, and shows up in what you spent.
+
+### A held prompt
+
+- **It goes as your own words.** With `guard.queue`, the prompt g-line held is sent as if you'd
+  typed it. Before, Claude read it as a message from the g-line plugin.
+- **It's never lost.** It was taken off the queue, and your copy cleared from the prompt box,
+  before Claude Code accepted it, so a refused send lost it. It now stays queued until Claude Code
+  takes it. If Claude Code refuses it, or the account changes, it goes back into your prompt box
+  when that's empty, and a toast says so.
+- **It waits through a change of reason.** When the stop it was held by lifted while another still
+  held (the 5-hour window reset, the week still at its stop), it was dropped "for a new window",
+  though the guard never let it through. It now waits on and goes when the guard lets go.
+- **A prompt with an image or an `@file` isn't queued.** A plugin can send text only, so it went
+  without the image or the file. A toast now says to send it when the hold lifts.
+- **It's sent only into an idle session, and what became of it is always said.** A send that
+  waited behind a turn could cross a prompt you typed or a `/clear` and then go unannounced.
+
+### Keep-warm and its bridges
+
+- **One re-read per account at a time, for real.** The lease that lets one session re-read was a
+  plugin store entry, written and read back, which two sessions could both pass, and an error let
+  anyone through. It's a lock file now (`~/.cache/g-line/lease/`), which the system creates whole
+  or not at all. A lock left by a session that died is taken over only by whoever first makes the
+  break lock beside it, and the hourly limit is checked again once the lock is held. When the lock
+  can't be read, nobody re-reads, and the pane says that rather than "another session is
+  re-reading". Keep-warm and a held prompt's bridge in one session never run together.
+- **A held prompt's bridge keeps to keep-warm's limits.** The re-reads that carry a held prompt's
+  cache to the time the hold lifts went out beside keep-warm's own, outside its hourly count and
+  5-hour floor. They now take the same lock and count toward the same `per_hour` and `min_left`.
+- **Every request g-line makes is counted.** A re-read that found the cache gone and wrote it
+  again, one that ended after your next turn began, and a bridge were left out of the hourly count
+  and the day's ledger. They're in both now; line 2's `kept warm` cost stays what the kept
+  re-reads cost. A cost that overlapped a turn you started is left out (that turn's receipt has
+  it), and the request is still counted. The fallback compaction's cost goes into the day's
+  ledger and its toast.
+
 ## 0.29.1 (2026-11-30): five more, from a second reader
 
 A second, independent read of the code found these after 0.29.0 went out.

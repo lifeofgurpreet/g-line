@@ -1019,14 +1019,21 @@ export function liftsAt(held: Held, nowMs: number, offsetMinutes?: number): numb
 }
 
 /** What a queue bridge reads: times in seconds, the window's percent left. */
-export type BridgeFacts = { now: number; expiresAt?: number; sendAt?: number; left?: number; bridges: number; prefix: number }
+/** `fiveHourLeft`, `weekLeft` and `thisHour` (keep-warm's count this hour on the account) are what keep-warm's own limits read. */
+export type BridgeFacts = { now: number; expiresAt?: number; sendAt?: number; left?: number; bridges: number; prefix: number
+  fiveHourLeft?: number; weekLeft?: number; thisHour?: number }
 
 /**
  * Whether a queued prompt's cache needs one re-read now to still be warm when the
  * prompt goes: it expires before the send, within four minutes, the window has
- * room for a read, the cache is worth it, and at most two bridges per prompt.
+ * room for a read, the cache is worth it, and at most two bridges per prompt. With
+ * keep-warm's limits (`k`), its 5-hour floor and hourly count bound the bridge as well.
  */
-export function bridgeDue(f: BridgeFacts): boolean {
+export function bridgeDue(f: BridgeFacts, k?: Pick<KeepWarm, 'minLeft' | 'perHour'>): boolean {
+  // Keep-warm's own limits bound a bridge too: one admission for every request g-line makes on an account.
+  if (k && f.fiveHourLeft !== undefined && (!Number.isFinite(f.fiveHourLeft) || f.fiveHourLeft < k.minLeft)) return false
+  if (k && (f.thisHour ?? 0) >= k.perHour) return false
+  if (f.weekLeft !== undefined && f.weekLeft <= 0) return false
   if (f.expiresAt === undefined || f.sendAt === undefined || f.expiresAt >= f.sendAt) return false
   if (f.now < f.expiresAt - BRIDGE_LEAD || f.now > f.expiresAt - 20) return false
   return (f.left ?? 0) > 1 && f.bridges < BRIDGES && f.prefix >= BRIDGE_MIN_PREFIX
@@ -1210,6 +1217,8 @@ export type WarmFacts = {
   notLastTouched?: boolean
   /** Another session on this account holds the re-read for now. */
   leased?: boolean
+  /** The account's lock file can't be read: nobody knows whether another session is re-reading. */
+  leaseUnknown?: boolean
   /** Claude Code's context figure now, in tokens, when known. */
   contextTokens?: number
   /** Percent of the week left, when known; a week that has reset since its reading counts as all left. */
@@ -1230,7 +1239,7 @@ const WARM_LAPSE = 3600 - 120
  * (`slept`: no beat reached keep-warm for over ten minutes of the idle stretch).
  */
 export type WarmCode = 'off' | 'busy' | 'ttl' | 'compacted' | 'account' | 'model' | 'idle-compaction' | 'handed' | 'small' | 'held'
-  | 'five-hour' | 'week' | 'max' | 'hourly' | 'not-last' | 'leased' | 'early' | 'lapsed' | 'idle' | 'near-full'
+  | 'five-hour' | 'week' | 'max' | 'hourly' | 'not-last' | 'leased' | 'unsure' | 'early' | 'lapsed' | 'idle' | 'near-full'
   | 'guard-off' | 'hidden' | 'resumed' | 'stopped' | 'failed' | 'slept' | 'esc' | 'gone' | 'switched-off'
 
 /** The few words a cold turn's receipt gives for why keep-warm didn't keep the cache. */
@@ -1240,7 +1249,7 @@ export const WARM_MISS: Record<WarmCode, string> = {
   handed: 'handed to Claude Code',
   small: 'under keep-warm\'s size', held: 'held too long to bridge', 'five-hour': '5h window low', week: 'the week was used up',
   max: 'out of re-reads', hourly: 'hourly cap reached', 'not-last': 'another session was typed in',
-  leased: 'another session was re-reading', early: 'not idle long enough', lapsed: 'its window passed unchecked',
+  leased: 'another session was re-reading', unsure: 'its lock file couldn\'t be read', early: 'not idle long enough', lapsed: 'its window passed unchecked',
   idle: 'due, not yet run', 'guard-off': 'guard off', hidden: 'g-line off', resumed: 'resumed, no request yet',
   stopped: 'keep-warm stopped here', failed: 'its re-reads failed', slept: 'the machine slept',
   esc: 'Esc ended keep-warm\'s stretch', gone: 'its re-read found no cache', 'switched-off': 'account switched off',
@@ -1355,6 +1364,7 @@ export function warmDue(k: KeepWarm | undefined, f: WarmFacts): { due: boolean; 
   if (f.done >= k.max) return no('max', 'kept warm as many times as allowed')
   if (f.thisHour >= k.perHour) return no('hourly', 'the hourly limit on this account is reached')
   if (k.sessions === 'last' && f.notLastTouched) return no('not-last', 'you typed in another session on this account last')
+  if (f.leaseUnknown) return no('unsure', 'its lock file can\'t be read, so another session may be re-reading')
   if (f.leased) return no('leased', 'another session on this account is re-reading')
   const idle = f.now - f.lastAt
   if (idle < warmWait(k, f.done, f.jitter)) return no('early', 'not idle long enough')
@@ -1389,7 +1399,7 @@ export const OUT_OF_REREADS: readonly WarmCode[] = ['held', 'five-hour', 'max', 
  * then owe the compaction it held off: the person typed in another session (`sessions: last`),
  * another session's lease outlasted this one's chance to re-read, or the re-reads kept failing.
  */
-export const OWED_REREADS: readonly WarmCode[] = ['not-last', 'leased', 'failed']
+export const OWED_REREADS: readonly WarmCode[] = ['not-last', 'leased', 'unsure', 'failed']
 
 /**
  * Whether this stretch held off Claude Code's idle compaction: the hold file named a second
@@ -1416,7 +1426,7 @@ export function deferralOwed(heldThrough: number | undefined, realAt: number | u
  */
 export function deferDue(k: KeepWarm | undefined, f: { code: WarmCode; done: number; resting: boolean; off: boolean }): boolean {
   if (!k?.compact || f.resting || f.off || f.done <= 0 || f.done >= k.max) return false
-  return f.code === 'early' || f.code === 'idle' || f.code === 'leased'
+  return f.code === 'early' || f.code === 'idle' || f.code === 'leased' || f.code === 'unsure'
 }
 
 /**
@@ -1438,7 +1448,7 @@ export function compactDue(k: KeepWarm | undefined, code: WarmCode, idle: number
   if (fiveHourLeft !== undefined && !(fiveHourLeft > 0)) return false
   if (idle > WARM_LAPSE) return false
   // Another session's lease may still end in time for this one's re-read: compact only once it can't.
-  if (!ownLimit && code === 'leased') return idle >= WARM_LAPSE - 180
+  if (!ownLimit && (code === 'leased' || code === 'unsure')) return idle >= WARM_LAPSE - 180
   return idle >= Math.min(k.after + jitter, WARM_LAPSE - 60)
 }
 
@@ -1474,6 +1484,25 @@ export function leaseFree(lease: unknown, holder: string, nowMs: number): boolea
   if (!lease || typeof lease !== 'object') return true
   const l = lease as { holder?: unknown; until?: unknown }
   return l.holder === holder || typeof l.until !== 'number' || !Number.isFinite(l.until) || l.until <= nowMs
+}
+
+/**
+ * A lease as its lock file spells it: the target of a symbolic link, `<holder>@<until ms>`,
+ * which the system creates whole or not at all. Of two sessions creating it at once, one wins.
+ */
+export function leaseText(holder: string, until: number): string {
+  return `${holder}@${Math.floor(until)}`
+}
+
+/** The lease a lock file's target names; undefined when it names none in that form. */
+export function leaseOf(text: string): { holder: string; until: number } | undefined {
+  const m = /^([A-Za-z0-9_.-]+)@(\d{1,16})$/.exec(text.trim())
+  return m?.[1] && m[2] ? { holder: m[1], until: Number(m[2]) } : undefined
+}
+
+/** The lock file's name for a lease key (`lease:warm:me@example.com` → `warm_me@example.com`). */
+export function leaseFile(key: string): string {
+  return key.replace(/^lease:/, '').replace(/[^A-Za-z0-9@._+-]+/g, '_').slice(0, 120) || 'machine'
 }
 
 /** `kept warm 2× · $0.18` for line 2 while re-reads hold the cache; the cost only when known. */

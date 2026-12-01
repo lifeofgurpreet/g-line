@@ -30,6 +30,42 @@ type World = {
   model?: string
   /** Answers a `process.run` itself; undefined leaves it to the git stand-in. */
   run?: (argv: readonly string[]) => unknown
+  /** Symbolic links by path, as `ln -s`, `readlink`, `mv -f` and `rm -f` see them: the leases' lock files. */
+  links?: Record<string, string>
+}
+
+/** Where a lease's lock file lives in these worlds (`lease:resume:machine` → `resume_machine`). */
+const LEASE = (name: string) => `/home/someone/.cache/g-line/lease/${name}`
+
+/**
+ * The few commands the leases run, on `w.links`: `ln -s` fails where a link
+ * is, `readlink` fails where none is, `mv -f` renames over, `rm -f` removes a
+ * file or a link. Anything else is left to the caller.
+ */
+function shell(w: World, argv: readonly string[]): unknown {
+  const ok = (stdout = '') => ({ value: { exitCode: 0, stdout, stderr: '' } })
+  const no = { value: { exitCode: 1, stdout: '', stderr: 'no' } }
+  const links = (w.links ??= {})
+  const [cmd, ...rest] = argv
+  const last = String(argv[argv.length - 1])
+  if (cmd === 'mkdir') return ok()
+  if (cmd === 'ln' && rest[0] === '-s') return links[last] !== undefined ? no : ((links[last] = String(rest[1])), ok())
+  if (cmd === 'readlink' && links[last] !== undefined) return ok(`${links[last]}\n`)
+  if (cmd === 'readlink' && last.includes('/.cache/g-line/lease/')) return no
+  if (cmd === 'test' && rest[0] === '-e') return links[last] !== undefined || w.files[last] !== undefined ? ok() : no
+  if (cmd === 'mv' && rest[0] === '-f') {
+    const from = String(rest[1])
+    if (links[from] === undefined) return no
+    links[last] = links[from]
+    delete links[from]
+    return ok()
+  }
+  if (cmd === 'rm') {
+    delete w.files[last]
+    delete links[last]
+    return ok()
+  }
+  return undefined
 }
 
 /** Claude Code beneath the mod, with what each test needs to steer it. */
@@ -79,7 +115,7 @@ function world(on: On, stored: Record<string, unknown> = {}, kept?: Record<strin
   on('session.model', () => ({ value: w.model ?? 'claude-opus-5-5' }))
   on('settings.read', () => ({ value: {} }))
   on('process.run', ($, e) => (w.run?.(e.argv)
-    ?? (e.argv[0] === 'rm' ? (delete w.files[String(e.argv[e.argv.length - 1])], { value: { exitCode: 0, stdout: '', stderr: '' } }) : undefined)
+    ?? shell(w, e.argv)
     ?? (e.argv[0] === 'uname' ? { value: { exitCode: 0, stdout: 'Darwin\n', stderr: '' } } : undefined)
     ?? { value: { exitCode: 0, stdout: '## feat/secret-branch\n', stderr: '' } }) as never)
   on('session.start', ($, e) => ({ cwd: e.cwd }))
@@ -2131,7 +2167,7 @@ test('a turn stopped by the usage limit: told when it resets; with guard.resume 
   await start($)
   await stopped('t1')
   expect(w.notes.some(n => /^Usage limit: g-line sends "continue" at \d\d:\d\d, after the 5-hour reset\. \/g-line guard cancel stops it\.$/.test(n.text))).toBe(true)
-  expect(kept['lease:resume:machine']).toEqual({ holder: 'session-1', until: expect.any(Number) })
+  expect(w.links?.[LEASE('resume_machine')]).toMatch(/^session-1@\d+$/)
   const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
     props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 200, rows: 40 } })
   expect(await ui.find({ type: 'Text', text: /^resumes \d\d:\d\d$/ })).toBeDefined()
@@ -2141,7 +2177,7 @@ test('a turn stopped by the usage limit: told when it resets; with guard.resume 
   expect(seen.prompts).toEqual([])
   await w.clock.advance(11 * 60_000)
   expect(seen.prompts).toEqual(['continue'])
-  expect(kept['lease:resume:machine']).toBeUndefined()
+  expect(w.links?.[LEASE('resume_machine')]).toBeUndefined()
   await w.clock.advance(60 * 60_000)
   expect(seen.prompts).toEqual(['continue'])
   // Cancelled, nothing goes.
@@ -2151,7 +2187,7 @@ test('a turn stopped by the usage limit: told when it resets; with guard.resume 
   await w.clock.advance(70 * 60_000)
   expect(seen.prompts).toEqual(['continue'])
   // Another session on the account holds the resume: this one only says so.
-  kept['lease:resume:machine'] = { holder: 'session-9', until: w.clock.now() + 2 * 3600_000 }
+  ;(w.links ??= {})[LEASE('resume_machine')] = `session-9@${w.clock.now() + 2 * 3600_000}`
   await stopped('t3')
   expect(w.toasts[w.toasts.length - 1]).toMatch(/another session here goes on after the reset/)
   await w.clock.advance(70 * 60_000)
@@ -2314,9 +2350,9 @@ test('a planned "continue" is dropped by /clear, by the session ending, and by a
   }
   await start($)
   await stopped('t1')
-  expect(kept['lease:resume:machine']).toBeDefined()
+  expect(w.links?.[LEASE('resume_machine')]).toBeDefined()
   await $.session.end({ reason: 'clear', sessionId: 'session-1' } as never)
-  expect(kept['lease:resume:machine']).toBeUndefined()
+  expect(w.links?.[LEASE('resume_machine')]).toBeUndefined()
   await w.clock.advance(70 * 60_000)
   expect(seen.prompts).toEqual([])
   // You come back before the reset and type: your prompt goes, g-line's doesn't.
@@ -2951,7 +2987,7 @@ function movingWorld(on: On, ids: { now: string }, kept: Record<string, unknown>
   on('session.model', () => ({ value: w.model ?? 'claude-opus-5-5' }))
   on('settings.read', () => ({ value: {} }))
   on('process.run', ($, e) => (w.run?.(e.argv)
-    ?? (e.argv[0] === 'rm' ? (delete w.files[String(e.argv[e.argv.length - 1])], { value: { exitCode: 0, stdout: '', stderr: '' } }) : undefined)
+    ?? shell(w, e.argv)
     ?? { value: { exitCode: 0, stdout: '## main\n', stderr: '' } }) as never)
   on('session.start', ($, e) => ({ cwd: e.cwd }))
   on('session.end', ($, e) => ({ sessionId: (e as unknown as { sessionId: string }).sessionId }) as never)
@@ -3489,4 +3525,236 @@ test('0.29: a prompt held for later is not sent into another conversation that t
   await measure($, w, 1, 5 * 3600)
   await w.clock.advance(30_000)
   expect(sent).toEqual([])
+})
+
+// ----------------------------------------------- 0.30: what g-line does for you, once and accounted
+
+/** The prompt box beneath the mod: what `$.prompt.read` finds and `$.prompt.fill` leaves. */
+function boxBelow(on: On) {
+  const box = { text: '' }
+  on('prompt.read', () => ({ value: { text: box.text } }) as never)
+  on('prompt.fill', ($, e) => {
+    box.text = (e as unknown as { text: string }).text
+    return { isFilled: true } as never
+  })
+  return box
+}
+
+/** One finished main-loop turn, so the conversation has a cache to keep. */
+async function oneTurn($: Engine, id: string) {
+  await $.turn.start({ text: 'go', turnId: id })
+  await step($, id, 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: id, reason: 'answer',
+    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+}
+
+const READ_BACK = { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 100_000, cache_creation_input_tokens: 0 } } }
+
+test('0.30: a held prompt goes as the person\'s own words once the guard lets go, and their copy leaves the box', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  const subs: { text: string; origin: unknown }[] = []
+  on('prompt.submit', ($, e) => {
+    subs.push({ text: e.text, origin: e.origin })
+    return { text: e.text }
+  })
+  const box = boxBelow(on)
+  await start($)
+  await measure($, w, 95)
+  await w.clock.advance(15_000)
+  expect((await $.prompt.submit(typed('finish the report'))).drop).toBeDefined()
+  box.text = 'finish the report'
+  await measure($, w, 3, 5 * 3600)
+  await w.clock.advance(15_000)
+  expect(subs.map(x => x.text)).toEqual(['finish the report'])
+  expect(subs[0]?.origin).toMatchObject({ kind: 'plugin', asUser: true })
+  expect(box.text).toBe('')
+  expect(w.toasts).toContain('◆ sent the prompt g-line was holding')
+})
+
+test('0.30: a held prompt Claude Code won\'t take is never lost: it goes back into an empty prompt box, said', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  let tries = 0
+  on('prompt.submit', ($, e) => {
+    if (e.origin?.kind !== 'plugin') return { text: e.text }
+    tries += 1
+    return { drop: 'the session is busy' }
+  })
+  const box = boxBelow(on)
+  await start($)
+  await measure($, w, 95)
+  await w.clock.advance(15_000)
+  expect((await $.prompt.submit(typed('finish the report'))).drop).toBeDefined()
+  await measure($, w, 3, 5 * 3600)
+  await w.clock.advance(15_000)
+  expect(tries).toBe(1)
+  expect(box.text).toBe('finish the report')
+  expect(w.toasts).toContain('◆ didn\'t send the held prompt · the session is busy · it\'s in your prompt box')
+  await w.clock.advance(60_000)
+  expect(tries).toBe(1)
+})
+
+test('0.30: a prompt with an image isn\'t queued, since a plugin can only send text; it says so', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  const seen = engineBelow(on)
+  boxBelow(on)
+  await start($)
+  await measure($, w, 95)
+  await w.clock.advance(15_000)
+  const r = await $.prompt.submit({ text: 'what is wrong in this screenshot', wait: false, origin: { kind: 'composer' },
+    attachments: [{ type: 'image', mediaType: 'image/png' }] } as never)
+  expect(r.drop).toBeDefined()
+  expect(w.toasts).toContain('◆ not held for later · g-line can send text only, not an attachment or @file; send it when the hold lifts')
+  // An @file mention isn't expanded for a plugin's prompt either; an email address is just text.
+  await w.clock.advance(5000)
+  expect((await $.prompt.submit(typed('review @src/report.ts please'))).drop).toBeDefined()
+  expect(w.toasts.filter(t => t.startsWith('◆ not held for later')).length).toBe(2)
+  await measure($, w, 3, 5 * 3600)
+  await w.clock.advance(30_000)
+  expect(seen.prompts).toEqual([])
+})
+
+test('0.30: an email address is text: a prompt naming one is queued as usual', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  const seen = engineBelow(on)
+  boxBelow(on)
+  await start($)
+  await measure($, w, 95)
+  await w.clock.advance(15_000)
+  expect((await $.prompt.submit(typed('write to me@example.com'))).drop).toBeDefined()
+  await measure($, w, 3, 5 * 3600)
+  await w.clock.advance(15_000)
+  expect(seen.prompts).toEqual(['write to me@example.com'])
+})
+
+test('0.30: an expired lease is taken over only through its break lock: a fresh one waits, a stale one is cleared and the next beat takes it', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { keep_warm: { after: '45m', max: 2, min_context: '50k' } } }
+  engineBelow(on)
+  let forks = 0
+  on('model.fork', () => {
+    forks += 1
+    return READ_BACK as never
+  })
+  await start($)
+  await measure($, w, 40)
+  await oneTurn($, 't1')
+  const links = (w.links ??= {})
+  // A session that died holding the lease, and another taking it over right now.
+  links[LEASE('warm_machine')] = `session-8@${w.clock.now() - 1000}`
+  links[`${LEASE('warm_machine')}.break`] = `session-9@${w.clock.now() + 60 * 60_000}`
+  await w.clock.advance(50 * 60_000)
+  expect(forks).toBe(0)
+  // That takeover died too: its break lock runs out, is cleared, and the lease is taken on a later beat.
+  links[`${LEASE('warm_machine')}.break`] = `session-9@${w.clock.now() - 1}`
+  await w.clock.advance(60_000)
+  expect(forks).toBe(1)
+  expect(links[`${LEASE('warm_machine')}.break`]).toBeUndefined()
+  expect(links[LEASE('warm_machine')]).toBeUndefined()
+})
+
+test('0.30: a lock file that something unreadable stands in for is said as such, not as another session re-reading', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { keep_warm: { after: '45m', max: 2, min_context: '50k' } } }
+  engineBelow(on)
+  let forks = 0
+  on('model.fork', () => {
+    forks += 1
+    return READ_BACK as never
+  })
+  await start($)
+  await measure($, w, 40)
+  await oneTurn($, 't1')
+  // A plain file where the lock should be: readlink fails, yet something is there.
+  w.files[LEASE('warm_machine')] = 'not a link'
+  await w.clock.advance(50 * 60_000)
+  expect(forks).toBe(0)
+  await $.command.run({ command: 'g-line', args: 'guard why' } as never)
+  expect(w.toasts.concat(w.notes.map(n => n.text)).join('\n')).not.toMatch(/another session on this account is re-reading/)
+})
+
+test('0.30: when the stop a prompt was held by lifts while another still holds, the prompt waits on and goes when the guard lets go', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }, { left: 10, window: 'week', stop: true }], queue: true } }
+  const seen = engineBelow(on)
+  boxBelow(on)
+  await start($)
+  const limits = async (five: number, week: number) => {
+    const at = Math.floor(w.clock.now() / 1000)
+    w.usage.limits = [{ kind: 'five_hour', percentUsed: five, resetsAt: ISO(at + 2 * 3600) },
+      { kind: 'seven_day', percentUsed: week, resetsAt: ISO(at + 3 * 86_400) }]
+    await $.session.measure({ context: { tokens: 100_000, window: 1_000_000, percent: 10 }, rateLimits: w.usage.limits,
+      cost: { usd: 1 }, changed: ['rateLimits'] })
+  }
+  await limits(95, 50)
+  await w.clock.advance(15_000)
+  expect((await $.prompt.submit(typed('finish the report'))).drop).toBeDefined()
+  // The 5-hour stop lifts; the week's holds now.
+  await limits(95, 95)
+  await w.clock.advance(15_000)
+  await limits(3, 95)
+  await w.clock.advance(30_000)
+  expect(seen.prompts).toEqual([])
+  expect(w.toasts.some(t => /dropped|didn't send/.test(t))).toBe(false)
+  await limits(3, 20)
+  await w.clock.advance(15_000)
+  expect(seen.prompts).toEqual(['finish the report'])
+})
+
+test('0.30: one re-read per account at a time, by a lock file: another session\'s lease waits it out, an expired one is taken and given back', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { keep_warm: { after: '45m', max: 2, min_context: '50k' } } }
+  engineBelow(on)
+  let forks = 0
+  on('model.fork', () => {
+    forks += 1
+    return READ_BACK as never
+  })
+  await start($)
+  await measure($, w, 40)
+  await oneTurn($, 't1')
+  ;(w.links ??= {})[LEASE('warm_machine')] = `session-9@${w.clock.now() + 52 * 60_000}`
+  await w.clock.advance(50 * 60_000)
+  expect(forks).toBe(0)
+  await w.clock.advance(4 * 60_000)
+  expect(forks).toBe(1)
+  // Given back once the re-read is done.
+  expect(w.links[LEASE('warm_machine')]).toBeUndefined()
+})
+
+test('0.30: a lease that can\'t be read is held: no re-read goes out when nobody knows who else would make one', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { keep_warm: { after: '45m', max: 2, min_context: '50k' } } }
+  w.run = argv => (argv[0] === 'readlink' && String(argv[1]).includes('/lease/') ? { deny: 'not allowed' } : undefined)
+  engineBelow(on)
+  let forks = 0
+  on('model.fork', () => {
+    forks += 1
+    return READ_BACK as never
+  })
+  await start($)
+  await measure($, w, 40)
+  await oneTurn($, 't1')
+  await w.clock.advance(56 * 60_000)
+  expect(forks).toBe(0)
+})
+
+test('0.30: a re-read that found the cache gone was still spent: the hour counts it and the day\'s ledger has it', { timeoutMs: 30_000 }, async ($, on) => {
+  const kept: Record<string, unknown> = {}
+  const w = world(on, {}, kept)
+  w.config = { guard: { keep_warm: true } }
+  engineBelow(on)
+  on('model.fork', () => ({ value: { isAnswered: true, text: 'ok',
+    usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 0, cache_creation_input_tokens: 100_000 } } }) as never)
+  await start($)
+  await measure($, w, 40)
+  await oneTurn($, 't1')
+  await w.clock.advance(50 * 60_000)
+  const hours = Object.keys(kept).filter(key => key.startsWith('warm:machine:'))
+  expect(hours.map(key => kept[key])).toEqual([1])
+  const day = Object.entries(kept).find(([key]) => key.startsWith('d:'))?.[1] as { warms?: number } | undefined
+  expect(day?.warms).toBe(1)
 })

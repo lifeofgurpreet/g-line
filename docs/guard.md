@@ -316,10 +316,20 @@ would, so the prompt lands on a warm cache. It does this at most twice, and only
 in the window; a window that's used up can't be read from. The refusal promises `cache kept
 warm` only when two such re-reads can reach the time the hold lifts (about an hour and fifty
 minutes past the cache's own end); for a longer hold, a weekly one say, it says the cache will
-be cold by then. Enter again still sends the prompt straight away. A prompt you type that goes
-through, `/clear`, an account change, or a stop that comes back for a different window drops
-the queued one. `/g-line guard once` and Enter again each apply to the account and window the
-prompt was held in, and lapse if either has changed.
+be cold by then. These re-reads keep to keep-warm's own limits as well (`per_hour`, `min_left`,
+one session per account at a time) and count toward them, whether or not keep-warm is on.
+Enter again still sends the prompt straight away. A prompt you type that goes through,
+`/clear`, or an account change drops the queued one. If the stop it was held by lifts while
+another still holds (the 5-hour window resets, the week is still at its stop), it waits on and
+goes when the guard lets go. `/g-line guard once` and Enter again each apply to the account and
+window the prompt was held in, and lapse if either has changed.
+
+The prompt goes as your own words, as if you'd typed it, not as a message from g-line. It stays
+queued until Claude Code takes it; if Claude Code refuses it, or the account changes, it goes
+back into your prompt box when that's empty, and a toast says so. It's sent only while no turn
+runs, and a toast says what became of it. A prompt with a pasted image or file, or an `@file`
+mention, isn't queued, since a plugin can send text only: a toast says to send it when the hold
+lifts. If the hold turns into an account switched off, the prompt goes back into your box.
 
 ## Keep-warm
 
@@ -337,9 +347,16 @@ limits:
   three of them keep a conversation warm about a quarter of an hour longer than at 45-minute
   steps.
 - `"sessions": "last"` (the default) keeps only the session you last typed in on each account;
-  `"all"` keeps every idle one. One session per account re-reads at a time.
+  `"all"` keeps every idle one. One session per account re-reads at a time: it holds a lock file
+  in `~/.cache/g-line/lease/` while it does. A lock left by a session that died is taken over
+  by whichever session first makes the break lock beside it (`<lock>.break`, good for ten
+  seconds). When the lock can't be read, nobody re-reads, and `/g-line guard why` says so.
 - It runs at most `max` times per idle stretch (2 by default, 6 at most), and `per_hour` times
-  an hour per account across the machine's sessions (6).
+  an hour per account across the machine's sessions (6), checked again once the lock is held.
+  Every answered re-read counts toward that and goes into the day's ledger, including one that
+  found the cache gone and wrote it again; line 2's `kept warm` cost is what the kept ones cost.
+  A cost that overlapped a turn you started is left out (that turn's receipt has it). The
+  fallback compaction's cost goes into the day's ledger and its toast.
 - It doesn't re-read a conversation that is close to Claude Code's automatic compaction (80% or
   more of the size at which Claude Code compacts it, when g-line knows that size): such a
   conversation is summarised within a few turns anyway, so keeping all of it warm buys little.
@@ -441,7 +458,7 @@ plans one prompt, `continue` (or your `"resume": { "text": "...", "jitter": "5m"
 after the reset plus up to 5 random minutes, so sessions don't all start at once. You get a
 notification, line 2 reads `resumes 14:17`, and `/g-line guard cancel` drops it.
 
-One session per account holds the plan (a lease in the plugin store); the others say so and
+One session per account holds the plan (a lock file in `~/.cache/g-line/lease/`); the others say so and
 wait for you. A prompt you type before the reset, a `/clear`, or the session ending drops the
 plan. At the reset nothing is sent while the guard is off or paused or a turn is running, and a
 toast says which. The prompt reaches Claude as a message from the g-line plugin. g-line writes

@@ -42,7 +42,7 @@ import {
 import type { PulseFeed, PulseItem, Shown } from './pulse'
 import { gitSegmentOf } from './core'
 import {
-  AGENT_TYPE_MODELS, KEEP_WARM_DEFAULTS, accountIdentity, dateWords, accountKey, agentModel, cappedEffort, changeText, drainText, effortKeepsCache, bridgeDue, endText, epochOf, evaluate, groupOf, guardForms, liftsAt, inForceText, leaseFree, namesAccounts, readBack, ruleText, simulated, stopText,
+  AGENT_TYPE_MODELS, KEEP_WARM_DEFAULTS, accountIdentity, dateWords, accountKey, agentModel, cappedEffort, changeText, drainText, effortKeepsCache, bridgeDue, endText, epochOf, evaluate, groupOf, guardForms, liftsAt, inForceText, leaseFile, leaseFree, leaseOf, leaseText, namesAccounts, readBack, ruleText, simulated, stopText,
   resumeAt, fiveHourLeftOf, WARM_MISS, warmDue, warmForms, whyLines, cacheTtl, writtenTtl, compactDue, deferDue, deferralOwed, idleCompactionDue, IDLE_COMPACTION_AT, OUT_OF_REREADS,
   queueCache, reportedTtl, stableResets,
 } from './guard'
@@ -1589,12 +1589,15 @@ async function addToDay($: EngineInterface, r: Receipt, cold: boolean, at: numbe
 }
 
 /** A keep-warm re-read in today's entry: one more, and its cost when the engine counted one. */
-async function addWarmToDay($: EngineInterface, cost: number | undefined, at: number): Promise<void> {
+/** A request g-line made between turns, into the day's ledger: a re-read counts as one (`warms`), a compaction only by its cost. */
+async function addWarmToDay($: EngineInterface, cost: number | undefined, at: number, kind: 'warm' | 'compact' = 'warm'): Promise<void> {
   if (!sessionId) return
   const key = `d:${dayOf(at, offsetAt(at))}:${sessionId}`
   try {
     const old = ((await $.store.get(key)) ?? {}) as Record<string, number>
-    await $.store.set(key, { ...old, cost: (old.cost ?? 0) + (cost ?? 0), warms: (old.warms ?? 0) + 1, warmCost: (old.warmCost ?? 0) + (cost ?? 0) })
+    await $.store.set(key, kind === 'compact'
+      ? { ...old, cost: (old.cost ?? 0) + (cost ?? 0), compacts: (old.compacts ?? 0) + 1 }
+      : { ...old, cost: (old.cost ?? 0) + (cost ?? 0), warms: (old.warms ?? 0) + 1, warmCost: (old.warmCost ?? 0) + (cost ?? 0) })
     await refreshLedger($, at)
   } catch {
     // the store is full or unwritable
@@ -1620,6 +1623,8 @@ async function pruneLedger($: EngineInterface): Promise<void> {
     for (const key of staleKeys(keys, dayOf(at, offsetAt(at)))) await $.store.delete(key)
     // Idle-compaction sightings from before 0.20 may be a `/clear`: dropped (see idleSeenKey).
     for (const key of keys.filter(k => k.startsWith('idle-compaction-seen'))) await $.store.delete(key)
+    // Leases were store entries until 0.30; they're lock files now (LEASE_DIR), and an old entry means nothing.
+    for (const key of keys.filter(k => k.startsWith('lease:'))) await $.store.delete(key)
     // Keep-warm's hourly counts (`warm:<account>:<hour>`) matter for their hour only.
     for (const key of keys.filter(k => k.startsWith('warm:'))) {
       const hour = Number(key.split(':').pop())
@@ -2336,31 +2341,99 @@ function factsOf(s: Snap, nowMs: number): Facts {
 }
 
 /**
- * Takes the machine-wide lease `key` until `until` (ms) for this session:
- * free, expired or already ours, then written and read back, so of two
- * sessions writing at once only the one whose write stands holds it. With no
- * store, the session goes on by itself.
+ * Leases are lock files: a symbolic link in `~/.cache/g-line/lease/` whose
+ * target says who holds it until when (`leaseText`). The system makes a link
+ * whole or not at all, so of two sessions taking a free lease at once one
+ * wins; the plugin store can't say that (a read, a write and a read back let
+ * both through, and an error let anyone through).
+ */
+const LEASE_DIR = '.cache/g-line/lease'
+
+async function leasePath($: EngineInterface, key: string): Promise<string | undefined> {
+  const home = await $.env.get('HOME')
+  return home ? `${home}/${LEASE_DIR}/${leaseFile(key)}` : undefined
+}
+
+/** Who holds the lease now: `null` when nobody does, undefined when it can't be read (then nobody may take it). */
+async function leaseNow($: EngineInterface, key: string): Promise<{ holder: string; until: number } | null | undefined> {
+  const path = await leasePath($, key)
+  return path ? linkLease($, path) : undefined
+}
+
+/** The lease a lock file at `path` names: `null` when there's no file, undefined when something unreadable is there. */
+async function linkLease($: EngineInterface, path: string): Promise<{ holder: string; until: number } | null | undefined> {
+  try {
+    const r = await $.process.run(['readlink', path], { timeoutMs: 2000 })
+    if (r.exitCode === 0) {
+      // A link in no form of ours names nobody who could give it back: it's taken over like an expired one.
+      return leaseOf(r.stdout) ?? { holder: '', until: 0 }
+    }
+    // No link: nothing there is free; something else there (a plain file, no permission) is unknown.
+    return (await $.process.run(['test', '-e', path], { timeoutMs: 2000 })).exitCode === 0 ? undefined : null
+  } catch {
+    return undefined
+  }
+}
+
+/** How long a break lock (`<lock>.break`) is good for: the few commands of a takeover. */
+const BREAK_MS = 10_000
+
+/**
+ * Takes the machine-wide lease `key` until `until` (ms) for this session.
+ * Free, it's created (`ln -s`, whole or not at all: of two sessions one
+ * wins). Expired, or this session's own to extend, it's replaced, and only
+ * by the session that first makes the break lock beside it: that one checks
+ * the lease is still the one it read, renames a new link over it and removes
+ * the break lock. Then it's read back. When it can't be read or made, the
+ * answer is no: what it guards is a request nobody asked for this minute.
  */
 async function takeLease($: EngineInterface, key: string, until: number): Promise<boolean> {
   const me = sessionId ?? ''
+  const path = await leasePath($, key)
+  if (!path || !/^[A-Za-z0-9_.-]+$/.test(me)) return false
+  const target = leaseText(me, until)
+  const run = (argv: string[]) => $.process.run(argv, { timeoutMs: 2000 })
   try {
-    if (!leaseFree(await $.store.get(key), me, await nowMs($))) return false
-    await $.store.set(key, { holder: me, until })
-    const held = (await $.store.get(key)) as { holder?: unknown } | undefined
-    return held?.holder === me
+    await run(['mkdir', '-p', path.slice(0, path.lastIndexOf('/'))])
+    if ((await run(['ln', '-s', target, path])).exitCode !== 0) {
+      const held = await linkLease($, path)
+      const at = await nowMs($)
+      if (held === undefined || (held !== null && !leaseFree(held, me, at))) return false
+      const brk = `${path}.break`
+      if ((await run(['ln', '-s', leaseText(me, at + BREAK_MS), brk])).exitCode !== 0) {
+        // Another session is taking it over now, or died doing so: a break lock past its time goes, and the next beat tries.
+        const b = await linkLease($, brk)
+        if (b && b.until <= at) await run(['rm', '-f', brk])
+        return false
+      }
+      try {
+        const still = await linkLease($, path)
+        const same = held === null ? still === null : !!still && still.holder === held.holder && still.until === held.until
+        if (!same) return false
+        const spare = `${path}.${me}`
+        await run(['rm', '-f', spare])
+        if ((await run(['ln', '-s', target, spare])).exitCode !== 0) return false
+        if ((await run(['mv', '-f', spare, path])).exitCode !== 0) {
+          await run(['rm', '-f', spare])
+          return false
+        }
+      } finally {
+        await run(['rm', '-f', brk])
+      }
+    }
+    const now = await linkLease($, path)
+    return !!now && now.holder === me && now.until === Math.floor(until)
   } catch {
-    return true
+    return false
   }
 }
 
 /** Gives the lease back, only if it's still this session's. */
 async function releaseLease($: EngineInterface, key: string): Promise<void> {
-  try {
-    const held = (await $.store.get(key)) as { holder?: unknown } | undefined
-    if (held?.holder === (sessionId ?? '')) await $.store.delete(key)
-  } catch {
-    // it expires on its own
-  }
+  const held = await leaseNow($, key)
+  const path = await leasePath($, key)
+  if (!path || !held || held.holder !== (sessionId ?? '')) return
+  await $.process.run(['rm', '-f', path], { timeoutMs: 2000 }).catch(() => undefined)
 }
 
 /** Seconds the guard stays paused; 0 when it isn't. */
@@ -2451,7 +2524,7 @@ async function guardSegment($: EngineInterface): Promise<Segment | undefined> {
  * the person types goes through (so /g-line guard does); a message delivered
  * into a turn already running goes on into it. Nothing mid-turn is stopped.
  */
-async function guardPrompt($: EngineInterface, e: { origin: { kind: string }; command?: unknown; turnId?: string; text?: unknown }, report = false): Promise<string | undefined> {
+async function guardPrompt($: EngineInterface, e: { origin: { kind: string }; command?: unknown; turnId?: string; text?: unknown; attachments?: readonly unknown[] }, report = false): Promise<string | undefined> {
   const v = await guardNow($)
   if (!v.stop) return undefined
   const person = e.origin?.kind === 'composer' || e.origin?.kind === 'bridge'
@@ -2483,8 +2556,14 @@ async function guardPrompt($: EngineInterface, e: { origin: { kind: string }; co
   if (person) heldPrompt = typed ? { text: typed, at, epoch } : undefined
   const account = config.accountCommand ? s.account : undefined
   let plan: { at?: string; cache?: 'warm' | 'bridge' | 'cold' } | undefined
-  // A switched-off account isn't coming back within a wait worth queueing for.
-  if (person && typed && config.guard.queue && !v.stop.rule.off) {
+  // A switched-off account isn't coming back within a wait worth queueing for. A pasted image can't be sent
+  // again by a plugin (its prompt is text only): until 0.30 it was queued and sent without the image.
+  // An `@file` mention isn't expanded for a plugin's prompt either: it would go without the file.
+  const media = (e.attachments?.length ?? 0) > 0 || /(^|\s)@[^\s@]/.test(typed)
+  if (person && typed && config.guard.queue && !v.stop.rule.off && media) {
+    tell($, '◆ not held for later · g-line can send text only, not an attachment or @file; send it when the hold lifts', 8000)
+  }
+  if (person && typed && config.guard.queue && !v.stop.rule.off && !media) {
     if (queued && queued.text !== typed) tell($, '◆ this prompt replaces the one g-line was holding', 6000)
     queued = { text: typed, at, key: accountKey(s.account), epoch, bridges: queued?.text === typed ? queued.bridges : 0 }
     const lift = liftsAt(v.stop, at, offsetAt(at))
@@ -2579,7 +2658,18 @@ async function keepWarm($: EngineInterface): Promise<void> {
   // Measured before anything else returns, so a slow re-read in flight doesn't read as sleep.
   if (warmLookAt) warmGap = Math.max(warmGap, now - warmLookAt)
   warmLookAt = now
-  if (warming) return
+  // Beats can overlap (a slow command, a compaction): one of keep-warm and the queue's bridge at a time, from
+  // before the first wait to the end, its compaction included. The lease can't tell a session's own two apart.
+  if (warming || bridging || compactingIdle) return
+  warming = true
+  try {
+    await warmLook($, now)
+  } finally {
+    warming = false
+  }
+}
+
+async function warmLook($: EngineInterface, now: number): Promise<void> {
   const s = await read($, snap)
   const c = s.cache
   if (!c?.cached) return
@@ -2615,11 +2705,9 @@ async function keepWarm($: EngineInterface): Promise<void> {
   const hour = `warm:${key}:${Math.floor(now / 3600)}`
   let thisHour = 0
   let touched: unknown
-  let lease: unknown
   try {
     thisHour = Number(await $.store.get(hour)) || 0
     touched = await $.store.get(`touched:${key}`)
-    lease = await $.store.get(`lease:warm:${key}`)
   } catch {
     // this session's own view
   }
@@ -2634,7 +2722,7 @@ async function keepWarm($: EngineInterface): Promise<void> {
   // A pause, or `off here`: the person's prompts go through, so nothing is held as far as keep-warm goes.
   // Read as held, a paused seat's conversation was compacted at 45 minutes idle while its owner worked on.
   const stop = (await heldBack($)) ? undefined : verdict.stop
-  const due = warmDue(k, {
+  const facts: Parameters<typeof warmDue>[1] = {
     now, lastAt: c.lastAt, ttl: cacheTtlNow, prefix: c.prefix, compacted: c.compactedTo !== undefined,
     // Close to its auto-compact point a conversation compacts within a few turns whatever is done:
     // a re-read of all of it buys those turns only, and the cheapest compaction is the one that comes while idle and warm.
@@ -2647,8 +2735,15 @@ async function keepWarm($: EngineInterface): Promise<void> {
     busy: (await read($, turnNow)) !== null, jitter: warmJitter, accountChanged: c.accountChanged === true,
     modelChanged: !!model && !!s.model && plainModel(model) !== plainModel(s.model),
     notLastTouched: typeof t?.session === 'string' && t.session !== sessionId,
-    leased: !leaseFree(lease, sessionId ?? '', now * 1000),
-  })
+  }
+  let due = warmDue(k, facts)
+  if (due.due) {
+    // The account's lock file, read only when a re-read would go: every beat in every session was a spawn each.
+    // One that can't be read is held: nobody knows whether another session is re-reading.
+    const lease = await leaseNow($, `lease:warm:${key}`)
+    due = warmDue(k, { ...facts, leaseUnknown: lease === undefined,
+      leased: !!lease && !leaseFree(lease, sessionId ?? '', now * 1000) })
+  }
   if (due.code !== 'busy' && due.code !== 'early') look(due.code)
   // Keep warm first: while keep-warm holds the cache with re-reads left, Claude Code's idle compaction waits.
   await holdCache($, deferDue(k, { code: due.code, done: warmed, resting: warmRested, off: warmOff }), now)
@@ -2662,18 +2757,33 @@ async function keepWarm($: EngineInterface): Promise<void> {
     return
   }
   // One session per account re-reads at a time; the lease outlives a slow answer.
-  if (!(await takeLease($, `lease:warm:${key}`, (now + 600) * 1000))) return
-  // The count as it stands with the lease held: two sessions that looked in the same beat don't both write `n + 1`.
-  thisHour = Number(await $.store.get(hour).catch(() => thisHour)) || thisHour
-  warming = true
+  if (!(await takeLease($, `lease:warm:${key}`, (now + 600) * 1000))) {
+    warmNow = 'due, waiting for the account\'s lock file (another session took it, or it can\'t be made)'
+    return
+  }
+  // The count as it stands with the lease held: another session may have re-read since this one looked.
+  thisHour = Math.max(thisHour, Number(await $.store.get(hour).catch(() => thisHour)) || 0)
+  if (thisHour >= k.perHour) {
+    await releaseLease($, `lease:warm:${key}`)
+    look('hourly')
+    return
+  }
   // The stretch this re-read belongs to: one still in flight when the person's next turn starts is that turn's, not this one's.
   const stretch = realReq?.at
   try {
     const quiet = !(await read($, agents)).some(row => isActive(row.status))
     const before = quiet ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
     const r = await warmFork($, s)
-    if (!r || realReq?.at !== stretch || (await read($, turnNow)) !== null) {
-      // No answer in two minutes, or a turn began meanwhile: nothing is counted, and the next beat looks again.
+    const usage = r && 'usage' in r ? r.usage : undefined
+    const after = usage && before !== undefined ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
+    // What the re-read cost, where the session's own ledger counted it and nothing else ran beside it.
+    // A turn that began meanwhile has the session's spend since in its own receipt: the re-read's figure isn't known apart from it.
+    const overlapped = realReq?.at !== stretch || (await read($, turnNow)) !== null
+    const cost = !overlapped && before !== undefined && after !== undefined && after > before ? after - before : undefined
+    // An answered re-read was spent, whatever it found and whenever it ended: the hour counts it and the day's ledger has it.
+    if (usage) await spentOnWarm($, hour, thisHour, cost, now)
+    if (!r || overlapped) {
+      // No answer in two minutes, or a turn began meanwhile: the stretch's count stands, and the next beat looks again.
       if (!r) {
         warmFailures += 1
         if (warmFailures >= WARM_TRIES) {
@@ -2683,10 +2793,6 @@ async function keepWarm($: EngineInterface): Promise<void> {
       }
       return
     }
-    const after = before !== undefined ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
-    // What the re-read cost, where the session's own ledger counted it and nothing else ran beside it.
-    const cost = before !== undefined && after !== undefined && after > before ? after - before : undefined
-    const usage = 'usage' in r ? r.usage : undefined
     if (readBack(c.prefix, usage)) {
       lastResponseAt = now
       warmed += 1
@@ -2694,12 +2800,11 @@ async function keepWarm($: EngineInterface): Promise<void> {
       warmKept = true
       // Kept: what it saw before says nothing about a later lapse.
       warmSeen = undefined
+      // Line 2's `kept warm N× · $x` is what the kept re-reads cost; the day's ledger has every one.
       if (cost !== undefined) warmCost += cost
       await update($, snap, x => (x.cache && x.cache.lastAt === c.lastAt ? { ...x, cache: { ...x.cache, lastAt: now } } : x))
       // The stretch goes on: its count of the conversation stands.
       if (idleCount?.lastAt === c.lastAt) idleCount = { ...idleCount, lastAt: now }
-      await $.store.set(hour, thisHour + 1).catch(() => undefined)
-      await addWarmToDay($, cost, now * 1000)
       // The first of a stretch is said; line 2's `kept warm 2×` counts the rest.
       if (warmed === 1) await toast($, `◆ cache kept warm · ${tokens(usage?.cache_read_input_tokens ?? 0)} re-read after ${Math.round((now - c.lastAt) / 60)}m idle${cost !== undefined ? ` · ${money(cost)}` : ''}`, 5000)
     } else if (!r.isAnswered && r.reason === 'aborted') {
@@ -2724,8 +2829,18 @@ async function keepWarm($: EngineInterface): Promise<void> {
     }
   } finally {
     await releaseLease($, `lease:warm:${key}`)
-    warming = false
   }
+}
+
+/**
+ * A request g-line made on the account's behalf (a re-read, a held prompt's
+ * bridge) was answered: counted against keep-warm's hour on the account (the
+ * lease is held, so the count is this session's to raise) and in the day's ledger.
+ */
+async function spentOnWarm($: EngineInterface, hour: string, counted: number, cost: number | undefined, now: number): Promise<void> {
+  const stands = Number(await $.store.get(hour).catch(() => counted)) || counted
+  await $.store.set(hour, Math.max(stands, counted) + 1).catch(() => undefined)
+  await addWarmToDay($, cost, now * 1000)
 }
 
 /** Set while keep-warm's own compaction runs: its PostCompact note mustn't be taken for Claude Code's. */
@@ -2743,7 +2858,13 @@ async function compactIdle($: EngineInterface, prefix: number, code: WarmCode): 
   compactTried = true
   compactingIdle = true
   try {
+    // What the compaction cost, where nothing else ran beside it: between turns no receipt has it, so the day's ledger does.
+    const quiet = !(await read($, agents)).some(row => isActive(row.status))
+    const before = quiet ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
     const r = await $.session.compact()
+    const after = before !== undefined ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
+    const cost = before !== undefined && after !== undefined && after > before ? after - before : undefined
+    if (r.messages !== undefined) await addWarmToDay($, cost, await nowMs($), 'compact')
     // A hook vetoed it, and the engine says why: said, because the cache now lapses with nothing done about it.
     if (r.messages === undefined) {
       await toast($, `◆ couldn't compact the idle conversation before its cache lapses · another plugin's hook refused it · the next turn rebuilds ${tokens(prefix)}`, 10_000)
@@ -2753,7 +2874,7 @@ async function compactIdle($: EngineInterface, prefix: number, code: WarmCode): 
       await noteCompaction($, { at: await nowMs($), trigger: 'plugin', before: r.tokensBefore, after: r.tokensAfter }, false, 'g-line')
     }
     const why = code === 'near-full' ? WARM_MISS[code] : `keep-warm ${WARM_MISS[code]}`
-    await toast($, `◆ idle conversation compacted before its cache lapsed · ${tokens(r.tokensBefore ?? prefix)}${r.tokensAfter ? ` → ${tokens(r.tokensAfter)}` : ''} · ${why}`, 10_000)
+    await toast($, `◆ idle conversation compacted before its cache lapsed · ${tokens(r.tokensBefore ?? prefix)}${r.tokensAfter ? ` → ${tokens(r.tokensAfter)}` : ''}${cost !== undefined ? ` · ${money(cost)}` : ''} · ${why}`, 10_000)
   } catch {
     // A turn started, or the engine refused: the cache lapses as it would have.
   } finally {
@@ -2783,7 +2904,7 @@ async function warmStrike($: EngineInterface, why: string): Promise<void> {
  */
 async function queueTick($: EngineInterface): Promise<void> {
   const q = queued
-  if (!q || bridging) return
+  if (!q || bridging || warming || compactingIdle) return
   if (!config.guard.on || !config.guard.queue) {
     queued = undefined
     return
@@ -2794,36 +2915,80 @@ async function queueTick($: EngineInterface): Promise<void> {
   const s = await read($, snap)
   if (accountKey(s.account) !== q.key) {
     queued = undefined
-    tell($, '◆ dropped the held prompt · the account changed', 8000)
+    await giveBack($, q.text, 'the account changed')
     return
   }
+  // Held for another reason now (the stop it was held by lifted, another still holds): the prompt waits on.
+  // It was dropped "for a new window" until 0.30, though the guard never once let it through.
   if (v.stop && epochOf(s.account, v.stop) !== q.epoch) {
-    queued = undefined
-    tell($, '◆ dropped the held prompt · held again for a new window', 8000)
-    return
+    // A switched-off account isn't back within a wait worth holding a prompt for (it isn't queued at all then).
+    if (v.stop.rule.off) {
+      queued = undefined
+      await giveBack($, q.text, 'this account is switched off')
+      await update($, tick, n => n + 1)
+      return
+    }
+    q.epoch = epochOf(s.account, v.stop)
+    await update($, tick, n => n + 1)
   }
   if (!v.stop || (await heldBack($))) {
-    queued = undefined
+    // Kept until Claude Code takes it: cleared before the send until 0.30, a refused send lost it.
+    bridging = true
     try {
-      const box = await $.prompt.read()
-      if (box.text.trim() === q.text) await $.prompt.fill({ text: '', mode: 'replace' })
-    } catch {
-      // the box is the person's
+      // A plugin's prompt runs once the session is idle: sent only into an idle one, so it can't wait behind a turn
+      // while the person types another or clears the conversation.
+      if (await read($, turnNow)) return
+      const sent = await $.prompt.submit({ text: q.text, asUser: true }).catch((err: unknown) => ({ drop: err instanceof Error ? err.message : 'refused' }))
+      // Said whatever happened meanwhile: a `/clear` or a prompt you typed cleared the queue, and this one went or didn't.
+      if (queued === q) queued = undefined
+      if (sent && !('drop' in sent && sent.drop)) {
+        // The person's own copy, if they left it in the box, would send it twice.
+        try {
+          const box = await $.prompt.read()
+          if (box.text.trim() === q.text) await $.prompt.fill({ text: '', mode: 'replace' })
+        } catch {
+          // the box is the person's
+        }
+        tell($, '◆ sent the prompt g-line was holding', 8000)
+      } else await giveBack($, q.text, 'drop' in sent && sent.drop ? String(sent.drop) : 'Claude Code refused it')
+    } finally {
+      bridging = false
     }
-    const sent = await $.prompt.submit({ text: q.text }).catch(() => undefined)
-    tell($, sent && !sent.drop ? '◆ sent the prompt g-line was holding' : `◆ couldn't send the held prompt${sent?.drop ? ` · ${sent.drop}` : ''}`, 8000)
     await update($, tick, n => n + 1)
     return
   }
   const c = s.cache
   const expires = payload(s, at / 1000, ttl, idle).prompt_cache?.expires_at ?? undefined
   const lift = liftsAt(v.stop, at, offsetAt(at))
-  if (!c?.cached || c.restored || !bridgeDue({ now: at / 1000, expiresAt: expires, sendAt: lift !== undefined ? lift / 1000 : undefined,
-    left: v.stop.left, bridges: q.bridges, prefix: c.prefix })) return
+  const k = config.guard.keepWarm ?? KEEP_WARM_DEFAULTS
+  const key = accountKey(s.account)
+  const hour = `warm:${key}:${Math.floor(at / 3_600_000)}`
+  let thisHour = Number(await $.store.get(hour).catch(() => 0)) || 0
+  const facts = { now: at / 1000, expiresAt: expires, sendAt: lift !== undefined ? lift / 1000 : undefined, left: v.stop.left, bridges: q.bridges,
+    prefix: c?.prefix ?? 0, thisHour, fiveHourLeft: fiveHourLeftOf(s.rateLimits?.find(l => l.kind === 'five_hour'), at / 1000),
+    weekLeft: fiveHourLeftOf(s.rateLimits?.find(l => l.kind === 'seven_day'), at / 1000) }
+  if (!c?.cached || c.restored || !bridgeDue(facts, k)) return
+  // One way in for every request g-line makes on an account: keep-warm's lease, so a bridge and a re-read never go together.
+  const lease = `lease:warm:${key}`
+  // Busy before the lease is asked for: the lease is this session's either way, so it can't tell two of its own beats apart.
   bridging = true
+  if (!(await takeLease($, lease, at + 600_000))) {
+    bridging = false
+    return
+  }
   try {
+    // The count as it stands with the lease held: another session may have re-read since this one looked.
+    thisHour = Math.max(thisHour, Number(await $.store.get(hour).catch(() => thisHour)) || 0)
+    if (!bridgeDue({ ...facts, thisHour }, k)) return
+    const quiet = !(await read($, agents)).some(row => isActive(row.status))
+    const before = quiet ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
     const r = await warmFork($, s)
     const usage = r && 'usage' in r ? r.usage : undefined
+    const after = usage && before !== undefined ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
+    // A turn that began meanwhile has the spend since in its own receipt.
+    const overlapped = (await read($, turnNow)) !== null
+    const cost = !overlapped && before !== undefined && after !== undefined && after > before ? after - before : undefined
+    if (usage) await spentOnWarm($, hour, thisHour, cost, Math.floor(at / 1000))
     q.bridges += 1
     if (readBack(c.prefix, usage)) {
       const now = Math.floor(at / 1000)
@@ -2837,8 +3002,28 @@ async function queueTick($: EngineInterface): Promise<void> {
   } catch {
     q.bridges = 2
   } finally {
+    await releaseLease($, lease)
     bridging = false
   }
+}
+
+/**
+ * A held prompt g-line won't send after all goes back where the person typed
+ * it: into the prompt box when that's empty, so it's never lost; said either way.
+ */
+async function giveBack($: EngineInterface, text: string, why: string): Promise<void> {
+  let restored = false
+  try {
+    const box = await $.prompt.read()
+    if (box.text.trim() === text) restored = true
+    else if (!box.text.trim()) {
+      await $.prompt.fill({ text, mode: 'replace' })
+      restored = true
+    }
+  } catch {
+    // the box is the person's
+  }
+  tell($, `◆ didn't send the held prompt · ${why}${restored ? ' · it\'s in your prompt box' : ''}`, 10_000)
 }
 
 /** The person typed in this session: on its account, it's the one keep-warm keeps (`sessions: last`). */
