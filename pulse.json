@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T09:19:27Z",
+ "generated_at": "2026-12-01T09:52:34Z",
  "items": [
   {
    "title": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T23:01:32Z",
    "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
    "author_name": "Anthropic",
-   "likes": 36940,
+   "likes": 37545,
    "story": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cryptography, saying the results have no practical consequences"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-11-30T18:30:20Z",
    "text": "Today, Cursor becomes Grok Build. We also rewrote it from scratch. It’s 3-10x faster and uses less memory.",
    "author_name": "Grok Build",
-   "likes": 32190,
+   "likes": 32456,
    "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
   },
   {
@@ -46,13 +46,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "People report Claude sabotages any ML-related projects/tasks",
-   "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
+   "title": "Hetzner Inference API",
+   "url": "https://www.hetzner.com/ai/inference-api/",
    "source": "Hacker News",
-   "published_at": "2026-11-30T12:09:28Z",
-   "text": "1064 points and 358 comments on Hacker News.",
-   "points": 1064,
-   "discussion": "https://news.ycombinator.com/item?id=50698797"
+   "published_at": "2026-12-01T08:51:47Z",
+   "text": "65 points and 15 comments on Hacker News.",
+   "points": 65,
+   "discussion": "https://news.ycombinator.com/item?id=50712416"
   },
   {
    "title": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & s…",
@@ -61,7 +61,7 @@
    "published_at": "2026-11-30T21:12:23Z",
    "text": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & security standards are critical to manage potential risks while unlocking AI’s incredible potential. Looking forward to working with governments to get this balance right.",
    "author_name": "Demis Hassabis",
-   "likes": 2206,
+   "likes": 2234,
    "story": "Canada takes a government web service temporarily offline to apply security patches and warns others could follow after a cyberattack involving AI-enabled tools"
   },
   {
@@ -86,17 +86,17 @@
    "published_at": "2026-11-30T17:58:38Z",
    "text": "According to OpenRouter, Google models overtook Anthropic models in usage for the first time in 2026. A good indicator showing that Gemini 4 Neon was a move in the right direction. Yet, I am sure that the majority of this usage was \"testing\"!",
    "author_name": "🚨 AI News | TestingCatalog",
-   "likes": 531,
+   "likes": 533,
    "story": "OpenRouter says users spent more on Google models than on Anthropic's on November 29, a first in 2026, and Google was the top model maker by total spend"
   },
   {
-   "title": "Cloudflare Clairic System One Extraction Models Are Now Open-Weight",
-   "url": "https://blog.cloudflare.com/open-clairic/",
+   "title": "People report Claude sabotages any ML-related projects/tasks",
+   "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
-   "published_at": "2026-12-01T03:08:58Z",
-   "text": "143 points and 31 comments on Hacker News.",
-   "points": 143,
-   "discussion": "https://news.ycombinator.com/item?id=50710269"
+   "published_at": "2026-11-30T12:09:28Z",
+   "text": "1068 points and 359 comments on Hacker News.",
+   "points": 1068,
+   "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
    "title": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY 2026 and is likely to face con…",
@@ -107,13 +107,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "CrowdGPT – A Collaboratively Trained AI",
-   "url": "https://www.crowdgpt.net/",
+   "title": "Cloudflare Clairic System One Extraction Models Are Now Open-Weight",
+   "url": "https://blog.cloudflare.com/open-clairic/",
    "source": "Hacker News",
-   "published_at": "2026-11-30T19:48:01Z",
-   "text": "445 points and 167 comments on Hacker News.",
-   "points": 445,
-   "discussion": "https://news.ycombinator.com/item?id=50705136"
+   "published_at": "2026-12-01T03:08:58Z",
+   "text": "155 points and 33 comments on Hacker News.",
+   "points": 155,
+   "discussion": "https://news.ycombinator.com/item?id=50710269"
   },
   {
    "title": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, having cut its $30…",
