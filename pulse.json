@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T17:18:38Z",
+ "generated_at": "2026-12-01T17:50:07Z",
  "items": [
   {
-   "title": "The Cryptography Incident Review Group says Anthropic's attack algorithm against NIST's PQC standar…",
-   "url": "https://cirg.org/statements/1/",
-   "source": "Cryptography Incident Revie…",
-   "published_at": "2026-12-01T00:16:01Z",
-   "text": "The Cryptography Incident Review Group says Anthropic's attack algorithm against NIST's PQC standards needs large quantum computation, but urges alternatives. By the Cryptography Incident Review Group (cirg.org) — On November 16th, Anthropic shared with several of us a collection …",
+   "title": "At GTC in Washington, DC, Nvidia touts new AI servers designed for space, a deal to have Foxconn ma…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-01/nvidia-to-tout-space-computers-us-production-at-washington-expo",
+   "source": "Bloomberg",
+   "published_at": "2026-12-01T10:10:49Z",
+   "text": "At GTC in Washington, DC, Nvidia touts new AI servers designed for space, a deal to have Foxconn make some systems in Houston, new AI safety software, and more. Nvidia Corp. is set to unveil a raft of artificial intelligence advances, including data center computers designed for outer space …",
    "via": "Techmeme"
   },
   {
-   "title": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data…",
-   "url": "https://x.com/AnthropicAI/status/2127538548119339339",
-   "source": "𝕏 @AnthropicAI",
-   "published_at": "2026-11-30T23:01:32Z",
-   "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
-   "author_name": "Anthropic",
-   "likes": 42087,
-   "story": "Anthropic releases theoretical papers on lattice cryptography, a type of post-quantum cryptography, saying the results have no practical security consequences"
+   "title": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human ce…",
+   "url": "https://x.com/sundarpichai/status/2127810568619012413",
+   "source": "𝕏 @sundarpichai",
+   "published_at": "2026-12-01T17:02:27Z",
+   "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
+   "author_name": "Sundar Pichai",
+   "likes": 4546,
+   "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
    "title": "Claude Code 2.1.333 released",
@@ -28,31 +28,31 @@
    "text": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch · Added the ability for Claude to stop one running agent of a workflow while the others continue · Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit · Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don't run together"
   },
   {
-   "title": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview.…",
-   "url": "https://x.com/sama/status/2127481816756216165",
-   "source": "𝕏 @sama",
-   "published_at": "2026-11-30T19:16:06Z",
-   "text": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview. Society has something genuinely great. I'm excited for the next 4 years too, but with more reservations. We must proceed with some limits that ensure people remain in control.",
-   "author_name": "Sam Altman",
-   "likes": 24170,
-   "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
+   "title": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data…",
+   "url": "https://x.com/AnthropicAI/status/2127538548119339339",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-11-30T23:01:32Z",
+   "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
+   "author_name": "Anthropic",
+   "likes": 42268,
+   "story": "Anthropic releases theoretical papers on lattice cryptography, a type of post-quantum cryptography, saying the results have no practical security consequences"
   },
   {
-   "title": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs i…",
-   "url": "https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html",
-   "source": "Kif Leswing / CNBC",
-   "published_at": "2026-12-01T10:37:11Z",
-   "text": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027. Nvidia announced Tuesday that it has developed an artificial intelligence system that's designed to be launched into space.",
+   "title": "The Cryptography Incident Review Group says Anthropic's attack algorithm against NIST's PQC standar…",
+   "url": "https://cirg.org/statements/1/",
+   "source": "Cryptography Incident Revie…",
+   "published_at": "2026-12-01T00:16:01Z",
+   "text": "The Cryptography Incident Review Group says Anthropic's attack algorithm against NIST's PQC standards needs large quantum computation, but urges alternatives. By the Cryptography Incident Review Group (cirg.org) — On November 16th, Anthropic shared with several of us a collection …",
    "via": "Techmeme"
   },
   {
-   "title": "Hetzner Inference API",
-   "url": "https://www.hetzner.com/ai/inference-api/",
+   "title": "Anthropic suspended us in the most critical time of the year",
+   "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
    "source": "Hacker News",
-   "published_at": "2026-12-01T08:51:47Z",
-   "text": "444 points and 148 comments on Hacker News.",
-   "points": 444,
-   "discussion": "https://news.ycombinator.com/item?id=50712416"
+   "published_at": "2026-12-01T15:41:50Z",
+   "text": "125 points and 92 comments on Hacker News.",
+   "points": 125,
+   "discussion": "https://news.ycombinator.com/item?id=50716345"
   },
   {
    "title": "Resetting Gemini quota on AGY for all users 🚀 Some of the models like Gemini 3.8 Flash and Argon ar…",
@@ -61,15 +61,8 @@
    "published_at": "2026-12-01T06:19:52Z",
    "text": "Resetting Gemini quota on AGY for all users 🚀 Some of the models like Gemini 3.8 Flash and Argon are leaving AGY. This allows us to simplify the options we provide in the model selector and consolidate capacity around the models you love like Neon. Keep swarming with Neon 🐝",
    "author_name": "Varun Mohan",
-   "likes": 15008,
+   "likes": 15113,
    "story": "Google updates Antigravity's ToS after a developer's Google account ban went viral, saying Antigravity violations won't trigger broader Google account bans"
-  },
-  {
-   "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
-   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-11-28T17:45:40Z",
-   "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
    "title": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went…",
@@ -80,33 +73,23 @@
    "via": "Techmeme"
   },
   {
-   "title": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW an…",
-   "url": "https://x.com/steipete/status/2127518604203864384",
-   "source": "𝕏 @steipete",
-   "published_at": "2026-11-30T21:42:17Z",
-   "text": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW anime Annie, not a serious enterprise product.",
-   "author_name": "Peter Steinberger",
-   "likes": 7575,
-   "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
-  },
-  {
-   "title": "Squashfs: Fix a lot of AI issues and AI style issues",
-   "url": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html",
-   "source": "Hacker News",
-   "published_at": "2026-12-01T12:13:00Z",
-   "text": "197 points and 156 comments on Hacker News.",
-   "points": 197,
-   "discussion": "https://news.ycombinator.com/item?id=50713966"
-  },
-  {
    "title": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It…",
    "url": "https://x.com/AndrewCurran_/status/2127692526157230567",
    "source": "𝕏 @AndrewCurran_",
    "published_at": "2026-12-01T09:13:23Z",
    "text": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It's going to suck up all the river water to cool the GPUs. I'd like to live on it. I bet it's got a real peaceful constant background hum that gives you a great night's sleep.",
    "author_name": "Andrew Curran",
-   "likes": 666,
+   "likes": 705,
    "story": "Samsung Heavy Industries is nearing completion on the basic design of a Texas-based floating data center with two 50MW units, targeting a US hyperscaler client"
+  },
+  {
+   "title": "Hetzner Inference API",
+   "url": "https://www.hetzner.com/ai/inference-api/",
+   "source": "Hacker News",
+   "published_at": "2026-12-01T08:51:47Z",
+   "text": "469 points and 154 comments on Hacker News.",
+   "points": 469,
+   "discussion": "https://news.ycombinator.com/item?id=50712416"
   },
   {
    "title": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, after cutting its…",
@@ -117,20 +100,37 @@
    "via": "Techmeme"
   },
   {
-   "title": "Show HN: A GUI for polishing the text your coding agent writes",
-   "url": "https://draftmux.raine.dev/",
+   "title": "Squashfs: Fix a lot of AI issues and AI style issues",
+   "url": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html",
    "source": "Hacker News",
-   "published_at": "2026-12-01T11:29:50Z",
-   "text": "146 points and 62 comments on Hacker News.",
-   "points": 146,
-   "discussion": "https://news.ycombinator.com/item?id=50713581"
+   "published_at": "2026-12-01T12:13:00Z",
+   "text": "204 points and 164 comments on Hacker News.",
+   "points": 204,
+   "discussion": "https://news.ycombinator.com/item?id=50713966"
   },
   {
    "title": "Nvidia CFO Colette Kress, who served as interim CEO during Jensen Huang's ouster, says the company'…",
    "url": "https://www.bloomberg.com/news/articles/2026-12-01/nvidia-cfo-says-company-momentum-intact-after-jensen-drama",
    "source": "Bloomberg",
    "published_at": "2026-12-01T16:15:48Z",
-   "text": "Nvidia CFO Colette Kress, who served as interim CEO during Jensen Huang's ouster, says the company's momentum and growth remain intact after the scandal. Nvidia Corp. Chief Financial Officer Colette Kress said the company's momentum remains intact after weeks of upheaval and downplayed concerns …",
+   "text": "Nvidia CFO Colette Kress, who served as interim CEO during Jensen Huang's ouster, says the company's momentum and revenue growth remain intact after the scandal. Nvidia Corp. Chief Financial Officer Colette Kress said the company's momentum remains intact after weeks of upheaval …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Show HN: A GUI for polishing the text your coding agent writes",
+   "url": "https://draftmux.raine.dev/",
+   "source": "Hacker News",
+   "published_at": "2026-12-01T11:29:50Z",
+   "text": "154 points and 66 comments on Hacker News.",
+   "points": 154,
+   "discussion": "https://news.ycombinator.com/item?id=50713581"
+  },
+  {
+   "title": "Mercedes-Benz partners with Meta to integrate smart glasses with vehicle infotainment systems, star…",
+   "url": "https://www.theverge.com/tech/1048085/meta-mercedes-benz-partnership-ai-glasses-audio-integration",
+   "source": "Andrew Liszewski / The Verge",
+   "published_at": "2026-12-01T17:30:58Z",
+   "text": "Mercedes-Benz partners with Meta to integrate smart glasses with vehicle infotainment systems, starting with audio routing for drivers wearing Meta AI glasses. The partnership will make it easier to manage where audio is routed while you're driving.",
    "via": "Techmeme"
   }
  ],
