@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T13:32:28Z",
+ "generated_at": "2026-12-01T14:05:51Z",
  "items": [
   {
    "title": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cr…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T19:16:06Z",
    "text": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview. Society has something genuinely great. I'm excited for the next 4 years too, but with more reservations. We must proceed with some limits that ensure people remain in control.",
    "author_name": "Sam Altman",
-   "likes": 23004,
+   "likes": 23200,
    "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-11-30T23:11:42Z",
    "text": "Holy Shit. There was so much Ai slop in this last fest that they canceled the next one.",
    "author_name": "Jesse Cox",
-   "likes": 19434,
+   "likes": 19810,
    "story": "Valve cancels Steam Next Fest in February 2027 due to “the recent substantial increase in games”; the October 2026 event had 7,240 free demos, up 65% from June"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html",
    "source": "Hacker News",
    "published_at": "2026-12-01T12:13:00Z",
-   "text": "101 points and 47 comments on Hacker News.",
-   "points": 101,
+   "text": "132 points and 80 comments on Hacker News.",
+   "points": 132,
    "discussion": "https://news.ycombinator.com/item?id=50713966"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-11-30T21:42:17Z",
    "text": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW anime Annie, not a serious enterprise product.",
    "author_name": "Peter Steinberger",
-   "likes": 7048,
+   "likes": 7131,
    "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
   },
   {
@@ -84,26 +84,34 @@
    "url": "https://www.hetzner.com/ai/inference-api/",
    "source": "Hacker News",
    "published_at": "2026-12-01T08:51:47Z",
-   "text": "296 points and 106 comments on Hacker News.",
-   "points": 296,
+   "text": "316 points and 115 comments on Hacker News.",
+   "points": 316,
    "discussion": "https://news.ycombinator.com/item?id=50712416"
   },
   {
-   "title": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went…",
-   "url": "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html?unlocked_article_code=1.UlE.DsXL.ngWRmGfgfQfo&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-01T10:52:11Z",
-   "text": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went to Megaspeed after Nvidia added it to a “block list” in 2025. The Silicon Valley A.I. chip maker favored business as usual over U.S. policies designed to limit China, according to an examination by The New York Times.",
+   "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
+   "url": "https://punchbowl.news/2026-12-01-statement-of-jensen-huang/",
+   "source": "Punchbowl News",
+   "published_at": "2026-12-01T13:59:27Z",
+   "text": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did not divert chips to China, to the best of my knowledge”. 1 Statement of Jensen Huang Chairman Mast, Ranking Member Meeks, Chairman Moolenaar, Ranking Member Khanna …",
    "via": "Techmeme"
   },
   {
-   "title": "People report Claude sabotages any ML-related projects/tasks",
-   "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
+   "title": "Show HN: A GUI for polishing the text your coding agent writes",
+   "url": "https://draftmux.raine.dev/",
    "source": "Hacker News",
-   "published_at": "2026-11-30T12:09:28Z",
-   "text": "1076 points and 364 comments on Hacker News.",
-   "points": 1076,
-   "discussion": "https://news.ycombinator.com/item?id=50698797"
+   "published_at": "2026-12-01T11:29:50Z",
+   "text": "76 points and 19 comments on Hacker News.",
+   "points": 76,
+   "discussion": "https://news.ycombinator.com/item?id=50713581"
+  },
+  {
+   "title": "Internal docs: Megaspeed logged $13.3B across 110 contract approvals in 2024 and 2025 for export-co…",
+   "url": "https://www.reuters.com/world/china/megaspeed-records-reveal-13-billion-nvidia-deals-with-alibaba-unit-inspur-linked-2026-12-01/",
+   "source": "Laurie Chen / Reuters",
+   "published_at": "2026-12-01T10:41:04Z",
+   "text": "Internal docs: Megaspeed logged $13.3B across 110 contract approvals in 2024 and 2025 for export-controlled Nvidia hardware, including a $2.12B Alibaba deposit. Megaspeed, the Singapore firm once controlled by Alice Huang and now at the centre of a chip-smuggling scandal …",
+   "via": "Techmeme"
   },
   {
    "title": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, having cut its $30…",
@@ -119,14 +127,6 @@
    "source": "Thomas Seal / Bloomberg",
    "published_at": "2026-12-01T04:06:15Z",
    "text": "Canada takes a government web service temporarily offline to apply security patches and warns others could follow after a cyberattack involving AI-enabled tools. Canada took down a government web service and warned others could follow as it tackled a cybersecurity breach that the country …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY2026 and is set to face Congres…",
-   "url": "https://www.wsj.com/tech/he-was-jensen-huangs-pit-bull-in-d-c-now-hes-playing-defense-9c504366?st=uiEDB4&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-01T04:16:08Z",
-   "text": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY2026 and is set to face Congressional scrutiny over chip exports and Nvidia's Asian partners. As Nvidia faces inquiries over chip exports and affairs, its top lawyer finds himself defending the company he helped steer in Washington",
    "via": "Techmeme"
   }
  ],
