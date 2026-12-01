@@ -1,5 +1,66 @@
 # Changelog
 
+## 0.31.0 (2026-12-02): every figure says where it came from and how old it is
+
+### Figures you can trust at a glance
+
+- **An old figure says so.** Each usage reading now carries where it came from (this session,
+  another session on the machine, or your `usage_command`) and when it was read. Past half an
+  hour, line 1 reads `5h last 34% · command 52m old`. Narrower forms keep the age down to
+  `5h 34% 52m old`, so a stale figure never shrinks into one that looks current.
+- **A window that has reset says so.** It reads `5h reset, awaiting a reading`, not the old
+  percent.
+- **No pace from an old reading.** A projection from a figure measured an hour ago read as a
+  slower burn than the real one, so none is shown. Paces are worked out at the reading's own time.
+- **The pane, the dashboard and the status tool say the same.** The pane names who read each
+  window and when (`read 52m ago (10:40) by your usage_command`). The dashboard gives the age as of
+  when the page was written. The `status` tool (schema 2) gives each window its own `source`,
+  `observed_at`, `age_seconds` and `standing`, with `used_percent` null unless the figure is current.
+  The exported state file gives a percent only while current.
+- **A `usage_command` that doesn't say when it read a figure gets an unknown age.** Before, the
+  time the command ran stood in for it, which made a cached figure look new. Add `observed_at` to
+  each window (see `docs/configuration.md`). A negative percent is rejected, and a time more than
+  five minutes ahead is a wrong clock.
+- **An account switch through an unreadable account reading now clears the old account's
+  windows.** Before, if the account command named nobody between account A and account B, A's
+  figures carried over and were shown and shared as B's.
+
+### Each turn's receipt says how far your plan moved
+
+- **`acct Δ wk ~+0.6%, 5h ~+2%`** on a turn's closing line: how far the account's weekly and 5-hour
+  windows moved while the turn ran. It compares this session's own readings just before the turn
+  and after its last response. It's the account's movement, not the turn's, so it's marked `acct Δ`
+  and `~`. It's left out whenever it can't stand for the turn: a background agent or another
+  session on the account was working, a window reset, the account changed, or nothing moved.
+  `plan` is a new field for fixed receipts and is part of `full`.
+
+### Promises kept across a reload
+
+- **A held prompt and a planned "continue" outlive a reload of g-line's code.** Before, an update
+  or an edit while developing silently dropped them. One that was being sent at the moment of the
+  reload isn't sent twice: the held prompt comes back to your box or clipboard, and either way a
+  toast says so. A prompt held in another conversation goes to your clipboard, said, never into
+  this one.
+
+### One lock and one hourly count per account, across profiles
+
+- **Profiles with homes of their own now share keep-warm's lock and hourly count.** Where a
+  launcher gives each Claude Code profile its own `HOME`, each had its own lock and count, so two
+  profiles on one account could re-read at once and each spend the whole hourly limit. The lock
+  now lives in your home as the system names it, and the hour's count sits beside it. If the
+  system names no home, the pane says so and g-line asks again later.
+- **The day's tally can't lose an entry.** A turn's receipt and a late re-read's answer could land
+  together and one would overwrite the other.
+
+### Smaller
+
+- **g-line never reads your conversation.** The idle watch counted the conversation's messages,
+  which copied the whole transcript and is why the plugin catalogue said g-line reads it. A
+  compaction is now found from Claude Code's own count of the context. It also learns the
+  summary's size.
+- **Sessions on one account no longer rewrite the shared readings every 15 seconds** when their
+  resets read a second apart.
+
 ## 0.30.1 (2026-12-01): a second reader on 0.30
 
 The independent reader went through 0.30.0 the same day. What it found and is fixed here:
