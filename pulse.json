@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T12:01:44Z",
+ "generated_at": "2026-12-01T12:34:15Z",
  "items": [
   {
    "title": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cr…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T19:16:06Z",
    "text": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview. Society has something genuinely great. I'm excited for the next 4 years too, but with more reservations. We must proceed with some limits that ensure people remain in control.",
    "author_name": "Sam Altman",
-   "likes": 22501,
+   "likes": 22651,
    "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
@@ -28,14 +28,14 @@
    "text": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch · Added the ability for Claude to stop one running agent of a workflow while the others continue · Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit · Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don't run together"
   },
   {
-   "title": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW an…",
-   "url": "https://x.com/steipete/status/2127518604203864384",
-   "source": "𝕏 @steipete",
-   "published_at": "2026-11-30T21:42:17Z",
-   "text": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW anime Annie, not a serious enterprise product.",
-   "author_name": "Peter Steinberger",
-   "likes": 6763,
-   "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
+   "title": "Holy Shit. There was so much Ai slop in this last fest that they canceled the next one.",
+   "url": "https://x.com/JesseCox/status/2127541105973752178",
+   "source": "𝕏 @JesseCox",
+   "published_at": "2026-11-30T23:11:42Z",
+   "text": "Holy Shit. There was so much Ai slop in this last fest that they canceled the next one.",
+   "author_name": "Jesse Cox",
+   "likes": 18726,
+   "story": "Valve cancels Steam Next Fest in February 2027 due to “the recent substantial increase in games”; the October 2026 event had 7,240 free demos, up 65% from June"
   },
   {
    "title": "The Cryptography Incident Review Group says Anthropic's attack on NIST PQC standards needs far more…",
@@ -50,9 +50,19 @@
    "url": "https://www.hetzner.com/ai/inference-api/",
    "source": "Hacker News",
    "published_at": "2026-12-01T08:51:47Z",
-   "text": "234 points and 85 comments on Hacker News.",
-   "points": 234,
+   "text": "251 points and 92 comments on Hacker News.",
+   "points": 251,
    "discussion": "https://news.ycombinator.com/item?id=50712416"
+  },
+  {
+   "title": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW an…",
+   "url": "https://x.com/steipete/status/2127518604203864384",
+   "source": "𝕏 @steipete",
+   "published_at": "2026-11-30T21:42:17Z",
+   "text": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW anime Annie, not a serious enterprise product.",
+   "author_name": "Peter Steinberger",
+   "likes": 6862,
+   "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
   },
   {
    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
@@ -74,8 +84,8 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "1073 points and 364 comments on Hacker News.",
-   "points": 1073,
+   "text": "1074 points and 364 comments on Hacker News.",
+   "points": 1074,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -91,17 +101,9 @@
    "url": "https://www.crowdgpt.net/",
    "source": "Hacker News",
    "published_at": "2026-11-30T19:48:01Z",
-   "text": "491 points and 193 comments on Hacker News.",
-   "points": 491,
+   "text": "500 points and 193 comments on Hacker News.",
+   "points": 500,
    "discussion": "https://news.ycombinator.com/item?id=50705136"
-  },
-  {
-   "title": "Nvidia expands its national security and export control compliance programs, including requiring no…",
-   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
-   "source": "Nvidia Newsroom",
-   "published_at": "2026-11-30T14:12:35Z",
-   "text": "Nvidia expands its national security and export control compliance programs, including requiring non-US neoclouds to deploy verification tool Fleet Intelligence. NVIDIA (NASDAQ: NVDA) today announced an expansion of its national security and export control compliance programs …",
-   "via": "Techmeme"
   },
   {
    "title": "Canada takes a government web service temporarily offline to apply security patches and warns other…",
