@@ -22,13 +22,13 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 // --------------------------------------------------------------- receipts
 
 /** The fields a receipt can show, in the order they are written. */
-export const RECEIPT_FIELDS = ['cost', 'cache', 'context', 'tools', 'agents', 'output'] as const
+export const RECEIPT_FIELDS = ['cost', 'cache', 'context', 'tools', 'agents', 'output', 'plan'] as const
 export type ReceiptField = (typeof RECEIPT_FIELDS)[number]
 /** `adaptive` picks what the turn did that was out of the ordinary; a field list prints the same fields every time. */
 export type ReceiptSpec = 'adaptive' | ReceiptField[]
 export const RECEIPT_PRESETS: Record<string, ReceiptField[]> = {
   short: ['cost', 'cache', 'tools'],
-  full: ['cost', 'cache', 'context', 'tools', 'agents', 'output'],
+  full: ['cost', 'plan', 'cache', 'context', 'tools', 'agents', 'output'],
   off: [],
 }
 
@@ -66,6 +66,61 @@ function cachePart(r: Receipt): Part | undefined {
   return r.cacheHit !== undefined ? { text: `cache read ${Math.floor(r.cacheHit)}%` } : undefined
 }
 
+// ------------------------------------------------------- plan percent
+
+/** One window's figure as this session's own engine read it: percent used, its reset and when it was read (seconds). */
+export type PlanPoint = { percentUsed: number; resetsAt?: number; at?: number }
+export type PlanPoints = Partial<Record<'five_hour' | 'seven_day', PlanPoint>>
+
+/**
+ * How old the reading before a turn may be to stand as where the turn began
+ * (seconds): older, the account's movement since it covers more than the turn.
+ */
+export const PLAN_BASELINE_SECONDS = 180
+
+/**
+ * How far each window's reported figure moved over a turn, in percentage
+ * points: from this session's own engine reading just before the turn (no
+ * older than `PLAN_BASELINE_SECONDS` at `startAt`) to its newest reading at the
+ * end, read after the turn began. Only this session's engine figures, never
+ * the merged gauge: a shared or command reading is another source with its
+ * own lag. A window that reset or changed its reset, a figure that fell (a
+ * correction, not negative spend) or didn't move, gives no number; nor does a
+ * window without both ends. Integer figures give an integer move; finer ones
+ * a tenth. It is the account's reported movement while the turn ran, which
+ * can include another session's spend or a late update of an earlier turn's:
+ * the receipt says `acct Δ` and `~` for that reason.
+ */
+export function planMoves(start: PlanPoints | undefined, end: PlanPoints | undefined, startAt: number, endAt: number): PlanMoves | undefined {
+  const out: PlanMoves = {}
+  for (const kind of ['seven_day', 'five_hour'] as const) {
+    const a = start?.[kind]
+    const b = end?.[kind]
+    if (!a || !b || a.at === undefined || b.at === undefined) continue
+    if (startAt - a.at > PLAN_BASELINE_SECONDS || b.at <= a.at || b.at < startAt) continue
+    // A reset inside the turn, or a window that isn't the one the turn began in: no difference means anything.
+    if (a.resetsAt === undefined || b.resetsAt === undefined || Math.abs(a.resetsAt - b.resetsAt) > 60 || a.resetsAt <= endAt) continue
+    const whole = Number.isInteger(a.percentUsed) && Number.isInteger(b.percentUsed)
+    const moved = whole ? b.percentUsed - a.percentUsed : Math.round((b.percentUsed - a.percentUsed) * 10) / 10
+    if (moved > 0) out[kind] = moved
+  }
+  return out.five_hour !== undefined || out.seven_day !== undefined ? out : undefined
+}
+
+export type PlanMoves = Partial<Record<'five_hour' | 'seven_day', number>>
+
+/**
+ * `acct Δ wk ~+0.6%, 5h ~+2%`: the week first, being the harder to win back.
+ * One part, so a narrow line drops it whole rather than keep a bare number.
+ */
+function planPart(r: Receipt): Part | undefined {
+  const m = r.plan
+  if (!m) return undefined
+  const one = (name: string, v: number | undefined) => (v === undefined ? '' : `${name} ~+${v}%`)
+  const text = [one('wk', m.seven_day), one('5h', m.five_hour)].filter(Boolean).join(', ')
+  return text ? { text: `acct Δ ${text}` } : undefined
+}
+
 /** The receipt's parts for a fixed field list, in field order; zero and unknown figures are left out. */
 export function receiptParts(r: Receipt, fields: readonly ReceiptField[]): Part[] {
   const parts: Part[] = []
@@ -76,7 +131,8 @@ export function receiptParts(r: Receipt, fields: readonly ReceiptField[]): Part[
           ? { text: r.context > 0 ? `+${tokens(r.context)} context` : `−${tokens(-r.context)} context` }
           : field === 'tools' && r.tools > 0 ? { text: plural(r.tools, 'tool') }
             : field === 'agents' && r.agents > 0 ? { text: plural(r.agents, 'agent') }
-              : field === 'output' && r.output ? { text: `${tokens(r.output)} out` } : undefined
+              : field === 'output' && r.output ? { text: `${tokens(r.output)} out` }
+                : field === 'plan' ? planPart(r) : undefined
     if (part) parts.push(part)
   }
   return parts
@@ -158,10 +214,11 @@ export function receiptEvent(r: Receipt): Part | undefined {
 export function adaptiveParts(r: Receipt): Part[] {
   const events = receiptEvents(r)
   const cost = costPart(r)
+  const plan = planPart(r)
   const outlier = cost && r.ratio !== undefined ? { tone: 'accent' as Tone, text: `${Math.round(r.ratio)}x recent` } : undefined
-  if (events.length) return [...events, cost, outlier].filter((p): p is Part => p !== undefined)
-  if (outlier && cost) return [cost, outlier]
-  return [cost, cachePart(r)].filter((p): p is Part => p !== undefined)
+  if (events.length) return [...events, cost, outlier, plan].filter((p): p is Part => p !== undefined)
+  if (outlier && cost) return [cost, outlier, plan].filter((p): p is Part => p !== undefined)
+  return [cost, plan, cachePart(r)].filter((p): p is Part => p !== undefined)
 }
 
 export function receiptSpec(r: Receipt, spec: ReceiptSpec): Part[] {

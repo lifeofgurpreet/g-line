@@ -2,7 +2,7 @@ import { expect, test } from 'claude-code/testing'
 
 import {
   EMPTY_TOTALS, adaptiveParts, agentsSegment, cacheHit, cardLines, coach, compactionText, contextView, costRatio, dayOf, nearCompactSegment,
-  forecast, forecastSegment, ledger, loopWarning, receiptFields, receiptParts, receiptText, spark, spinnerParts,
+  PLAN_BASELINE_SECONDS, forecast, forecastSegment, ledger, loopWarning, planMoves, receiptFields, receiptParts, receiptText, spark, spinnerParts,
   staleKeys, target, todaySegment, turnLength, turnLineWidth, unusedServers,
 } from '../hooks/extras'
 import type { ReceiptField } from '../hooks/extras'
@@ -214,4 +214,33 @@ test('0.29: close to its auto-compact point, with no turns to count by, a conver
   // No threshold known (auto-compact off, or no context count yet): nothing.
   expect(nearCompactSegment(875_000, undefined)).toBeUndefined()
   expect(nearCompactSegment(undefined, 967_000)).toBeUndefined()
+})
+
+test('plan percent: how far each window moved over the turn, from this session\'s own readings at either end', async () => {
+  const at = NOW
+  const reset5 = NOW + 3 * 3600
+  const resetW = NOW + 3 * 86400
+  const start = { five_hour: { percentUsed: 34, resetsAt: reset5, at: at - 20 }, seven_day: { percentUsed: 23.0, resetsAt: resetW, at: at - 20 } }
+  const end = { five_hour: { percentUsed: 36, resetsAt: reset5 + 1, at: at + 60 }, seven_day: { percentUsed: 23.6, resetsAt: resetW, at: at + 60 } }
+  // Integer figures move by an integer, finer ones by a tenth: never 2.0% from an integer source.
+  expect(planMoves(start, end, at, at + 70)).toEqual({ five_hour: 2, seven_day: 0.6 })
+  // A baseline older than the limit says nothing about this turn alone.
+  expect(planMoves({ ...start, five_hour: { ...start.five_hour, at: at - PLAN_BASELINE_SECONDS - 1 } }, end, at, at + 70)).toEqual({ seven_day: 0.6 })
+  // An end read before the turn began, or the same reading again, is no new evidence.
+  expect(planMoves(start, start, at, at + 70)).toBeUndefined()
+  expect(planMoves(start, { five_hour: { ...end.five_hour, at: at - 5 } }, at, at + 70)).toBeUndefined()
+  // A reset in one window leaves the other's movement standing.
+  expect(planMoves(start, { ...end, five_hour: { percentUsed: 1, resetsAt: NOW + 5 * 3600, at: at + 60 } }, at, at + 70)).toEqual({ seven_day: 0.6 })
+  // A reset that falls inside the turn, even with the readings a few seconds apart, is a reset.
+  expect(planMoves({ five_hour: { percentUsed: 90, resetsAt: at + 30, at: at - 5 } }, { five_hour: { percentUsed: 95, resetsAt: at + 30, at: at + 60 } }, at, at + 70)).toBeUndefined()
+  // A figure that fell is a correction, not negative spend; one that didn't move is no number, never "+0%".
+  expect(planMoves(start, { ...end, five_hour: { ...end.five_hour, percentUsed: 30 }, seven_day: { ...end.seven_day, percentUsed: 23 } }, at, at + 70)).toBeUndefined()
+})
+
+test('plan percent on the receipt: qualified as the account\'s movement, the week first, one part so a narrow line drops it whole', async () => {
+  const moved: Receipt = { ...RECEIPT, plan: { five_hour: 2, seven_day: 0.6 } }
+  expect(texts(moved)).toEqual(['API $0.38', 'acct Δ wk ~+0.6%, 5h ~+2%', 'cache read 94%'])
+  expect(receiptText(moved, 'adaptive', 30)).toBe(' · API $0.38')
+  expect(receiptText({ ...RECEIPT, plan: { five_hour: 1 } }, fields('plan'))).toBe(' · acct Δ 5h ~+1%')
+  expect(receiptText(RECEIPT, fields('plan'))).toBe('')
 })

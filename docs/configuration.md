@@ -29,7 +29,7 @@ the same setting.
 | Key | Values | Default |
 | --- | --- | --- |
 | `lines` | `2`, `1`, or `receipts` (receipts, spinner and heads-ups only) | `2` |
-| `receipt` | `adaptive`, `short` (cost, cache, tools), `full`, `off`, or a list of `cost`, `cache`, `context`, `tools`, `agents`, `output` | `adaptive` |
+| `receipt` | `adaptive`, `short` (cost, cache, tools), `full`, `off`, or a list of `cost`, `plan`, `cache`, `context`, `tools`, `agents`, `output` | `adaptive` |
 | `pulse` | `true` fetches the headline feed (see [Pulse](pulse.md)) | `false` |
 | `pulse_speed` | `normal` (every 8 s), `slow` (every 40 s), `paused` | `normal` |
 | `pulse_mute` | Sources Pulse's row and spinner skip, matched within the source in any case: `["𝕏"]` skips every post on 𝕏, `["@someone", "Hacker News"]` one account and one site | `[]` |

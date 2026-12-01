@@ -2,6 +2,7 @@
 // hooks beneath stand for Claude Code and answer what it would.
 import { expect, mock, test } from 'claude-code/testing'
 import type { Engine } from 'claude-code/testing'
+import { ROSTER_PREFIX } from '../hooks/roster'
 import type { On } from 'claude-code'
 
 const NOW = 1_760_000_000
@@ -3956,4 +3957,47 @@ test('0.31: what another conversation was promised is not restored into this one
   await w.clock.advance(30_000)
   expect(subs).toEqual([])
   expect(box.text).toBe('')
+})
+
+test('0.31: a turn\'s closing line says how far the account\'s plan windows moved while it ran, and nothing when another session worked too', { timeoutMs: 30_000 }, async ($, on) => {
+  const store: Record<string, unknown> = {}
+  const w = world(on, {}, store)
+  engineBelow(on)
+  on('ui.render', { component: 'TurnDuration' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>{`✻ ${e.props.word} for 1m 4s`}</Text>
+  })
+  await start($)
+  const resets = Math.floor(w.clock.now() / 1000) + 2 * 3600
+  const at = (percentUsed: number) => [{ kind: 'five_hour', percentUsed, resetsAt: ISO(resets) }]
+  // The turn before leaves this session's own reading: 34%.
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  w.usage.limits = at(34)
+  await step($, 't1', 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer', usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  await w.clock.advance(20_000)
+  // This turn starts from that reading, twenty seconds old, and its response reads 36%.
+  await $.turn.start({ text: 'go on', turnId: 't2' })
+  await w.clock.advance(5_000)
+  w.usage.limits = at(36)
+  await step($, 't2', 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 64_000, isAborted: false, turnId: 't2', reason: 'answer', usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  await $.session.append({ message: { type: 'system', name: 'turn_duration', content: [] }, door: 'notice', origin: { kind: 'engine' }, uuid: 'line-2' } as never)
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'TurnDuration', requestId: 'line-2',
+    props: { word: 'Baked', durationMs: 64_000 }, viewport: { columns: 160, rows: 40 } })
+  expect(await ui.find({ type: 'Text', text: 'acct Δ 5h ~+2%' })).toBeDefined()
+  await ui.unmount()
+  // Another session on the machine was working during the next turn: its spend is in the same figures, so no number.
+  await w.clock.advance(20_000)
+  await $.turn.start({ text: 'more', turnId: 't3' })
+  store[`${ROSTER_PREFIX}other-session`] = { at: w.clock.now(), state: 'working', since: w.clock.now() }
+  await w.clock.advance(15_000)
+  w.usage.limits = at(39)
+  await step($, 't3', 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 30_000, isAborted: false, turnId: 't3', reason: 'answer', usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  await $.session.append({ message: { type: 'system', name: 'turn_duration', content: [] }, door: 'notice', origin: { kind: 'engine' }, uuid: 'line-3' } as never)
+  const shared = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'TurnDuration', requestId: 'line-3',
+    props: { word: 'Baked', durationMs: 30_000 }, viewport: { columns: 160, rows: 40 } })
+  expect(await shared.find({ type: 'Text', text: /acct Δ/ })).toBeUndefined()
+  await shared.unmount()
 })

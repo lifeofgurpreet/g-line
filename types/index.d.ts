@@ -131,6 +131,11 @@ export type Receipt = {
   accountChanged?: boolean
   /** The model that answered, when it wasn't the one the request asked for (a fallback). */
   servedBy?: string
+  /**
+   * How far the account's reported plan windows moved while the turn ran, in percentage points
+   * (`planMoves`); only where nothing else on the account was known to be running.
+   */
+  plan?: { five_hour?: number; seven_day?: number }
 }
 
 /** The turn running now, for the spinner. */
@@ -160,6 +165,11 @@ export type TurnLive = {
   guardEnded?: { left: number; window: string; pace?: { used: number; allowed: number } }
   servedBy?: string
   accountChanged?: boolean
+  /** This session's own engine readings of the plan windows as the turn began, and the account they were for. */
+  planAt?: { five_hour?: { percentUsed: number; resetsAt?: number; at?: number }; seven_day?: { percentUsed: number; resetsAt?: number; at?: number } }
+  planAccount?: string
+  /** Another session on the account was working at some point in the turn: its spend is in the account's figures too. */
+  planShared?: boolean
 }
 
 export type AgentRow = {

@@ -16,7 +16,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import type { AgentRow, Outbox, Receipt, Snap, Totals } from '../types'
+import type { AgentRow, Outbox, Receipt, Snap, Totals, TurnLive } from '../types'
 import { FRESH_SECONDS, SEP, alerts, clock, duration, layoutKeys, modelName, pct, segments, str, toastMs, tokens, utcLabel, width, zoneNamed, zoneOffset } from './core'
 import type { Limit } from './roster'
 import { inForce, keepsLast, noticeRows, noticeSegment, readNotices, runFailure, toastFor, toastsDue } from './notices'
@@ -27,10 +27,10 @@ import type { RosterEntry, RosterState } from './roster'
 import type { Offset, Options, Payload, Preset, Segment, Source, Tone } from './core'
 import {
   EMPTY_TOTALS, RECEIPT_PRESETS, agentsSegment, cacheHit, cardLines, coach, compactionText, contextView, costRatio,
-  dayOf, fitParts, forecast, forecastSegment, isActive, isEnded, ledger, loopWarning, money, nearCompactSegment, receiptSpec,
+  dayOf, fitParts, forecast, forecastSegment, isActive, isEnded, ledger, loopWarning, money, nearCompactSegment, planMoves, receiptSpec,
   receiptText, spark, spinnerParts, staleKeys, target, todaySegment, turnLength, turnLineWidth, unusedServers,
 } from './extras'
-import type { ReceiptSpec } from './extras'
+import type { PlanPoints, ReceiptSpec } from './extras'
 import { MOD_KEYS, accountSegment, inline, joined, modesWidth, shownHint, tailRoom, withText } from './inline'
 import { deck, nextRoom, nextRows } from './deck'
 import { dashboardHtml } from './dashboard'
@@ -1497,12 +1497,15 @@ async function refreshAgents($: EngineInterface): Promise<void> {
 /** The receipt of a main-loop turn, from the engine's ledger and the turn's usage. */
 async function receiptOf($: EngineInterface, e: { durationMs: number; usage?: { input_tokens: number; output_tokens: number; cache_read_input_tokens: number; cache_creation_input_tokens: number } }): Promise<Receipt> {
   const live = await read($, turnNow)
+  const ended = await read($, snap)
   let cost: number | undefined
   let context: number | undefined
+  let planEnd: PlanPoints | undefined
   try {
     const usage = await $.session.usage()
     if (usage.cost && live?.costAt !== undefined) cost = Math.max(0, usage.cost.usd - live.costAt)
     if (usage.context.tokens !== undefined && live?.contextAt !== undefined) context = usage.context.tokens - live.contextAt
+    planEnd = planPointsOf(ownLimits(usage.rateLimits, ended.rateLimits))
   } catch {
     // no ledger: the receipt shows what the turn's usage says
   }
@@ -1525,7 +1528,40 @@ async function receiptOf($: EngineInterface, e: { durationMs: number; usage?: { 
     failedTool: live?.failedTool ?? undefined, overlap, cold: live?.cold, coldWhy: live?.coldWhy ? WARM_MISS[live.coldWhy as WarmCode] : undefined, compacted: live?.compacted, window,
     ratio: costRatio(cost, overlap, earlier),
     guardEffort: live?.guardEffort, guardAgents: live?.guardAgents, guardEnded: live?.guardEnded, servedBy: live?.servedBy, accountChanged: live?.accountChanged,
+    ...(await planOf($, live, ended, planEnd, overlap)),
   }
+}
+
+/** The plan windows' readings in a list, as the receipt's arithmetic takes them. */
+function planPointsOf(list: Snap['rateLimits']): PlanPoints {
+  const out: PlanPoints = {}
+  for (const l of list ?? []) {
+    if (l.kind === 'five_hour' || l.kind === 'seven_day') out[l.kind] = { percentUsed: l.percentUsed, resetsAt: l.resetsAt, at: l.at }
+  }
+  return out
+}
+
+/**
+ * Whether another session on this account (or on one this session can't tell
+ * apart from it) was working from `since` (ms) on: its spend shows in the
+ * account's figures too. Sessions on other machines don't show here at all,
+ * which is why a receipt's movement is the account's, never the turn's.
+ */
+function peersBusy(account: string | null | undefined, since: number): boolean {
+  return others.some(o => (o.state === 'working' || o.since >= since)
+    && (!account || !o.account || accountIdentity(o.account) === accountIdentity(account)))
+}
+
+/**
+ * The turn's plan movement for its receipt, only where it can be read as the
+ * turn's: nothing when a background agent, or another session on the account,
+ * was working meanwhile, or the account changed under it.
+ */
+async function planOf($: EngineInterface, live: TurnLive | null, ended: Snap, end: PlanPoints | undefined, overlap: boolean): Promise<Pick<Receipt, 'plan'>> {
+  if (!live?.planAt || overlap || live.planShared || peersBusy(ended.account, live.startAt)) return {}
+  if (accountKey(ended.account) !== live.planAccount) return {}
+  const plan = planMoves(live.planAt, end, Math.floor(live.startAt / 1000), await nowSeconds($))
+  return plan ? { plan } : {}
 }
 
 /**
@@ -3804,12 +3840,15 @@ export const register: Register = (on, options) => {
     if (e.agentId !== undefined) return next(e)
     let costAt: number | undefined
     let contextAt: number | undefined
+    let planAt: TurnLive['planAt']
+    const began = await read($, snap)
     try {
       const usage = await $.session.usage()
       costAt = usage.cost?.usd ?? 0
       contextAt = usage.context.tokens
+      planAt = planPointsOf(ownLimits(usage.rateLimits, began.rateLimits))
     } catch {
-      // the receipt leaves cost and context out
+      // the receipt leaves cost, context and the plan's movement out
     }
     coldThisTurn = false
     // The account, read as the turn starts when its last reading is over a minute old: an account
@@ -3825,7 +3864,7 @@ export const register: Register = (on, options) => {
     const warmBefore = (await read($, snap)).cache?.cached === true
     const overlap = (await read($, agents)).some(row => row.background && isActive(row.status))
     await update($, turnNow, () => ({ id: e.turnId, startAt, costAt, contextAt, tools: 0, agents: 0, failures: 0,
-      cacheWrite: 0, warmBefore, overlap }))
+      cacheWrite: 0, warmBefore, overlap, planAt, planAccount: accountKey(began.account), planShared: peersBusy(began.account, startAt) }))
     await rosterChanged($)
     return next(e)
   })

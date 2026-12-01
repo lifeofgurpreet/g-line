@@ -74,7 +74,7 @@
     "receipt": {
       "type": "string",
       "title": "Turn receipt",
-      "description": "What each turn's closing line adds: adaptive (the cost and cache reads, or what was unusual: a context jump, a large cache write, repeated failures), short (cost, cache, tools), full or off",
+      "description": "What each turn's closing line adds: adaptive (the cost, how far your plan's windows moved, and cache reads, or what was unusual: a context jump, a large cache write, repeated failures), short (cost, cache, tools), full or off",
       "options": [
         "adaptive",
         "short",

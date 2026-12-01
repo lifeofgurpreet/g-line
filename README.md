@@ -59,11 +59,20 @@ headlines.
 | `compacted 182k → 31k` | The context was compacted during the turn |
 | `API $1.42 · 4x recent` | At least three times the median of your recent turns, and at least 20 cents more |
 | `answered by Sonnet 5.5` | A model other than the one asked for answered (Claude Code fell back) |
+| `acct Δ wk ~+0.6%, 5h ~+2%` | How far your plan's weekly and 5-hour windows moved while the turn ran (subscriptions) |
 
 A receipt records what happened. It says a cold cache was rebuilt and leaves the cause to you.
 When a background agent ran alongside the turn, the session's cost growth isn't the
 turn's alone, so the dollar figure is left out. A narrow terminal drops the supporting facts
 first.
+
+`acct Δ` is the movement of the account's own counters, read by this session just before the
+turn (at most three minutes earlier) and after its last response. It's the account's, not the
+turn's: it can include a late update from an earlier turn or spend on another machine, hence the
+`~`. It's left out whenever it can't stand for the turn: a background agent or another session
+on the account was working meanwhile, a window reset during the turn, the account changed, the
+reading before the turn was too old, or a figure didn't move or fell. Integer figures move by
+whole points; g-line never turns tokens or dollars into a percentage of your plan.
 
 ### The two lines under the prompt
 
