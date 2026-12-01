@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T07:10:47Z",
+ "generated_at": "2026-12-01T07:43:30Z",
  "items": [
   {
    "title": "In a new “pacing the frontier” essay, Dario Amodei urges Congress to pass laws on risk assessments…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T23:01:32Z",
    "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
    "author_name": "Anthropic",
-   "likes": 33550,
+   "likes": 34519,
    "story": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cryptography, saying the results have no practical consequences"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-11-30T19:16:06Z",
    "text": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview. Society has something genuinely great. I'm excited for the next 4 years too, but with more reservations. We must proceed with some limits that ensure people remain in control.",
    "author_name": "Sam Altman",
-   "likes": 20459,
+   "likes": 20717,
    "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "1054 points and 353 comments on Hacker News.",
-   "points": 1054,
+   "text": "1057 points and 353 comments on Hacker News.",
+   "points": 1057,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-11-30T18:30:20Z",
    "text": "Today, Cursor becomes Grok Build. We also rewrote it from scratch. It’s 3-10x faster and uses less memory.",
    "author_name": "Grok Build",
-   "likes": 30995,
+   "likes": 31354,
    "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
   },
   {
@@ -72,11 +72,11 @@
    "text": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them without any of the weirdness that comes from iterating with a text-input, image-output model."
   },
   {
-   "title": "Nvidia expands its national security and export control compliance programs, including requiring no…",
-   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
-   "source": "Nvidia Newsroom",
-   "published_at": "2026-11-30T14:12:35Z",
-   "text": "Nvidia expands its national security and export control compliance programs, including requiring non-US neoclouds to deploy verification tool Fleet Intelligence. NVIDIA (NASDAQ: NVDA) today announced an expansion of its national security and export control compliance programs …",
+   "title": "Nvidia says three new oversight roles, including compliance chief, will report to Jensen Huang, aft…",
+   "url": "https://www.reuters.com/technology/nvidia-deploy-tracking-tools-curb-chip-smuggling-2026-11-30/",
+   "source": "Reuters",
+   "published_at": "2026-11-30T18:51:00Z",
+   "text": "Nvidia says three new oversight roles, including compliance chief, will report to Jensen Huang, after previously saying the chief would report to a committee. Nvidia's new compliance chief will report to CEO Jensen Huang and the board, it said on Monday, updating a prior plan to route …",
    "via": "Techmeme"
   },
   {
@@ -86,7 +86,7 @@
    "published_at": "2026-11-30T21:12:23Z",
    "text": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & security standards are critical to manage potential risks while unlocking AI’s incredible potential. Looking forward to working with governments to get this balance right.",
    "author_name": "Demis Hassabis",
-   "likes": 2080,
+   "likes": 2114,
    "story": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months"
   },
   {
@@ -94,8 +94,8 @@
    "url": "https://www.crowdgpt.net/",
    "source": "Hacker News",
    "published_at": "2026-11-30T19:48:01Z",
-   "text": "415 points and 152 comments on Hacker News.",
-   "points": 415,
+   "text": "422 points and 156 comments on Hacker News.",
+   "points": 422,
    "discussion": "https://news.ycombinator.com/item?id=50705136"
   },
   {
@@ -115,7 +115,7 @@
    "published_at": "2026-11-30T17:58:38Z",
    "text": "According to OpenRouter, Google models overtook Anthropic models in usage for the first time in 2026. A good indicator showing that Gemini 4 Neon was a move in the right direction. Yet, I am sure that the majority of this usage was \"testing\"!",
    "author_name": "🚨 AI News | TestingCatalog",
-   "likes": 513,
+   "likes": 520,
    "story": "OpenRouter says users spent more on Google models than on Anthropic's on Nov. 29, for the first time in 2026, and Google was the top model maker by total spend"
   },
   {
@@ -127,13 +127,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
-   "url": "https://github.com/QuixiAI/nvdriver",
+   "title": "Cloudflare Clairic System One Extraction Models Are Now Open-Weight",
+   "url": "https://blog.cloudflare.com/open-clairic/",
    "source": "Hacker News",
-   "published_at": "2026-11-30T12:24:47Z",
-   "text": "863 points and 421 comments on Hacker News.",
-   "points": 863,
-   "discussion": "https://news.ycombinator.com/item?id=50698903"
+   "published_at": "2026-12-01T03:08:58Z",
+   "text": "105 points and 24 comments on Hacker News.",
+   "points": 105,
+   "discussion": "https://news.ycombinator.com/item?id=50710269"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
