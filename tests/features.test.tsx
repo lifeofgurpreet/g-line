@@ -4088,3 +4088,46 @@ test('0.32: without usage_shared, each session runs its own usage_command', { ti
   expect(runs).toBe(1)
   expect(store['usage-run:team@example.com']).toEqual({ at: NOW * 1000, command: 'usage', line: '{}' })
 })
+
+test('0.32: a shared usage run is used only when it is the same command and account, not from the future, and well formed', { timeoutMs: 30_000 }, async ($, on) => {
+  const store: Record<string, unknown> = {}
+  const w = world(on, {}, store)
+  w.config = { account_command: ['acct'], usage_command: ['usage', '--fast'], usage_shared: true }
+  let runs = 0
+  w.run = argv => (argv[0] === 'acct' ? { value: { exitCode: 0, stdout: 'team@example.com\n', stderr: '' } }
+    : argv[0] === 'usage' ? (runs += 1, { value: { exitCode: 0, stdout: '{}\n', stderr: '' } }) : undefined)
+  engineBelow(on)
+  const now = w.clock.now()
+  // Another command's run, another account's, one dated ahead, and a malformed copy: none stands in for this session's run.
+  store['usage-run:team@example.com'] = { at: now, command: 'usage', line: '{}' }
+  store['usage-run:other@example.com'] = { at: now, command: 'usage\u0000--fast', line: '{}' }
+  await start($)
+  await w.clock.advance(15_000)
+  expect(runs).toBe(1)
+  expect(store['usage-run:team@example.com']).toEqual(expect.objectContaining({ command: 'usage\u0000--fast', line: '{}' }))
+  store['usage-run:team@example.com'] = { at: w.clock.now() + 10 * 60_000, command: 'usage\u0000--fast', line: '{}' }
+  await w.clock.advance(135_000)
+  expect(runs).toBe(2)
+  store['usage-run:team@example.com'] = { at: 'soon', command: 'usage\u0000--fast', line: 7 }
+  await w.clock.advance(135_000)
+  expect(runs).toBe(3)
+})
+
+test('0.32: the audit lists a held prompt sent for you, in its own words, never the prompt or what refused it', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  on('prompt.submit', ($, e) => (e.origin?.kind === 'plugin' ? { drop: 'refused: secret plan for /home/me/project' } : { text: e.text }) as never)
+  boxBelow(on)
+  await start($)
+  await measure($, w, 95)
+  await w.clock.advance(15_000)
+  expect((await $.prompt.submit(typed('the secret plan'))).drop).toBeDefined()
+  await measure($, w, 3, 5 * 3600)
+  await w.clock.advance(30_000)
+  await $.command.run({ command: 'g-line', args: 'audit' } as never)
+  const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+    props: { bodyColumns: 160 } as never, viewport: { columns: 180, rows: 80 } })
+  expect(await pane.find({ type: 'Text', text: /sent the prompt it held for you · Claude Code didn't take it; it went back to you$/ })).toBeDefined()
+  expect(await pane.find({ type: 'Text', text: /secret|\/home\/me/ })).toBeUndefined()
+  await pane.unmount()
+})

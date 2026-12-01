@@ -758,12 +758,17 @@ async function refreshUsage($: EngineInterface): Promise<void> {
     }
     const key = accountKey(account)
     // With `usage_shared`, a run another session on this account made in the last two minutes is this one's too.
-    const stdout = (config.usageShared ? await sharedUsage($, key, command, now) : undefined) ?? await runUsage($, command, key, now)
+    const copy = config.usageShared ? await sharedUsage($, key, command, now) : undefined
+    const stdout = copy ?? await runUsage($, command)
     if (stdout === undefined) return
     // The account changed while the command ran: its figures are for the one before.
     if ((await read($, snap)).account !== account) {
       usageAt = 0
       return
+    }
+    // This session's own run, for the others on the account (`usage_shared`): published only now it's known to be this account's.
+    if (config.usageShared && copy === undefined && stdout.length <= 4000) {
+      await $.store.set(`${USAGE_SHARED}${key}`, { at: now, command: command.join('\u0000'), line: stdout }).catch(() => undefined)
     }
     // A good run that names no banked resets clears the last count: it may have been used.
     const banked = parseBanked(stdout)
@@ -783,8 +788,8 @@ async function refreshUsage($: EngineInterface): Promise<void> {
   }
 }
 
-/** Runs the `usage_command`; its first line, or undefined when it failed. With `usage_shared`, the run is published for the others. */
-async function runUsage($: EngineInterface, command: string[], key: string, now: number): Promise<string | undefined> {
+/** Runs the `usage_command`: its first line, or undefined when it failed. */
+async function runUsage($: EngineInterface, command: string[]): Promise<string | undefined> {
   noteStarted('your usage_command')
   const run = await $.process.run(command, { timeoutMs: 5000 })
   if (run.exitCode !== 0) {
@@ -792,9 +797,7 @@ async function runUsage($: EngineInterface, command: string[], key: string, now:
     return undefined
   }
   mended('usage_command')
-  const line = (run.stdout.split('\n')[0] ?? '').slice(0, 4000)
-  if (config.usageShared) await $.store.set(`${USAGE_SHARED}${key}`, { at: now, command: command.join('\u0000'), line }).catch(() => undefined)
-  return line
+  return run.stdout.split('\n')[0] ?? ''
 }
 
 /** Where a shared run of the `usage_command` is kept, per account: one session runs it, the others read its line. */
@@ -813,6 +816,8 @@ async function sharedUsage($: EngineInterface, key: string, command: string[], n
     if (!copy || typeof copy.at !== 'number' || typeof copy.line !== 'string' || copy.command !== command.join('\u0000')) return undefined
     if (now - copy.at >= 115_000 || copy.at > now + 5_000) return undefined
     noteStarted('your usage_command (another session\'s run, shared)')
+    // Another session's good run of the same command: the command works.
+    mended('usage_command')
     return copy.line
   } catch {
     return undefined
@@ -1803,7 +1808,7 @@ async function heartbeat($: EngineInterface): Promise<void> {
   await step($, 'heads-ups', () => nudge($))
   // The branch: every 30 seconds while the session works or just has, every two minutes once it has
   // sat idle five; a turn's own end reads it at once. 30 idle sessions ran 3,600 git processes an hour.
-  const quiet = (await read($, turnNow)) === null && (lastResponseAt === undefined || (await nowSeconds($)) - lastResponseAt > 300)
+  const quiet = (await read($, turnNow)) === null && (realReq === undefined || (await nowSeconds($)) - realReq.at > 300)
   if (beats % (quiet ? 8 : 2) === 0) await refreshGit($)
   // The account line: every ten minutes; within a minute of a reading that failed; and every two
   // minutes where a rule names accounts (an account manager may have switched them), whatever
@@ -3111,9 +3116,13 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
   }
   // The stretch this re-read belongs to: one still in flight when the person's next turn starts is that turn's, not this one's.
   const stretch = realReq?.at
+  // The re-read went, and whether the audit has it yet: one that went is logged whatever follows.
+  let went = false
+  let logged = false
   try {
     const quiet = !(await read($, agents)).some(row => isActive(row.status))
     const before = quiet ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
+    went = true
     const r = await warmFork($, s)
     const usage = r && 'usage' in r ? r.usage : undefined
     const after = usage && before !== undefined ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
@@ -3124,6 +3133,7 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
     // An answered re-read was spent, whatever it found and whenever it ended: the hour counts it and the day's ledger has it.
     if (usage) await addWarmToDay($, cost, now * 1000)
     await logAction($, 'keep-warm re-read', forkOutcome(r, c.prefix, cost))
+    logged = true
     if (!r || overlapped) {
       // No answer in two minutes, or a turn began meanwhile: the stretch's count stands, and the next beat looks again.
       if (!r) {
@@ -3169,6 +3179,7 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
       warmRestCode = 'failed'
     }
   } finally {
+    if (went && !logged) await logAction($, 'keep-warm re-read', 'ended in an error after it went')
     await afterFork($, `lease:warm:${key}`)
   }
 }
@@ -3327,7 +3338,8 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
     await saveOutbox($)
     const sent = await $.prompt.submit({ text: q.text, asUser: true }).catch((err: unknown) => ({ drop: err instanceof Error ? err.message : 'refused' }))
     sendingHeld = false
-    await logAction($, 'sent the prompt it held for you', sent && !('drop' in sent && sent.drop) ? 'Claude Code took it' : `not taken: ${'drop' in sent && sent.drop ? String(sent.drop) : 'refused'}`)
+    // In its own words: an engine's refusal can quote the prompt or a path, which the audit never shows.
+    await logAction($, 'sent the prompt it held for you', sent && !('drop' in sent && sent.drop) ? 'Claude Code took it' : 'Claude Code didn\'t take it; it went back to you')
     // Said whatever happened meanwhile: a `/clear` or a prompt you typed cleared the queue, and this one went or didn't.
     if (queued === q) queued = undefined
     await saveOutbox($)
@@ -3360,6 +3372,8 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
   // One way in for every request g-line makes on an account: keep-warm's lease, so a bridge and a re-read never go together.
   const lease = `lease:warm:${key}`
   if (!(await takeLease($, lease, at + 600_000))) return
+  let bridged = false
+  let bridgeLogged = false
   try {
     // The count as it stands with the lease held: another session, in any profile, may have re-read since this one looked.
     const counted = await hourNow($, key, Math.floor(at / 3_600_000), thisHour)
@@ -3375,6 +3389,7 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
     // Counted on the held prompt before it goes, and saved: a reload meanwhile mustn't promise one more.
     q.bridges += 1
     await saveOutbox($)
+    bridged = true
     const r = await warmFork($, s)
     const usage = r && 'usage' in r ? r.usage : undefined
     const after = usage && before !== undefined ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
@@ -3383,6 +3398,7 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
     const cost = !overlapped && before !== undefined && after !== undefined && after > before ? after - before : undefined
     if (usage) await addWarmToDay($, cost, at)
     await logAction($, 're-read to keep your held prompt\'s cache', forkOutcome(r, c.prefix, cost))
+    bridgeLogged = true
     if (readBack(c.prefix, usage)) {
       const now = Math.floor(at / 1000)
       await update($, snap, x => (x.cache && x.cache.lastAt === c.lastAt ? { ...x, cache: { ...x.cache, lastAt: now } } : x))
@@ -3394,6 +3410,7 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
   } catch {
     q.bridges = 2
   } finally {
+    if (bridged && !bridgeLogged) await logAction($, 're-read to keep your held prompt\'s cache', 'ended in an error after it went')
     await afterFork($, lease)
     if (queued === q) await saveOutbox($)
   }
@@ -3687,7 +3704,7 @@ async function resumeNow($: EngineInterface): Promise<void> {
   const sent = await $.prompt.submit({ text: config.guard.resume.text }).catch(() => undefined)
   resumeSending = undefined
   await saveOutbox($)
-  await logAction($, `sent "${config.guard.resume.text}" after the limit's reset`, sent && !sent.drop ? 'Claude Code took it' : `not taken${sent?.drop ? `: ${sent.drop}` : ''}`)
+  await logAction($, `sent "${config.guard.resume.text}" after the limit's reset`, sent && !sent.drop ? 'Claude Code took it' : 'Claude Code didn\'t take it')
   tell($, sent && !sent.drop ? `◆ sent "${config.guard.resume.text}" after the reset` : `◆ "${config.guard.resume.text}" after the reset didn't go through${sent?.drop ? ` · ${sent.drop}` : ''}`, 10_000)
   await update($, tick, n => n + 1)
 }
@@ -3792,6 +3809,7 @@ async function openDashboard($: EngineInterface): Promise<void> {
   const display = !!((await $.env.get('DISPLAY')) || (await $.env.get('WAYLAND_DISPLAY')))
   if (opensHere({ os, ssh, display })) {
     try {
+      noteStarted('opened the dashboard in your browser')
       const ran = await $.process.run([os === 'Darwin' ? 'open' : 'xdg-open', path], { timeoutMs: 4000 })
       if (ran.exitCode === 0) {
         tell($, 'Dashboard opened in your browser: a snapshot, /g-line dashboard again to refresh.', 5000)
@@ -3911,6 +3929,7 @@ export const register: Register = (on, options) => {
     void refreshPulse($)
     await readTerminal($)
     await readGuardEnv($)
+    countedAt = await nowMs($)
     if (config.guard.errors.length) tell($, `g-line guard left out what it couldn't read: ${config.guard.errors.join('; ')}.`, 15_000)
     if (config.guard.on && config.guard.rules.some(namesAccounts) && !config.accountCommand) {
       tell($, 'g-line guard: rules naming accounts never apply, because no account_command is set.', 12_000)
