@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T17:50:07Z",
+ "generated_at": "2026-12-01T18:22:45Z",
  "items": [
   {
    "title": "At GTC in Washington, DC, Nvidia touts new AI servers designed for space, a deal to have Foxconn ma…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 4546,
+   "likes": 7834,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
@@ -28,21 +28,34 @@
    "text": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch · Added the ability for Claude to stop one running agent of a workflow while the others continue · Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit · Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don't run together"
   },
   {
+   "title": "For Apple, this means it needs an operating system built for the AI era, with an agent that works a…",
+   "url": "https://x.com/markgurman/status/2127818897542029680",
+   "source": "𝕏 @markgurman",
+   "published_at": "2026-12-01T17:35:32Z",
+   "text": "For Apple, this means it needs an operating system built for the AI era, with an agent that works across services. That's a rethink as ambitious as building iOS out of macOS in 2007. Full review of the Meta Muse Charm",
+   "author_name": "Mark Gurman",
+   "likes": 190,
+   "story": "Meta says its Muse Charm AI gadget costs $299 and users can order it now by asking their Muse AI agent; it comes with 12 months of free Verizon 5G service",
+   "links": [
+    "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjE0NjUyNywiZXhwIjoxNzk2NzUxMzI3LCJhcnRpY2xlSWQiOiJUUEROQlVWVFREMTMwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.nZayD6syCCt4mGJccgQ-YaznxTsEzVa0Wz_jhUbNCoM"
+   ]
+  },
+  {
    "title": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data…",
    "url": "https://x.com/AnthropicAI/status/2127538548119339339",
    "source": "𝕏 @AnthropicAI",
    "published_at": "2026-11-30T23:01:32Z",
    "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
    "author_name": "Anthropic",
-   "likes": 42268,
+   "likes": 42419,
    "story": "Anthropic releases theoretical papers on lattice cryptography, a type of post-quantum cryptography, saying the results have no practical security consequences"
   },
   {
-   "title": "The Cryptography Incident Review Group says Anthropic's attack algorithm against NIST's PQC standar…",
+   "title": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack on NIST PQC standards needs f…",
    "url": "https://cirg.org/statements/1/",
    "source": "Cryptography Incident Revie…",
    "published_at": "2026-12-01T00:16:01Z",
-   "text": "The Cryptography Incident Review Group says Anthropic's attack algorithm against NIST's PQC standards needs large quantum computation, but urges alternatives. By the Cryptography Incident Review Group (cirg.org) — On November 16th, Anthropic shared with several of us a collection …",
+   "text": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack on NIST PQC standards needs far more computation than prior ones, but urges alternatives. By the Cryptography Incident Review Group (cirg.org) — On November 16th, Anthropic shared with several of us a collection …",
    "via": "Techmeme"
   },
   {
@@ -50,8 +63,8 @@
    "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
    "source": "Hacker News",
    "published_at": "2026-12-01T15:41:50Z",
-   "text": "125 points and 92 comments on Hacker News.",
-   "points": 125,
+   "text": "202 points and 148 comments on Hacker News.",
+   "points": 202,
    "discussion": "https://news.ycombinator.com/item?id=50716345"
   },
   {
@@ -61,7 +74,7 @@
    "published_at": "2026-12-01T06:19:52Z",
    "text": "Resetting Gemini quota on AGY for all users 🚀 Some of the models like Gemini 3.8 Flash and Argon are leaving AGY. This allows us to simplify the options we provide in the model selector and consolidate capacity around the models you love like Neon. Keep swarming with Neon 🐝",
    "author_name": "Varun Mohan",
-   "likes": 15113,
+   "likes": 15192,
    "story": "Google updates Antigravity's ToS after a developer's Google account ban went viral, saying Antigravity violations won't trigger broader Google account bans"
   },
   {
@@ -79,17 +92,17 @@
    "published_at": "2026-12-01T09:13:23Z",
    "text": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It's going to suck up all the river water to cool the GPUs. I'd like to live on it. I bet it's got a real peaceful constant background hum that gives you a great night's sleep.",
    "author_name": "Andrew Curran",
-   "likes": 705,
+   "likes": 731,
    "story": "Samsung Heavy Industries is nearing completion on the basic design of a Texas-based floating data center with two 50MW units, targeting a US hyperscaler client"
   },
   {
-   "title": "Hetzner Inference API",
-   "url": "https://www.hetzner.com/ai/inference-api/",
+   "title": "Claude's 5-minute timer is 23% of your coding bill",
+   "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
    "source": "Hacker News",
-   "published_at": "2026-12-01T08:51:47Z",
-   "text": "469 points and 154 comments on Hacker News.",
-   "points": 469,
-   "discussion": "https://news.ycombinator.com/item?id=50712416"
+   "published_at": "2026-12-01T16:27:59Z",
+   "text": "77 points and 28 comments on Hacker News.",
+   "points": 77,
+   "discussion": "https://news.ycombinator.com/item?id=50717029"
   },
   {
    "title": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, after cutting its…",
@@ -100,13 +113,21 @@
    "via": "Techmeme"
   },
   {
-   "title": "Squashfs: Fix a lot of AI issues and AI style issues",
-   "url": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html",
+   "title": "Show HN: A GUI for polishing the text your coding agent writes",
+   "url": "https://draftmux.raine.dev/",
    "source": "Hacker News",
-   "published_at": "2026-12-01T12:13:00Z",
-   "text": "204 points and 164 comments on Hacker News.",
-   "points": 204,
-   "discussion": "https://news.ycombinator.com/item?id=50713966"
+   "published_at": "2026-12-01T11:29:50Z",
+   "text": "159 points and 72 comments on Hacker News.",
+   "points": 159,
+   "discussion": "https://news.ycombinator.com/item?id=50713581"
+  },
+  {
+   "title": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among op…",
+   "url": "https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/",
+   "source": "Will Knight / Wired",
+   "published_at": "2026-12-01T18:10:50Z",
+   "text": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens. Ergo gives the US a homegrown open-weight model to compete with both China and proprietary AI labs.",
+   "via": "Techmeme"
   },
   {
    "title": "Nvidia CFO Colette Kress, who served as interim CEO during Jensen Huang's ouster, says the company'…",
@@ -114,23 +135,6 @@
    "source": "Bloomberg",
    "published_at": "2026-12-01T16:15:48Z",
    "text": "Nvidia CFO Colette Kress, who served as interim CEO during Jensen Huang's ouster, says the company's momentum and revenue growth remain intact after the scandal. Nvidia Corp. Chief Financial Officer Colette Kress said the company's momentum remains intact after weeks of upheaval …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Show HN: A GUI for polishing the text your coding agent writes",
-   "url": "https://draftmux.raine.dev/",
-   "source": "Hacker News",
-   "published_at": "2026-12-01T11:29:50Z",
-   "text": "154 points and 66 comments on Hacker News.",
-   "points": 154,
-   "discussion": "https://news.ycombinator.com/item?id=50713581"
-  },
-  {
-   "title": "Mercedes-Benz partners with Meta to integrate smart glasses with vehicle infotainment systems, star…",
-   "url": "https://www.theverge.com/tech/1048085/meta-mercedes-benz-partnership-ai-glasses-audio-integration",
-   "source": "Andrew Liszewski / The Verge",
-   "published_at": "2026-12-01T17:30:58Z",
-   "text": "Mercedes-Benz partners with Meta to integrate smart glasses with vehicle infotainment systems, starting with audio routing for drivers wearing Meta AI glasses. The partnership will make it easier to manage where audio is routed while you're driving.",
    "via": "Techmeme"
   }
  ],
