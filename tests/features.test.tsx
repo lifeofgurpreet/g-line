@@ -19,7 +19,8 @@ type World = {
   notes: { text: string; title?: string }[]
   suggested: string[]
   copied: string[]
-  usage: { cost: number; tokens: number; percent: number; limits: { kind: string; percentUsed: number; resetsAt?: string }[] }
+  /** `counted`: the engine's own count of the context as it now stands (`breakdown`), where it differs from the last response's figure. */
+  usage: { cost: number; tokens: number; percent: number; counted?: number; limits: { kind: string; percentUsed: number; resetsAt?: string }[] }
   agents: { id: string; description: string; type: string; status: string }[]
   notifySent: boolean
   toolError: boolean
@@ -104,7 +105,7 @@ function world(on: On, stored: Record<string, unknown> = {}, kept?: Record<strin
         breakdown: e.breakdown ? {
           categories: [{ name: 'Messages', tokens: w.usage.tokens - 40_000, kind: 'used', color: 'x', isDeferred: false },
             { name: 'MCP tools', tokens: 40_000, kind: 'used', color: 'x', isDeferred: false }],
-          totalTokens: w.usage.tokens, maxTokens: 1_000_000, rawMaxTokens: 1_000_000, autocompactSource: 'auto',
+          totalTokens: w.usage.counted ?? w.usage.tokens, maxTokens: 1_000_000, rawMaxTokens: 1_000_000, autocompactSource: 'auto',
           percentage: w.usage.percent, gridRows: [], model: 'claude-opus-5-5',
           memoryFiles: [{ path: '/home/someone/CLAUDE.md', type: 'User', tokens: 900 }],
           mcpTools: [{ name: 'mcp__linear__create', serverName: 'linear', tokens: 40_000, isLoaded: true }],
@@ -694,7 +695,7 @@ test('a context count that falls by half with no request between reads as a comp
   expect(await read()).toEqual(expect.objectContaining({ state: 'compacted', rebuild_tokens_if_cold: 28_000 }))
 })
 
-test('a compaction no event reports, while the context count stands still, reads as one once the idle conversation shrinks', { timeoutMs: 30_000 }, async ($, on) => {
+test('a compaction no event reports, while the context figure stands still, reads as one once the engine counts the context shrunk', { timeoutMs: 30_000 }, async ($, on) => {
   const w = world(on)
   w.config = { claude_reads: true }
   on('tool.register', ($, e) => ({ value: { tool: `mcp__g-line__${e.name}` } }) as never)
@@ -702,11 +703,10 @@ test('a compaction no event reports, while the context count stands still, reads
     return { turnId: e.turnId, index: e.index, answer: '', toolUses: [],
       usage: { input_tokens: 4, output_tokens: 300, cache_read_input_tokens: 211_000, cache_creation_input_tokens: 4_000 } }
   } as never)
-  let conversation = Array.from({ length: 300 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: [] }))
   let reads = 0
   on('session.messages', () => {
     reads += 1
-    return { value: conversation } as never
+    return { value: [] } as never
   })
   await start($)
   const stream = $.turn.step({ turnId: 't1', index: 0, model: 'claude-opus-5-5', messageCount: 2 } as never)
@@ -714,11 +714,13 @@ test('a compaction no event reports, while the context count stands still, reads
   await stream.result
   const read = async () => JSON.parse((await $.tool.call({ tool: 'mcp__g-line__status', section: 'cache' } as never) as unknown as { text: string }).text).cache
   await w.clock.advance(4 * 60 * 1000)
-  expect(reads).toBeGreaterThan(0)
   expect((await read()).state).toBe('estimated_warm')
-  conversation = [{ role: 'user', content: [] }]
+  // The engine's own count of the context falls to a summary's; the last response's figure doesn't move.
+  w.usage.counted = 3_000
   await w.clock.advance(60 * 60 * 1000)
-  expect(await read()).toEqual(expect.objectContaining({ state: 'compacted', rebuild_tokens_if_cold: null }))
+  // Found without reading the conversation: 0.31 never asks for it.
+  expect(reads).toBe(0)
+  expect(await read()).toEqual(expect.objectContaining({ state: 'compacted', rebuild_tokens_if_cold: 3_000 }))
   expect(w.toasts.filter(t => t.includes('cold'))).toEqual([])
 })
 
@@ -1725,8 +1727,6 @@ async function shrunkIdle($: Engine, on: On, left: number, command?: string) {
   const kept: Record<string, unknown> = {}
   const w = world(on, {}, kept)
   engineBelow(on)
-  let conversation: unknown[] = Array.from({ length: 300 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: [] }))
-  on('session.messages', () => ({ value: conversation }) as never)
   await start($)
   await measure($, w, 40)
   await $.turn.start({ text: 'go', turnId: 't1' })
@@ -1735,7 +1735,8 @@ async function shrunkIdle($: Engine, on: On, left: number, command?: string) {
     usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
   await w.clock.advance(4 * 60_000)
   if (command) await $.command.run({ command, args: '' } as never).catch(() => undefined)
-  conversation = conversation.slice(0, left)
+  // What's left, as the engine counts it: a summary of 7k tokens a message, or nothing.
+  w.usage.counted = left * 7_000
   await w.clock.advance(10 * 60_000)
   // Any sighting, under 0.20's key or an older one.
   return Object.keys(kept).filter(key => key.startsWith('idle-compact'))
@@ -2875,41 +2876,20 @@ test('0.29: an account switch takes the old account\'s windows off the line, out
   expect((store['g-line-limits:second@example.com'] as { limits: { percentUsed: number }[] }).limits.map(l => l.percentUsed)).toEqual([81])
 })
 
-test('0.29: an idle conversation is counted a few times an hour, not every beat; where hooks.json\'s commands run, only once', { timeoutMs: 30_000 }, async ($, on) => {
-  const kept: Record<string, unknown> = {}
-  const w = world(on, {}, kept)
+test('0.31: g-line never reads the conversation: a long idle stretch, with or without hooks.json\'s notes, asks for no messages', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
   engineBelow(on)
   let reads = 0
   on('session.messages', () => {
     reads += 1
-    return { value: Array.from({ length: 300 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: [] })) } as never
+    return { value: [] } as never
   })
   await start($)
   await $.turn.start({ text: 'go', turnId: 't1' })
   await step($, 't1', 0, 'high')
   await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer', usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
   await w.clock.advance(70 * 60_000)
-  // Once as the stretch begins, then every ten minutes, and every two around the idle-compaction point: 77 before 0.29.
-  expect(reads).toBeGreaterThan(3)
-  expect(reads).toBeLessThanOrEqual(16)
-  // A note from one of hooks.json's commands was read on this machine: a compaction will arrive as a note.
-  kept['hooks-seen'] = w.clock.now()
-})
-
-test('0.29: where a hooks.json note was read in the last two weeks, an idle conversation is counted once a stretch', { timeoutMs: 30_000 }, async ($, on) => {
-  const w = world(on, { 'hooks-seen': NOW * 1000 - 3 * 86_400_000 })
-  engineBelow(on)
-  let reads = 0
-  on('session.messages', () => {
-    reads += 1
-    return { value: Array.from({ length: 300 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: [] })) } as never
-  })
-  await start($)
-  await $.turn.start({ text: 'go', turnId: 't1' })
-  await step($, 't1', 0, 'high')
-  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer', usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
-  await w.clock.advance(70 * 60_000)
-  expect(reads).toBe(1)
+  expect(reads).toBe(0)
 })
 
 test('0.29: the machine\'s zone is the system\'s, not the process\'s: a set tz that isn\'t the wall clock says whose clock it is', { timeoutMs: 30_000 }, async ($, on) => {
@@ -2979,7 +2959,7 @@ function movingWorld(on: On, ids: { now: string }, kept: Record<string, unknown>
         tokens: w.usage.tokens, window: 1_000_000, percent: w.usage.percent,
         breakdown: e.breakdown ? {
           categories: [{ name: 'Messages', tokens: w.usage.tokens, kind: 'used', color: 'x', isDeferred: false }],
-          totalTokens: w.usage.tokens, maxTokens: 1_000_000, rawMaxTokens: 1_000_000, autocompactSource: 'auto',
+          totalTokens: w.usage.counted ?? w.usage.tokens, maxTokens: 1_000_000, rawMaxTokens: 1_000_000, autocompactSource: 'auto',
           percentage: w.usage.percent, gridRows: [], model: 'claude-opus-5-5', memoryFiles: [], mcpTools: [],
           agents: [], autoCompactThreshold: 967_000, isAutoCompactEnabled: true, apiUsage: null,
         } : undefined,
@@ -3493,11 +3473,9 @@ test('0.29: during a turn on a newly switched account, the new account\'s readin
   expect(first.map(l => l.percentUsed)).not.toContain(81)
 })
 
-test('0.29: an idle compaction no note reports is still found by the conversation\'s length, at the slower counting', { timeoutMs: 30_000 }, async ($, on) => {
+test('0.29: an idle compaction no note reports is still found, by the engine\'s own count of the context', { timeoutMs: 30_000 }, async ($, on) => {
   const w = world(on)
   engineBelow(on)
-  let conversation = Array.from({ length: 300 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: [] }))
-  on('session.messages', () => ({ value: conversation }) as never)
   await start($)
   await measure($, w, 40)
   await $.turn.start({ text: 'go', turnId: 't1' })
@@ -3505,7 +3483,7 @@ test('0.29: an idle compaction no note reports is still found by the conversatio
   await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer', usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
   // Claude Code compacts the idle conversation at about 54 minutes; its context figure doesn't move.
   await w.clock.advance(54 * 60_000)
-  conversation = [{ role: 'user', content: [] }, { role: 'assistant', content: [] }]
+  w.usage.counted = 9_000
   await w.clock.advance(3 * 60_000)
   expect(w.toasts.some(t => t.startsWith('◆ context compacted by Claude Code while idle'))).toBe(true)
 })
@@ -3867,7 +3845,7 @@ test('0.31: readings say where they came from: a usage_command\'s old figure rea
   await pane.unmount()
 })
 
-test('0.31: profiles with homes of their own share one lock and one hourly count per account, in the user\'s own home', { timeoutMs: 30_000 }, async ($, on) => {
+async function otherProfileCounted($: Engine, on: On, count: number) {
   const w = world(on, {}, undefined, { HOME: '/home/someone/profiles/seat-1' })
   w.userHome = '/home/owner'
   w.config = { guard: { keep_warm: { after: '45m', max: 2, min_context: '50k', per_hour: 2 } } }
@@ -3877,22 +3855,27 @@ test('0.31: profiles with homes of their own share one lock and one hourly count
     forks += 1
     return READ_BACK as never
   })
-  const OWNER_LOCK = '/home/owner/.cache/g-line/lease/warm_machine'
   await start($)
   await measure($, w, 40)
   await oneTurn($, 't1')
-  // Another profile on the account already made this hour's two re-reads: its count sits beside the lock file.
+  // Another profile on the account counted this hour's re-reads beside the lock file, in the user's own home.
+  const lock = '/home/owner/.cache/g-line/lease/warm_machine'
   const hour = Math.floor((w.clock.now() + 50 * 60_000) / 3_600_000)
-  ;(w.links ??= {})[`${OWNER_LOCK}.hour`] = `h${hour}@2`
+  ;(w.links ??= {})[`${lock}.hour`] = `h${hour}@${count}`
   await w.clock.advance(54 * 60_000)
-  expect(forks).toBe(0)
   // Nothing was made under the profile's own home.
-  expect(Object.keys(w.links).filter(path => path.startsWith('/home/someone/profiles/'))).toEqual([])
-  // A new hour: the count starts over, the re-read goes, and it is counted beside the lock file.
-  delete w.links[`${OWNER_LOCK}.hour`]
-  await w.clock.advance(4 * 60_000)
+  expect(Object.keys(w.links).filter(path => path.startsWith('/home/someone/'))).toEqual([])
+  return { forks, counted: w.links[`${lock}.hour`] }
+}
+
+test('0.31: profiles with homes of their own share one hourly count per account: another\'s full hour holds this one\'s re-read', { timeoutMs: 30_000 }, async ($, on) => {
+  expect((await otherProfileCounted($, on, 2)).forks).toBe(0)
+})
+
+test('0.31: a re-read under another profile\'s count adds to it, beside the lock file in the user\'s own home', { timeoutMs: 30_000 }, async ($, on) => {
+  const { forks, counted } = await otherProfileCounted($, on, 1)
   expect(forks).toBe(1)
-  expect(w.links[`${OWNER_LOCK}.hour`]).toMatch(/^h\d+@1$/)
+  expect(counted).toMatch(/^h\d+@2$/)
 })
 
 /** What a reload of the mod finds: the outbox the last load saved, kept by the host until the new load writes its own. */
@@ -3933,7 +3916,7 @@ test('0.31: a held prompt being sent when the mod reloaded isn\'t sent again: it
     return { text: e.text }
   })
   const box = boxBelow(on)
-  lastLoadSaved(on, { session: 'session-1', sending: 'held', held: { text: 'finish the report', at: NOW * 1000, key: 'machine', epoch: 'x', bridges: 0 } })
+  lastLoadSaved(on, { session: 'session-1', sendingHeld: true, held: { text: 'finish the report', at: NOW * 1000, key: 'machine', epoch: 'x', bridges: 0 } })
   await start($)
   await measure($, w, 3, 5 * 3600)
   await w.clock.advance(30_000)
@@ -4000,4 +3983,44 @@ test('0.31: a turn\'s closing line says how far the account\'s plan windows move
     props: { word: 'Baked', durationMs: 30_000 }, viewport: { columns: 160, rows: 40 } })
   expect(await shared.find({ type: 'Text', text: /acct Δ/ })).toBeUndefined()
   await shared.unmount()
+})
+
+test('0.31: a "continue" planned after a limit survives a reload, and goes at its time', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { resume: true } }
+  const subs: string[] = []
+  on('prompt.submit', ($, e) => {
+    subs.push(e.text)
+    return { text: e.text }
+  })
+  lastLoadSaved(on, { session: 'session-1', resume: { at: NOW * 1000 + 90_000, window: '5h', key: 'machine' } })
+  await start($)
+  await w.clock.advance(60_000)
+  expect(subs).toEqual([])
+  await w.clock.advance(60_000)
+  expect(subs).toEqual(['continue'])
+})
+
+test('0.31: a "continue" being sent when the mod reloaded is only said, never sent again', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { resume: true } }
+  const subs: string[] = []
+  on('prompt.submit', ($, e) => {
+    subs.push(e.text)
+    return { text: e.text }
+  })
+  lastLoadSaved(on, { session: 'session-1', sendingResume: true, resume: { at: NOW * 1000 - 5_000, window: '5h', key: 'machine' } })
+  await start($)
+  await w.clock.advance(120_000)
+  expect(subs).toEqual([])
+  expect(w.toasts.some(t => t.includes('after the reset may have gone: g-line reloaded while sending it'))).toBe(true)
+})
+
+test('0.31: a prompt another conversation held is put on the clipboard, said, never into this one', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  lastLoadSaved(on, { session: 'session-0', held: { text: 'not yours', at: NOW * 1000, key: 'machine', epoch: 'x', bridges: 0 } })
+  await start($)
+  expect(w.copied).toEqual(['not yours'])
+  expect(w.toasts.some(t => t.startsWith('◆ a prompt held in the previous conversation wasn\'t carried over'))).toBe(true)
 })

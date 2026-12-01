@@ -17,14 +17,14 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { AgentRow, Outbox, Receipt, Snap, Totals, TurnLive } from '../types'
-import { FRESH_SECONDS, SEP, alerts, clock, duration, layoutKeys, modelName, pct, segments, str, toastMs, tokens, utcLabel, width, zoneNamed, zoneOffset } from './core'
+import { FRESH_SECONDS, SEP, alerts, clock, duration, layoutKeys, modelName, pct, segments, standing, str, toastMs, tokens, utcLabel, width, zoneNamed, zoneOffset } from './core'
 import type { Limit } from './roster'
 import { inForce, keepsLast, noticeRows, noticeSegment, readNotices, runFailure, toastFor, toastsDue } from './notices'
 import type { Notice, NoticeSeen, NoticesFailure } from './notices'
-import { LIMITS_PREFIX, ROSTER_PREFIX, bankedSegment, bankedWords, mergeLimits, parseBanked, parseUsage, othersSegment, rosterOf, rosterRow, staleRosterKeys } from './roster'
+import { LIMITS_PREFIX, ROSTER_PREFIX, bankedSegment, bankedWords, mergeLimits, parseBanked, sameLimits, parseUsage, othersSegment, rosterOf, rosterRow, staleRosterKeys } from './roster'
 import type { Banked } from './roster'
 import type { RosterEntry, RosterState } from './roster'
-import type { Offset, Options, Payload, Preset, Segment, Source, Tone } from './core'
+import type { Offset, Options, Payload, Preset, Segment, Source, Tone, Window } from './core'
 import {
   EMPTY_TOTALS, RECEIPT_PRESETS, agentsSegment, cacheHit, cardLines, coach, compactionText, contextView, costRatio,
   dayOf, fitParts, forecast, forecastSegment, isActive, isEnded, ledger, loopWarning, money, nearCompactSegment, planMoves, receiptSpec,
@@ -519,18 +519,10 @@ let accountAt = 0
 /** A reading is due within two minutes of a turn, so the account its cache was written under gets confirmed. */
 let accountSoon = false
 /**
- * The messages the next request is built from, counted once when the idle
- * stretch that began at `lastAt` was first looked at; a keep-warm re-read
- * carries the count on with the stretch.
- */
-let idleCount: { lastAt: number; messages: number } | undefined
-/** When the conversation's length was last counted while idle (seconds). */
-let countedAt = 0
-/**
  * Whether hooks.json's commands run on this install: true once a note of
  * theirs was read here in the last two weeks (the store remembers it for every
  * session). Where they run, a compaction arrives as the PostCompact command's
- * note, and the idle watch needn't count the conversation to find one.
+ * note, and the idle watch is only a backstop.
  */
 let hooksRun: boolean | undefined
 const HOOKS_SEEN = 'hooks-seen'
@@ -904,7 +896,7 @@ async function shareLimits($: EngineInterface): Promise<void> {
     // each rewrote the same readings every beat.
     // The store keeps where each reading was taken (an engine or a command), not who passed it on.
     const origin = merged.map(l => (l.src === 'shared' ? { ...l, src: 'engine' as const } : l))
-    if (origin.length && JSON.stringify(origin) !== JSON.stringify(Array.isArray(stored) ? stored : [])) {
+    if (origin.length && !sameLimits(origin, stored)) {
       await $.store.set(`${LIMITS_PREFIX}${key}`, { at: await nowMs($), limits: origin })
     }
   } catch {
@@ -924,7 +916,12 @@ function limitsOf(list: readonly { kind: string; percentUsed: number; resetsAt?:
  */
 function relayed(list: unknown): unknown {
   return Array.isArray(list)
-    ? list.map(l => (l && typeof l === 'object' && (l as { src?: unknown }).src === 'engine' ? { ...l, src: 'shared' } : l))
+    ? list.map(l => {
+      if (!l || typeof l !== 'object') return l
+      const src = (l as { src?: unknown }).src
+      // Written before 0.31, with no source: still another session's reading, never this one's own.
+      return src === 'engine' || src === undefined ? { ...l, src: 'shared' } : l
+    })
     : list
 }
 
@@ -972,57 +969,38 @@ async function noteCompaction($: EngineInterface, c: { at: number; trigger: stri
 }
 
 /**
- * A compaction where hooks.json's commands don't run (hooks switched off):
- * Claude Code's context figure, which a compaction drops (absent, or
- * the summary's size, until the next response) with no request since, and the
- * conversation the next request is built from, whose message count falls
- * below half. Either one, confirmed by the engine's own count of the
- * conversation as it now stands, is a compaction: line 2 shows the summary's
- * size, and with nobody having typed a command that replaces the conversation
- * it is Claude Code's idle compaction, seen on this account. True when it found one.
+ * A compaction where hooks.json's commands don't run (hooks switched off),
+ * found from Claude Code's own figures for the context, never the
+ * conversation itself. The engine's own count of the context as it now stands
+ * (`breakdown`) settles it: under half of what was cached is a compaction, and
+ * an empty conversation is one emptied, not compacted. Where no count answers,
+ * the context figure does: one that fell under half, or went (a compaction
+ * clears it until the next response), with no request since. With nobody having
+ * typed a command that replaces the conversation (`/clear`, `/compact`,
+ * `/rewind`), it is Claude Code's idle compaction, seen on this account: line 2
+ * shows the summary's size. True when it found one.
+ *
+ * Until 0.31 it counted the conversation's messages, which reads the whole
+ * transcript (several megabytes for a large one), and is why the plugin
+ * catalogue said g-line reads it.
  */
 async function watchIdle($: EngineInterface): Promise<boolean> {
   const cache = (await read($, snap))?.cache
-  if (!cache?.cached || cache.compactedTo !== undefined || compactingIdle) return false
+  if (!cache?.cached || cache.restored || cache.compactedTo !== undefined || compactingIdle) return false
   const now = await nowSeconds($)
   if (now - cache.lastAt < 60 || (await read($, turnNow)) !== null) return false
-  // A command that replaced the conversation since its last request is the person's (`/clear`, `/compact`, `/rewind`).
-  const replaced = replacedAt >= cache.lastAt
-  const usage = await $.session.usage()
-  const tokens = usage.context.tokens
-  // A resumed conversation has no figure of its own until its first request.
-  let dropped = !cache.restored && !replaced && (tokens === undefined || tokens < cache.prefix / 2)
-  // The conversation's length is the second sign, and reading it copies the conversation: a
-  // 900k-token one, several megabytes a time. So it is counted when it can settle something:
-  // once as an idle stretch begins, when the context figure already says a compaction came, and
-  // otherwise every ten minutes (two around Claude Code's idle-compaction point), and only where
-  // hooks.json's commands have never been seen to run (with them, a compaction leaves a note).
-  // Before 0.29 an idle session counted it 77 times an hour.
-  let messages: number | undefined
-  const count = async () => {
-    countedAt = now
-    messages = await $.session.messages({ as: 'api' }).then(m => m.length, () => undefined)
-    return messages
-  }
-  if (idleCount?.lastAt !== cache.lastAt) {
-    const n = await count()
-    if (n !== undefined) idleCount = { lastAt: cache.lastAt, messages: n }
-  } else if (dropped || (!(await hooksSeen($)) && now - countedAt >= (nearIdlePoint(now) ? 120 : 600))) {
-    const n = await count()
-    if (n !== undefined && n < idleCount.messages / 2) dropped = true
-  }
-  if (!dropped) return false
-  // The engine's own count of the conversation now: a summary is far under what was cached.
-  let size = tokens !== undefined && tokens < cache.prefix / 2 ? tokens : undefined
+  const tokens = (await $.session.usage()).context.tokens
+  let counted: number | undefined
   try {
-    const counted = (await $.session.usage({ breakdown: 'summary' })).context.breakdown?.totalTokens
-    if (counted !== undefined && counted >= cache.prefix / 2 && (messages ?? 0) >= (idleCount?.messages ?? 0) / 2) return false
-    if (size === undefined && counted !== undefined && counted > 0 && counted < cache.prefix / 2) size = counted
+    counted = (await $.session.usage({ breakdown: 'summary' })).context.breakdown?.totalTokens
   } catch {
-    // no breakdown: the drop alone
+    counted = undefined
   }
-  // `/clear` leaves nothing, and `/compact`, `/rewind` or `/resume` are the person's own.
-  if ((messages === undefined || messages > 0) && !replaced) {
+  const fell = (n: number | undefined) => n !== undefined && n < cache.prefix / 2
+  if (counted !== undefined ? !fell(counted) : !(tokens === undefined || fell(tokens))) return false
+  const size = fell(tokens) ? tokens : counted !== undefined && counted > 0 ? counted : undefined
+  // An emptied conversation (`/clear`), or a command that replaced it since its last request, is the person's own.
+  if (counted !== 0 && replacedAt < cache.lastAt) {
     await noteCompaction($, { at: now * 1000, trigger: 'idle', before: cache.prefix, after: size }, true, 'claude')
     await idleCompactionSeen($)
   } else await markCompacted($, size)
@@ -1433,6 +1411,19 @@ async function setupLive($: EngineInterface): Promise<void> {
   }
 }
 
+/** A window's percent used while its reading is current; undefined when it's old, untimed or past its reset. */
+function currentPercent(w: Window | undefined, seconds: number): number | undefined {
+  return w?.used_percentage !== undefined && standing(w, seconds).state === 'current' ? w.used_percentage : undefined
+}
+
+/** A window's last reading with where it stands, for the exported state. */
+function windowState(w: Window | undefined, seconds: number): Record<string, unknown> | undefined {
+  if (w?.used_percentage === undefined) return undefined
+  const st = standing(w, seconds)
+  return { standing: st.state, lastReading: w.used_percentage, ...(w.source ? { source: w.source } : {}),
+    ...(w.observed_at !== undefined ? { observedAt: w.observed_at } : {}), ...(st.age !== undefined ? { ageSeconds: Math.round(st.age) } : {}) }
+}
+
 /** The figures as JSON for tmux, sketchybar and other bars, when `export_state` is on. */
 async function exportState($: EngineInterface): Promise<void> {
   if (!stateFile) return
@@ -1444,7 +1435,9 @@ async function exportState($: EngineInterface): Promise<void> {
     const body = {
       updatedAt: Math.floor(seconds), line: joined(inline(p, optionsAt(seconds))),
       model: p.model?.display_name, context: p.context_window?.used_percentage,
-      fiveHour: p.rate_limits?.five_hour?.used_percentage, sevenDay: p.rate_limits?.seven_day?.used_percentage,
+      // A figure only while current; the last reading, its age and source beside it, so a bar can't show an old one as now.
+      fiveHour: currentPercent(p.rate_limits?.five_hour, seconds), sevenDay: currentPercent(p.rate_limits?.seven_day, seconds),
+      windows: { five_hour: windowState(p.rate_limits?.five_hour, seconds), seven_day: windowState(p.rate_limits?.seven_day, seconds) },
       cache: p.prompt_cache ? { warm: p.prompt_cache.warm, expiresAt: p.prompt_cache.expires_at } : undefined,
       agents: active, cost: s.costUsd,
     }
@@ -1586,8 +1579,6 @@ async function resetConversation($: EngineInterface): Promise<void> {
   await update($, contextAtom, () => null)
   await update($, totals, t => ({ ...t, growth: [] }))
   await update($, turnNow, () => null)
-  idleCount = undefined
-  countedAt = 0
   realReq = undefined
   autoCompactAt = undefined
   effortLatch = undefined
@@ -1776,7 +1767,7 @@ async function heartbeat($: EngineInterface): Promise<void> {
   if (!zoneAsked || beats % 20 === 10) void readSystemZone($).catch(() => undefined)
   await watchCompaction($).catch(() => undefined)
   // Claude Code's context figure, every two minutes, and every beat around its idle-compaction point.
-  if (beats % 8 === 0 || nearIdlePoint(await nowSeconds($))) await watchIdle($).catch(() => undefined)
+  if (beats % 8 === 0 || (nearIdlePoint(await nowSeconds($)) && !(await hooksSeen($)))) await watchIdle($).catch(() => undefined)
   if (resumeLooks > 0) await readResumed($)
   await step($, 'config reload', async () => {
     if ((await configStamp($)) !== stamp) await reloadConfig($)
@@ -1859,7 +1850,6 @@ function footerLabels(extras: Extras): string[] {
 
 type Row = { key: string; text: string; tone?: Tone; bold?: boolean }
 
-/** A span for the pane: seconds under a minute, then the line's own spelling (`8h 45m`, `1d 2h`). */
 /** Where a reading came from and when, for the pane: `read 3m ago (14:02) by this session`. */
 function readFrom(l: { at?: number; src?: Source }, seconds: number): string {
   const from = l.src === 'command' ? 'by your usage_command' : l.src === 'shared' ? 'by another session here' : 'by this session'
@@ -1868,6 +1858,7 @@ function readFrom(l: { at?: number; src?: Source }, seconds: number): string {
   return `read ${age < 60 ? 'just now' : `${ago(age * 1000)} ago`} (${clock(l.at, seconds, zoneClock)}) ${from}${age >= FRESH_SECONDS ? ', so the figure may be behind' : ''}`
 }
 
+/** A span for the pane: seconds under a minute, then the line's own spelling (`8h 45m`, `1d 2h`). */
 function ago(ms: number): string {
   const s = Math.floor(ms / 1000)
   return s < 60 ? `${Math.max(0, s)}s` : duration(s)
@@ -1963,7 +1954,7 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
         continue
       }
       const old = l.at !== undefined && seconds - l.at >= FRESH_SECONDS
-      rows.push({ key: `w-${l.kind}`, ...(old || l.at === undefined ? { tone: 'warn' as const } : {}),
+      rows.push({ key: `w-${l.kind}`, ...(old || (l.at === undefined && l.src !== 'engine') ? { tone: 'warn' as const } : {}),
         text: `${name} ${pct(l.percentUsed)} used, resets ${clock(at, seconds, zoneClock)} (in ${ago((at - seconds) * 1000)}) · ${readFrom(l, seconds)}` })
     }
   }
@@ -2326,8 +2317,10 @@ const HELD_AGAIN_MS = 3 * 60_000
 /** The typed prompt the guard holds to send when it lets go (`guard.queue`), and the cache re-reads made for it. */
 let queued: { text: string; at: number; key: string; epoch: string; bridges: number } | undefined
 let bridging = false
-/** Set while the held prompt or the planned "continue" is being handed to Claude Code. */
-let sending: 'held' | 'resume' | undefined
+/** The held prompt, while it is being handed to Claude Code. */
+let sendingHeld = false
+/** The planned "continue", while it is being handed to Claude Code: kept in the saved outbox until it has gone. */
+let resumeSending: { at: number; window: WindowName; key: string } | undefined
 
 /**
  * What g-line promised to send, as the host keeps it across a reload of the
@@ -2339,8 +2332,10 @@ async function saveOutbox($: EngineInterface): Promise<void> {
   const box: Outbox = {
     ...(sessionId ? { session: sessionId } : {}),
     ...(queued ? { held: { ...queued } } : {}),
-    ...(resumePlan ? { resume: { at: resumePlan.at, window: resumePlan.window, key: resumePlan.key } } : {}),
-    ...(sending ? { sending } : {}),
+    ...(resumePlan ? { resume: { at: resumePlan.at, window: resumePlan.window, key: resumePlan.key } }
+      : resumeSending ? { resume: resumeSending } : {}),
+    ...(sendingHeld ? { sendingHeld: true } : {}),
+    ...(resumeSending ? { sendingResume: true } : {}),
   }
   await update($, outbox, () => box).catch(() => undefined)
 }
@@ -2355,16 +2350,22 @@ async function saveOutbox($: EngineInterface): Promise<void> {
 async function restoreOutbox($: EngineInterface): Promise<void> {
   const box = await read($, outbox).catch(() => ({}) as Outbox)
   if (!box.held && !box.resume) return
-  if (!sessionId || box.session !== sessionId) {
+  if (!sessionId) return
+  if (box.session !== sessionId) {
     await update($, outbox, () => ({})).catch(() => undefined)
+    // Another conversation's prompt isn't this one's to send, nor to put in its box: the clipboard keeps it, said.
+    if (box.held) {
+      const copied = await $.ui.copy({ text: box.held.text }).then(r => r.isCopied, () => false)
+      tell($, `◆ a prompt held in the previous conversation wasn't carried over${copied ? ' · it\'s on your clipboard' : ''}`, 10_000)
+    }
     return
   }
   if (box.held && !queued) {
-    if (box.sending === 'held') await giveBack($, box.held.text, 'g-line reloaded while sending it, so it may have gone')
+    if (box.sendingHeld) await giveBack($, box.held.text, 'g-line reloaded while sending it, so it may have gone')
     else queued = { ...box.held }
   }
   if (box.resume && !resumePlan) {
-    if (box.sending === 'resume') tell($, `◆ "${config.guard.resume?.text ?? 'continue'}" after the reset may have gone: g-line reloaded while sending it`, 10_000)
+    if (box.sendingResume) tell($, `◆ "${config.guard.resume?.text ?? 'continue'}" after the reset may have gone: g-line reloaded while sending it`, 10_000)
     else if (config.guard.resume) {
       const plan = box.resume
       const at = await nowMs($)
@@ -2523,7 +2524,7 @@ const LEASE_DIR = '.cache/g-line/lease'
 /** The user's home as the system names it (resolved once a load), else `$HOME`. */
 let ownHome: Promise<string | undefined> | undefined
 
-function userHome($: EngineInterface): Promise<string | undefined> {
+async function userHome($: EngineInterface): Promise<string | undefined> {
   ownHome ??= (async () => {
     try {
       // perl is part of every macOS and Debian or Ubuntu base system; its getpwuid reads the account database.
@@ -2531,11 +2532,19 @@ function userHome($: EngineInterface): Promise<string | undefined> {
       const home = r.exitCode === 0 ? r.stdout.trim() : ''
       if (/^\/[^\n]*$/.test(home) && home !== '/') return home
     } catch {
-      // no perl, or no answer: the session's own home
+      // no perl, or no answer
     }
-    return (await $.env.get('HOME')) || undefined
+    return undefined
   })()
-  return ownHome
+  const home = await ownHome
+  if (home) {
+    mended('user home')
+    return home
+  }
+  // Not kept: asked again the next time a lock is needed. Meanwhile this profile's own home, said in the pane.
+  ownHome = undefined
+  fault('user home', 'the system named no home for this user (perl getpwuid); keep-warm\'s lock files are under $HOME, so another profile on the account keeps its own', await nowMs($).catch(() => 0))
+  return (await $.env.get('HOME')) || undefined
 }
 
 async function leasePath($: EngineInterface, key: string): Promise<string | undefined> {
@@ -2996,6 +3005,7 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
   if (claim !== 'claimed') {
     await releaseLease($, `lease:warm:${key}`)
     if (claim === 'full') look('hourly')
+    else warmNow = 'due, but the account\'s hourly count beside its lock file can\'t be read or written'
     return
   }
   // The stretch this re-read belongs to: one still in flight when the person's next turn starts is that turn's, not this one's.
@@ -3034,7 +3044,6 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
       if (cost !== undefined) warmCost += cost
       await update($, snap, x => (x.cache && x.cache.lastAt === c.lastAt ? { ...x, cache: { ...x.cache, lastAt: now } } : x))
       // The stretch goes on: its count of the conversation stands.
-      if (idleCount?.lastAt === c.lastAt) idleCount = { ...idleCount, lastAt: now }
       // The first of a stretch is said; line 2's `kept warm 2×` counts the rest.
       if (warmed === 1) await toast($, `◆ cache kept warm · ${tokens(usage?.cache_read_input_tokens ?? 0)} re-read after ${Math.round((now - c.lastAt) / 60)}m idle${cost !== undefined ? ` · ${money(cost)}` : ''}`, 5000)
     } else if (!r.isAnswered && r.reason === 'aborted') {
@@ -3092,7 +3101,11 @@ async function reserveHour($: EngineInterface, key: string, hour: number, counte
 async function claimHour($: EngineInterface, key: string, hour: number, seen: number, perHour: number): Promise<'claimed' | 'full' | 'failed'> {
   const n = await hourNow($, key, hour, seen)
   if (n === undefined) return 'failed'
-  if (n >= perHour) return 'full'
+  if (n >= perHour) {
+    // Kept in this profile's store too, so its every-beat look sees the hour is spent without starting a process.
+    await $.store.set(`warm:${key}:${hour}`, n).catch(() => undefined)
+    return 'full'
+  }
   return (await reserveHour($, key, hour, n)) ? 'claimed' : 'failed'
 }
 
@@ -3206,10 +3219,10 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
     if ((await read($, turnNow)) || queued !== q) return
     // Kept until Claude Code takes it: cleared before the send until 0.30, a refused send lost it. Marked
     // as sending first: a reload of the mod in between can't know whether it went, so it won't send it again.
-    sending = 'held'
+    sendingHeld = true
     await saveOutbox($)
     const sent = await $.prompt.submit({ text: q.text, asUser: true }).catch((err: unknown) => ({ drop: err instanceof Error ? err.message : 'refused' }))
-    sending = undefined
+    sendingHeld = false
     // Said whatever happened meanwhile: a `/clear` or a prompt you typed cleared the queue, and this one went or didn't.
     if (queued === q) queued = undefined
     await saveOutbox($)
@@ -3245,11 +3258,18 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
   try {
     // The count as it stands with the lease held: another session, in any profile, may have re-read since this one looked.
     const counted = await hourNow($, key, Math.floor(at / 3_600_000), thisHour)
-    if (counted === undefined || !bridgeDue({ ...facts, thisHour: counted }, k) || queued !== q) return
+    if (counted === undefined || queued !== q) return
+    if (!bridgeDue({ ...facts, thisHour: counted }, k)) {
+      if (counted > thisHour) await $.store.set(hour, counted).catch(() => undefined)
+      return
+    }
     // Reserved before it goes: a reservation that can't be written sends nothing.
     if (!(await reserveHour($, key, Math.floor(at / 3_600_000), counted))) return
     const quiet = !(await read($, agents)).some(row => isActive(row.status))
     const before = quiet ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
+    // Counted on the held prompt before it goes, and saved: a reload meanwhile mustn't promise one more.
+    q.bridges += 1
+    await saveOutbox($)
     const r = await warmFork($, s)
     const usage = r && 'usage' in r ? r.usage : undefined
     const after = usage && before !== undefined ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
@@ -3257,11 +3277,9 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
     const overlapped = (await read($, turnNow)) !== null
     const cost = !overlapped && before !== undefined && after !== undefined && after > before ? after - before : undefined
     if (usage) await addWarmToDay($, cost, at)
-    q.bridges += 1
     if (readBack(c.prefix, usage)) {
       const now = Math.floor(at / 1000)
       await update($, snap, x => (x.cache && x.cache.lastAt === c.lastAt ? { ...x, cache: { ...x.cache, lastAt: now } } : x))
-      if (idleCount?.lastAt === c.lastAt) idleCount = { ...idleCount, lastAt: now }
       await toast($, `◆ cache kept warm for your held prompt · ${tokens(usage?.cache_read_input_tokens ?? 0)} re-read`, 8000)
     } else if (r) {
       q.bridges = 2
@@ -3558,10 +3576,10 @@ async function resumeNow($: EngineInterface): Promise<void> {
     tell($, `◆ didn't send "${config.guard.resume.text}" · the account changed since the limit`, 8000)
     return
   }
-  sending = 'resume'
+  resumeSending = { at: plan.at, window: plan.window, key: plan.key }
   await saveOutbox($)
   const sent = await $.prompt.submit({ text: config.guard.resume.text }).catch(() => undefined)
-  sending = undefined
+  resumeSending = undefined
   await saveOutbox($)
   tell($, sent && !sent.drop ? `◆ sent "${config.guard.resume.text}" after the reset` : `◆ "${config.guard.resume.text}" after the reset didn't go through${sent?.drop ? ` · ${sent.drop}` : ''}`, 10_000)
   await update($, tick, n => n + 1)

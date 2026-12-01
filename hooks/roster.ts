@@ -203,6 +203,21 @@ export function mergeLimits(own: readonly Limit[] | undefined, shared: unknown, 
 }
 
 /**
+ * Whether two lists of readings say the same: each window's percent, time and
+ * source equal, its reset within a minute (the engine's moves a second or so
+ * from one request to the next). Sessions compare before writing the shared
+ * entry: two whose resets read a second apart rewrote it every beat.
+ */
+export function sameLimits(a: readonly Limit[], b: unknown): boolean {
+  if (!Array.isArray(b) || a.length !== b.length) return false
+  return a.every(x => b.some(raw => {
+    const y = raw as Partial<Limit> | null
+    return !!y && y.kind === x.kind && y.percentUsed === x.percentUsed && y.at === x.at && y.src === x.src
+      && (x.resetsAt === y.resetsAt || (x.resetsAt !== undefined && typeof y.resetsAt === 'number' && Math.abs(x.resetsAt - y.resetsAt) <= 60))
+  }))
+}
+
+/**
  * The readings a `usage_command` printed: the first line as JSON,
  * `{"five_hour":{"used_percentage":N,"resets_at":"ISO"},"seven_day":{...}}`.
  * A window's optional `observed_at` (ISO) says when it was read; without one

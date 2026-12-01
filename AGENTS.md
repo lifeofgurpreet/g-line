@@ -26,8 +26,10 @@ coding agents and for people.
    resumed conversation (its last response's age and size, which `hooks.json`'s command leaves
    in `~/.cache/g-line/resume`), the PostCompact hook's note of a compaction (`hooks.json`'s
    command leaves it in `~/.cache/g-line/compacted`, read every beat and before each main-loop
-   request) and, while idle, Claude Code's context figure and the length of
-   `$.session.messages({ as: "api" })`. g-line hooks no `session.compact` and no `compaction`
+   request) and, while idle, Claude Code's context figure and its own count of the context
+   (`$.session.usage({ breakdown: "summary" })`). g-line never reads the conversation: no
+   `$.session.messages`, no transcript file (until 0.31 the idle watch counted the messages, and the
+   plugin catalogue said so). g-line hooks no `session.compact` and no `compaction`
    door: the managed `cc-plugin-sec-default` passes both over user plugins, and Claude Code
    tells the person of every hook it skips that way.
    g-line builds on Claude Code's own features and never switches one off in its settings.

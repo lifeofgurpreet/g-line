@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { bankedSegment, mergeLimits, parseBanked, parseUsage, othersSegment, rosterOf, rosterRow, staleRosterKeys } from '../hooks/roster'
+import { bankedSegment, mergeLimits, parseBanked, parseUsage, othersSegment, rosterOf, rosterRow, sameLimits, staleRosterKeys } from '../hooks/roster'
 import { parseGuard, resumeAt } from '../hooks/guard'
 
 const NOW = Date.parse('2026-10-21T06:00:00Z')
@@ -177,4 +177,15 @@ test('0.29: of two windows, both readings timed, the one observed last is the ac
   expect(mergeLimits(before, early, now)).toEqual(early)
   // With a reading that carries no time, the later window still wins, as before 0.29.
   expect(mergeLimits([{ kind: 'five_hour', percentUsed: 81, resetsAt: now + 3600 }], stale, now)).toEqual(stale)
+})
+
+test('sameLimits: a reset a second apart is the same reading, so sessions don\'t rewrite the shared entry every beat', () => {
+  const now = 1_800_000_000
+  const a = [{ kind: 'five_hour', percentUsed: 40, resetsAt: now + 9000, at: now, src: 'engine' as const }]
+  expect(sameLimits(a, [{ ...a[0], resetsAt: now + 9001 }])).toBe(true)
+  expect(sameLimits(a, [{ ...a[0], resetsAt: now + 9090 }])).toBe(false)
+  expect(sameLimits(a, [{ ...a[0], percentUsed: 41 }])).toBe(false)
+  expect(sameLimits(a, [{ ...a[0], src: 'command' }])).toBe(false)
+  expect(sameLimits(a, [])).toBe(false)
+  expect(sameLimits(a, 'junk')).toBe(false)
 })

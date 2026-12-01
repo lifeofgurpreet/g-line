@@ -7,7 +7,10 @@ export type Outbox = {
   session?: string
   held?: { text: string; at: number; key: string; epoch: string; bridges: number }
   resume?: { at: number; window: '5h' | 'week'; key: string }
-  sending?: 'held' | 'resume'
+  /** The held prompt was being handed to Claude Code. */
+  sendingHeld?: boolean
+  /** The planned "continue" was being handed to Claude Code (`resume` is it). */
+  sendingResume?: boolean
 }
 
 /** What the mod has seen of the session, kept by the host across reloads. */
