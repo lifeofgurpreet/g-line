@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T15:10:16Z",
+ "generated_at": "2026-12-01T15:42:48Z",
  "items": [
   {
    "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T23:01:32Z",
    "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
    "author_name": "Anthropic",
-   "likes": 41360,
+   "likes": 41569,
    "story": "Anthropic releases theoretical papers on lattice cryptography, a type of post-quantum cryptography, saying the results have no practical security consequences"
   },
   {
@@ -28,13 +28,23 @@
    "text": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch · Added the ability for Claude to stop one running agent of a workflow while the others continue · Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit · Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don't run together"
   },
   {
+   "title": "The most economically compelling place to put compute will be space. We are excited to partner with…",
+   "url": "https://x.com/SpaceXSI/status/2127749329909911850",
+   "source": "𝕏 @SpaceXSI",
+   "published_at": "2026-12-01T12:59:06Z",
+   "text": "The most economically compelling place to put compute will be space. We are excited to partner with NVIDIA to lay the foundation for space-based compute at massive scale.",
+   "author_name": "SpaceX Super Intelligence",
+   "likes": 5625,
+   "story": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027"
+  },
+  {
    "title": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview.…",
    "url": "https://x.com/sama/status/2127481816756216165",
    "source": "𝕏 @sama",
    "published_at": "2026-11-30T19:16:06Z",
    "text": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview. Society has something genuinely great. I'm excited for the next 4 years too, but with more reservations. We must proceed with some limits that ensure people remain in control.",
    "author_name": "Sam Altman",
-   "likes": 23542,
+   "likes": 23703,
    "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
@@ -50,22 +60,19 @@
    "url": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html",
    "source": "Hacker News",
    "published_at": "2026-12-01T12:13:00Z",
-   "text": "163 points and 110 comments on Hacker News.",
-   "points": 163,
+   "text": "177 points and 124 comments on Hacker News.",
+   "points": 177,
    "discussion": "https://news.ycombinator.com/item?id=50713966"
   },
   {
-   "title": "🆕 Announcing the NVIDIA Space Computing platform, featuring NVIDIA Kyber Galaxy infrastructure code…",
-   "url": "https://x.com/nvidianewsroom/status/2127706594309980434",
-   "source": "𝕏 @nvidianewsroom",
-   "published_at": "2026-12-01T10:09:17Z",
-   "text": "🆕 Announcing the NVIDIA Space Computing platform, featuring NVIDIA Kyber Galaxy infrastructure codesigned with @SpaceX. 🛰️ News from #NVIDIAGTC:",
-   "author_name": "NVIDIA Newsroom",
-   "likes": 5187,
-   "story": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027",
-   "links": [
-    "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform?ncid=so-twit-904654"
-   ]
+   "title": "Holy Shit. There was so much Ai slop in this last fest that they canceled the next one.",
+   "url": "https://x.com/JesseCox/status/2127541105973752178",
+   "source": "𝕏 @JesseCox",
+   "published_at": "2026-11-30T23:11:42Z",
+   "text": "Holy Shit. There was so much Ai slop in this last fest that they canceled the next one.",
+   "author_name": "Jesse Cox",
+   "likes": 20709,
+   "story": "Valve cancels Steam Next Fest in February 2027 due to “the recent substantial increase in games”; the October 2026 event had 7,240 free demos, up 65% from June"
   },
   {
    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
@@ -83,40 +90,30 @@
    "via": "Techmeme"
   },
   {
-   "title": "Holy Shit. There was so much Ai slop in this last fest that they canceled the next one.",
-   "url": "https://x.com/JesseCox/status/2127541105973752178",
-   "source": "𝕏 @JesseCox",
-   "published_at": "2026-11-30T23:11:42Z",
-   "text": "Holy Shit. There was so much Ai slop in this last fest that they canceled the next one.",
-   "author_name": "Jesse Cox",
-   "likes": 20425,
-   "story": "Valve cancels Steam Next Fest in February 2027 due to “the recent substantial increase in games”; the October 2026 event had 7,240 free demos, up 65% from June"
-  },
-  {
-   "title": "Hetzner Inference API",
-   "url": "https://www.hetzner.com/ai/inference-api/",
-   "source": "Hacker News",
-   "published_at": "2026-12-01T08:51:47Z",
-   "text": "360 points and 129 comments on Hacker News.",
-   "points": 360,
-   "discussion": "https://news.ycombinator.com/item?id=50712416"
-  },
-  {
    "title": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW an…",
    "url": "https://x.com/steipete/status/2127518604203864384",
    "source": "𝕏 @steipete",
    "published_at": "2026-11-30T21:42:17Z",
    "text": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW anime Annie, not a serious enterprise product.",
    "author_name": "Peter Steinberger",
-   "likes": 7305,
+   "likes": 7386,
    "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
   },
   {
-   "title": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, having cut its $30…",
+   "title": "Hetzner Inference API",
+   "url": "https://www.hetzner.com/ai/inference-api/",
+   "source": "Hacker News",
+   "published_at": "2026-12-01T08:51:47Z",
+   "text": "395 points and 136 comments on Hacker News.",
+   "points": 395,
+   "discussion": "https://news.ycombinator.com/item?id=50712416"
+  },
+  {
+   "title": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, after cutting its…",
    "url": "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26",
    "source": "Financial Times",
    "published_at": "2026-12-01T05:42:55Z",
-   "text": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, having cut its $30B target at $1.4T+ and extended the deadline for investors. ChatGPT maker has struggled to complete funding round even after scaling back price tag and fundraising target",
+   "text": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, after cutting its $30B target at $1.4T+, and extends the deadline for investors. ChatGPT maker has struggled to complete funding round even after scaling back price tag and fundraising target",
    "via": "Techmeme"
   },
   {
@@ -124,16 +121,16 @@
    "url": "https://draftmux.raine.dev/",
    "source": "Hacker News",
    "published_at": "2026-12-01T11:29:50Z",
-   "text": "103 points and 34 comments on Hacker News.",
-   "points": 103,
+   "text": "116 points and 40 comments on Hacker News.",
+   "points": 116,
    "discussion": "https://news.ycombinator.com/item?id=50713581"
   },
   {
    "title": "Canada takes a government web service temporarily offline to apply security patches and warns other…",
    "url": "https://www.bloomberg.com/news/articles/2026-12-01/canada-took-government-web-service-offline-after-ai-cyber-breach",
-   "source": "Thomas Seal / Bloomberg",
+   "source": "Bloomberg",
    "published_at": "2026-12-01T04:06:15Z",
-   "text": "Canada takes a government web service temporarily offline to apply security patches and warns others could follow after a cyberattack involving AI-enabled tools. Canada took down a government web service and warned others could follow as it tackled a cybersecurity breach that the country …",
+   "text": "Canada takes a government web service temporarily offline to apply security patches and warns others could follow after a cyberattack involving AI-enabled tools. Prime Minister Mark Carney said some data was compromised due to a cybersecurity breach within Canadian government networks …",
    "via": "Techmeme"
   }
  ],
