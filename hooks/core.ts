@@ -51,7 +51,60 @@ export type Payload = {
   git?: { branch?: string; dirty?: boolean } | null
 }
 
-export type Window = { used_percentage?: number; resets_at?: number }
+/**
+ * A usage window as last read. `source` says where the reading came from: this
+ * session's own responses (`engine`), another session on this machine that
+ * shared one (`shared`), or the person's `usage_command` (`command`).
+ * `observed_at` (Unix seconds) is when it was read, not when it arrived here.
+ * A window with no `source` is taken as current: the statusLine's shape, which
+ * carries no provenance.
+ */
+export type Window = { used_percentage?: number; resets_at?: number; observed_at?: number; source?: Source }
+
+export type Source = 'engine' | 'shared' | 'command'
+
+/**
+ * How long a reading stands as the window's current figure (seconds). Past it
+ * the figure is shown as the last one read, with its age. Half an hour: about
+ * how often an account hub collects, so a `usage_command` fed from one reads
+ * current while it keeps up. Use only grows inside a window, so an old reading
+ * understates it: it can still hold a prompt, never free one wrongly.
+ */
+export const FRESH_SECONDS = 30 * 60
+
+/**
+ * Where a reading stands now: `current`; `old` (read `age` seconds ago, past
+ * `FRESH_SECONDS`); `untimed` (from a source that didn't say when); `reset`
+ * (its window has ended since, so it says nothing of the one running now).
+ */
+export type Standing = { state: 'current' | 'old' | 'untimed' | 'reset'; age?: number }
+
+export function standing(w: Window | undefined, now: number): Standing {
+  const resets = num(w?.resets_at)
+  if (resets !== undefined && resets <= now) return { state: 'reset' }
+  if (!w?.source) return { state: 'current' }
+  const at = num(w.observed_at)
+  // Claude Code's own figure before this session's first response is the engine's to keep: shown as it is.
+  if (at === undefined) return { state: w.source === 'engine' ? 'current' : 'untimed' }
+  const age = Math.max(0, now - at)
+  return { state: age >= FRESH_SECONDS ? 'old' : 'current', age }
+}
+
+/** A reading's source in a line's words: `command`, `shared`; this session's own needs none. */
+export const SOURCE_WORD: Record<Source, string> = { engine: '', shared: 'shared', command: 'command' }
+
+/**
+ * An old or untimed reading's forms, widest first: `5h last 34% · command 52m old`
+ * down to `5h 34% 52m old`. Every form keeps the age, so a narrow line can't
+ * shrink a stale figure into one that looks current.
+ */
+export function lastReading(name: string, used: number, w: Window | undefined, st: Standing): string[] {
+  const from = w?.source ? SOURCE_WORD[w.source] : ''
+  const timed = st.state === 'old' && st.age !== undefined
+  const age = timed ? `${duration(st.age ?? 0)} old` : 'age unknown'
+  const brief = timed ? age : 'age?'
+  return [`${name} last ${pct(used)} · ${from ? `${from} ` : ''}${age}`, `${name} last ${pct(used)} ${brief}`, `${name} ${pct(used)} ${brief}`]
+}
 
 /**
  * A part of a line: its forms widest first. `keep` marks a figure the person
@@ -272,7 +325,8 @@ const EARLY: Record<string, { elapsed: number; used: number }> = { seven_day: { 
  * Where the average rate since the window opened lands: past 100% before the
  * reset (`hot`, with the moment it would), or not (`ok`). Undefined until the
  * window has run long enough, or enough of it is spent, for the rate to mean
- * something.
+ * something. The rate is the one at the reading's own time: an old reading
+ * repainted later mustn't read as a slower burn.
  */
 export function pace(kind: string, window: Window | undefined, now: number): Pace | undefined {
   const used = num(window?.used_percentage)
@@ -280,11 +334,13 @@ export function pace(kind: string, window: Window | undefined, now: number): Pac
   const length = WINDOW_SECONDS[kind]
   if (used === undefined || resets === undefined || length === undefined || resets <= now) return undefined
   if (used >= 100) return { kind: 'full' }
-  const elapsed = now - (resets - length)
+  const seen = num(window?.observed_at)
+  const at = window?.source && seen !== undefined && seen < now ? seen : now
+  const elapsed = at - (resets - length)
   const early = EARLY[kind]
   const judged = elapsed >= (MIN_ELAPSED[kind] ?? 0) || (early !== undefined && elapsed >= early.elapsed && used >= early.used)
   if (!judged || used < 1) return undefined
-  const eta = now + ((100 - used) * elapsed) / used
+  const eta = at + ((100 - used) * elapsed) / used
   return eta < resets - 60 ? { kind: 'hot', eta } : { kind: 'ok' }
 }
 
@@ -330,11 +386,14 @@ function windowSegment(p: Payload, kind: 'five_hour' | 'seven_day', o: Options, 
   const left = resets !== undefined && resets > o.now ? resets - o.now : undefined
   const state = pace(kind, window, o.now)
   const head = full ? `${name} ${bar(used)} ${pct(used)}` : `${name} ${pct(used)}`
+  const st = standing(window, o.now)
+  if (st.state === 'reset') return { key: kind, priority, forms: [`${name} reset, awaiting a reading`, `${short} reset`] }
   if (state?.kind === 'full') {
     const after = left !== undefined ? ` (resets in ${duration(left)})` : ''
     return { key: kind, priority, tone: 'bad',
       forms: [`${name} limit reached${after}`, `${short} full` + (left !== undefined ? ` (${duration(left)})` : ''), `${short} full`] }
   }
+  if (st.state !== 'current') return { key: kind, priority, tone: pressure(used), forms: lastReading(short, used, window, st) }
   if (state?.kind === 'hot') {
     // `!` and `~` carry the meaning where the line is drawn dim: a warning, and
     // a projection rather than an appointment. The fill is a duration and the
@@ -749,7 +808,7 @@ export function alerts(p: Payload, o: Options): Alert[] {
     const window = p.rate_limits?.[kind]
     const state = pace(kind, window, o.now)
     const resets = num(window?.resets_at)
-    if (state?.kind === 'hot' && resets !== undefined) {
+    if (state?.kind === 'hot' && resets !== undefined && standing(window, o.now).state === 'current') {
       found.push({ id: `${kind}:${Math.floor(resets)}`, tone: 'warn',
         text: `At this pace you'll hit your ${name} limit around ${clock(roundEta(state.eta, o.now), o.now, o.utcOffsetMinutes)}. It resets ${clock(resets, o.now, o.utcOffsetMinutes, o.zone)}.` })
     }

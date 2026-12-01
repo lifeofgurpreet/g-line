@@ -5,7 +5,7 @@
 //
 // Pure, like core.ts; the mod hands in the figures, the tests call it.
 
-import { num, pace, roundEta } from './core'
+import { num, pace, roundEta, standing } from './core'
 import type { Payload } from './core'
 
 export const STATUS_TOOL = 'status'
@@ -26,9 +26,9 @@ export const STATUS_SCHEMA = {
 
 export type StatusInput = {
   p: Payload
-  /** Unix seconds now, and when the figures were last observed. */
+  /** Unix seconds now, and when the main conversation's last request started (the cache's clock). */
   now: number
-  observedAt?: number
+  lastRequestAt?: number
   /** Tokens at which auto-compact runs, when it is on; undefined when off or unknown. */
   compactAt?: number
   compactOn?: boolean
@@ -38,23 +38,36 @@ export type StatusInput = {
 
 const iso = (seconds: number | undefined) => (seconds === undefined ? null : new Date(Math.floor(seconds) * 1000).toISOString())
 
+/**
+ * One window with where its reading came from and when. `used_percent` is the
+ * current figure only: an old, untimed or reset reading keeps its value under
+ * `last_reading`, so a reader can't take it for now.
+ */
 function window(p: Payload, kind: 'five_hour' | 'seven_day', now: number) {
   const w = p.rate_limits?.[kind]
   const used = num(w?.used_percentage)
   if (used === undefined) return null
-  const state = pace(kind, w, now)
+  const st = standing(w, now)
+  const current = st.state === 'current'
+  const state = current ? pace(kind, w, now) : undefined
   return {
-    used_percent: Math.round(used),
+    standing: st.state,
+    used_percent: current ? Math.round(used) : null,
+    ...(current ? {} : { last_reading: Math.round(used) }),
     resets_at: iso(num(w?.resets_at)),
+    source: w?.source ?? null,
+    observed_at: iso(num(w?.observed_at)),
+    age_seconds: st.age === undefined ? null : Math.round(st.age),
     projected_limit_at: state?.kind === 'hot' ? iso(roundEta(state.eta, now)) : state?.kind === 'full' ? 'reached' : null,
   }
 }
 
 /** The snapshot as a JSON string. Unknown stays null; nothing is guessed. */
 export function statusJson(s: StatusInput): string {
-  if (s.disabled) return JSON.stringify({ schema: 1, state: 'disabled', note: 'g-line is turned off in this session (/g-line on turns it back on).' })
+  if (s.disabled) return JSON.stringify({ schema: 2, state: 'disabled', note: 'g-line is turned off in this session (/g-line on turns it back on).' })
   const section = ['context', 'limits', 'cache'].includes(s.section ?? '') ? s.section : 'all'
-  const out: Record<string, unknown> = { schema: 1, captured_at: iso(s.now), observed_at: iso(s.observedAt) }
+  // Each figure carries its own time: the windows, the context and the cache weren't read together.
+  const out: Record<string, unknown> = { schema: 2, captured_at: iso(s.now) }
   if (section === 'all' || section === 'context') {
     const w = s.p.context_window
     const used = num(w?.total_input_tokens)
@@ -84,7 +97,7 @@ export function statusJson(s: StatusInput): string {
     out.cache = c?.caching_observed
       ? { scope: 'main_session_last_request',
           state: c.compacted ? 'compacted' : c.warm && expires !== undefined && expires > s.now ? 'estimated_warm' : 'estimated_cold',
-          estimated_expires_at: iso(expires), lifetime: c.ttl ?? null, rebuild_tokens_if_cold: num(c.recache_tokens_if_cold) ?? null,
+          last_request_at: iso(s.lastRequestAt), estimated_expires_at: iso(expires), lifetime: c.ttl ?? null, rebuild_tokens_if_cold: num(c.recache_tokens_if_cold) ?? null,
           basis: 'configured_ttl_and_observed_request', ...(c.account_changed ? { account_changed: true } : {}) }
       : null
   }

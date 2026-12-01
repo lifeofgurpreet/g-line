@@ -110,9 +110,27 @@ next one expires within three days, and the `/g-line` pane lists it under the us
 key, nothing is shown. g-line only shows the count: it never redeems a reset.
 
 Within one window, the newest reading wins: this session's own (as of its last response),
-another session's on the same account, or the command's. If your command's source lags, add
-when each figure was read, `"observed_at":"2026-10-23T11:42:00Z"`, inside the window's object;
-without it, a reading counts as taken when the command ran.
+another session's on the same account, or the command's. Say when each figure was read,
+`"observed_at":"2026-10-23T11:42:00Z"`, inside the window's object. Without it the reading's age
+is unknown: it shows as `5h last 34% · command age unknown`, and any reading that says when it
+was taken wins over it. The time the command ran isn't used in its place: a command that prints
+a cached figure would make an old reading look new.
+
+### How old a figure is
+
+Each figure carries where it came from and when. While it's under half an hour old it reads as
+usual (`5h 34%`). Older, line 1 keeps the age in every form, down to the narrowest:
+`5h last 34% · command 52m old`, `5h last 34% 52m old`, `5h 34% 52m old`. A window that has reset
+since its last reading reads `5h reset, awaiting a reading`, not the old percent. An old figure
+gives no pace projection, since a rate measured then says nothing about now. The `/g-line` pane
+says for each window who read it and at what time (`read 52m ago (10:40) by your usage_command`),
+the dashboard says the same as of when the page was written, and the `status` tool (schema 2)
+gives each window its `source`, `observed_at`, `age_seconds` and `standing`, with `used_percent`
+null unless the figure is current.
+
+Use only grows inside a window, so an old figure can only understate it. The guard acts on it as
+on any other: it may hold a prompt the real figure would hold too, never free one the real figure
+would hold.
 
 ## Let Claude read the figures (opt-in, experimental)
 

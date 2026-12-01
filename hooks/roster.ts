@@ -6,7 +6,7 @@
 // Pure: the mod hands in the store's entries, these decide what they say.
 
 import { duration } from './core'
-import type { Segment } from './core'
+import type { Segment, Source } from './core'
 
 export type RosterState = 'working' | 'waiting' | 'idle'
 
@@ -137,8 +137,14 @@ export function rosterRow(e: RosterEntry, nowMs: number, mine: boolean): string 
 /** The store key under which sessions on this machine share one account's usage readings. */
 export const LIMITS_PREFIX = 'g-line-limits:'
 
-/** `at`: when the reading was observed (epoch seconds). Readings shared before 0.19.1 have none. */
-export type Limit = { kind: string; percentUsed: number; resetsAt?: number; at?: number }
+/**
+ * `at`: when the reading was observed (epoch seconds); none when its source
+ * didn't say. `src`: where it was read (`Source` in core.ts). A reading keeps
+ * both however many sessions pass it on: relaying it doesn't make it newer.
+ */
+export type Limit = { kind: string; percentUsed: number; resetsAt?: number; at?: number; src?: Source }
+
+const SOURCES: readonly Source[] = ['engine', 'shared', 'command']
 
 /**
  * Whether reading `a` should replace `b` in the same window: the newer
@@ -171,14 +177,16 @@ export function mergeLimits(own: readonly Limit[] | undefined, shared: unknown, 
     if (typeof s.resetsAt !== 'number' || s.resetsAt <= nowSeconds) continue
     const mine = out.get(s.kind)
     const at = typeof s.at === 'number' && Number.isFinite(s.at) ? { at: s.at } : {}
-    const theirs: Limit = { kind: s.kind, percentUsed: s.percentUsed, resetsAt: s.resetsAt, ...at }
+    const src = typeof s.src === 'string' && SOURCES.includes(s.src) ? { src: s.src } : {}
+    const theirs: Limit = { kind: s.kind, percentUsed: s.percentUsed, resetsAt: s.resetsAt, ...at, ...src }
     if (!mine || mine.resetsAt === undefined) {
       if (!mine) out.set(s.kind, theirs)
       continue
     }
     // Resets read a fraction apart from one request to the next: within a minute is the same window.
+    // The reading is taken whole (its percent, time and source); the reset first read stays, so it doesn't drift.
     if (Math.abs(mine.resetsAt - s.resetsAt) <= 60) {
-      if (replaces(theirs, mine)) out.set(s.kind, { ...mine, percentUsed: s.percentUsed, ...at })
+      if (replaces(theirs, mine)) out.set(s.kind, { ...theirs, resetsAt: mine.resetsAt })
     } else if (mine.resetsAt <= nowSeconds) {
       out.set(s.kind, theirs)
     } else if (mine.at !== undefined && theirs.at !== undefined && mine.at !== theirs.at) {
@@ -198,8 +206,11 @@ export function mergeLimits(own: readonly Limit[] | undefined, shared: unknown, 
  * The readings a `usage_command` printed: the first line as JSON,
  * `{"five_hour":{"used_percentage":N,"resets_at":"ISO"},"seven_day":{...}}`.
  * A window's optional `observed_at` (ISO) says when it was read; without one
- * it counts as read at `nowSeconds`. Anything else is no reading (undefined),
- * so what's known stays.
+ * the reading's age is unknown (the time the command ran says when it printed,
+ * not when the figure was measured), and one more than five minutes ahead of
+ * `nowSeconds` is taken as a wrong clock, so unknown too. A percent that isn't
+ * a number from 0 up is no reading; one past 100 reads 100. Anything else is
+ * no reading (undefined), so what's known stays.
  */
 export function parseUsage(stdout: string, nowSeconds?: number): Limit[] | undefined {
   try {
@@ -212,11 +223,11 @@ export function parseUsage(stdout: string, nowSeconds?: number): Limit[] | undef
       const { used_percentage: pct, resets_at: at, observed_at: seen } =
         w as { used_percentage?: unknown; resets_at?: unknown; observed_at?: unknown }
       const resetsAt = typeof at === 'string' ? Date.parse(at) / 1000 : NaN
-      if (typeof pct !== 'number' || !Number.isFinite(pct) || !Number.isFinite(resetsAt)) continue
+      if (typeof pct !== 'number' || !Number.isFinite(pct) || pct < 0 || !Number.isFinite(resetsAt)) continue
       const observed = typeof seen === 'string' ? Date.parse(seen) / 1000 : NaN
-      const when = Number.isFinite(observed) ? Math.floor(observed) : nowSeconds
-      out.push({ kind, percentUsed: Math.min(100, Math.max(0, pct)), resetsAt: Math.floor(resetsAt),
-        ...(when !== undefined ? { at: when } : {}) })
+      const sane = Number.isFinite(observed) && (nowSeconds === undefined || observed <= nowSeconds + 300)
+      out.push({ kind, percentUsed: Math.min(100, pct), resetsAt: Math.floor(resetsAt),
+        ...(sane ? { at: Math.floor(observed) } : {}), src: 'command' })
     }
     return out.length ? out : undefined
   } catch {

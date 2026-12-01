@@ -32,14 +32,16 @@ coding agents and for people.
    tells the person of every hook it skips that way.
    g-line builds on Claude Code's own features and never switches one off in its settings.
    Sessions on one machine and one account share those readings through the
-   plugin store (`mergeLimits`: in a window the newest observation, a timed reading over an untimed one; the later window across a reset).
+   plugin store (`mergeLimits`: in a window the newest observation, taken whole with its time and source; a timed reading over an untimed one; the later window across a reset).
    Never parse the transcript, never
    estimate what the engine reports, never make a network call of its own, never write into the system
    prompt. The one network request the mod makes is Pulse's GET of a static file, and only when the person
    turns Pulse on. The person's own `usage_command` (opt-in, like `account_command`, and only with
    one) is a command they chose, run through `$.process.run` about every two minutes; it may reach
    a network, but that is their command's doing, never the mod's. Its readings merge with
-   `mergeLimits`, stamped with the command's `observed_at` or the time it ran. The person's own `notices_command` (opt-in) is run the same way, every few minutes, and only its cleaned text is shown; g-line never acts on a notice. Keep-warm's re-read (rule 5's guard) is Claude Code's own request through
+   `mergeLimits`, stamped with the command's `observed_at` (without one, its age is unknown: never the
+   time it ran). Every reading keeps its source (`engine`, `shared`, `command`) and observation time
+   wherever it travels, and every surface says when a figure is old (`standing` in `core.ts`). The person's own `notices_command` (opt-in) is run the same way, every few minutes, and only its cleaned text is shown; g-line never acts on a notice. Keep-warm's re-read (rule 5's guard) is Claude Code's own request through
    `$.model.fork`, made only when the person configured it.
 4. **Private by default.** No account, email, branch, path or repository name shows unless
    configured (`account_command`, `git: true`). The share card leaves all of them out.

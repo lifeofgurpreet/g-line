@@ -6,7 +6,7 @@
 //
 // Pure, like core.ts: the mod hands in what it knows, the tests call it.
 
-import { clock, duration, fit, fitRows, num, pace, pct, roundEta, str, tokens } from './core'
+import { clock, duration, fit, fitRows, lastReading, num, pace, pct, roundEta, standing, str, tokens } from './core'
 import type { Options, Payload, Placed, Segment, Tone } from './core'
 
 /** Added to a segment's priority while it warns, as core's segments do. */
@@ -61,7 +61,14 @@ export function windowNow(p: Payload, kind: 'five_hour' | 'seven_day', now: numb
   const state = pace(kind, window, now)
   const name = WINDOW_NAME[kind]
   const priority = kind === 'five_hour' ? 85 : 80
+  const st = standing(window, now)
+  // A window that has reset since its reading: the old percent says nothing of the new one.
+  if (st.state === 'reset') return { key: kind, priority, keep: 1, forms: [`${name} reset, awaiting a reading`, `${name} reset`] }
   if (state?.kind === 'full') return { key: kind, priority, tone: 'bad', keep: 0, forms: [`${name} full`] }
+  if (st.state !== 'current') {
+    const forms = lastReading(name, used, window, st)
+    return { key: kind, priority, tone: pressure(used), keep: forms.length - 1, forms }
+  }
   if (state?.kind === 'hot') return { key: kind, priority, tone: 'warn', keep: 0, forms: [`${name} ${pct(used)}!`] }
   return { key: kind, priority, tone: pressure(used), keep: 0, forms: [`${name} ${pct(used)}`] }
 }
@@ -139,7 +146,9 @@ export function windowNext(p: Payload, kind: 'five_hour' | 'seven_day', o: Optio
   const used = num(window?.used_percentage)
   const resets = num(window?.resets_at)
   if (used === undefined || used < 0 || resets === undefined || resets <= o.now) return undefined
-  const state = pace(kind, window, o.now)
+  // An old reading still says when the window resets, but not how fast it fills now.
+  const read = pace(kind, window, o.now)
+  const state = read?.kind === 'hot' && standing(window, o.now).state !== 'current' ? undefined : read
   const at = clock(resets, o.now, o.utcOffsetMinutes)
   const owned = o.zone ? clock(resets, o.now, o.utcOffsetMinutes, o.zone) : undefined
   const left = duration(resets - o.now)

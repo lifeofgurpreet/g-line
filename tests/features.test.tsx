@@ -632,7 +632,7 @@ test('Claude can read the figures only when claude_reads is on, as a JSON snapsh
   expect(registered).toEqual(['status'])
   const answer = await $.tool.call({ tool: 'mcp__g-line__status', section: 'context' } as never) as unknown as { text: string }
   const body = JSON.parse(answer.text)
-  expect(body.schema).toBe(1)
+  expect(body.schema).toBe(2)
   expect(body.context.scope).toBe('main_session')
   expect(body.limits).toBeUndefined()
 })
@@ -2210,7 +2210,7 @@ test('without guard.resume a limit stop is only said, with the reset on your clo
   await $.command.run({ command: 'g-line', args: '' } as never)
   const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
     props: { bodyColumns: 140 } as never, viewport: { columns: 160, rows: 80 } })
-  expect(await pane.find({ type: 'Text', text: /^5-hour 30% used, resets (?:\w{3} )?\d\d:\d\d \(in (1h 59m|2h)\)$/ })).toBeDefined()
+  expect(await pane.find({ type: 'Text', text: /^5-hour 30% used, resets (?:\w{3} )?\d\d:\d\d \(in (1h 59m|2h)\) · .*by this session/ })).toBeDefined()
   await pane.unmount()
 })
 
@@ -2445,7 +2445,7 @@ test('sessions on the same account share usage: an idle one reads what another j
   expect(await $.prompt.submit(typed('at 84'))).toEqual({ text: 'at 84' })
   const resets = Math.floor(w.clock.now() / 1000) + 2 * 3600
   // Another session on the same account, and one on another account, wrote theirs.
-  store['g-line-limits:team@example.com'] = { at: w.clock.now(), limits: [{ kind: 'five_hour', percentUsed: 88, resetsAt: resets }] }
+  store['g-line-limits:team@example.com'] = { at: w.clock.now(), limits: [{ kind: 'five_hour', percentUsed: 88, resetsAt: resets, at: Math.floor(w.clock.now() / 1000), src: 'engine' }] }
   store['g-line-limits:other@example.com'] = { at: w.clock.now(), limits: [{ kind: 'five_hour', percentUsed: 99, resetsAt: resets }] }
   await w.clock.advance(15_000)
   // The guard reads the shared 88%: 12% left, at its stop.
@@ -2480,7 +2480,8 @@ test('a usage_command reading from another machine reaches the guard; only a new
   await measure($, w, 50)
   const resetMs = w.clock.now() + 2 * 3600 * 1000
   const resets = new Date(resetMs).toISOString()
-  printed = `{"five_hour":{"used_percentage":90,"resets_at":"${resets}"}}\n`
+  const seen = (ms: number) => new Date(ms).toISOString()
+  printed = `{"five_hour":{"used_percentage":90,"resets_at":"${resets}","observed_at":"${seen(w.clock.now() + 60_000)}"}}\n`
   await w.clock.advance(135_000)
   expect(calls).toBeGreaterThan(0)
   // Another machine spent it: 10% left, under the 12% stop.
@@ -2499,7 +2500,7 @@ test('a usage_command reading from another machine reaches the guard; only a new
   await w.clock.advance(15_000)
   expect(held()).toBe(90)
   // A newer, lower observation does: the 90 was wrong, or the window was given back.
-  printed = `{"five_hour":{"used_percentage":30,"resets_at":"${resets}"}}\n`
+  printed = `{"five_hour":{"used_percentage":30,"resets_at":"${resets}","observed_at":"${seen(w.clock.now())}"}}\n`
   await w.clock.advance(135_000)
   expect(held()).toBe(30)
 })
@@ -3802,4 +3803,62 @@ test('0.30: a re-read that found the cache gone was still spent: the hour counts
   expect(hours.map(key => kept[key])).toEqual([1])
   const day = Object.entries(kept).find(([key]) => key.startsWith('d:'))?.[1] as { warms?: number } | undefined
   expect(day?.warms).toBe(1)
+})
+
+// ------------------------------------------------------------ 0.31.0
+
+test('0.31: an account switch that passes through an unreadable account reading still drops the old account\'s windows', { timeoutMs: 30_000 }, async ($, on) => {
+  const store: Record<string, unknown> = {}
+  const w = world(on, {}, store)
+  w.config = { account_command: ['acct'] }
+  let who = 'first@example.com'
+  w.run = argv => (argv[0] === 'acct' ? { value: { exitCode: 0, stdout: `${who}\n`, stderr: '' } } : undefined)
+  engineBelow(on)
+  const tails: (string | undefined)[] = []
+  on('ui.render', { component: 'PromptHint' }, ($, e) => {
+    tails.push(e.props.tail)
+    const { Text } = $.ui.resolve(e)
+    return <Text>{e.props.hint}</Text>
+  })
+  await start($)
+  await step($, 't1', 0, 'high')
+  await measure($, w, 30, 4 * 3600)
+  await w.clock.advance(30_000)
+  // The command names no account for a while (signed out between two accounts), then the second one.
+  who = ''
+  await w.clock.advance(10 * 60_000 + 30_000)
+  who = 'second@example.com'
+  await w.clock.advance(10 * 60_000 + 30_000)
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint', props: HINT_PROPS as never, viewport: { columns: 200, rows: 40 } })
+  await ui.unmount()
+  // Until 0.31 the empty reading hid the switch: the first account's 30% read as the second's, and was shared under its name.
+  expect(tails[tails.length - 1]).not.toMatch(/5h 30%/)
+  expect(store['g-line-limits:second@example.com']).toBeUndefined()
+})
+
+test('0.31: readings say where they came from: a usage_command\'s old figure reads as old on line 1, and the pane names its source', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on, {}, {})
+  w.config = { account_command: ['acct'], usage_command: ['usage'] }
+  const resets = new Date(w.clock.now() + 3 * 3600_000).toISOString()
+  const observed = new Date(w.clock.now() - 50 * 60_000).toISOString()
+  w.run = argv => (argv[0] === 'acct' ? { value: { exitCode: 0, stdout: 'team@example.com\n', stderr: '' } }
+    : argv[0] === 'usage' ? { value: { exitCode: 0, stdout: `{"five_hour":{"used_percentage":64,"resets_at":"${resets}","observed_at":"${observed}"}}\n`, stderr: '' } }
+    : undefined)
+  engineBelow(on)
+  const tails: (string | undefined)[] = []
+  on('ui.render', { component: 'PromptHint' }, ($, e) => {
+    tails.push(e.props.tail)
+    const { Text } = $.ui.resolve(e)
+    return <Text>{e.props.hint}</Text>
+  })
+  await start($)
+  await w.clock.advance(135_000)
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint', props: HINT_PROPS as never, viewport: { columns: 200, rows: 40 } })
+  await ui.unmount()
+  expect(tails[tails.length - 1]).toMatch(/5h last 64% · command 5\dm old/)
+  await $.command.run({ command: 'g-line', args: '' } as never)
+  const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+    props: { bodyColumns: 160 } as never, viewport: { columns: 180, rows: 80 } })
+  expect(await pane.find({ type: 'Text', text: /^5-hour 64% used, .* · read 5\dm ago \(\d\d:\d\d\) by your usage_command, so the figure may be behind$/ })).toBeDefined()
+  await pane.unmount()
 })

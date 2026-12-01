@@ -8,8 +8,8 @@
 // a branch or an email from the snapshot. The account line shows only when the
 // snapshot says the person set `account_command`.
 
-import { clock, duration, modelName, pace, pct, tokens, utcLabel } from './core'
-import type { Payload } from './core'
+import { clock, duration, modelName, pace, pct, standing, tokens, utcLabel } from './core'
+import type { Payload, Source, Standing, Window } from './core'
 import { cacheNext, windowNext } from './deck'
 import { addCounts, dayOf, emptyDay, money } from './extras'
 import { rosterRow } from './roster'
@@ -82,6 +82,18 @@ export function historyDays(entries: readonly { key: string; value: unknown }[],
 
 const WINDOWS = [['five_hour', '5-hour'], ['seven_day', 'weekly']] as const
 
+const FROM: Record<Source, string> = { engine: 'this session', shared: 'another session on this machine', command: 'your usage_command' }
+
+/** Where a window's reading came from and when, as of the page's writing: the page doesn't update itself. */
+function provenance(w: Window | undefined, st: Standing, now: number, offset: number): string {
+  if (!w?.source) return ''
+  const by = FROM[w.source]
+  if (st.age === undefined || w.observed_at === undefined) return `<p class="muted">${esc(`Read by ${by}, at a time it didn't say.`)}</p>`
+  const age = st.age < 60 ? 'just before' : `${duration(st.age)} before`
+  const behind = st.state === 'old' ? ' It may be behind: use only grows inside a window.' : ''
+  return `<p class="muted">${esc(`Read ${clock(w.observed_at, now, offset)} by ${by}, ${age} this page was written.${behind}`)}</p>`
+}
+
 function windowsSection(s: DashboardSnapshot): string {
   const now = s.nowSeconds
   const rows: string[] = []
@@ -89,17 +101,27 @@ function windowsSection(s: DashboardSnapshot): string {
     const w = s.payload.rate_limits?.[kind]
     const used = w?.used_percentage
     if (typeof used !== 'number' || !Number.isFinite(used) || used < 0) continue
+    const st = standing(w, now)
+    // A window that has reset since its reading has no current figure: the old one stays as history, without a meter.
+    if (st.state === 'reset') {
+      rows.push(`<div class="card"><div class="big muted">–</div><div><p class="strong">${esc(`${name} window reset`)}</p>`
+        + `<p class="muted">${esc(`Awaiting a reading of the new window; the last one read ${pct(used)}.`)}</p></div></div>`)
+      continue
+    }
     const resets = typeof w?.resets_at === 'number' && w.resets_at > now ? w.resets_at : undefined
     const when = resets !== undefined ? `, resets ${clock(resets, now, s.utcOffsetMinutes)} (in ${duration(resets - now)})` : ''
-    const state = pace(kind, w, now)
+    const current = st.state === 'current'
+    const read = pace(kind, w, now)
+    const state = read?.kind === 'hot' && !current ? undefined : read
     const next = windowNext(s.payload, kind, { now, utcOffsetMinutes: s.utcOffsetMinutes })
     const paceText = state?.kind === 'full' ? 'The window is full.'
       : state?.kind === 'hot' ? `On pace to run out: ${next?.forms[0] ?? ''}.`
-      : state?.kind === 'ok' ? 'On pace to last until the reset.' : 'Too early in the window to project a pace.'
+      : state?.kind === 'ok' ? 'On pace to last until the reset.'
+      : current ? 'Too early in the window to project a pace.' : 'No pace from a reading this old.'
     const tone = state?.kind === 'full' ? 'bad' : state?.kind === 'hot' || used >= 80 ? 'warn' : ''
-    rows.push(`<div class="card ${tone}"><div class="big">${esc(pct(used))}</div><div><p class="strong">${esc(`${name} ${pct(used)} used${when}`)}</p>`
+    rows.push(`<div class="card ${tone}${current ? '' : ' old'}"><div class="big">${esc(pct(used))}</div><div><p class="strong">${esc(`${name} ${pct(used)} used${when}`)}</p>`
       + `<div class="meter"><span style="width:${Math.max(0, Math.min(100, used)).toFixed(0)}%"></span></div>`
-      + `<p class="muted">${esc(paceText)}</p></div></div>`)
+      + `<p class="muted">${esc(paceText)}</p>${provenance(w, st, now, s.utcOffsetMinutes)}</div></div>`)
   }
   if (!rows.length) return '<p class="muted">No usage readings yet (an API key, a cloud provider, or no request so far).</p>'
   const zone = `Times are ${s.tz ? `in ${s.tz} (${utcLabel(s.utcOffsetMinutes)})` : `this machine's (${utcLabel(s.utcOffsetMinutes)})`}.`
@@ -196,6 +218,7 @@ p{margin:6px 0}
 .card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
 .card .big{font-size:1.8rem;font-weight:700;min-width:3.4ch;color:var(--ok)}
 .card.warn .big{color:var(--warn)}.card.bad .big{color:var(--bad)}
+.card.old .big{opacity:.55}.card.old .meter span{opacity:.45}.big.muted{color:var(--muted)}
 .card>div:last-child{flex:1;min-width:0}
 .meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0}
 .meter span{display:block;height:100%;background:var(--ok)}.card.warn .meter span{background:var(--warn)}.card.bad .meter span{background:var(--bad)}

@@ -87,23 +87,48 @@ test('in the same window the newest observation wins, so a stale or wrong figure
   expect(mergeLimits([{ kind: 'seven_day', percentUsed: 21, resetsAt: w, at: now }], [{ kind: 'seven_day', percentUsed: 90, resetsAt: w, at: 'soon' }], now)[0]?.percentUsed).toBe(21)
 })
 
-test('parseUsage takes a window\'s observed_at, or the time the command ran', () => {
+test('parseUsage takes a window\'s observed_at; without one, or one from a wrong clock, its age is unknown', () => {
   const line = '{"seven_day":{"used_percentage":21,"resets_at":"2026-10-28T00:00:00Z","observed_at":"2026-10-26T02:56:48.625Z"}}'
-  expect(parseUsage(line, 1)).toEqual([{ kind: 'seven_day', percentUsed: 21,
-    resetsAt: Date.parse('2026-10-28T00:00:00Z') / 1000, at: Math.floor(Date.parse('2026-10-26T02:56:48.625Z') / 1000) }])
-  expect(parseUsage('{"seven_day":{"used_percentage":21,"resets_at":"2026-10-28T00:00:00Z"}}', 1234)?.[0]?.at).toBe(1234)
+  expect(parseUsage(line, Date.parse('2026-10-26T03:00:00Z') / 1000)).toEqual([{ kind: 'seven_day', percentUsed: 21,
+    resetsAt: Date.parse('2026-10-28T00:00:00Z') / 1000, at: Math.floor(Date.parse('2026-10-26T02:56:48.625Z') / 1000), src: 'command' }])
+  // The time the command ran says when it printed, not when the figure was measured.
+  expect(parseUsage('{"seven_day":{"used_percentage":21,"resets_at":"2026-10-28T00:00:00Z"}}', 1234)?.[0]?.at).toBeUndefined()
+  // A reading from more than five minutes ahead is a wrong clock, not a fresh figure.
+  expect(parseUsage(line, Date.parse('2026-10-26T02:50:00Z') / 1000)?.[0]?.at).toBeUndefined()
+  expect(parseUsage(line, Date.parse('2026-10-26T02:53:00Z') / 1000)?.[0]?.at).toBeDefined()
 })
 
 test('parseUsage reads the first line as JSON and nothing else', () => {
   const line = '{"five_hour":{"used_percentage":42.5,"resets_at":"2026-10-23T12:00:00Z"},"seven_day":{"used_percentage":70,"resets_at":"2026-10-27T00:00:00Z"}}'
   expect(parseUsage(line + '\nignored')).toEqual([
-    { kind: 'five_hour', percentUsed: 42.5, resetsAt: Date.parse('2026-10-23T12:00:00Z') / 1000 },
-    { kind: 'seven_day', percentUsed: 70, resetsAt: Date.parse('2026-10-27T00:00:00Z') / 1000 },
+    { kind: 'five_hour', percentUsed: 42.5, resetsAt: Date.parse('2026-10-23T12:00:00Z') / 1000, src: 'command' },
+    { kind: 'seven_day', percentUsed: 70, resetsAt: Date.parse('2026-10-27T00:00:00Z') / 1000, src: 'command' },
   ])
   expect(parseUsage('not json')).toBeUndefined()
   expect(parseUsage('')).toBeUndefined()
   expect(parseUsage('{"five_hour":{"used_percentage":"9","resets_at":"2026-10-23T12:00:00Z"}}')).toBeUndefined()
   expect(parseUsage('{"five_hour":{"used_percentage":9,"resets_at":"soon"}}')).toBeUndefined()
+  // A negative percent is a broken reading, not an empty window; past 100 reads full.
+  expect(parseUsage('{"five_hour":{"used_percentage":-3,"resets_at":"2026-10-23T12:00:00Z"}}')).toBeUndefined()
+  expect(parseUsage('{"five_hour":{"used_percentage":104,"resets_at":"2026-10-23T12:00:00Z"}}')?.[0]?.percentUsed).toBe(100)
+})
+
+test('mergeLimits takes a reading whole: its percent, time and source travel together', () => {
+  const now = 1_800_000_000
+  const w = now + 3600
+  const mine = [{ kind: 'five_hour', percentUsed: 30, resetsAt: w, at: now - 600, src: 'engine' as const }]
+  // A newer command reading wins, and says it came from the command; the reset first read stays.
+  expect(mergeLimits(mine, [{ kind: 'five_hour', percentUsed: 33, resetsAt: w + 20, at: now - 60, src: 'command' }], now))
+    .toEqual([{ kind: 'five_hour', percentUsed: 33, resetsAt: w, at: now - 60, src: 'command' }])
+  // An older one leaves this session's own, source and all.
+  expect(mergeLimits(mine, [{ kind: 'five_hour', percentUsed: 33, resetsAt: w, at: now - 900, src: 'command' }], now)).toEqual(mine)
+  // An unknown source is dropped from the reading, not trusted.
+  expect(mergeLimits([], [{ kind: 'five_hour', percentUsed: 5, resetsAt: w, at: now, src: 'oracle' }], now))
+    .toEqual([{ kind: 'five_hour', percentUsed: 5, resetsAt: w, at: now }])
+  // The same reading any order: whoever writes last, sessions agree.
+  const a = { kind: 'seven_day', percentUsed: 40, resetsAt: w, at: now - 30, src: 'engine' as const }
+  const b = { kind: 'seven_day', percentUsed: 38, resetsAt: w, at: now - 10, src: 'command' as const }
+  expect(mergeLimits([a], [b], now)).toEqual(mergeLimits([b], [a], now))
 })
 
 test('parseBanked reads the banked resets beside the windows, or nothing', () => {

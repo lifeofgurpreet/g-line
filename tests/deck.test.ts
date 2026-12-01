@@ -64,7 +64,11 @@ test('the cold-cache heads-up says Claude Code compacts first when idle compacti
 })
 
 test('the status tool: a JSON snapshot with scope and basis; unknown stays null, never advice', async () => {
-  const body = JSON.parse(statusJson({ p: P, now: NOW, observedAt: NOW - 30, compactAt: 967_000, compactOn: true }))
+  const body = JSON.parse(statusJson({ p: P, now: NOW, lastRequestAt: NOW - 30, compactAt: 967_000, compactOn: true }))
+  expect(body.schema).toBe(2)
+  // No one time for figures that weren't read together: each window carries its own.
+  expect(body.observed_at).toBeUndefined()
+  expect(body.cache.last_request_at).toMatch(/^2025-/)
   expect(body.context).toEqual({ scope: 'main_session', used_tokens: 42_000, window_tokens: 1_000_000, used_percent: 4,
     auto_compact: { enabled: true, threshold_tokens: 967_000, headroom_tokens: 925_000, basis: 'engine_local_estimate' } })
   expect(body.limits.scope).toBe('account')
@@ -131,4 +135,36 @@ test('a cold cache keeps its size while there is room, in its shortest form too'
   expect(tight.next.find(part => part.key === 'cache')?.text).toBe('cache cold, next turn rebuilds 57k')
   // What isn't needed goes first: the branch, not a figure.
   expect([tight.next, ...tight.more].flat().map(part => part.key)).toEqual(['model', 'cache', 'others', 'five_hour_next', 'seven_day_next'])
+})
+
+const AT = (age: number, source: 'engine' | 'shared' | 'command' = 'engine') => ({ observed_at: NOW - age, source })
+
+test('an old reading says how old wherever it shows, and never shrinks into a current-looking one', async () => {
+  const old: Payload = { ...P, rate_limits: { five_hour: { used_percentage: 34, resets_at: NOW + 3600, ...AT(52 * 60, 'command') },
+    seven_day: { used_percentage: 20, resets_at: NOW + 86400, ...AT(60) } } }
+  const d = deck(old, O, {})
+  expect(joined(d.now)).toBe('ctx 4% · 5h last 34% · command 52m old · wk 20%')
+  for (const room of [60, 40, 30, 24]) {
+    const text = joined(deck(old, O, { now: room, next: 80, rows: 3 }).now) + ' ' + deck(old, O, { now: room, next: 80, rows: 3 }).next.map(x => x.text).join(' ')
+    if (text.includes('34%')) expect(text).toMatch(/34%( · command)? 52m old/)
+  }
+  // An old reading gives no pace: a projection from it would read as a slower burn than the real one.
+  const hot: Payload = { ...P, rate_limits: { seven_day: { used_percentage: 79, resets_at: NOW + 2 * 86400, ...AT(40 * 60) } } }
+  expect(joined(deck(hot, O, {}).next)).toContain('wk resets in 2d (')
+  expect(alerts(hot, O).some(a => a.id.startsWith('seven_day'))).toBe(false)
+  // A current reading from the command reads as any other.
+  const fresh: Payload = { ...P, rate_limits: { five_hour: { used_percentage: 34, resets_at: NOW + 3600, ...AT(5 * 60, 'command') } } }
+  expect(joined(deck(fresh, O, {}).now)).toBe('ctx 4% · 5h 34%')
+})
+
+test('a window that reset since its reading awaits a new one; a reading with no time says so', async () => {
+  const reset: Payload = { ...P, rate_limits: { five_hour: { used_percentage: 97, resets_at: NOW - 60, ...AT(3 * 3600) } } }
+  expect(joined(deck(reset, O, {}).now)).toBe('ctx 4% · 5h reset, awaiting a reading')
+  expect(joined(deck(reset, O, { now: 22 }).now)).toBe('ctx 4% · 5h reset')
+  const untimed: Payload = { ...P, rate_limits: { five_hour: { used_percentage: 34, resets_at: NOW + 3600, source: 'command' } } }
+  expect(joined(deck(untimed, O, {}).now)).toBe('ctx 4% · 5h last 34% · command age unknown')
+  const body = JSON.parse(statusJson({ p: reset, now: NOW, section: 'limits' }))
+  expect(body.limits.five_hour).toEqual(expect.objectContaining({ standing: 'reset', used_percent: null, last_reading: 97, source: 'engine' }))
+  const stale = JSON.parse(statusJson({ p: { rate_limits: { seven_day: { used_percentage: 20, resets_at: NOW + 86400, ...AT(3600, 'shared') } } }, now: NOW, section: 'limits' }))
+  expect(stale.limits.seven_day).toEqual(expect.objectContaining({ standing: 'old', used_percent: null, last_reading: 20, source: 'shared', age_seconds: 3600 }))
 })

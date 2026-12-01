@@ -11,7 +11,11 @@ export type Snap = {
   /** The effort the person set, when the guard ran the last main-loop request lower. */
   effortSet?: string
   context?: { tokens?: number; window?: number; percent?: number }
-  rateLimits?: { kind: string; percentUsed: number; resetsAt?: number; at?: number }[]
+  /**
+   * Each usage window as last read: `at` when it was read (Unix seconds; none when its source didn't say),
+   * `src` where (this session's engine, another session's that shared it, or the `usage_command`).
+   */
+  rateLimits?: { kind: string; percentUsed: number; resetsAt?: number; at?: number; src?: 'engine' | 'shared' | 'command' }[]
   costUsd?: number
   /** Milliseconds since the epoch. */
   startedAt?: number
@@ -59,6 +63,12 @@ export type Snap = {
   }
   git?: { branch?: string; dirty?: boolean } | null
   account?: string | null
+  /**
+   * The last account the command named. A reading that names none (a failure, an empty line) is no
+   * new account: the one after it is compared with this, so readings can't pass from one account
+   * to the next through it.
+   */
+  knownAccount?: string
   /** Highest percent seen per usage window, keyed `<kind>:<resets at>`. */
   peaks?: Record<string, number>
 }

@@ -17,14 +17,14 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { AgentRow, Receipt, Snap, Totals } from '../types'
-import { SEP, alerts, clock, duration, layoutKeys, modelName, pct, segments, str, toastMs, tokens, utcLabel, width, zoneNamed, zoneOffset } from './core'
+import { FRESH_SECONDS, SEP, alerts, clock, duration, layoutKeys, modelName, pct, segments, str, toastMs, tokens, utcLabel, width, zoneNamed, zoneOffset } from './core'
 import type { Limit } from './roster'
 import { inForce, keepsLast, noticeRows, noticeSegment, readNotices, runFailure, toastFor, toastsDue } from './notices'
 import type { Notice, NoticeSeen, NoticesFailure } from './notices'
 import { LIMITS_PREFIX, ROSTER_PREFIX, bankedSegment, bankedWords, mergeLimits, parseBanked, parseUsage, othersSegment, rosterOf, rosterRow, staleRosterKeys } from './roster'
 import type { Banked } from './roster'
 import type { RosterEntry, RosterState } from './roster'
-import type { Offset, Options, Payload, Preset, Segment, Tone } from './core'
+import type { Offset, Options, Payload, Preset, Segment, Source, Tone } from './core'
 import {
   EMPTY_TOTALS, RECEIPT_PRESETS, agentsSegment, cacheHit, cardLines, coach, compactionText, contextView, costRatio,
   dayOf, fitParts, forecast, forecastSegment, isActive, isEnded, ledger, loopWarning, money, nearCompactSegment, receiptSpec,
@@ -43,7 +43,7 @@ import type { PulseFeed, PulseItem, Shown } from './pulse'
 import { gitSegmentOf } from './core'
 import {
   AGENT_TYPE_MODELS, KEEP_WARM_DEFAULTS, accountIdentity, dateWords, accountKey, agentModel, cappedEffort, changeText, drainText, effortKeepsCache, bridgeDue, endText, epochOf, evaluate, groupOf, guardForms, liftsAt, inForceText, leaseFile, leaseFree, leaseOf, leaseText, namesAccounts, readBack, ruleText, simulated, stopText,
-  resumeAt, fiveHourLeftOf, WARM_MISS, warmDue, warmForms, whyLines, cacheTtl, writtenTtl, compactDue, deferDue, deferralOwed, idleCompactionDue, IDLE_COMPACTION_AT, OUT_OF_REREADS,
+  resumeAt, sameWindow, fiveHourLeftOf, WARM_MISS, warmDue, warmForms, whyLines, cacheTtl, writtenTtl, compactDue, deferDue, deferralOwed, idleCompactionDue, IDLE_COMPACTION_AT, OUT_OF_REREADS,
   queueCache, reportedTtl, stableResets,
 } from './guard'
 import type { Effort, Facts, KeepWarm, Simulation, Verdict, WarmCode, WindowName } from './guard'
@@ -457,7 +457,8 @@ export function payload(s: Snap, nowSeconds: number, ttl: '5m' | '1h' | undefine
   const limits: NonNullable<Payload['rate_limits']> = {}
   for (const limit of s.rateLimits ?? []) {
     if (limit.kind === 'five_hour' || limit.kind === 'seven_day' || limit.kind === 'spend_limit') {
-      limits[limit.kind] = { used_percentage: limit.percentUsed, resets_at: limit.resetsAt }
+      limits[limit.kind] = { used_percentage: limit.percentUsed, resets_at: limit.resetsAt,
+        ...(limit.at !== undefined ? { observed_at: limit.at } : {}), source: limit.src ?? 'engine' }
     }
   }
   if (Object.keys(limits).length) p.rate_limits = limits
@@ -694,10 +695,25 @@ let ownSince = 0
 /** The account is to be read again on the next beat: a reading waits to be shared until it is. */
 let accountDue = false
 
-/** The engine's readings as this session's own, or none while they may still be another account's. */
-function ownLimits(list: readonly { kind: string; percentUsed: number; resetsAt?: string }[]): Snap['rateLimits'] {
+type Figure = { percentUsed: number; resetsAt?: number }
+
+/** One figure read twice: the same percent, and a reset no more than the engine's second or so apart. */
+const sameFigure = (a: Figure, b: Figure) => a.percentUsed === b.percentUsed && sameWindow(a.resetsAt, b.resetsAt)
+
+/**
+ * The engine's readings as this session's own, or none while they may still be
+ * another account's. Each is as new as the session's last response (a main
+ * turn's or a re-read's); asking the engine again reads nothing new. After a
+ * reload, which forgets that time, a figure the session already held keeps the
+ * time it held; any other has none: one the engine had at start is its own, of
+ * unknown age.
+ */
+function ownLimits(list: readonly { kind: string; percentUsed: number; resetsAt?: string }[], held: Snap['rateLimits']): Snap['rateLimits'] {
   if (ownSince && (lastResponseAt === undefined || lastResponseAt * 1000 < ownSince)) return []
-  return limitsOf(list, lastResponseAt)
+  return limitsOf(list).map(l => {
+    const at = lastResponseAt ?? held?.find(h => h.kind === l.kind && h.src === 'engine' && sameFigure(h, l))?.at
+    return at !== undefined ? { ...l, at } : l
+  })
 }
 
 /**
@@ -867,7 +883,8 @@ async function shareLimits($: EngineInterface): Promise<void> {
   try {
     const key = accountKey(s.account)
     const value = await $.store.get(`${LIMITS_PREFIX}${key}`)
-    const theirs = value && typeof value === 'object' ? (value as { limits?: unknown }).limits : undefined
+    const stored = value && typeof value === 'object' ? (value as { limits?: unknown }).limits : undefined
+    const theirs = relayed(stored)
     shared = { account: key, limits: theirs }
     const merged = mergeLimits(s.rateLimits, theirs, (await nowMs($)) / 1000)
     if (JSON.stringify(merged) !== JSON.stringify(s.rateLimits ?? [])) {
@@ -884,17 +901,30 @@ async function shareLimits($: EngineInterface): Promise<void> {
     }
     // Written only when it says something the store doesn't: thirty idle sessions on one account
     // each rewrote the same readings every beat.
-    if (merged.length && JSON.stringify(merged) !== JSON.stringify(Array.isArray(theirs) ? theirs : [])) {
-      await $.store.set(`${LIMITS_PREFIX}${key}`, { at: await nowMs($), limits: merged })
+    // The store keeps where each reading was taken (an engine or a command), not who passed it on.
+    const origin = merged.map(l => (l.src === 'shared' ? { ...l, src: 'engine' as const } : l))
+    if (origin.length && JSON.stringify(origin) !== JSON.stringify(Array.isArray(stored) ? stored : [])) {
+      await $.store.set(`${LIMITS_PREFIX}${key}`, { at: await nowMs($), limits: origin })
     }
   } catch {
     // the store is busy: this session's own reading stands
   }
 }
 
-function limitsOf(list: readonly { kind: string; percentUsed: number; resetsAt?: string }[], at?: number): Snap['rateLimits'] {
+function limitsOf(list: readonly { kind: string; percentUsed: number; resetsAt?: string }[]): NonNullable<Snap['rateLimits']> {
   return list.map(l => ({ kind: l.kind, percentUsed: l.percentUsed,
-    resetsAt: l.resetsAt ? Math.floor(Date.parse(l.resetsAt) / 1000) : undefined, ...(at !== undefined ? { at } : {}) }))
+    resetsAt: l.resetsAt ? Math.floor(Date.parse(l.resetsAt) / 1000) : undefined, src: 'engine' as const }))
+}
+
+/**
+ * Readings the store holds, as this session holds them: one an engine read is
+ * `shared` here (this session's own wins a tie, so it keeps its own name). Its
+ * time stays the one it was read at.
+ */
+function relayed(list: unknown): unknown {
+  return Array.isArray(list)
+    ? list.map(l => (l && typeof l === 'object' && (l as { src?: unknown }).src === 'engine' ? { ...l, src: 'shared' } : l))
+    : list
 }
 
 /** The highest percent each window has reached, so a reset can say what it freed. */
@@ -1146,7 +1176,9 @@ async function watchCompaction($: EngineInterface): Promise<void> {
 
 async function measure($: EngineInterface): Promise<void> {
   const usage = await $.session.usage()
-  const limits = withShared((await read($, snap)).account, ownLimits(usage.rateLimits), await nowSeconds($))
+  const seconds = await nowSeconds($)
+  const was = await read($, snap)
+  const limits = withShared(was.account, ownLimits(usage.rateLimits, was.rateLimits), seconds)
   await update($, snap, s => ({
     ...s,
     startedAt: usage.startedAt,
@@ -1209,16 +1241,19 @@ async function readAccount($: EngineInterface): Promise<void> {
     // A command that colours its output still names the account: the escapes go, the words stay.
     // Read as it came, a coloured line was no account at all, and nothing said so.
     const line = str(clean(run.stdout.split('\n')[0] ?? '', 120), 120)
-    const before = (await read($, snap)).account
+    const was = await read($, snap)
+    const before = was.account || was.knownAccount
     // Another account: caches are kept per organization, so the cache this
     // session counted on isn't the new account's. Count it cold, but only a
     // cache written before the old account's last confirmed reading: one
     // written since may already be the new account's (the switch came while
     // idle and the turn after it ran on the new one before this reading).
+    // Compared with the last account named, so a reading that named none between two accounts can't
+    // carry the first one's figures over to the second.
     const moved = !!before && !!line && accountIdentity(before) !== accountIdentity(line)
     const cold = (c: Snap['cache']) => moved && !!c?.cached && c.lastAt * 1000 <= confirmedAt
     if (moved) await forgetReadings($)
-    await update($, snap, s => ({ ...s, account: line ?? null,
+    await update($, snap, s => ({ ...s, account: line ?? null, ...(line ? { knownAccount: line } : {}),
       ...(moved ? { rateLimits: [], peaks: {} } : {}),
       cache: cold(s.cache) && s.cache ? { ...s.cache, accountChanged: true } : s.cache }))
     if (cold((await read($, snap)).cache)) {
@@ -1778,6 +1813,14 @@ function footerLabels(extras: Extras): string[] {
 type Row = { key: string; text: string; tone?: Tone; bold?: boolean }
 
 /** A span for the pane: seconds under a minute, then the line's own spelling (`8h 45m`, `1d 2h`). */
+/** Where a reading came from and when, for the pane: `read 3m ago (14:02) by this session`. */
+function readFrom(l: { at?: number; src?: Source }, seconds: number): string {
+  const from = l.src === 'command' ? 'by your usage_command' : l.src === 'shared' ? 'by another session here' : 'by this session'
+  if (l.at === undefined) return `${from}, at a time it didn't say`
+  const age = Math.max(0, seconds - l.at)
+  return `read ${age < 60 ? 'just now' : `${ago(age * 1000)} ago`} (${clock(l.at, seconds, zoneClock)}) ${from}${age >= FRESH_SECONDS ? ', so the figure may be behind' : ''}`
+}
+
 function ago(ms: number): string {
   const s = Math.floor(ms / 1000)
   return s < 60 ? `${Math.max(0, s)}s` : duration(s)
@@ -1861,13 +1904,20 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
     const week = l.week.reduce((sum, d) => sum + d.cost, 0)
     rows.push({ key: 'd-week', text: `7 days ${spark(l.week.map(d => d.cost))} ${money(week)}` })
   }
-  // The windows' resets on your own clock.
-  const resets = (s.rateLimits ?? []).filter(l => (l.kind === 'five_hour' || l.kind === 'seven_day') && l.resetsAt && l.resetsAt > seconds)
-  if (resets.length) {
+  // The windows' resets on your own clock, and where each reading came from and when.
+  const windows = (s.rateLimits ?? []).filter(l => (l.kind === 'five_hour' || l.kind === 'seven_day') && l.resetsAt)
+  if (windows.length) {
     rows.push({ key: 'h-windows', text: 'Usage windows (your local time)', bold: true })
-    for (const l of resets) {
+    for (const l of windows) {
       const at = l.resetsAt ?? 0
-      rows.push({ key: `w-${l.kind}`, text: `${l.kind === 'five_hour' ? '5-hour' : 'weekly'} ${pct(l.percentUsed)} used, resets ${clock(at, seconds, zoneClock)} (in ${ago((at - seconds) * 1000)})` })
+      const name = l.kind === 'five_hour' ? '5-hour' : 'weekly'
+      if (at <= seconds) {
+        rows.push({ key: `w-${l.kind}`, text: `${name} reset ${clock(at, seconds, zoneClock)} · awaiting a reading of the new window (the last read ${pct(l.percentUsed)})` })
+        continue
+      }
+      const old = l.at !== undefined && seconds - l.at >= FRESH_SECONDS
+      rows.push({ key: `w-${l.kind}`, ...(old || l.at === undefined ? { tone: 'warn' as const } : {}),
+        text: `${name} ${pct(l.percentUsed)} used, resets ${clock(at, seconds, zoneClock)} (in ${ago((at - seconds) * 1000)}) · ${readFrom(l, seconds)}` })
     }
   }
   const banked = bankedFor(s.account)
@@ -3574,7 +3624,9 @@ export const register: Register = (on, options) => {
   })
 
   on('session.measure', async ($, e, next) => {
-    const limits = withShared((await read($, snap)).account, ownLimits(e.rateLimits), await nowSeconds($))
+    const seconds = await nowSeconds($)
+    const was = await read($, snap)
+    const limits = withShared(was.account, ownLimits(e.rateLimits, was.rateLimits), seconds)
     await update($, snap, s => ({
       ...s,
       context: { tokens: e.context.tokens, window: e.context.window, percent: e.context.percent },
@@ -3737,7 +3789,7 @@ export const register: Register = (on, options) => {
     const s = await read($, snap)
     const c = await read($, contextAtom)
     const text = statusJson({
-      p: payload(s, seconds, ttl, idle), now: seconds, observedAt: s.cache?.lastAt,
+      p: payload(s, seconds, ttl, idle), now: seconds, lastRequestAt: s.cache?.lastAt,
       compactAt: c?.threshold, compactOn: c ? c.threshold !== undefined : undefined,
       section: typeof (e as unknown as Record<string, unknown>).section === 'string' ? String((e as unknown as Record<string, unknown>).section) : undefined,
       disabled: await read($, hidden),
