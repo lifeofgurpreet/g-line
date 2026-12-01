@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T03:24:17Z",
+ "generated_at": "2026-12-01T03:57:23Z",
  "items": [
   {
    "title": "In a new “pacing the frontier” essay, Dario Amodei urges Congress to pass laws on risk assessments…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T23:01:32Z",
    "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
    "author_name": "Anthropic",
-   "likes": 24633,
+   "likes": 26164,
    "story": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cryptography, saying the results have no practical consequences"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-01T02:19:41Z",
    "text": "Today we are excited to announce that Cursor will now be known as Grok Fuckshit",
    "author_name": "Casey Newton",
-   "likes": 39,
+   "likes": 47,
    "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
   },
   {
@@ -44,7 +44,7 @@
    "published_at": "2026-11-30T19:16:06Z",
    "text": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview. Society has something genuinely great. I'm excited for the next 4 years too, but with more reservations. We must proceed with some limits that ensure people remain in control.",
    "author_name": "Sam Altman",
-   "likes": 16976,
+   "likes": 17609,
    "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
@@ -60,8 +60,8 @@
    "url": "https://cirg.org/statements/1/?dedupe",
    "source": "Hacker News",
    "published_at": "2026-11-30T22:55:32Z",
-   "text": "364 points and 232 comments on Hacker News.",
-   "points": 364,
+   "text": "385 points and 240 comments on Hacker News.",
+   "points": 385,
    "discussion": "https://news.ycombinator.com/item?id=50707834"
   },
   {
@@ -71,7 +71,7 @@
    "published_at": "2026-11-30T21:12:23Z",
    "text": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & security standards are critical to manage potential risks while unlocking AI’s incredible potential. Looking forward to working with governments to get this balance right.",
    "author_name": "Demis Hassabis",
-   "likes": 1837,
+   "likes": 1882,
    "story": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months"
   },
   {
@@ -104,8 +104,8 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "1039 points and 349 comments on Hacker News.",
-   "points": 1039,
+   "text": "1042 points and 350 comments on Hacker News.",
+   "points": 1042,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
@@ -115,7 +115,7 @@
    "published_at": "2026-11-30T17:58:38Z",
    "text": "According to OpenRouter, Google models overtook Anthropic models in usage for the first time in 2026. A good indicator showing that Gemini 4 Neon was a move in the right direction. Yet, I am sure that the majority of this usage was \"testing\"!",
    "author_name": "🚨 AI News | TestingCatalog",
-   "likes": 461,
+   "likes": 469,
    "story": "OpenRouter says users spent more on Google models than on Anthropic's on Nov. 29, for the first time in 2026, and Google was the top model maker by total spend"
   },
   {
@@ -131,8 +131,8 @@
    "url": "https://www.crowdgpt.net/",
    "source": "Hacker News",
    "published_at": "2026-11-30T19:48:01Z",
-   "text": "335 points and 128 comments on Hacker News.",
-   "points": 335,
+   "text": "346 points and 133 comments on Hacker News.",
+   "points": 346,
    "discussion": "https://news.ycombinator.com/item?id=50705136"
   }
  ],
