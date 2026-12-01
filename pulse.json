@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T04:29:47Z",
+ "generated_at": "2026-12-01T05:01:58Z",
  "items": [
   {
    "title": "In a new “pacing the frontier” essay, Dario Amodei urges Congress to pass laws on risk assessments…",
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T23:01:32Z",
    "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
    "author_name": "Anthropic",
-   "likes": 27457,
+   "likes": 28669,
    "story": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cryptography, saying the results have no practical consequences"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-01T02:19:41Z",
    "text": "Today we are excited to announce that Cursor will now be known as Grok Fuckshit",
    "author_name": "Casey Newton",
-   "likes": 64,
+   "likes": 76,
    "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
   },
   {
@@ -44,7 +44,7 @@
    "published_at": "2026-11-30T19:16:06Z",
    "text": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview. Society has something genuinely great. I'm excited for the next 4 years too, but with more reservations. We must proceed with some limits that ensure people remain in control.",
    "author_name": "Sam Altman",
-   "likes": 18159,
+   "likes": 18690,
    "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
@@ -60,8 +60,8 @@
    "url": "https://cirg.org/statements/1/?dedupe",
    "source": "Hacker News",
    "published_at": "2026-11-30T22:55:32Z",
-   "text": "412 points and 253 comments on Hacker News.",
-   "points": 412,
+   "text": "425 points and 260 comments on Hacker News.",
+   "points": 425,
    "discussion": "https://news.ycombinator.com/item?id=50707834"
   },
   {
@@ -71,7 +71,7 @@
    "published_at": "2026-11-30T21:12:23Z",
    "text": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & security standards are critical to manage potential risks while unlocking AI’s incredible potential. Looking forward to working with governments to get this balance right.",
    "author_name": "Demis Hassabis",
-   "likes": 1917,
+   "likes": 1949,
    "story": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months"
   },
   {
@@ -115,12 +115,12 @@
    "published_at": "2026-11-30T17:58:38Z",
    "text": "According to OpenRouter, Google models overtook Anthropic models in usage for the first time in 2026. A good indicator showing that Gemini 4 Neon was a move in the right direction. Yet, I am sure that the majority of this usage was \"testing\"!",
    "author_name": "🚨 AI News | TestingCatalog",
-   "likes": 477,
+   "likes": 486,
    "story": "OpenRouter says users spent more on Google models than on Anthropic's on Nov. 29, for the first time in 2026, and Google was the top model maker by total spend"
   },
   {
    "title": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY 2026 and is likely to face con…",
-   "url": "https://www.wsj.com/tech/he-was-jensen-huangs-pit-bull-in-d-c-now-hes-playing-defense-9c504366",
+   "url": "https://www.wsj.com/tech/he-was-jensen-huangs-pit-bull-in-d-c-now-hes-playing-defense-9c504366?st=uiEDB4&reflink=desktopwebshare_permalink",
    "source": "Wall Street Journal",
    "published_at": "2026-12-01T04:16:08Z",
    "text": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY 2026 and is likely to face congressional scrutiny over chip exports and Asian partners. As Nvidia faces inquiries over chip exports and affairs, its top lawyer finds himself defending the company he helped steer in Washington",
@@ -131,8 +131,8 @@
    "url": "https://www.crowdgpt.net/",
    "source": "Hacker News",
    "published_at": "2026-11-30T19:48:01Z",
-   "text": "363 points and 137 comments on Hacker News.",
-   "points": 363,
+   "text": "373 points and 143 comments on Hacker News.",
+   "points": 373,
    "discussion": "https://news.ycombinator.com/item?id=50705136"
   }
  ],
