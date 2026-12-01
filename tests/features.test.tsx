@@ -4043,3 +4043,48 @@ test('0.31: /g-line audit lists what g-line did: the re-read it made, and the co
   expect(await pane.find({ type: 'Text', text: /^keep-warm lock files · \d+×/ })).toBeDefined()
   await pane.unmount()
 })
+
+test('0.32: with usage_shared, sessions on one account share one run of the usage_command; an old one is run again and published', { timeoutMs: 30_000 }, async ($, on) => {
+  const store: Record<string, unknown> = {}
+  const w = world(on, {}, store)
+  w.config = { account_command: ['acct'], usage_command: ['usage'], usage_shared: true }
+  const resets = new Date(w.clock.now() + 3 * 3600_000).toISOString()
+  const line = (pct: number) => `{"five_hour":{"used_percentage":${pct},"resets_at":"${resets}","observed_at":"${new Date(NOW * 1000).toISOString()}"}}`
+  let runs = 0
+  w.run = argv => (argv[0] === 'acct' ? { value: { exitCode: 0, stdout: 'team@example.com\n', stderr: '' } }
+    : argv[0] === 'usage' ? (runs += 1, { value: { exitCode: 0, stdout: `${line(61)}\n`, stderr: '' } }) : undefined)
+  engineBelow(on)
+  const tails: (string | undefined)[] = []
+  on('ui.render', { component: 'PromptHint' }, ($, e) => {
+    tails.push(e.props.tail)
+    const { Text } = $.ui.resolve(e)
+    return <Text>{e.props.hint}</Text>
+  })
+  // Another session on the account ran it a moment ago.
+  store['usage-run:team@example.com'] = { at: w.clock.now(), command: 'usage', line: line(44) }
+  await start($)
+  await w.clock.advance(15_000)
+  expect(runs).toBe(0)
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint', props: HINT_PROPS as never, viewport: { columns: 200, rows: 40 } })
+  await ui.unmount()
+  expect(tails[tails.length - 1]).toMatch(/5h 44%/)
+  // Its run grows old: this session runs the command and publishes its own line for the others.
+  await w.clock.advance(135_000)
+  expect(runs).toBe(1)
+  expect((store['usage-run:team@example.com'] as { line: string }).line).toBe(line(61))
+})
+
+test('0.32: without usage_shared, each session runs its own usage_command', { timeoutMs: 30_000 }, async ($, on) => {
+  const store: Record<string, unknown> = {}
+  const w = world(on, {}, store)
+  w.config = { account_command: ['acct'], usage_command: ['usage'] }
+  let runs = 0
+  w.run = argv => (argv[0] === 'acct' ? { value: { exitCode: 0, stdout: 'team@example.com\n', stderr: '' } }
+    : argv[0] === 'usage' ? (runs += 1, { value: { exitCode: 0, stdout: '{}\n', stderr: '' } }) : undefined)
+  engineBelow(on)
+  store['usage-run:team@example.com'] = { at: w.clock.now(), command: 'usage', line: '{}' }
+  await start($)
+  await w.clock.advance(15_000)
+  expect(runs).toBe(1)
+  expect(store['usage-run:team@example.com']).toEqual({ at: NOW * 1000, command: 'usage', line: '{}' })
+})

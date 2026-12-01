@@ -49,6 +49,7 @@ the same setting.
 | `tz` | Your time zone (an IANA name such as `Europe/London`) for every time g-line shows: resets, projections, receipts, the guard's words. With none, or `auto`, times follow the zone the machine's system keeps, read again every five minutes: a laptop that travels follows without a restart, and a `TZ` the session was launched with doesn't decide. With a `tz` that isn't the machine's zone, the first time on line 2 and the guard's refusals name it (`21:45 UTC+11`), and the pane names both zones. A time on the far side of a daylight-saving change takes the offset of its own moment | `auto` |
 | `account_command` | A command of yours, as a list of words, whose first line names the account (see below). Off unless set | none |
 | `usage_command` | A command of yours that prints the account's usage (see below). Only with an `account_command` | none |
+| `usage_shared` | Sessions on one account share one run of `usage_command` (see below) | `false` |
 | `notices_command` | A command of yours that prints heads-ups as JSON (see [Notices](notices.md)): a toast the first time, a marker on line 2 while they stand, `/g-line notices` for the list. Off unless set | none |
 | `notices_interval_minutes` | How often g-line runs `notices_command` | `5` |
 | `notices_repeat_hours` | Hours before the same notice's toast repeats (an urgent one repeats every 2 at most) | `6` |
@@ -95,6 +96,13 @@ g-line runs it about every 2 minutes (5-second limit), only with an `account_com
 spent in a session on another machine shows here and the guard acts on it. Failures and other
 output change nothing. g-line makes no network call itself; whatever the command fetches is its
 own doing.
+
+With many sessions open, each runs it. If your command's answer depends only on the account (not on
+the directory a session works in, nor its environment), set `"usage_shared": true`: a session that
+finds another's run for the same account and command under two minutes old uses that run's line,
+and only when there is none does it run the command and leave its line for the others. Sessions
+share runs only within one Claude Code configuration directory. `/g-line audit` counts runs it
+used this way separately from its own.
 
 The same line may also say how many rate-limit resets the account has banked, if your provider
 gives them and your command can read them:

@@ -756,23 +756,19 @@ async function refreshUsage($: EngineInterface): Promise<void> {
       usageAt = 0
       return
     }
-    noteStarted('your usage_command')
-    const run = await $.process.run(command, { timeoutMs: 5000 })
-    if (run.exitCode !== 0) {
-      await commandFailed($, 'usage_command', `exit ${run.exitCode}`)
-      return
-    }
-    mended('usage_command')
+    const key = accountKey(account)
+    // With `usage_shared`, a run another session on this account made in the last two minutes is this one's too.
+    const stdout = (config.usageShared ? await sharedUsage($, key, command, now) : undefined) ?? await runUsage($, command, key, now)
+    if (stdout === undefined) return
     // The account changed while the command ran: its figures are for the one before.
     if ((await read($, snap)).account !== account) {
       usageAt = 0
       return
     }
-    const key = accountKey(account)
     // A good run that names no banked resets clears the last count: it may have been used.
-    const banked = parseBanked(run.stdout)
+    const banked = parseBanked(stdout)
     fedBanked = banked ? { account: key, banked } : undefined
-    const limits = parseUsage(run.stdout, Math.floor(now / 1000))
+    const limits = parseUsage(stdout, Math.floor(now / 1000))
     if (!limits) return
     const at = (await nowMs($)) / 1000
     fed = { account: key, limits: mergeLimits(fed?.account === key ? fed.limits : [], limits, at) }
@@ -784,6 +780,42 @@ async function refreshUsage($: EngineInterface): Promise<void> {
   } catch (error) {
     // the command failed or ran out of time: the readings stand
     await commandFailed($, 'usage_command', error)
+  }
+}
+
+/** Runs the `usage_command`; its first line, or undefined when it failed. With `usage_shared`, the run is published for the others. */
+async function runUsage($: EngineInterface, command: string[], key: string, now: number): Promise<string | undefined> {
+  noteStarted('your usage_command')
+  const run = await $.process.run(command, { timeoutMs: 5000 })
+  if (run.exitCode !== 0) {
+    await commandFailed($, 'usage_command', `exit ${run.exitCode}`)
+    return undefined
+  }
+  mended('usage_command')
+  const line = (run.stdout.split('\n')[0] ?? '').slice(0, 4000)
+  if (config.usageShared) await $.store.set(`${USAGE_SHARED}${key}`, { at: now, command: command.join('\u0000'), line }).catch(() => undefined)
+  return line
+}
+
+/** Where a shared run of the `usage_command` is kept, per account: one session runs it, the others read its line. */
+const USAGE_SHARED = 'usage-run:'
+
+/**
+ * The line another session's run of the same command printed for this
+ * account, under two minutes old; undefined when there is none, so this
+ * session runs it. Opt-in (`usage_shared`): a command whose answer depends on
+ * where it runs (its directory, its environment) mustn't stand in for another
+ * session's. Sessions share a store only within one Claude Code config dir.
+ */
+async function sharedUsage($: EngineInterface, key: string, command: string[], now: number): Promise<string | undefined> {
+  try {
+    const copy = (await $.store.get(`${USAGE_SHARED}${key}`)) as { at?: unknown; command?: unknown; line?: unknown } | undefined
+    if (!copy || typeof copy.at !== 'number' || typeof copy.line !== 'string' || copy.command !== command.join('\u0000')) return undefined
+    if (now - copy.at >= 115_000 || copy.at > now + 5_000) return undefined
+    noteStarted('your usage_command (another session\'s run, shared)')
+    return copy.line
+  } catch {
+    return undefined
   }
 }
 

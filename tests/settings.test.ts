@@ -57,7 +57,7 @@ test('merge reads every config.json key, and ignores malformed values', () => {
   expect(c).toEqual({
     lines: 1, pulse: true, git: true, shortHints: false, preset: 'full', icons: 'nerd', toasts: false, cacheTtl: '5m',
     accountCommand: ['echo', 'x'], notify: { cache: false, reset: false, longTurn: true, agents: true },
-    longTurnSeconds: 90, resetThreshold: 50, receipt: ['cost', 'cache', 'tools'], spinner: false, footerLabels: false, noticesIntervalMinutes: 5, noticesRepeatHours: 6,
+    longTurnSeconds: 90, resetThreshold: 50, receipt: ['cost', 'cache', 'tools'], spinner: false, footerLabels: false, noticesIntervalMinutes: 5, noticesRepeatHours: 6, usageShared: false,
     coach: true, claudeReads: true, toolStreak: 5, budget: 20, exportState: true, pulseSpeed: 'paused', pulseMute: ['𝕏'], guard: { on: true, rules: [], errors: [] }, roster: true,
   })
   expect(merge(DEFAULTS, { pulse: 'yes', lines: 7, notify: 'loud', reset_threshold: 400, icons: 'emoji' })).toEqual(DEFAULTS)
@@ -72,6 +72,9 @@ test('usage_command is a list of words, and ignored when malformed', () => {
   expect(merge(DEFAULTS, { usage_command: 'tool' }).usageCommand).toBeUndefined()
   expect(merge(DEFAULTS, { usage_command: ['ok', 3] }).usageCommand).toBeUndefined()
   expect(DEFAULTS.usageCommand).toBeUndefined()
+  expect(DEFAULTS.usageShared).toBe(false)
+  expect(merge(DEFAULTS, { usage_shared: true }).usageShared).toBe(true)
+  expect(merge(DEFAULTS, { usage_shared: 'yes' }).usageShared).toBe(false)
 })
 
 test('a saved notification choice keeps the others, from an object or the 0.5 boolean', () => {

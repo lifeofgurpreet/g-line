@@ -40,6 +40,8 @@ export type Config = {
   accountCommand?: string[]
   /** A command that prints the account's usage as JSON (another machine's spending); only with `accountCommand`. */
   usageCommand?: string[]
+  /** Sessions on one account in one Claude Code config dir share one run of `usageCommand` (opt-in: its answer must not depend on where it runs). */
+  usageShared: boolean
   /** A command that prints notices as JSON (see docs/notices.md); none by default. */
   noticesCommand?: string[]
   /** Minutes between runs of `noticesCommand`. */
@@ -70,7 +72,7 @@ export const DEFAULTS: Config = {
   lines: 2, pulse: false, pulseSpeed: 'normal', pulseMute: [], shortHints: true, git: false, preset: 'default', icons: 'none', toasts: true, cacheTtl: 'auto',
   notify: { cache: true, reset: true, longTurn: false, agents: false },
   longTurnSeconds: 60, resetThreshold: 80, receipt: 'adaptive', spinner: true, footerLabels: true,
-  noticesIntervalMinutes: 5, noticesRepeatHours: 6,
+  noticesIntervalMinutes: 5, noticesRepeatHours: 6, usageShared: false,
   coach: false, claudeReads: false, toolStreak: 3, exportState: false, guard: NO_GUARD, roster: true,
 }
 
@@ -106,6 +108,7 @@ export function merge(base: Config, raw: unknown): Config {
   if (Array.isArray(usage) && usage.length && usage.every(word => typeof word === 'string')) {
     next.usageCommand = usage as string[]
   }
+  if (typeof r.usage_shared === 'boolean') next.usageShared = r.usage_shared
   const notices = r.notices_command
   if (Array.isArray(notices) && notices.length && notices.every(word => typeof word === 'string')) {
     next.noticesCommand = notices as string[]
