@@ -13,6 +13,18 @@ export type Outbox = {
   sendingResume?: boolean
 }
 
+/**
+ * What g-line did in a session: the requests it made and prompts it sent, one
+ * by one (the newest `AUDIT_RECENT`), and everything else it started counted
+ * by purpose. `since`: when the first was counted (ms).
+ */
+export type AuditLog = {
+  since: number
+  counts: Record<string, { n: number; last: number }>
+  recent: { at: number; what: string; outcome?: string }[]
+  dropped: number
+}
+
 /** What the mod has seen of the session, kept by the host across reloads. */
 export type Snap = {
   /** Model id the last main-loop request named. */
@@ -272,7 +284,7 @@ declare module 'claude-code' {
       forecast: Forecast | null
       context: ContextView | null
       ledger: Ledger | null
-      view: 'details' | 'card' | 'settings' | 'news' | 'notices'
+      view: 'details' | 'card' | 'settings' | 'news' | 'notices' | 'audit'
       pulse: PulseFeed | null
       /** The link of the headline Pulse shows now: the cycle's rules move it on. */
       pulseNow: string | null
@@ -280,6 +292,8 @@ declare module 'claude-code' {
       newsAt: number
       /** What g-line promised to send, kept across a reload of the mod (`saveOutbox`). */
       outbox: Outbox
+      /** What g-line did in this session (`/g-line audit`). */
+      audit: AuditLog
     }
   }
 }

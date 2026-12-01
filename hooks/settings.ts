@@ -312,6 +312,7 @@ export type Command =
   | { kind: 'settings' }
   | { kind: 'news' }
   | { kind: 'notices' }
+  | { kind: 'audit' }
   | { kind: 'open' }
   | { kind: 'show' }
   | { kind: 'hide' }
@@ -341,6 +342,7 @@ export function parseCommand(args: string): Command {
   if (verb === 'settings' || verb === 'config' || verb === 'list') return { kind: 'settings' }
   if ((verb === 'news' || verb === 'read' || verb === 'reader') && !rest.length) return { kind: 'news' }
   if ((verb === 'notices' || verb === 'notice' || verb === 'alerts') && !rest.length) return { kind: 'notices' }
+  if ((verb === 'audit' || verb === 'activity') && !rest.length) return { kind: 'audit' }
   if (verb === 'open' && !rest.length) return { kind: 'open' }
   if (verb === 'on' && !rest.length) return { kind: 'show' }
   if (verb === 'guard') return guardCommand(rest)

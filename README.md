@@ -146,6 +146,12 @@ once, in every open session.
 machine's sessions, and two weeks of history. It loads nothing from the network. See
 [the dashboard](docs/dashboard.md).
 
+`/g-line audit` (or `a` in the pane) lists what g-line itself did in this session: every request
+it made and prompt it sent, one by one with what came of it (a keep-warm re-read, a compaction,
+your held prompt), and everything else it started counted by purpose (`git status · 40×`,
+`your usage_command · 12×`). It says what it can't see: what your own commands do inside, and the
+command hooks Claude Code runs for it.
+
 `/g-line card` shows a share card of the session, without your repository, branch, paths or
 account. `/g-line off` hides everything g-line draws until `/g-line on`. `/g-line set all off`
 turns every on/off setting off. `/g-line guard` and its subcommands are in [Guard](docs/guard.md).

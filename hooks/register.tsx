@@ -16,7 +16,8 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import type { AgentRow, Outbox, Receipt, Snap, Totals, TurnLive } from '../types'
+import type { AgentRow, AuditLog, Outbox, Receipt, Snap, Totals, TurnLive } from '../types'
+import { EMPTY_AUDIT, auditRows, withAction, withCounts } from './audit'
 import { FRESH_SECONDS, SEP, alerts, clock, duration, layoutKeys, modelName, pct, segments, standing, str, toastMs, tokens, utcLabel, width, zoneNamed, zoneOffset } from './core'
 import type { Limit } from './roster'
 import { inForce, keepsLast, noticeRows, noticeSegment, readNotices, runFailure, toastFor, toastsDue } from './notices'
@@ -68,6 +69,7 @@ const pulseAtom = atom({ plugin: 'g-line', key: 'pulse' } as const, null)
 const pulseNow = atom({ plugin: 'g-line', key: 'pulseNow' } as const, null)
 const newsAt = atom({ plugin: 'g-line', key: 'newsAt' } as const, 0)
 const outbox = atom({ plugin: 'g-line', key: 'outbox' } as const, {})
+const audit = atom({ plugin: 'g-line', key: 'audit' } as const, EMPTY_AUDIT)
 
 const PANE = 'g-line'
 const INSTALL = '/plugin install g-line --marketplace lifeofgurpreet/g-line'
@@ -359,6 +361,7 @@ async function readResumed($: EngineInterface): Promise<void> {
     }
     resumeLooks = 0
     await hooksRan($)
+    noteStarted('resume notes (~/.cache/g-line/resume)')
     await $.process.run(['rm', '-f', path], { timeoutMs: 2000 }).catch(() => undefined)
     const now = await nowSeconds($)
     const { at, since, context, expired } = figures
@@ -617,6 +620,7 @@ async function readSystemZone($: EngineInterface): Promise<void> {
   zoneAsked = true
   let found: string | undefined
   try {
+    noteStarted('time zone (readlink /etc/localtime)')
     const run = await $.process.run(['readlink', '/etc/localtime'], { timeoutMs: 2000 })
     if (run.exitCode === 0) found = zoneNamed(run.stdout)
   } catch {
@@ -752,6 +756,7 @@ async function refreshUsage($: EngineInterface): Promise<void> {
       usageAt = 0
       return
     }
+    noteStarted('your usage_command')
     const run = await $.process.run(command, { timeoutMs: 5000 })
     if (run.exitCode !== 0) {
       await commandFailed($, 'usage_command', `exit ${run.exitCode}`)
@@ -812,6 +817,7 @@ async function runNotices($: EngineInterface): Promise<void> {
     let failure: NoticesFailure | undefined
     let got: Notice[] | undefined
     try {
+      noteStarted('your notices_command')
       const run = await $.process.run(command, { timeoutMs: 5000 })
       failure = runFailure(run)
       if (!failure) {
@@ -1050,11 +1056,13 @@ async function holdCache($: EngineInterface, on: boolean, now: number): Promise<
   try {
     if (on && holdUntil - now < 60) {
       // Whole seconds: the PreCompact command compares them with `date +%s`.
+      noteStarted('keep-warm hold file')
       await $.fs.write(path, `${Math.floor(now) + 120}\n`)
       holdUntil = Math.floor(now) + 120
       heldThrough = Math.max(heldThrough ?? 0, holdUntil)
     } else if (!on && holdUntil) {
       holdUntil = 0
+      noteStarted('keep-warm hold file')
       await $.process.run(['rm', '-f', path], { timeoutMs: 2000 })
       // The deferral's mark goes with the hold: left behind, the next stretch's hold said "deferred" before anything was.
       await $.process.run(['rm', '-f', `${path}.deferred`], { timeoutMs: 2000 })
@@ -1075,6 +1083,7 @@ async function dropHold($: EngineInterface): Promise<void> {
   holdUntil = 0
   const path = await homeFile($, HOLD_DIR, sessionId ?? '')
   if (!path) return
+  noteStarted('keep-warm hold file')
   await $.process.run(['rm', '-f', path], { timeoutMs: 2000 }).catch(() => undefined)
   await $.process.run(['rm', '-f', `${path}.deferred`], { timeoutMs: 2000 }).catch(() => undefined)
 }
@@ -1112,6 +1121,7 @@ async function watchCompaction($: EngineInterface): Promise<void> {
     try {
       await $.fs.read(deferred)
       deferredSaid = true
+      noteStarted('keep-warm hold file')
       await $.process.run(['rm', '-f', deferred], { timeoutMs: 2000 }).catch(() => undefined)
       await toast($, `◆ Claude Code's idle compaction deferred · keep-warm holds the cache (kept warm ${warmed}/${config.guard.keepWarm?.max ?? 0})`, 8000)
       await update($, tick, n => n + 1)
@@ -1127,6 +1137,7 @@ async function watchCompaction($: EngineInterface): Promise<void> {
   } catch {
     return
   }
+  noteStarted('compaction notes (~/.cache/g-line/compacted)')
   await $.process.run(['rm', '-f', path], { timeoutMs: 2000 }).catch(() => undefined)
   await hooksRan($)
   const cache = (await read($, snap)).cache
@@ -1172,6 +1183,7 @@ async function measure($: EngineInterface): Promise<void> {
 async function refreshGit($: EngineInterface, force = false): Promise<void> {
   if (!force && !layoutHas('git')) return
   try {
+    noteStarted('git status')
     const run = await $.process.run(
       ['git', '--no-optional-locks', 'status', '--porcelain=v1', '--branch', '--untracked-files=no'],
       { timeoutMs: 2000 })
@@ -1208,6 +1220,7 @@ async function readAccount($: EngineInterface): Promise<void> {
   const command = config.accountCommand
   if (!command) return
   try {
+    noteStarted('your account_command')
     const run = await $.process.run(command, { timeoutMs: 5000 })
     accountMissed = run.exitCode !== 0
     if (accountMissed) {
@@ -1387,6 +1400,7 @@ async function nudge($: EngineInterface): Promise<void> {
 async function markLive($: EngineInterface): Promise<void> {
   if (!liveFile) return
   try {
+    noteStarted('live marker file')
     await $.fs.write(liveFile, `${Math.floor(await nowSeconds($))}\n`)
   } catch {
     // unwritable home: such a command keeps drawing, which is only redundant
@@ -1404,6 +1418,7 @@ async function setupLive($: EngineInterface): Promise<void> {
     stateFile = config.exportState ? `${home}/${STATE_DIR}/${id}.json` : undefined
     await markLive($)
     // Forget sessions that ended more than a day ago.
+    noteStarted('old live and state files cleared')
     await $.process.run(['find', `${home}/${LIVE_DIR}`, '-type', 'f', '-mmin', '+1440', '-delete'], { timeoutMs: 2000 })
     if (stateFile) await $.process.run(['find', `${home}/${STATE_DIR}`, '-type', 'f', '-mmin', '+1440', '-delete'], { timeoutMs: 2000 })
   } catch {
@@ -1441,6 +1456,7 @@ async function exportState($: EngineInterface): Promise<void> {
       cache: p.prompt_cache ? { warm: p.prompt_cache.warm, expiresAt: p.prompt_cache.expires_at } : undefined,
       agents: active, cost: s.costUsd,
     }
+    noteStarted('state file (export_state)')
     await $.fs.write(stateFile, `${JSON.stringify(body)}\n`)
   } catch {
     // best effort
@@ -1739,6 +1755,7 @@ async function readModel($: EngineInterface): Promise<void> {
 
 async function heartbeat($: EngineInterface): Promise<void> {
   beats += 1
+  await flushAudit($)
   // Another conversation under this process that no event announced: its id says so.
   const id = await $.session.id().catch(() => undefined)
   if (id && sessionId && id !== sessionId) {
@@ -2020,7 +2037,7 @@ async function cardText($: EngineInterface, seconds: number): Promise<string[]> 
   })
 }
 
-async function openPane($: EngineInterface, mode: 'details' | 'card' | 'settings' | 'news' | 'notices'): Promise<Record<string, never>> {
+async function openPane($: EngineInterface, mode: 'details' | 'card' | 'settings' | 'news' | 'notices' | 'audit'): Promise<Record<string, never>> {
   await update($, view, () => mode)
   await Promise.all([pruneLedger($), refreshGit($, true)])
   try {
@@ -2034,9 +2051,10 @@ async function openPane($: EngineInterface, mode: 'details' | 'card' | 'settings
     // the pane shows the rest
   }
   void refreshPulse($)
-  const title = mode === 'card' ? 'g-line card' : mode === 'settings' ? 'g-line settings' : mode === 'news' ? 'Pulse' : mode === 'notices' ? 'g-line notices' : 'g-line'
-  // The reader and the settings answer keys: they take the keyboard, asked for by the command.
-  const opened = await $.ui.open({ id: PANE, title, ...(mode === 'news' || mode === 'settings' || mode === 'notices' ? { focus: true as const, rows: 40 } : {}) })
+  const title = mode === 'card' ? 'g-line card' : mode === 'settings' ? 'g-line settings' : mode === 'news' ? 'Pulse'
+    : mode === 'notices' ? 'g-line notices' : mode === 'audit' ? 'g-line audit' : 'g-line'
+  // The reader, the settings, the notices and the audit answer keys: they take the keyboard, asked for by the command.
+  const opened = await $.ui.open({ id: PANE, title, ...(mode === 'news' || mode === 'settings' || mode === 'notices' || mode === 'audit' ? { focus: true as const, rows: 40 } : {}) })
   if (!opened.isPlaced) tell($, 'g-line: widen the terminal to see the pane.', 5000)
   // Nothing goes back into the conversation: a command's text is read by Claude.
   return {}
@@ -2063,6 +2081,7 @@ async function fetchPulse($: EngineInterface, force: boolean): Promise<void> {
       return
     }
     // One GET of a static file, nothing sent; given up after five seconds.
+    noteStarted('Pulse feed (network: raw.githubusercontent.com)')
     const response = await Promise.race([$.http.fetch(PULSE_URL), $.clock.sleep(5000).then(() => undefined)])
     const feed = response && response.ok && response.text.length <= 262_144 ? parseFeed(response.text, at) : undefined
     if (feed) {
@@ -2168,6 +2187,7 @@ async function readTerminal($: EngineInterface): Promise<void> {
     TMUX: await $.env.get('TMUX'), LC_TERMINAL: await $.env.get('LC_TERMINAL'),
   })
   try {
+    noteStarted('terminal check (uname)')
     const ran = await $.process.run(['uname', '-s'], { timeoutMs: 2000 })
     if (ran.exitCode === 0) os = ran.stdout.trim()
   } catch {
@@ -2227,6 +2247,7 @@ async function openLink($: EngineInterface, url: string, surface?: string): Prom
   if (opensHere({ os, ssh, display })) {
     for (const opener of os === 'Darwin' ? ['open'] : ['xdg-open']) {
       try {
+        noteStarted('opened a link you chose')
         const ran = await $.process.run([opener, safe], { timeoutMs: 4000 })
         if (ran.exitCode === 0) {
           tell($, `◆ opened ${hostOf(safe)} in your browser`, 3000)
@@ -2317,6 +2338,46 @@ const HELD_AGAIN_MS = 3 * 60_000
 /** The typed prompt the guard holds to send when it lets go (`guard.queue`), and the cache re-reads made for it. */
 let queued: { text: string; at: number; key: string; epoch: string; bridges: number } | undefined
 let bridging = false
+/**
+ * What g-line started since the audit log was last written, by purpose: a
+ * process, a file, a fetch. Counted as it happens, at no cost, and added to
+ * the session's log (`audit`) once a beat.
+ */
+let pendingCounts: Record<string, { n: number; last: number }> = {}
+let countedAt = 0
+
+/** One more of `what`, as g-line starts it. The time is the last beat's: close enough for "last 14:02", with no await. */
+function noteStarted(what: string): void {
+  const c = pendingCounts[what] ?? { n: 0, last: 0 }
+  pendingCounts[what] = { n: c.n + 1, last: Math.max(c.last, countedAt) }
+}
+
+/** The counts since the last beat into the session's audit log. */
+async function flushAudit($: EngineInterface): Promise<void> {
+  countedAt = await nowMs($)
+  if (!Object.keys(pendingCounts).length) return
+  const pending = pendingCounts
+  pendingCounts = {}
+  await update($, audit, log => withCounts(log, pending, countedAt)).catch(() => undefined)
+}
+
+/** A request g-line made or a prompt it sent, into the audit log one by one, with what came of it. */
+async function logAction($: EngineInterface, what: string, outcome?: string): Promise<void> {
+  const at = await nowMs($)
+  await update($, audit, log => withAction(log, { at, what, ...(outcome ? { outcome } : {}) })).catch(() => undefined)
+}
+
+/** What a re-read came to, in the audit's words. */
+function forkOutcome(r: Awaited<ReturnType<typeof warmFork>>, prefix: number, cost: number | undefined): string {
+  const usage = r && 'usage' in r ? r.usage : undefined
+  const spent = cost !== undefined ? ` · ${money(cost)}` : ''
+  if (!r) return 'no answer within two minutes'
+  if (readBack(prefix, usage)) return `kept warm, ${tokens(usage?.cache_read_input_tokens ?? 0)} re-read${spent}`
+  if (!r.isAnswered && r.reason === 'aborted') return 'stopped by Esc'
+  if (!usage) return 'no answer'
+  return `the cache was gone: it wrote ${tokens(usage.cache_creation_input_tokens)}${spent}`
+}
+
 /** The held prompt, while it is being handed to Claude Code. */
 let sendingHeld = false
 /** The planned "continue", while it is being handed to Claude Code: kept in the saved outbox until it has gone. */
@@ -2528,6 +2589,7 @@ async function userHome($: EngineInterface): Promise<string | undefined> {
   ownHome ??= (async () => {
     try {
       // perl is part of every macOS and Debian or Ubuntu base system; its getpwuid reads the account database.
+      noteStarted('home lookup (perl getpwuid)')
       const r = await $.process.run(['perl', '-e', 'print +(getpwuid $<)[7]'], { timeoutMs: 2000 })
       const home = r.exitCode === 0 ? r.stdout.trim() : ''
       if (/^\/[^\n]*$/.test(home) && home !== '/') return home
@@ -2571,6 +2633,7 @@ async function setHourCount($: EngineInterface, key: string, hour: number, count
   const path = await leasePath($, `lease:warm:${key}`)
   const me = sessionId ?? ''
   if (!path || !/^[A-Za-z0-9_.-]+$/.test(me)) return false
+  noteStarted('keep-warm lock files')
   const run = (argv: string[]) => $.process.run(argv, { timeoutMs: 2000 })
   const spare = `${path}.hour.${me}`
   try {
@@ -2595,6 +2658,7 @@ async function leaseNow($: EngineInterface, key: string): Promise<{ holder: stri
 /** The lease a lock file at `path` names: `null` when there's no file, undefined when something unreadable is there. */
 async function linkLease($: EngineInterface, path: string): Promise<{ holder: string; until: number } | null | undefined> {
   try {
+    noteStarted('keep-warm lock files')
     const r = await $.process.run(['readlink', path], { timeoutMs: 2000 })
     if (r.exitCode === 0) {
       // A link in no form of ours names nobody who could give it back: it's taken over like an expired one.
@@ -2624,6 +2688,7 @@ async function takeLease($: EngineInterface, key: string, until: number): Promis
   const path = await leasePath($, key)
   if (!path || !/^[A-Za-z0-9_.-]+$/.test(me)) return false
   const target = leaseText(me, until)
+  noteStarted('keep-warm lock files')
   const run = (argv: string[]) => $.process.run(argv, { timeoutMs: 2000 })
   try {
     await run(['mkdir', '-p', path.slice(0, path.lastIndexOf('/'))])
@@ -2665,6 +2730,7 @@ async function releaseLease($: EngineInterface, key: string): Promise<void> {
   const held = await leaseNow($, key)
   const path = await leasePath($, key)
   if (!path || !held || held.holder !== (sessionId ?? '')) return
+  noteStarted('keep-warm lock files')
   await $.process.run(['rm', '-f', path], { timeoutMs: 2000 }).catch(() => undefined)
 }
 
@@ -3022,6 +3088,7 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
     const cost = !overlapped && before !== undefined && after !== undefined && after > before ? after - before : undefined
     // An answered re-read was spent, whatever it found and whenever it ended: the hour counts it and the day's ledger has it.
     if (usage) await addWarmToDay($, cost, now * 1000)
+    await logAction($, 'keep-warm re-read', forkOutcome(r, c.prefix, cost))
     if (!r || overlapped) {
       // No answer in two minutes, or a turn began meanwhile: the stretch's count stands, and the next beat looks again.
       if (!r) {
@@ -3130,6 +3197,8 @@ async function compactIdle($: EngineInterface, prefix: number, code: WarmCode): 
     const r = await $.session.compact()
     const after = before !== undefined ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
     const cost = before !== undefined && after !== undefined && after > before ? after - before : undefined
+    await logAction($, 'compacted the idle conversation (keep-warm\'s fallback)', r.messages === undefined ? 'another plugin\'s hook refused it'
+      : `${tokens(r.tokensBefore ?? prefix)}${r.tokensAfter ? ` → ${tokens(r.tokensAfter)}` : ''}${cost !== undefined ? ` · ${money(cost)}` : ''}`)
     if (r.messages !== undefined) await addWarmToDay($, cost, await nowMs($), 'compact')
     // A hook vetoed it, and the engine says why: said, because the cache now lapses with nothing done about it.
     if (r.messages === undefined) {
@@ -3223,6 +3292,7 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
     await saveOutbox($)
     const sent = await $.prompt.submit({ text: q.text, asUser: true }).catch((err: unknown) => ({ drop: err instanceof Error ? err.message : 'refused' }))
     sendingHeld = false
+    await logAction($, 'sent the prompt it held for you', sent && !('drop' in sent && sent.drop) ? 'Claude Code took it' : `not taken: ${'drop' in sent && sent.drop ? String(sent.drop) : 'refused'}`)
     // Said whatever happened meanwhile: a `/clear` or a prompt you typed cleared the queue, and this one went or didn't.
     if (queued === q) queued = undefined
     await saveOutbox($)
@@ -3277,6 +3347,7 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
     const overlapped = (await read($, turnNow)) !== null
     const cost = !overlapped && before !== undefined && after !== undefined && after > before ? after - before : undefined
     if (usage) await addWarmToDay($, cost, at)
+    await logAction($, 're-read to keep your held prompt\'s cache', forkOutcome(r, c.prefix, cost))
     if (readBack(c.prefix, usage)) {
       const now = Math.floor(at / 1000)
       await update($, snap, x => (x.cache && x.cache.lastAt === c.lastAt ? { ...x, cache: { ...x.cache, lastAt: now } } : x))
@@ -3581,6 +3652,7 @@ async function resumeNow($: EngineInterface): Promise<void> {
   const sent = await $.prompt.submit({ text: config.guard.resume.text }).catch(() => undefined)
   resumeSending = undefined
   await saveOutbox($)
+  await logAction($, `sent "${config.guard.resume.text}" after the limit's reset`, sent && !sent.drop ? 'Claude Code took it' : `not taken${sent?.drop ? `: ${sent.drop}` : ''}`)
   tell($, sent && !sent.drop ? `◆ sent "${config.guard.resume.text}" after the reset` : `◆ "${config.guard.resume.text}" after the reset didn't go through${sent?.drop ? ` · ${sent.drop}` : ''}`, 10_000)
   await update($, tick, n => n + 1)
 }
@@ -3675,6 +3747,7 @@ async function openDashboard($: EngineInterface): Promise<void> {
         errors: config.guard.errors,
       },
     })
+    noteStarted('dashboard page')
     await $.fs.write(path, html)
   } catch {
     tell($, 'g-line: the dashboard could not be written.', 6000)
@@ -3699,7 +3772,7 @@ async function openDashboard($: EngineInterface): Promise<void> {
 
 // ---------------------------------------------------------------- command
 
-const HELP = 'Open the g-line pane; `dashboard` writes a local page with usage, sessions, history and guard; `guard` says what your rules are doing (`guard why`, `guard once`, `guard pause 2h`, `guard off here`); `news` reads Pulse, `notices` lists the heads-ups your notices_command printed, `open` opens the headline shown, `settings` lists every setting, `set <name> on|off`, `reset [name]`, `card`, `off`/`on`'
+const HELP = 'Open the g-line pane; `dashboard` writes a local page with usage, sessions, history and guard; `guard` says what your rules are doing (`guard why`, `guard once`, `guard pause 2h`, `guard off here`); `audit` lists what g-line did in this session, `news` reads Pulse, `notices` lists the heads-ups your notices_command printed, `open` opens the headline shown, `settings` lists every setting, `set <name> on|off`, `reset [name]`, `card`, `off`/`on`'
 
 /** `/g-line [settings|set|reset|card|off|on]`, and the 0.4 name for one release. Nothing goes back into the conversation. */
 async function runCommand($: EngineInterface, e: { command: string; args: string }): Promise<Record<string, never>> {
@@ -3749,6 +3822,9 @@ async function runCommand($: EngineInterface, e: { command: string; args: string
       return openPane($, 'settings')
     case 'news':
       return openNews($)
+    case 'audit':
+      await flushAudit($)
+      return openPane($, 'audit')
     case 'notices':
       if (!config.noticesCommand) {
         tell($, 'No notices_command is set, so there are no notices. docs/notices.md says how to add one.', 8000)
@@ -4328,7 +4404,7 @@ export const register: Register = (on, options) => {
     await read($, tick)
     const seconds = await nowSeconds($)
     const { Box, Text, Button } = $.ui.resolve(e)
-    const show = (mode: 'details' | 'card' | 'settings' | 'news' | 'notices') => () => void update($, view, () => mode)
+    const show = (mode: 'details' | 'card' | 'settings' | 'news' | 'notices' | 'audit') => () => void update($, view, () => mode)
     if ((await read($, view)) === 'card') {
       const lines = await cardText($, seconds)
       const copy = async () => {
@@ -4346,6 +4422,23 @@ export const register: Register = (on, options) => {
           <Box flexDirection="row" gap={1}>
             <Button key="copy" label="Copy as text" hotkey="c" variant="primary" onPress={copy} />
             <Button key="details" label="Details" hotkey="d" onPress={show('details')} />
+          </Box>
+        </Box>
+      )
+    }
+    if ((await read($, view)) === 'audit') {
+      const rows = auditRows(await read($, audit), ms => clock(Math.floor(ms / 1000), seconds, zoneClock))
+      return (
+        <Box flexDirection="column">
+          {rows.map((row, index) => (
+            <Text key={`a${index}`} wrap="wrap" bold={row.tone === 'heading'} color={row.tone === 'heading' ? 'claude' : undefined}
+              dimColor={row.tone === undefined && index > 0 && rows[index - 1]?.text.startsWith('What this list')}>
+              {row.tone === 'heading' && index > 0 ? `\n${row.text}` : row.text}
+            </Text>
+          ))}
+          <Box flexDirection="row" gap={2} marginTop={1}>
+            <Button key="details" plain label="Back" hotkey="d" onPress={show('details')} />
+            <Button key="close" plain label="Close" hotkey="q" onPress={() => void $.ui.close({ id: PANE })} />
           </Box>
         </Box>
       )
@@ -4509,6 +4602,7 @@ export const register: Register = (on, options) => {
           ))}
           <Button key="settings" plain label="All settings" hotkey="s" onPress={show('settings')} />
           <Button key="dashboard" plain label="dashboard" hotkey="b" onPress={() => void openDashboard($)} />
+          <Button key="audit" plain label="What g-line did" hotkey="a" onPress={() => void flushAudit($).then(() => update($, view, () => 'audit'))} />
         </Box>
         {feed && feed.items.length ? (
           <Box key="h-pulse" flexDirection="row" gap={1}>

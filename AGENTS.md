@@ -90,6 +90,7 @@ coding agents and for people.
 | `hooks/extras.ts` | Pure: receipts (adaptive and fixed), agents, compaction forecast, the day ledger, the card, the coach |
 | `hooks/dashboard.ts` | Pure: the `/g-line dashboard` page (`dashboardHtml`): usage windows, sessions, 14 days of history, cache and guard, as one self-contained HTML file with no remote loads |
 | `hooks/glance.ts` | Pure: the `status` tool's JSON snapshot |
+| `hooks/audit.ts` | Pure: `/g-line audit`, what g-line did in the session (`withCounts`, `withAction`, `auditRows`). Anything new that starts a process, writes a file or makes a request calls `noteStarted` or `logAction` in `register.tsx` |
 | `hooks/settings.ts` | Pure: the settings table (`SETTINGS`), defaults, `merge`, origins, and `/g-line`'s argument parser. Add a setting here and it gets a toggle, a command name and an origin |
 | `hooks/guard.ts` | Pure: the guard's rules (`parseGuard`, `evaluate` with thresholds, paced weeks (`pace`, `paceRead`, `paceCalendar`), hysteresis, accounts, hours, `whyLines`, `epochOf`), what it may change (`cappedEffort`, `agentModel`), what it says, `simulated` readings, and keep-warm's limits (`warmDue`, `readBack`, the per-account lease) |
 | `hooks/notices.ts` | Pure: `notices_command`'s output (`parseNotices`, cleaned like Pulse's feed), the toast cadence (`toastsDue`) and line 2's marker (`noticeSegment`, kept at every width) |

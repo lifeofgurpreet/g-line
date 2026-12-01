@@ -4024,3 +4024,22 @@ test('0.31: a prompt another conversation held is put on the clipboard, said, ne
   expect(w.copied).toEqual(['not yours'])
   expect(w.toasts.some(t => t.startsWith('◆ a prompt held in the previous conversation wasn\'t carried over'))).toBe(true)
 })
+
+test('0.31: /g-line audit lists what g-line did: the re-read it made, and the commands it ran by purpose', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { account_command: ['acct'], guard: { keep_warm: { after: '45m', max: 2, min_context: '50k' } } }
+  w.run = argv => (argv[0] === 'acct' ? { value: { exitCode: 0, stdout: 'team@example.com\n', stderr: '' } } : undefined)
+  engineBelow(on)
+  on('model.fork', () => READ_BACK as never)
+  await start($)
+  await measure($, w, 40)
+  await oneTurn($, 't1')
+  await w.clock.advance(50 * 60_000)
+  await $.command.run({ command: 'g-line', args: 'audit' } as never)
+  const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+    props: { bodyColumns: 160 } as never, viewport: { columns: 180, rows: 80 } })
+  expect(await pane.find({ type: 'Text', text: /^\d\d:\d\d {2}keep-warm re-read · kept warm, / })).toBeDefined()
+  expect(await pane.find({ type: 'Text', text: /^your account_command · \d+× · last \d\d:\d\d$/ })).toBeDefined()
+  expect(await pane.find({ type: 'Text', text: /^keep-warm lock files · \d+×/ })).toBeDefined()
+  await pane.unmount()
+})
