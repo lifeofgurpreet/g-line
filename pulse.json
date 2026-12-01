@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T22:08:50Z",
+ "generated_at": "2026-12-01T22:41:24Z",
  "items": [
   {
    "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
@@ -17,45 +17,42 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 19091,
+   "likes": 19881,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
-   "title": "Claude Code 2.1.333 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+   "title": "Claude Code 2.1.334 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
    "source": "Claude Code releases",
-   "published_at": "2026-11-30T22:30:49Z",
-   "text": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch · Added the ability for Claude to stop one running agent of a workflow while the others continue · Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit · Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don't run together"
+   "published_at": "2026-12-01T22:12:28Z",
+   "text": "Added a search box to /model when the list has more than 25 models, matching names and model IDs; press ↓ for s and number keys (anthropics/claude-code#99239) (anthropics/claude-code#107237) · Windows: Added /desktop and claude --desktop on Arm computers · Added an Auto-compact window row to /config to see and change the size that /autocompact sets · Self-hosted runner: Added --health-host 127.0.0.1 to the orchestrator, for its health and metrics pages"
   },
   {
-   "title": "Amazon has joined the open frontier 🔥 they released Ergo, 55B active 1.1T total parameter LLM for S…",
-   "url": "https://x.com/mervenoyann/status/2127849972024672539",
-   "source": "𝕏 @mervenoyann",
-   "published_at": "2026-12-01T19:39:01Z",
-   "text": "Amazon has joined the open frontier 🔥 they released Ergo, 55B active 1.1T total parameter LLM for SWE with 1M context 🙌🏼 they ship in BF16, MXFP8 and MXFP4, as well as DSpark to speed-up generation! Comes with day-0 support for transformers 🤗 htt",
-   "author_name": "merve",
-   "likes": 78,
-   "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens",
-   "links": [
-    "https://huggingface.co/Amazon-FMR/Ergo"
-   ]
+   "title": "A great step for the open weight model movement!",
+   "url": "https://x.com/AndrewYNg/status/2127895067151225017",
+   "source": "𝕏 @AndrewYNg",
+   "published_at": "2026-12-01T22:38:13Z",
+   "text": "A great step for the open weight model movement!",
+   "author_name": "Andrew Ng",
+   "likes": 70,
+   "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens"
   },
   {
-   "title": "The most economically compelling place to put compute will be space. We are excited to partner with…",
-   "url": "https://x.com/SpaceXSI/status/2127749329909911850",
-   "source": "𝕏 @SpaceXSI",
-   "published_at": "2026-12-01T12:59:06Z",
-   "text": "The most economically compelling place to put compute will be space. We are excited to partner with NVIDIA to lay the foundation for space-based compute at massive scale.",
-   "author_name": "SpaceX Super Intelligence",
-   "likes": 9901,
-   "story": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027"
+   "title": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data…",
+   "url": "https://x.com/AnthropicAI/status/2127538548119339339",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-11-30T23:01:32Z",
+   "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
+   "author_name": "Anthropic",
+   "likes": 43368,
+   "story": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later"
   },
   {
-   "title": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't…",
-   "url": "https://www.fastcompany.com/91650570/chaotic-rollout-anthropic-cryptographic-breakthrough",
-   "source": "Chris Stokel-Walker / Fast…",
-   "published_at": "2026-12-01T19:21:01Z",
-   "text": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later. The AI findings that gave the world's cryptographers conniptions and stoked a multiday cycle of panic were dumped into a Slack channel …",
+   "title": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs i…",
+   "url": "https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html",
+   "source": "Kif Leswing / CNBC",
+   "published_at": "2026-12-01T10:37:11Z",
+   "text": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027. Nvidia announced Tuesday that it has developed an artificial intelligence system that's designed to be launched into space.",
    "via": "Techmeme"
   },
   {
@@ -63,8 +60,8 @@
    "url": "https://www.aboutamazon.com/amazon-ergo",
    "source": "Hacker News",
    "published_at": "2026-12-01T17:52:30Z",
-   "text": "606 points and 269 comments on Hacker News.",
-   "points": 606,
+   "text": "692 points and 304 comments on Hacker News.",
+   "points": 692,
    "discussion": "https://news.ycombinator.com/item?id=50718402"
   },
   {
@@ -74,7 +71,7 @@
    "published_at": "2026-12-01T17:31:48Z",
    "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
    "author_name": "Mark Gurman",
-   "likes": 1191,
+   "likes": 1227,
    "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
@@ -109,7 +106,7 @@
    "published_at": "2026-12-01T09:13:23Z",
    "text": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It's going to suck up all the river water to cool the GPUs. I'd like to live on it. I bet it's got a real peaceful constant background hum that gives you a great night's sleep.",
    "author_name": "Andrew Curran",
-   "likes": 886,
+   "likes": 902,
    "story": "Samsung Heavy Industries is nearing completion on the basic design of a Texas-based floating data center with two 50MW units, targeting a US hyperscaler client"
   },
   {
@@ -117,26 +114,26 @@
    "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
    "source": "Hacker News",
    "published_at": "2026-12-01T16:27:59Z",
-   "text": "282 points and 121 comments on Hacker News.",
-   "points": 282,
+   "text": "299 points and 129 comments on Hacker News.",
+   "points": 299,
    "discussion": "https://news.ycombinator.com/item?id=50717029"
   },
   {
-   "title": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went…",
-   "url": "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html?unlocked_article_code=1.UlE.DsXL.ngWRmGfgfQfo&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-01T10:52:11Z",
-   "text": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went to Megaspeed after Nvidia added it to a “block list” in 2025. The Silicon Valley A.I. chip maker favored business as usual over U.S. policies designed to limit China, according to an examination by The New York Times.",
+   "title": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY2026 and is set to face Congres…",
+   "url": "https://www.wsj.com/tech/he-was-jensen-huangs-pit-bull-in-d-c-now-hes-playing-defense-9c504366?st=uiEDB4&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-01T04:16:08Z",
+   "text": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY2026 and is set to face Congressional scrutiny over chip exports and Nvidia's Asian partners",
    "via": "Techmeme"
   },
   {
-   "title": "Show HN: A GUI for polishing the text your coding agent writes",
-   "url": "https://draftmux.raine.dev/",
+   "title": "People report Claude sabotages any ML-related projects/tasks",
+   "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
-   "published_at": "2026-12-01T11:29:50Z",
-   "text": "190 points and 89 comments on Hacker News.",
-   "points": 190,
-   "discussion": "https://news.ycombinator.com/item?id=50713581"
+   "published_at": "2026-11-30T12:09:28Z",
+   "text": "1096 points and 373 comments on Hacker News.",
+   "points": 1096,
+   "discussion": "https://news.ycombinator.com/item?id=50698797"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
