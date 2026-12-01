@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T08:47:12Z",
+ "generated_at": "2026-12-01T09:19:27Z",
  "items": [
   {
-   "title": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cr…",
-   "url": "https://x.com/anthropicai/status/2127538548119339339",
-   "source": "@anthropicai",
-   "published_at": "2026-11-30T23:26:14Z",
-   "text": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cryptography, saying the results have no practical consequences. Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making cryp...",
+   "title": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart…",
+   "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+   "source": "OpenAI",
+   "published_at": "2026-11-30T19:10:45Z",
+   "text": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards. Our core belief is that AI should maximize human empowerment and ensure that people remain in control of the future.",
    "via": "Techmeme"
   },
   {
-   "title": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview.…",
-   "url": "https://x.com/sama/status/2127481816756216165",
-   "source": "𝕏 @sama",
-   "published_at": "2026-11-30T19:16:06Z",
-   "text": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview. Society has something genuinely great. I'm excited for the next 4 years too, but with more reservations. We must proceed with some limits that ensure people remain in control.",
-   "author_name": "Sam Altman",
-   "likes": 21290,
-   "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
+   "title": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data…",
+   "url": "https://x.com/AnthropicAI/status/2127538548119339339",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-11-30T23:01:32Z",
+   "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
+   "author_name": "Anthropic",
+   "likes": 36940,
+   "story": "Anthropic releases a set of mathematical results on lattice cryptography, a type of post-quantum cryptography, saying the results have no practical consequences"
   },
   {
    "title": "Claude Code 2.1.333 released",
@@ -28,21 +28,21 @@
    "text": "Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch · Added the ability for Claude to stop one running agent of a workflow while the others continue · Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user's reached spend limit · Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don't run together"
   },
   {
-   "title": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safe…",
-   "url": "https://x.com/DarioAmodei/status/2127395811915145423",
-   "source": "𝕏 @DarioAmodei",
-   "published_at": "2026-11-30T13:34:21Z",
-   "text": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safety to keep up. I’ve now written a second part that lays out five principles for AI legislation, including a speed limit on recursive self-improvement to make sure humans stay in the…",
-   "author_name": "Dario Amodei",
-   "likes": 15708,
-   "story": "In a new “pacing the frontier” essay, Dario Amodei urges Congress to pass laws on risk assessments and preventing full RSI, and details Anthropic's moves"
+   "title": "Today, Cursor becomes Grok Build. We also rewrote it from scratch. It’s 3-10x faster and uses less…",
+   "url": "https://x.com/build/status/2127470300136964424",
+   "source": "𝕏 @build",
+   "published_at": "2026-11-30T18:30:20Z",
+   "text": "Today, Cursor becomes Grok Build. We also rewrote it from scratch. It’s 3-10x faster and uses less memory.",
+   "author_name": "Grok Build",
+   "likes": 32190,
+   "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
   },
   {
-   "title": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack on NIST PQC standards needs f…",
+   "title": "The Cryptography Incident Review Group says Anthropic's attack on NIST PQC standards needs far more…",
    "url": "https://cirg.org/statements/1/",
    "source": "Cryptography Incident Revie…",
    "published_at": "2026-12-01T00:16:01Z",
-   "text": "The Cryptography Incident Review Group (CIRG) says Anthropic's attack on NIST PQC standards needs far more computation than prior ones, but urges alternatives. By the Cryptography Incident Review Group (cirg.org) — On November 16th, Anthropic shared with several of us a collection …",
+   "text": "The Cryptography Incident Review Group says Anthropic's attack on NIST PQC standards needs far more computation than prior ones, but urges alternatives. By the Cryptography Incident Review Group (cirg.org) — On November 16th, Anthropic shared with several of us a collection …",
    "via": "Techmeme"
   },
   {
@@ -50,19 +50,19 @@
    "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
    "source": "Hacker News",
    "published_at": "2026-11-30T12:09:28Z",
-   "text": "1060 points and 355 comments on Hacker News.",
-   "points": 1060,
+   "text": "1064 points and 358 comments on Hacker News.",
+   "points": 1064,
    "discussion": "https://news.ycombinator.com/item?id=50698797"
   },
   {
-   "title": "Today, Cursor becomes Grok Build. We also rewrote it from scratch. It’s 3-10x faster and uses less…",
-   "url": "https://x.com/build/status/2127470300136964424",
-   "source": "𝕏 @build",
-   "published_at": "2026-11-30T18:30:20Z",
-   "text": "Today, Cursor becomes Grok Build. We also rewrote it from scratch. It’s 3-10x faster and uses less memory.",
-   "author_name": "Grok Build",
-   "likes": 31936,
-   "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
+   "title": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & s…",
+   "url": "https://x.com/demishassabis/status/2127511081652568507",
+   "source": "𝕏 @demishassabis",
+   "published_at": "2026-11-30T21:12:23Z",
+   "text": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & security standards are critical to manage potential risks while unlocking AI’s incredible potential. Looking forward to working with governments to get this balance right.",
+   "author_name": "Demis Hassabis",
+   "likes": 2206,
+   "story": "Canada takes a government web service temporarily offline to apply security patches and warns others could follow after a cyberattack involving AI-enabled tools"
   },
   {
    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
@@ -80,53 +80,30 @@
    "via": "Techmeme"
   },
   {
-   "title": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & s…",
-   "url": "https://x.com/demishassabis/status/2127511081652568507",
-   "source": "𝕏 @demishassabis",
-   "published_at": "2026-11-30T21:12:23Z",
-   "text": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & security standards are critical to manage potential risks while unlocking AI’s incredible potential. Looking forward to working with governments to get this balance right.",
-   "author_name": "Demis Hassabis",
-   "likes": 2183,
-   "story": "UK PM Andy Burnham warns frontier AI capabilities risk outpacing human control, citing an AISI finding that RSI has accelerated significantly in recent months"
+   "title": "According to OpenRouter, Google models overtook Anthropic models in usage for the first time in 202…",
+   "url": "https://x.com/testingcatalog/status/2127462323585761339",
+   "source": "𝕏 @testingcatalog",
+   "published_at": "2026-11-30T17:58:38Z",
+   "text": "According to OpenRouter, Google models overtook Anthropic models in usage for the first time in 2026. A good indicator showing that Gemini 4 Neon was a move in the right direction. Yet, I am sure that the majority of this usage was \"testing\"!",
+   "author_name": "🚨 AI News | TestingCatalog",
+   "likes": 531,
+   "story": "OpenRouter says users spent more on Google models than on Anthropic's on November 29, a first in 2026, and Google was the top model maker by total spend"
   },
   {
    "title": "Cloudflare Clairic System One Extraction Models Are Now Open-Weight",
    "url": "https://blog.cloudflare.com/open-clairic/",
    "source": "Hacker News",
    "published_at": "2026-12-01T03:08:58Z",
-   "text": "131 points and 29 comments on Hacker News.",
-   "points": 131,
+   "text": "143 points and 31 comments on Hacker News.",
+   "points": 143,
    "discussion": "https://news.ycombinator.com/item?id=50710269"
   },
   {
-   "title": "Yesterday, OpenRouter users spent more on models from Google than from Anthropic for the first time…",
-   "url": "https://x.com/OpenRouter/status/2127441848339988867",
-   "source": "𝕏 @OpenRouter",
-   "published_at": "2026-11-30T16:37:17Z",
-   "text": "Yesterday, OpenRouter users spent more on models from Google than from Anthropic for the first time in 2026. Google was also the top model maker by total spend across the platform. If you'd like to try Gemini 4 Neon, you can get started here:",
-   "author_name": "OpenRouter",
-   "likes": 5042,
-   "story": "OpenRouter says users spent more on Google models than on Anthropic's on Nov. 29, for the first time in 2026, and Google was the top model maker by total spend",
-   "links": [
-    "https://openrouter.ai/google/gemini-4-neon"
-   ]
-  },
-  {
-   "title": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models…",
-   "url": "https://x.com/GergelyOrosz/status/2126936537774645439",
-   "source": "𝕏 @GergelyOrosz",
-   "published_at": "2026-11-29T07:09:21Z",
-   "text": "Better safe than sorry: Google, there is NO WAY I’m using Antigravity or T3 Code with Google models (that use Antigravity) after seeing others’ Google account banned My Google account too valuable for this Yes this is a real ban if a real eng Google sabotaging itself is wild",
-   "author_name": "Gergely Orosz",
-   "likes": 5411,
-   "story": "Google says it is “significantly expanding” SMS verification from December 1 to let users directly resolve automated account suspensions, after a viral incident"
-  },
-  {
-   "title": "Canada took a government web service temporarily offline to apply security patches and warns others…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-01/canada-took-government-web-service-offline-after-ai-cyber-breach",
-   "source": "Thomas Seal / Bloomberg",
-   "published_at": "2026-12-01T04:06:15Z",
-   "text": "Canada took a government web service temporarily offline to apply security patches and warns others could follow after a cyberattack involving AI-enabled tools. Canada took down a government web service and warned others could follow as it tackled a cybersecurity breach that the country …",
+   "title": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY 2026 and is likely to face con…",
+   "url": "https://www.wsj.com/tech/he-was-jensen-huangs-pit-bull-in-d-c-now-hes-playing-defense-9c504366?st=uiEDB4&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-01T04:16:08Z",
+   "text": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY 2026 and is likely to face congressional scrutiny over chip exports and Asian partners. As Nvidia faces inquiries over chip exports and affairs, its top lawyer finds himself defending the company he helped steer in Washington",
    "via": "Techmeme"
   },
   {
@@ -134,9 +111,25 @@
    "url": "https://www.crowdgpt.net/",
    "source": "Hacker News",
    "published_at": "2026-11-30T19:48:01Z",
-   "text": "439 points and 164 comments on Hacker News.",
-   "points": 439,
+   "text": "445 points and 167 comments on Hacker News.",
+   "points": 445,
    "discussion": "https://news.ycombinator.com/item?id=50705136"
+  },
+  {
+   "title": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, having cut its $30…",
+   "url": "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26",
+   "source": "Financial Times",
+   "published_at": "2026-12-01T05:42:55Z",
+   "text": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, having cut its $30B target at $1.4T+ and extended the deadline for investors. ChatGPT maker has struggled to complete funding round even after scaling back price tag and fundraising target",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their repo…",
+   "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+   "source": "Apple",
+   "published_at": "2026-11-30T14:15:37Z",
+   "text": "Apple partners with the AP, BBC, CNN, The Guardian, WaPo, Condé, and others to integrate their reporting into Siri AI responses with source attribution links. Apple today announced commercial partnerships with a broad range of news publishers to help deliver news content within Siri AI responses.",
+   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
