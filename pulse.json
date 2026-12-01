@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T16:15:13Z",
+ "generated_at": "2026-12-01T16:46:51Z",
  "items": [
   {
-   "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
-   "url": "https://punchbowl.news/2026-12-01-statement-of-jensen-huang/",
-   "source": "Punchbowl News",
-   "published_at": "2026-12-01T13:59:27Z",
-   "text": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did not divert chips to China, to the best of my knowledge”. 1 Statement of Jensen Huang Chairman Mast, Ranking Member Meeks, Chairman Moolenaar, Ranking Member Khanna …",
+   "title": "The Cryptography Incident Review Group says Anthropic's attack algorithm against NIST's PQC standar…",
+   "url": "https://cirg.org/statements/1/",
+   "source": "Cryptography Incident Revie…",
+   "published_at": "2026-12-01T00:16:01Z",
+   "text": "The Cryptography Incident Review Group says Anthropic's attack algorithm against NIST's PQC standards needs large quantum computation, but urges alternatives. By the Cryptography Incident Review Group (cirg.org) — On November 16th, Anthropic shared with several of us a collection …",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-11-30T23:01:32Z",
    "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
    "author_name": "Anthropic",
-   "likes": 41750,
+   "likes": 41914,
    "story": "Anthropic releases theoretical papers on lattice cryptography, a type of post-quantum cryptography, saying the results have no practical security consequences"
   },
   {
@@ -34,15 +34,15 @@
    "published_at": "2026-11-30T19:16:06Z",
    "text": "ChatGPT launched 4 years ago today. AI has progressed astonishingly far from this bumbling preview. Society has something genuinely great. I'm excited for the next 4 years too, but with more reservations. We must proceed with some limits that ensure people remain in control.",
    "author_name": "Sam Altman",
-   "likes": 23856,
+   "likes": 24009,
    "story": "OpenAI proposes principles to keep human control of superintelligence: evolving limits on how smart it can get relative to people and shared safety standards"
   },
   {
-   "title": "The Cryptography Incident Review Group says Anthropic's attack algorithm against NIST's PQC standar…",
-   "url": "https://cirg.org/statements/1/",
-   "source": "Cryptography Incident Revie…",
-   "published_at": "2026-12-01T00:16:01Z",
-   "text": "The Cryptography Incident Review Group says Anthropic's attack algorithm against NIST's PQC standards needs large quantum computation, but urges alternatives. By the Cryptography Incident Review Group (cirg.org) — On November 16th, Anthropic shared with several of us a collection …",
+   "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
+   "url": "https://punchbowl.news/2026-12-01-statement-of-jensen-huang/",
+   "source": "Punchbowl News",
+   "published_at": "2026-12-01T13:59:27Z",
+   "text": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did not divert chips to China, to the best of my knowledge”. 1 Statement of Jensen Huang Chairman Mast, Ranking Member Meeks, Chairman Moolenaar, Ranking Member Khanna …",
    "via": "Techmeme"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://www.hetzner.com/ai/inference-api/",
    "source": "Hacker News",
    "published_at": "2026-12-01T08:51:47Z",
-   "text": "416 points and 141 comments on Hacker News.",
-   "points": 416,
+   "text": "431 points and 144 comments on Hacker News.",
+   "points": 431,
    "discussion": "https://news.ycombinator.com/item?id=50712416"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-01T12:59:06Z",
    "text": "The most economically compelling place to put compute will be space. We are excited to partner with NVIDIA to lay the foundation for space-based compute at massive scale.",
    "author_name": "SpaceX Super Intelligence",
-   "likes": 6179,
+   "likes": 6683,
    "story": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027"
   },
   {
@@ -86,7 +86,7 @@
    "published_at": "2026-11-30T23:11:42Z",
    "text": "Holy Shit. There was so much Ai slop in this last fest that they canceled the next one.",
    "author_name": "Jesse Cox",
-   "likes": 20976,
+   "likes": 21198,
    "story": "Valve cancels Steam Next Fest in February 2027 due to “the recent substantial increase in games”; the October 2026 event had 7,240 free demos, up 65% from June"
   },
   {
@@ -94,8 +94,8 @@
    "url": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html",
    "source": "Hacker News",
    "published_at": "2026-12-01T12:13:00Z",
-   "text": "184 points and 136 comments on Hacker News.",
-   "points": 184,
+   "text": "193 points and 150 comments on Hacker News.",
+   "points": 193,
    "discussion": "https://news.ycombinator.com/item?id=50713966"
   },
   {
@@ -105,15 +105,15 @@
    "published_at": "2026-11-30T21:42:17Z",
    "text": "Cursor-> Grok Build rename is a puzzling move. Grok brand to me is low-guardrails, unhinged NSFW anime Annie, not a serious enterprise product.",
    "author_name": "Peter Steinberger",
-   "likes": 7452,
+   "likes": 7514,
    "story": "SpaceXSI renames the Cursor desktop app as Grok Build; the Grok Build TUI becomes its terminal companion, with Cursor's agent harness and third-party models"
   },
   {
-   "title": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, after cutting its…",
-   "url": "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26",
-   "source": "Financial Times",
-   "published_at": "2026-12-01T05:42:55Z",
-   "text": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, after cutting its $30B target at $1.4T+, and extends the deadline for investors. ChatGPT maker has struggled to complete funding round even after scaling back price tag and fundraising target",
+   "title": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY2026 and is set to face Congres…",
+   "url": "https://www.wsj.com/tech/he-was-jensen-huangs-pit-bull-in-d-c-now-hes-playing-defense-9c504366?st=uiEDB4&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-01T04:16:08Z",
+   "text": "A profile of Nvidia General Counsel Tim Teter, who made $14.3M in FY2026 and is set to face Congressional scrutiny over chip exports and Nvidia's Asian partners. As Nvidia faces inquiries over chip exports and affairs, its top lawyer finds himself defending the company he helped steer in Washington",
    "via": "Techmeme"
   },
   {
@@ -121,16 +121,16 @@
    "url": "https://draftmux.raine.dev/",
    "source": "Hacker News",
    "published_at": "2026-12-01T11:29:50Z",
-   "text": "129 points and 49 comments on Hacker News.",
-   "points": 129,
+   "text": "138 points and 56 comments on Hacker News.",
+   "points": 138,
    "discussion": "https://news.ycombinator.com/item?id=50713581"
   },
   {
-   "title": "Canada takes a government web service temporarily offline to apply security patches and warns other…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-01/canada-took-government-web-service-offline-after-ai-cyber-breach",
-   "source": "Bloomberg",
-   "published_at": "2026-12-01T04:06:15Z",
-   "text": "Canada takes a government web service temporarily offline to apply security patches and warns others could follow after a cyberattack involving AI-enabled tools. Prime Minister Mark Carney said some data was compromised due to a cybersecurity breach within Canadian government networks …",
+   "title": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, after cutting its…",
+   "url": "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26",
+   "source": "Financial Times",
+   "published_at": "2026-12-01T05:42:55Z",
+   "text": "Sources: OpenAI has been struggling to close a $20B round at a $1.25T valuation, after cutting its $30B target at $1.4T+, and extends the deadline for investors. ChatGPT maker has struggled to complete funding round even after scaling back price tag and fundraising target",
    "via": "Techmeme"
   }
  ],
