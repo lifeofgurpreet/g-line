@@ -334,6 +334,12 @@ be queued (below) puts the held one on your clipboard rather than leaving it to 
 mention, isn't queued, since a plugin can send text only: a toast says to send it when the hold
 lifts. If the hold turns into an account switched off, the prompt goes back into your box.
 
+A held prompt and a planned resume outlive a reload of g-line's code (an update, or an edit while
+you develop it): the host keeps them for the conversation, and the new load picks them up. One
+that was being handed to Claude Code at the moment of the reload may have gone, so it isn't sent a
+second time: the held prompt comes back to your box or clipboard, said, and a resume is only said.
+Neither is ever carried into another conversation.
+
 ## Keep-warm
 
 Keep-warm reads an idle conversation's prompt cache again before its hour runs out, so your next

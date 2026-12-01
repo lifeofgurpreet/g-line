@@ -3893,3 +3893,67 @@ test('0.31: profiles with homes of their own share one lock and one hourly count
   expect(forks).toBe(1)
   expect(w.links[`${OWNER_LOCK}.hour`]).toMatch(/^h\d+@1$/)
 })
+
+/** What a reload of the mod finds: the outbox the last load saved, kept by the host until the new load writes its own. */
+function lastLoadSaved(on: On, box: Record<string, unknown>) {
+  let kept = true
+  on('state.set', ($, e, next) => {
+    if ((e as { key?: string }).key === 'outbox') kept = false
+    return next(e)
+  })
+  on('state.get', ($, e, next) => (kept && (e as { key?: string }).key === 'outbox' ? { value: { value: box, version: 1 } } : next(e)) as never)
+}
+
+test('0.31: a held prompt survives a reload of the mod, and goes once the guard lets go', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  const subs: string[] = []
+  on('prompt.submit', ($, e) => {
+    subs.push(e.text)
+    return { text: e.text }
+  })
+  boxBelow(on)
+  lastLoadSaved(on, { session: 'session-1', held: { text: 'finish the report', at: NOW * 1000, key: 'machine', epoch: 'x', bridges: 0 } })
+  await start($)
+  await measure($, w, 95)
+  await w.clock.advance(15_000)
+  expect(subs).toEqual([])
+  await measure($, w, 3, 5 * 3600)
+  await w.clock.advance(15_000)
+  expect(subs).toEqual(['finish the report'])
+})
+
+test('0.31: a held prompt being sent when the mod reloaded isn\'t sent again: it goes back to the person, said', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  const subs: string[] = []
+  on('prompt.submit', ($, e) => {
+    subs.push(e.text)
+    return { text: e.text }
+  })
+  const box = boxBelow(on)
+  lastLoadSaved(on, { session: 'session-1', sending: 'held', held: { text: 'finish the report', at: NOW * 1000, key: 'machine', epoch: 'x', bridges: 0 } })
+  await start($)
+  await measure($, w, 3, 5 * 3600)
+  await w.clock.advance(30_000)
+  expect(subs).toEqual([])
+  expect(box.text).toBe('finish the report')
+  expect(w.toasts.some(t => t.startsWith('◆ didn\'t send the held prompt · g-line reloaded while sending it, so it may have gone'))).toBe(true)
+})
+
+test('0.31: what another conversation was promised is not restored into this one', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  const subs: string[] = []
+  on('prompt.submit', ($, e) => {
+    subs.push(e.text)
+    return { text: e.text }
+  })
+  const box = boxBelow(on)
+  lastLoadSaved(on, { session: 'session-0', held: { text: 'not yours', at: NOW * 1000, key: 'machine', epoch: 'x', bridges: 0 } })
+  await start($)
+  await measure($, w, 3, 5 * 3600)
+  await w.clock.advance(30_000)
+  expect(subs).toEqual([])
+  expect(box.text).toBe('')
+})

@@ -1,3 +1,15 @@
+/**
+ * What g-line promised to send in a conversation: the prompt the guard is
+ * holding, the "continue" planned after a limit's reset, and which of them was
+ * being handed to Claude Code (a reload then can't know whether it went).
+ */
+export type Outbox = {
+  session?: string
+  held?: { text: string; at: number; key: string; epoch: string; bridges: number }
+  resume?: { at: number; window: '5h' | 'week'; key: string }
+  sending?: 'held' | 'resume'
+}
+
 /** What the mod has seen of the session, kept by the host across reloads. */
 export type Snap = {
   /** Model id the last main-loop request named. */
@@ -253,6 +265,8 @@ declare module 'claude-code' {
       pulseNow: string | null
       /** The reader's selected item. */
       newsAt: number
+      /** What g-line promised to send, kept across a reload of the mod (`saveOutbox`). */
+      outbox: Outbox
     }
   }
 }

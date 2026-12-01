@@ -16,7 +16,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import type { AgentRow, Receipt, Snap, Totals } from '../types'
+import type { AgentRow, Outbox, Receipt, Snap, Totals } from '../types'
 import { FRESH_SECONDS, SEP, alerts, clock, duration, layoutKeys, modelName, pct, segments, str, toastMs, tokens, utcLabel, width, zoneNamed, zoneOffset } from './core'
 import type { Limit } from './roster'
 import { inForce, keepsLast, noticeRows, noticeSegment, readNotices, runFailure, toastFor, toastsDue } from './notices'
@@ -67,6 +67,7 @@ const view = atom({ plugin: 'g-line', key: 'view' } as const, 'details')
 const pulseAtom = atom({ plugin: 'g-line', key: 'pulse' } as const, null)
 const pulseNow = atom({ plugin: 'g-line', key: 'pulseNow' } as const, null)
 const newsAt = atom({ plugin: 'g-line', key: 'newsAt' } as const, 0)
+const outbox = atom({ plugin: 'g-line', key: 'outbox' } as const, {})
 
 const PANE = 'g-line'
 const INSTALL = '/plugin install g-line --marketplace lifeofgurpreet/g-line'
@@ -1543,6 +1544,7 @@ async function resetConversation($: EngineInterface): Promise<void> {
   queued = undefined
   autoSaid = undefined
   await dropResume($)
+  await saveOutbox($)
   await update($, snap, s => ({ ...s, cache: undefined }))
   await update($, outlook, () => null)
   await update($, contextAtom, () => null)
@@ -2288,6 +2290,54 @@ const HELD_AGAIN_MS = 3 * 60_000
 /** The typed prompt the guard holds to send when it lets go (`guard.queue`), and the cache re-reads made for it. */
 let queued: { text: string; at: number; key: string; epoch: string; bridges: number } | undefined
 let bridging = false
+/** Set while the held prompt or the planned "continue" is being handed to Claude Code. */
+let sending: 'held' | 'resume' | undefined
+
+/**
+ * What g-line promised to send, as the host keeps it across a reload of the
+ * mod: the held prompt and the "continue" planned after a limit, with the
+ * conversation they belong to, and which of them was being sent. Saved after
+ * every change to either.
+ */
+async function saveOutbox($: EngineInterface): Promise<void> {
+  const box: Outbox = {
+    ...(sessionId ? { session: sessionId } : {}),
+    ...(queued ? { held: { ...queued } } : {}),
+    ...(resumePlan ? { resume: { at: resumePlan.at, window: resumePlan.window, key: resumePlan.key } } : {}),
+    ...(sending ? { sending } : {}),
+  }
+  await update($, outbox, () => box).catch(() => undefined)
+}
+
+/**
+ * A reload of the mod picks up what the last load promised, in this
+ * conversation only: the held prompt waits on, and the planned "continue" gets
+ * its timer back. One that was being sent when the mod reloaded may have gone,
+ * so it isn't sent again: the held prompt goes back to the person (`giveBack`),
+ * the "continue" is only said.
+ */
+async function restoreOutbox($: EngineInterface): Promise<void> {
+  const box = await read($, outbox).catch(() => ({}) as Outbox)
+  if (!box.held && !box.resume) return
+  if (!sessionId || box.session !== sessionId) {
+    await update($, outbox, () => ({})).catch(() => undefined)
+    return
+  }
+  if (box.held && !queued) {
+    if (box.sending === 'held') await giveBack($, box.held.text, 'g-line reloaded while sending it, so it may have gone')
+    else queued = { ...box.held }
+  }
+  if (box.resume && !resumePlan) {
+    if (box.sending === 'resume') tell($, `◆ "${config.guard.resume?.text ?? 'continue'}" after the reset may have gone: g-line reloaded while sending it`, 10_000)
+    else if (config.guard.resume) {
+      const plan = box.resume
+      const at = await nowMs($)
+      resumePlan = { ...plan, timer: $.clock.after(Math.max(1000, plan.at - at), () => void resumeNow($)) as unknown as { cancel: () => void } }
+    }
+  }
+  await saveOutbox($)
+  await update($, tick, n => n + 1)
+}
 /** The effort the guard set for the running main-loop turn, kept for each of its steps. */
 let effortLatch: { turnId: string; from?: string; to?: Effort } | undefined
 /** The main-loop turn an `end_turn` rule leaves alone: it began with the rule in force, or was already ended. */
@@ -2701,6 +2751,7 @@ async function guardPrompt($: EngineInterface, e: { origin: { kind: string }; co
     // A new prompt is a new task: the one held before it isn't sent behind its back.
     const old = queued
     queued = undefined
+    await saveOutbox($)
     if (old && old.text.trim() !== typed) await giveBack($, old.text, 'you sent another')
     tell($, '◆ not held for later · g-line can send text only, not an attachment or @file; send it when the hold lifts', 8000)
   }
@@ -2709,6 +2760,7 @@ async function guardPrompt($: EngineInterface, e: { origin: { kind: string }; co
     // The text exactly as typed: leading spaces and the last newline can matter in code.
     const raw = typeof e.text === 'string' ? e.text : typed
     queued = { text: raw, at, key: accountKey(s.account), epoch, bridges: queued?.text.trim() === typed ? queued.bridges : 0 }
+    await saveOutbox($)
     const lift = liftsAt(v.stop, at, offsetAt(at))
     const expires = payload(s, at / 1000, ttl, idle).prompt_cache?.expires_at ?? undefined
     // "Cache kept warm" is promised only where the two re-reads a held prompt gets can reach the lift.
@@ -3082,6 +3134,7 @@ async function queueTick($: EngineInterface): Promise<void> {
 async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Promise<void> {
   if (!config.guard.on || !config.guard.queue) {
     queued = undefined
+    await saveOutbox($)
     return
   }
   if (await read($, turnNow)) return
@@ -3092,6 +3145,7 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
   if (queued !== q) return
   if (accountKey(s.account) !== q.key) {
     queued = undefined
+    await saveOutbox($)
     await giveBack($, q.text, 'the account changed')
     return
   }
@@ -3101,21 +3155,28 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
     // A switched-off account isn't back within a wait worth holding a prompt for (it isn't queued at all then).
     if (v.stop.rule.off) {
       queued = undefined
+      await saveOutbox($)
       await giveBack($, q.text, 'this account is switched off')
       await update($, tick, n => n + 1)
       return
     }
     q.epoch = epochOf(s.account, v.stop)
+    await saveOutbox($)
     await update($, tick, n => n + 1)
   }
   if (!v.stop || (await heldBack($))) {
     // A plugin's prompt runs once the session is idle: sent only into an idle one, so it can't wait behind a turn
     // while the person types another or clears the conversation. Checked last, right before the send.
     if ((await read($, turnNow)) || queued !== q) return
-    // Kept until Claude Code takes it: cleared before the send until 0.30, a refused send lost it.
+    // Kept until Claude Code takes it: cleared before the send until 0.30, a refused send lost it. Marked
+    // as sending first: a reload of the mod in between can't know whether it went, so it won't send it again.
+    sending = 'held'
+    await saveOutbox($)
     const sent = await $.prompt.submit({ text: q.text, asUser: true }).catch((err: unknown) => ({ drop: err instanceof Error ? err.message : 'refused' }))
+    sending = undefined
     // Said whatever happened meanwhile: a `/clear` or a prompt you typed cleared the queue, and this one went or didn't.
     if (queued === q) queued = undefined
+    await saveOutbox($)
     if (sent && !('drop' in sent && sent.drop)) {
       // The person's own copy is theirs to clear: emptying the box could take an edit made a moment before.
       let copy = false
@@ -3174,6 +3235,7 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
     q.bridges = 2
   } finally {
     await afterFork($, lease)
+    if (queued === q) await saveOutbox($)
   }
 }
 
@@ -3439,6 +3501,7 @@ async function limitStopped($: EngineInterface): Promise<void> {
   }
   resumePlan = { ...plan, key }
   resumePlan.timer = $.clock.after(Math.max(1000, plan.at - at), () => void resumeNow($)) as unknown as { cancel: () => void }
+  await saveOutbox($)
   await heads($, `Usage limit: g-line sends "${r.text}" at ${when}, after the ${name} reset. /g-line guard cancel stops it.`, 'Usage limit', true)
   await update($, tick, n => n + 1)
 }
@@ -3447,6 +3510,7 @@ async function resumeNow($: EngineInterface): Promise<void> {
   const plan = resumePlan
   if (!plan || !config.guard.resume) return
   resumePlan = undefined
+  await saveOutbox($)
   await releaseLease($, `lease:resume:${plan.key}`)
   // Said whatever the toasts setting: g-line is about to type for the person, or chose not to.
   if (!config.guard.on || (await heldBack($)) || (await read($, turnNow))) {
@@ -3458,7 +3522,11 @@ async function resumeNow($: EngineInterface): Promise<void> {
     tell($, `◆ didn't send "${config.guard.resume.text}" · the account changed since the limit`, 8000)
     return
   }
+  sending = 'resume'
+  await saveOutbox($)
   const sent = await $.prompt.submit({ text: config.guard.resume.text }).catch(() => undefined)
+  sending = undefined
+  await saveOutbox($)
   tell($, sent && !sent.drop ? `◆ sent "${config.guard.resume.text}" after the reset` : `◆ "${config.guard.resume.text}" after the reset didn't go through${sent?.drop ? ` · ${sent.drop}` : ''}`, 10_000)
   await update($, tick, n => n + 1)
 }
@@ -3472,7 +3540,10 @@ async function dropResume($: EngineInterface): Promise<boolean> {
   } catch {
     // the timer had fired
   }
-  if (plan) await releaseLease($, `lease:resume:${plan.key}`)
+  if (plan) {
+    await saveOutbox($)
+    await releaseLease($, `lease:resume:${plan.key}`)
+  }
   return !!plan
 }
 
@@ -3480,6 +3551,7 @@ async function cancelResume($: EngineInterface): Promise<void> {
   const had = await dropResume($)
   const held = queued
   queued = undefined
+  await saveOutbox($)
   tell($, held ? 'g-line won\'t send the prompt it was holding; it\'s still in your prompt box if you left it there.'
     : had ? 'g-line won\'t send anything after the reset.' : 'g-line has nothing planned after a reset.', 6000)
   await update($, tick, n => n + 1)
@@ -3684,6 +3756,7 @@ export const register: Register = (on, options) => {
     // wrote is good for two more minutes: it goes, and the next beat writes one again if keep-warm holds.
     if (config.guard.keepWarm) await dropHold($)
     await readResumed($)
+    await restoreOutbox($)
     $.clock.every(TICK_MS, () => void heartbeat($))
     $.clock.every(PULSE_EVERY_MS, () => void turnPulse($))
     return next(e)
@@ -3697,6 +3770,7 @@ export const register: Register = (on, options) => {
     // not the one a /clear starts, and not a session that has ended.
     await dropResume($)
     queued = undefined
+    await saveOutbox($)
     // A `/clear` and a `/resume` both put another conversation in this process, under another id.
     if (e.reason === 'clear' || e.reason === 'resume') {
       await resetConversation($)
@@ -4016,7 +4090,10 @@ export const register: Register = (on, options) => {
     // until 0.30.1, a hook below that refused yours left you with neither.
     const held = queued
     const out = await next(e)
-    if (held && queued === held && (e.origin?.kind === 'composer' || e.origin?.kind === 'bridge') && !e.command && !('drop' in out && out.drop)) queued = undefined
+    if (held && queued === held && (e.origin?.kind === 'composer' || e.origin?.kind === 'bridge') && !e.command && !('drop' in out && out.drop)) {
+      queued = undefined
+      await saveOutbox($)
+    }
     return out
   }).catch(($, e, next) => next(e))
 
