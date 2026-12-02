@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T21:19:33Z",
+ "generated_at": "2026-12-02T21:51:41Z",
  "items": [
   {
    "title": "US House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-02T14:39:16Z",
    "text": "Dots are now included in Plus, Pro, Business, and Enterprise plans worldwide. Yes, even for the EU, the UK, Iceland, Norway, Switzerland, and Liechtenstein. Rolling out now in ChatGPT.",
    "author_name": "OpenAI",
-   "likes": 12472,
+   "likes": 12687,
    "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases",
    "links": [
     "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
@@ -37,7 +37,7 @@
    "published_at": "2026-12-02T17:14:46Z",
    "text": "We’re releasing two new Gemini Audio models: 🔵 Gemini 4 Live: Fast, natural voice conversations, plus optional thinking for complex tasks. 🔵 Gemini 4 Live Translate: Quicker, more accurate spoken translation across 70+ languages. h…",
    "author_name": "Google DeepMind",
-   "likes": 2864,
+   "likes": 2985,
    "story": "Google launches Gemini 4 Live, saying it is 3x+ faster than Gemini 3.8 Live, and Gemini 4 Live Translate, which cuts initial translation latency nearly in half"
   },
   {
@@ -53,19 +53,9 @@
    "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
    "source": "Hacker News",
    "published_at": "2026-12-02T20:28:54Z",
-   "text": "71 points and 18 comments on Hacker News.",
-   "points": 71,
+   "text": "200 points and 65 comments on Hacker News.",
+   "points": 200,
    "discussion": "https://news.ycombinator.com/item?id=50735572"
-  },
-  {
-   "title": "I just got out of an 11-hour hearing with Jensen Huang. He confirmed JD Vance called him and offere…",
-   "url": "https://x.com/RepRoKhanna/status/2127978483376664739",
-   "source": "𝕏 @RepRoKhanna",
-   "published_at": "2026-12-02T04:09:41Z",
-   "text": "I just got out of an 11-hour hearing with Jensen Huang. He confirmed JD Vance called him and offered to tell NVIDIA’s board to reinstate him and that he was not a threat. The White House also solicited a ballroom donation while reviewing chip export policies. JD Vance and the…",
-   "author_name": "Rep. Ro Khanna",
-   "likes": 5356,
-   "story": "US House lawmakers say they were unsatisfied with Jensen Huang's answers after 11+ hours of questioning under oath; Huang did not invoke the Fifth Amendment"
   },
   {
    "title": "Redeploying Claude Fable 5",
@@ -90,13 +80,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Nvidia Partners with SpaceX to Launch Datacenters into Space",
-   "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+   "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+   "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
    "source": "Hacker News",
-   "published_at": "2026-12-02T15:41:51Z",
-   "text": "177 points and 512 comments on Hacker News.",
-   "points": 177,
-   "discussion": "https://news.ycombinator.com/item?id=50730556"
+   "published_at": "2026-12-02T21:26:00Z",
+   "text": "60 points and 4 comments on Hacker News.",
+   "points": 60,
+   "discussion": "https://news.ycombinator.com/item?id=50736464"
   },
   {
    "title": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientif…",
@@ -107,13 +97,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Truss: A programming language optimized for agent-written software",
-   "url": "https://github.com/finiteloop/truss",
+   "title": "Nvidia Partners with SpaceX to Launch Datacenters into Space",
+   "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
    "source": "Hacker News",
-   "published_at": "2026-12-02T18:51:35Z",
-   "text": "65 points and 35 comments on Hacker News.",
-   "points": 65,
-   "discussion": "https://news.ycombinator.com/item?id=50733838"
+   "published_at": "2026-12-02T15:41:51Z",
+   "text": "197 points and 567 comments on Hacker News.",
+   "points": 197,
+   "discussion": "https://news.ycombinator.com/item?id=50730556"
   },
   {
    "title": "Fable 5's cyber safeguards and our jailbreak framework",
@@ -123,12 +113,21 @@
    "text": "What is and isn't blocked by our cyber classifiers, and a first draft of our jailbreak severity framework"
   },
   {
-   "title": "AWS and Anthropic say enterprise customers will be able to run Claude in their own data centers for…",
-   "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
-   "source": "Julie Bort / TechCrunch",
-   "published_at": "2026-12-02T16:16:04Z",
-   "text": "AWS and Anthropic say enterprise customers will be able to run Claude in their own data centers for the first time, available via AWS' AI Factories and Bedrock. Amazon Web Services and its close partner Anthropic announced Tuesday at the AWS re:Invent conference that enterprise customers …",
+   "title": "Prepared remarks: Bernie Sanders declares AI a national emergency, citing existential risks and cal…",
+   "url": "https://www.axios.com/2026/12/02/bernie-sanders-ai-national-emergency",
+   "source": "Maria Curi / Axios",
+   "published_at": "2026-12-02T14:03:08Z",
+   "text": "Prepared remarks: Bernie Sanders declares AI a national emergency, citing existential risks and calling for immediate action; he plans an AI moratorium in 2027. Sen. Bernie Sanders (I-Vt.) will declare AI a national emergency on the Senate floor Wednesday and call for immediate action …",
    "via": "Techmeme"
+  },
+  {
+   "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
+   "url": "https://deepmind.google/models/gemma/cellgemma/",
+   "source": "Hacker News",
+   "published_at": "2026-12-02T08:41:23Z",
+   "text": "552 points and 108 comments on Hacker News.",
+   "points": 552,
+   "discussion": "https://news.ycombinator.com/item?id=50726701"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
