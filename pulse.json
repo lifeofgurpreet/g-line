@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T01:24:09Z",
+ "generated_at": "2026-12-02T01:56:05Z",
  "items": [
   {
-   "title": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among op…",
-   "url": "https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/",
-   "source": "Will Knight / Wired",
-   "published_at": "2026-12-01T18:10:50Z",
-   "text": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens. Ergo gives the US a homegrown open-weight model to compete with both China and proprietary AI labs.",
+   "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
+   "url": "https://punchbowl.news/2026-12-01-statement-of-jensen-huang/",
+   "source": "Punchbowl News",
+   "published_at": "2026-12-01T13:59:27Z",
+   "text": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did not divert chips to China, to the best of my knowledge”. 1 Statement of Jensen Huang Chairman Mast, Ranking Member Meeks, Chairman Moolenaar, Ranking Member Khanna …",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 23063,
+   "likes": 23755,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
@@ -28,21 +28,21 @@
    "text": "Added a search box to /model when the list has more than 25 models, matching names and model IDs; press ↓ for s and number keys (anthropics/claude-code#99239) (anthropics/claude-code#107237) · Windows: Added /desktop and claude --desktop on Arm computers · Added an Auto-compact window row to /config to see and change the size that /autocompact sets · Self-hosted runner: Added --health-host 127.0.0.1 to the orchestrator, for its health and metrics pages"
   },
   {
-   "title": "The most economically compelling place to put compute will be space. We are excited to partner with…",
-   "url": "https://x.com/SpaceXSI/status/2127749329909911850",
-   "source": "𝕏 @SpaceXSI",
-   "published_at": "2026-12-01T12:59:06Z",
-   "text": "The most economically compelling place to put compute will be space. We are excited to partner with NVIDIA to lay the foundation for space-based compute at massive scale.",
-   "author_name": "SpaceX Super Intelligence",
-   "likes": 10845,
-   "story": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027"
+   "title": "Ergo is a new open model from Amazon. 1.1 trillion parameter mixture-of-experts model, 55 billion a…",
+   "url": "https://x.com/JeffBezos/status/2127828099622695164",
+   "source": "𝕏 @JeffBezos",
+   "published_at": "2026-12-01T18:12:06Z",
+   "text": "Ergo is a new open model from Amazon. 1.1 trillion parameter mixture-of-experts model, 55 billion active parameters per token. Fine-tune it, modify it, and build it into your commercial products. Run it on your hardware or on Bedrock. (1 of 4)",
+   "author_name": "Jeff Bezos",
+   "likes": 99329,
+   "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens"
   },
   {
-   "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
-   "url": "https://punchbowl.news/2026-12-01-statement-of-jensen-huang/",
-   "source": "Punchbowl News",
-   "published_at": "2026-12-01T13:59:27Z",
-   "text": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did not divert chips to China, to the best of my knowledge”. 1 Statement of Jensen Huang Chairman Mast, Ranking Member Meeks, Chairman Moolenaar, Ranking Member Khanna …",
+   "title": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs i…",
+   "url": "https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html",
+   "source": "Kif Leswing / CNBC",
+   "published_at": "2026-12-01T10:37:11Z",
+   "text": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027. Nvidia announced Tuesday that it has developed an artificial intelligence system that's designed to be launched into space.",
    "via": "Techmeme"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://www.aboutamazon.com/amazon-ergo",
    "source": "Hacker News",
    "published_at": "2026-12-01T17:52:30Z",
-   "text": "936 points and 393 comments on Hacker News.",
-   "points": 936,
+   "text": "981 points and 412 comments on Hacker News.",
+   "points": 981,
    "discussion": "https://news.ycombinator.com/item?id=50718402"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-01T17:31:48Z",
    "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
    "author_name": "Mark Gurman",
-   "likes": 1372,
+   "likes": 1397,
    "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
@@ -82,11 +82,11 @@
    "text": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April . We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what are the trade-offs in these things that we decide to go ahead and build?"
   },
   {
-   "title": "AWS launches Greenlight, an automated reasoning service that turns business rules into formal logic…",
-   "url": "https://www.fastcompany.com/91649738/amazon-thinks-math-can-solve-ai-agents-biggest-problem",
-   "source": "Mark Sullivan / Fast Company",
-   "published_at": "2026-12-01T21:10:52Z",
-   "text": "AWS launches Greenlight, an automated reasoning service that turns business rules into formal logic and blocks AI agents' actions that break them, in preview. Large language models are probability engines, predicting the most likely next word in a sentence or number in a sequence.",
+   "title": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went…",
+   "url": "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html?unlocked_article_code=1.UlE.DsXL.ngWRmGfgfQfo&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-01T10:52:11Z",
+   "text": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went to Megaspeed after Nvidia added it to a “block list” in 2025. The Silicon Valley A.I. chip maker favored business as usual over U.S. policies designed to limit China, according to an examination by The New York Times.",
    "via": "Techmeme"
   },
   {
@@ -96,7 +96,7 @@
    "published_at": "2026-12-01T09:13:23Z",
    "text": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It's going to suck up all the river water to cool the GPUs. I'd like to live on it. I bet it's got a real peaceful constant background hum that gives you a great night's sleep.",
    "author_name": "Andrew Curran",
-   "likes": 942,
+   "likes": 949,
    "story": "Samsung Heavy Industries is nearing completion on the basic design of a Texas-based floating data center with two 50MW units, targeting a US hyperscaler client"
   },
   {
@@ -104,16 +104,16 @@
    "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
    "source": "Hacker News",
    "published_at": "2026-12-01T16:27:59Z",
-   "text": "332 points and 143 comments on Hacker News.",
-   "points": 332,
+   "text": "334 points and 145 comments on Hacker News.",
+   "points": 334,
    "discussion": "https://news.ycombinator.com/item?id=50717029"
   },
   {
-   "title": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went…",
-   "url": "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html?unlocked_article_code=1.UlE.DsXL.ngWRmGfgfQfo&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-01T10:52:11Z",
-   "text": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went to Megaspeed after Nvidia added it to a “block list” in 2025. The Silicon Valley A.I. chip maker favored business as usual over U.S. policies designed to limit China, according to an examination by The New York Times.",
+   "title": "Sources: OpenAI is on track to burn $45B in cash this year, up ~80% from projections, and $40B in 2…",
+   "url": "https://www.theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts",
+   "source": "The Information",
+   "published_at": "2026-12-01T18:55:53Z",
+   "text": "Sources: OpenAI is on track to burn $45B in cash this year, up ~80% from projections, and $40B in 2027; it expects $35B in 2026 revenue, up 16% from projections. OpenAI's spending accelerated sharply in the second half of 2026, putting the AI company on track to burn $45 billion in cash …",
    "via": "Techmeme"
   },
   {
@@ -121,8 +121,8 @@
    "url": "https://caveman.so/news/introducing-caveling-2-mini",
    "source": "Hacker News",
    "published_at": "2026-12-01T21:20:01Z",
-   "text": "70 points and 10 comments on Hacker News.",
-   "points": 70,
+   "text": "73 points and 10 comments on Hacker News.",
+   "points": 73,
    "discussion": "https://news.ycombinator.com/item?id=50721160"
   },
   {
