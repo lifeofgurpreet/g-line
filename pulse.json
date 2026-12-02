@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T18:03:48Z",
+ "generated_at": "2026-12-02T18:36:05Z",
  "items": [
   {
    "title": "US House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-02T14:39:16Z",
    "text": "Dots are now included in Plus, Pro, Business, and Enterprise plans worldwide. Yes, even for the EU, the UK, Iceland, Norway, Switzerland, and Liechtenstein. Rolling out now in ChatGPT.",
    "author_name": "OpenAI",
-   "likes": 10536,
+   "likes": 11036,
    "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases",
    "links": [
     "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
@@ -37,7 +37,7 @@
    "published_at": "2026-12-02T17:19:30Z",
    "text": "Gemini 4 Live and Gemini 4 Live Translate are here!! A huge step towards real-time conversational AI, with 2,000 preset voices, 3x faster time to first audio, custom voice replication, proactive video, faster translation, and more! Available in the Gemini API right now.",
    "author_name": "Logan Kilpatrick",
-   "likes": 1110,
+   "likes": 1696,
    "story": "Google launches Gemini 4 Live, saying it is 3x+ faster than Gemini 3.8 Live, and Gemini 4 Live Translate, which cuts initial translation latency nearly in half"
   },
   {
@@ -47,7 +47,7 @@
    "published_at": "2026-12-01T22:38:13Z",
    "text": "A great step for the open weight model movement!",
    "author_name": "Andrew Ng",
-   "likes": 3915,
+   "likes": 3963,
    "story": "AWS and Anthropic say enterprise customers will be able to run Claude in their own data centers for the first time, available via AWS' AI Factories and Bedrock"
   },
   {
@@ -59,23 +59,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Objections to \"AI\"",
-   "url": "https://eugenrochko.com/robots",
+   "title": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
+   "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
    "source": "Hacker News",
-   "published_at": "2026-12-02T14:34:39Z",
-   "text": "404 points and 562 comments on Hacker News.",
-   "points": 404,
-   "discussion": "https://news.ycombinator.com/item?id=50729515"
-  },
-  {
-   "title": "Ro Khanna tells @andersoncooper that Jensen Huang testified that it was Vice President Vance who ma…",
-   "url": "https://x.com/kaitlancollins/status/2127942785655357721",
-   "source": "𝕏 @kaitlancollins",
-   "published_at": "2026-12-02T01:47:50Z",
-   "text": "Ro Khanna tells @andersoncooper that Jensen Huang testified that it was Vice President Vance who made the call to Nvidia's board \"to assure them and convince them to reinstate Jensen. That is something I didn't know earlier.\" Khanna adds: \"The vice president has a lot to answer…",
-   "author_name": "Kaitlan Collins",
-   "likes": 6474,
-   "story": "US House lawmakers say they were unsatisfied with Jensen Huang's answers after 11+ hours of questioning under oath; Huang did not invoke the Fifth Amendment"
+   "published_at": "2026-12-02T14:48:05Z",
+   "text": "160 points and 142 comments on Hacker News.",
+   "points": 160,
+   "discussion": "https://news.ycombinator.com/item?id=50729675"
   },
   {
    "title": "Redeploying Claude Fable 5",
@@ -92,21 +82,21 @@
    "text": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April . We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what are the trade-offs in these things that we decide to go ahead and build?"
   },
   {
-   "title": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington DC; he had been a…",
+   "title": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington, DC; he had been…",
    "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-gtc.html",
    "source": "Kif Leswing / CNBC",
    "published_at": "2026-12-02T15:38:14Z",
-   "text": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington DC; he had been absent on GTC's first day as he testified on Capitol Hill. Nvidia CEO Jensen Huang made a surprise appearance at the company's GTC conference in Washington D.C. on Wednesday.",
+   "text": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington, DC; he had been absent on GTC's first day as he testified on Capitol Hill. Nvidia CEO Jensen Huang made a surprise appearance at the company's GTC conference in Washington D.C. on Wednesday.",
    "via": "Techmeme"
   },
   {
-   "title": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
-   "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
+   "title": "AI 'prepping' for the medium term",
+   "url": "https://anil.recoil.org/notes/ai-prepping",
    "source": "Hacker News",
-   "published_at": "2026-12-02T14:48:05Z",
-   "text": "152 points and 128 comments on Hacker News.",
-   "points": 152,
-   "discussion": "https://news.ycombinator.com/item?id=50729675"
+   "published_at": "2026-12-02T16:04:33Z",
+   "text": "102 points and 102 comments on Hacker News.",
+   "points": 102,
+   "discussion": "https://news.ycombinator.com/item?id=50730923"
   },
   {
    "title": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientif…",
@@ -117,13 +107,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "AI 'Prepping' for the Medium Term",
-   "url": "https://anil.recoil.org/notes/ai-prepping",
+   "title": "The Bitter Lesson Ate Your AI Factory",
+   "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
    "source": "Hacker News",
-   "published_at": "2026-12-02T16:04:33Z",
-   "text": "90 points and 84 comments on Hacker News.",
-   "points": 90,
-   "discussion": "https://news.ycombinator.com/item?id=50730923"
+   "published_at": "2026-12-02T11:52:13Z",
+   "text": "301 points and 245 comments on Hacker News.",
+   "points": 301,
+   "discussion": "https://news.ycombinator.com/item?id=50727922"
   },
   {
    "title": "Fable 5's cyber safeguards and our jailbreak framework",
@@ -131,6 +121,14 @@
    "source": "Anthropic",
    "published_at": "2026-12-02T13:54:20Z",
    "text": "What is and isn't blocked by our cyber classifiers, and a first draft of our jailbreak severity framework"
+  },
+  {
+   "title": "Nvidia's combative “fixer” Tim Teter is under heavy scrutiny in DC over China sales; hours before H…",
+   "url": "https://www.ft.com/content/3b61c0c4-b3b6-4826-bbbb-1874c034e900",
+   "source": "Financial Times",
+   "published_at": "2026-12-02T12:41:06Z",
+   "text": "Nvidia's combative “fixer” Tim Teter is under heavy scrutiny in DC over China sales; hours before Huang admitted his affair, Teter called it “salacious gossip”. Chip group's general counsel faces questions over Jensen Huang's affairs and suspected chip smuggling by Nvidia customers",
+   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
