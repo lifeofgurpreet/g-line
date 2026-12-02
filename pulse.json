@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T19:08:34Z",
+ "generated_at": "2026-12-02T19:41:13Z",
  "items": [
   {
    "title": "US House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-02T14:39:16Z",
    "text": "Dots are now included in Plus, Pro, Business, and Enterprise plans worldwide. Yes, even for the EU, the UK, Iceland, Norway, Switzerland, and Liechtenstein. Rolling out now in ChatGPT.",
    "author_name": "OpenAI",
-   "likes": 11430,
+   "likes": 11720,
    "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases",
    "links": [
     "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
@@ -37,7 +37,7 @@
    "published_at": "2026-12-02T17:19:30Z",
    "text": "Gemini 4 Live and Gemini 4 Live Translate are here!! A huge step towards real-time conversational AI, with 2,000 preset voices, 3x faster time to first audio, custom voice replication, proactive video, faster translation, and more! Available in the Gemini API right now.",
    "author_name": "Logan Kilpatrick",
-   "likes": 2064,
+   "likes": 2281,
    "story": "Google launches Gemini 4 Live, saying it is 3x+ faster than Gemini 3.8 Live, and Gemini 4 Live Translate, which cuts initial translation latency nearly in half"
   },
   {
@@ -47,7 +47,7 @@
    "published_at": "2026-12-01T22:38:13Z",
    "text": "A great step for the open weight model movement!",
    "author_name": "Andrew Ng",
-   "likes": 4007,
+   "likes": 4042,
    "story": "AWS and Anthropic say enterprise customers will be able to run Claude in their own data centers for the first time, available via AWS' AI Factories and Bedrock"
   },
   {
@@ -59,13 +59,23 @@
    "via": "Techmeme"
   },
   {
-   "title": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
-   "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
+   "title": "Lawmakers describe 'willful blindness' by Nvidia's Huang about national security",
+   "url": "https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings",
    "source": "Hacker News",
-   "published_at": "2026-12-02T14:48:05Z",
-   "text": "169 points and 155 comments on Hacker News.",
-   "points": 169,
-   "discussion": "https://news.ycombinator.com/item?id=50729675"
+   "published_at": "2026-12-02T16:47:26Z",
+   "text": "95 points and 72 comments on Hacker News.",
+   "points": 95,
+   "discussion": "https://news.ycombinator.com/item?id=50731700"
+  },
+  {
+   "title": "I just got out of an 11-hour hearing with Jensen Huang. He confirmed JD Vance called him and offere…",
+   "url": "https://x.com/RepRoKhanna/status/2127978483376664739",
+   "source": "𝕏 @RepRoKhanna",
+   "published_at": "2026-12-02T04:09:41Z",
+   "text": "I just got out of an 11-hour hearing with Jensen Huang. He confirmed JD Vance called him and offered to tell NVIDIA’s board to reinstate him and that he was not a threat. The White House also solicited a ballroom donation while reviewing chip export policies. JD Vance and the…",
+   "author_name": "Rep. Ro Khanna",
+   "likes": 5008,
+   "story": "US House lawmakers say they were unsatisfied with Jensen Huang's answers after 11+ hours of questioning under oath; Huang did not invoke the Fifth Amendment"
   },
   {
    "title": "Redeploying Claude Fable 5",
@@ -94,8 +104,8 @@
    "url": "https://anil.recoil.org/notes/ai-prepping",
    "source": "Hacker News",
    "published_at": "2026-12-02T16:04:33Z",
-   "text": "112 points and 136 comments on Hacker News.",
-   "points": 112,
+   "text": "121 points and 143 comments on Hacker News.",
+   "points": 121,
    "discussion": "https://news.ycombinator.com/item?id=50730923"
   },
   {
@@ -111,8 +121,8 @@
    "url": "https://deepmind.google/models/gemma/cellgemma/",
    "source": "Hacker News",
    "published_at": "2026-12-02T08:41:23Z",
-   "text": "513 points and 107 comments on Hacker News.",
-   "points": 513,
+   "text": "522 points and 108 comments on Hacker News.",
+   "points": 522,
    "discussion": "https://news.ycombinator.com/item?id=50726701"
   },
   {
@@ -121,14 +131,6 @@
    "source": "Anthropic",
    "published_at": "2026-12-02T13:54:20Z",
    "text": "What is and isn't blocked by our cyber classifiers, and a first draft of our jailbreak severity framework"
-  },
-  {
-   "title": "NSA, CISA, and ONCD say US AI companies disclosed discoveries that impact some cryptography in use,…",
-   "url": "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance",
-   "source": "The Record",
-   "published_at": "2026-12-02T19:01:41Z",
-   "text": "NSA, CISA, and ONCD say US AI companies disclosed discoveries that impact some cryptography in use, but those do not pose “an immediate and widespread threat”. U.S. cybersecurity officials warned Wednesday that artificial intelligence companies had disclosed …",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
