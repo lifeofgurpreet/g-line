@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T13:11:40Z",
+ "generated_at": "2026-12-02T13:43:31Z",
  "items": [
   {
    "title": "House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI chi…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 31215,
+   "likes": 31561,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-01T22:14:06Z",
    "text": "> be jeff bezos > watch openai, google, anthropic fight for years > say nothing > enjoy > one random tuesday > \"here's a 1.1T model, build on it, also it does 2,200 tokens a second\" > logs off > the entire AI industry:",
    "author_name": "Johan",
-   "likes": 30239,
+   "likes": 31054,
    "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens"
   },
   {
@@ -42,7 +42,7 @@
    "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
    "source": "Dan Mangan / CNBC",
    "published_at": "2026-12-02T02:46:24Z",
-   "text": "House Foreign Affairs Chairman Rep. Brian Mast accused Jensen Huang of “willful blindness” on US national security and Nvidia chips during his Tuesday testimony",
+   "text": "House Foreign Affairs Chairman Rep. Brian Mast accused Jensen Huang of “willful blindness” on US national security and Nvidia chips during his Tuesday testimony. Nvidia CEO Jensen Huang exhibited “willful blindness” about U.S. national security and his company's advanced semiconductors during …",
    "via": "Techmeme"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://deepmind.google/models/gemma/cellgemma/",
    "source": "Hacker News",
    "published_at": "2026-12-02T08:41:23Z",
-   "text": "253 points and 61 comments on Hacker News.",
-   "points": 253,
+   "text": "285 points and 70 comments on Hacker News.",
+   "points": 285,
    "discussion": "https://news.ycombinator.com/item?id=50726701"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-02T00:53:02Z",
    "text": "I cannot let today pass without expressing that I am intellectually and emotionally saddened by the loss of Warren Buffett, who was a great and good man and who was successful in the most important ways. While no person is perfect, Warren was a role model of a level of quality…",
    "author_name": "Ray Dalio",
-   "likes": 22947,
+   "likes": 23261,
    "story": "Warren Buffett, who long shunned tech stocks before approving a $1B Apple bet in 2016 that Berkshire built into a stake worth $175B+ by late 2023, dies at 96"
   },
   {
@@ -87,26 +87,36 @@
    "via": "Techmeme"
   },
   {
+   "title": ">open source american model >#1 on benchmarks >2200 tokens per second",
+   "url": "https://x.com/poldidawg/status/2127898420631453720",
+   "source": "𝕏 @poldidawg",
+   "published_at": "2026-12-01T22:51:32Z",
+   "text": ">open source american model >#1 on benchmarks >2200 tokens per second",
+   "author_name": "poldish",
+   "likes": 5046,
+   "story": "AWS plans to move its analytics portfolio onto open-source database DuckDB, starting with Amazon Athena, three months after acquiring DuckDB developer DuckLabs"
+  },
+  {
+   "title": "The Bitter Lesson Ate Your AI Factory",
+   "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+   "source": "Hacker News",
+   "published_at": "2026-12-02T11:52:13Z",
+   "text": "84 points and 82 comments on Hacker News.",
+   "points": 84,
+   "discussion": "https://news.ycombinator.com/item?id=50727922"
+  },
+  {
    "title": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for a…",
    "url": "https://x.com/markgurman/status/2127817958038949948",
    "source": "𝕏 @markgurman",
    "published_at": "2026-12-01T17:31:48Z",
    "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
    "author_name": "Mark Gurman",
-   "likes": 1600,
+   "likes": 1603,
    "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
    ]
-  },
-  {
-   "title": "Amazon Ergo: A fast, cost-effective open-weights model",
-   "url": "https://www.aboutamazon.com/amazon-ergo",
-   "source": "Hacker News",
-   "published_at": "2026-12-01T17:52:30Z",
-   "text": "1573 points and 622 comments on Hacker News.",
-   "points": 1573,
-   "discussion": "https://news.ycombinator.com/item?id=50718402"
   },
   {
    "title": "AWS launches Greenlight, an automated reasoning service that turns business rules into formal logic…",
@@ -117,20 +127,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Code-driven AI illustrations are more useful than images from image models",
-   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
    "source": "Hacker News",
-   "published_at": "2026-12-02T01:56:11Z",
-   "text": "294 points and 151 comments on Hacker News.",
-   "points": 294,
-   "discussion": "https://news.ycombinator.com/item?id=50724017"
-  },
-  {
-   "title": "Claude Opus 4.6",
-   "url": "https://www.anthropic.com/news/claude-opus-4-6",
-   "source": "Anthropic",
-   "published_at": "2026-12-02T03:00:59Z",
-   "text": "We're upgrading our smartest model. Across agentic coding, computer use, tool use, search, and finance, Opus 4.6 is an industry-leading model."
+   "published_at": "2026-12-01T17:52:30Z",
+   "text": "1588 points and 627 comments on Hacker News.",
+   "points": 1588,
+   "discussion": "https://news.ycombinator.com/item?id=50718402"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
