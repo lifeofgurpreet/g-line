@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T12:07:22Z",
+ "generated_at": "2026-12-02T12:39:08Z",
  "items": [
   {
    "title": "House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI chi…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 30613,
+   "likes": 30916,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
@@ -28,13 +28,13 @@
    "text": "Added a search box to /model when the list has more than 25 models, matching names and model IDs; press ↓ for s and number keys (anthropics/claude-code#99239) (anthropics/claude-code#107237) · Windows: Added /desktop and claude --desktop on Arm computers · Added an Auto-compact window row to /config to see and change the size that /autocompact sets · Self-hosted runner: Added --health-host 127.0.0.1 to the orchestrator, for its health and metrics pages"
   },
   {
-   "title": "A great step for the open weight model movement!",
-   "url": "https://x.com/AndrewYNg/status/2127895067151225017",
-   "source": "𝕏 @AndrewYNg",
-   "published_at": "2026-12-01T22:38:13Z",
-   "text": "A great step for the open weight model movement!",
-   "author_name": "Andrew Ng",
-   "likes": 3321,
+   "title": "> be jeff bezos > watch openai, google, anthropic fight for years > say nothing > enjoy > one rando…",
+   "url": "https://x.com/liebert_2026/status/2127889001017401678",
+   "source": "𝕏 @liebert_2026",
+   "published_at": "2026-12-01T22:14:06Z",
+   "text": "> be jeff bezos > watch openai, google, anthropic fight for years > say nothing > enjoy > one random tuesday > \"here's a 1.1T model, build on it, also it does 2,200 tokens a second\" > logs off > the entire AI industry:",
+   "author_name": "Johan",
+   "likes": 29346,
    "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://deepmind.google/models/gemma/cellgemma/",
    "source": "Hacker News",
    "published_at": "2026-12-02T08:41:23Z",
-   "text": "196 points and 46 comments on Hacker News.",
-   "points": 196,
+   "text": "231 points and 49 comments on Hacker News.",
+   "points": 231,
    "discussion": "https://news.ycombinator.com/item?id=50726701"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-02T00:53:02Z",
    "text": "I cannot let today pass without expressing that I am intellectually and emotionally saddened by the loss of Warren Buffett, who was a great and good man and who was successful in the most important ways. While no person is perfect, Warren was a role model of a level of quality…",
    "author_name": "Ray Dalio",
-   "likes": 22306,
+   "likes": 22647,
    "story": "Warren Buffett, who long shunned tech stocks before approving a $1B Apple bet in 2016 that Berkshire built into a stake worth $175B+ by late 2023, dies at 96"
   },
   {
@@ -93,7 +93,7 @@
    "published_at": "2026-12-01T17:31:48Z",
    "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
    "author_name": "Mark Gurman",
-   "likes": 1591,
+   "likes": 1598,
    "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
@@ -104,8 +104,8 @@
    "url": "https://www.aboutamazon.com/amazon-ergo",
    "source": "Hacker News",
    "published_at": "2026-12-01T17:52:30Z",
-   "text": "1539 points and 608 comments on Hacker News.",
-   "points": 1539,
+   "text": "1556 points and 613 comments on Hacker News.",
+   "points": 1556,
    "discussion": "https://news.ycombinator.com/item?id=50718402"
   },
   {
@@ -121,8 +121,8 @@
    "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
    "source": "Hacker News",
    "published_at": "2026-12-02T01:56:11Z",
-   "text": "268 points and 137 comments on Hacker News.",
-   "points": 268,
+   "text": "285 points and 147 comments on Hacker News.",
+   "points": 285,
    "discussion": "https://news.ycombinator.com/item?id=50724017"
   },
   {
