@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T11:03:09Z",
+ "generated_at": "2026-12-02T11:35:10Z",
  "items": [
   {
    "title": "House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI chi…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 30104,
+   "likes": 30360,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
@@ -28,14 +28,14 @@
    "text": "Added a search box to /model when the list has more than 25 models, matching names and model IDs; press ↓ for s and number keys (anthropics/claude-code#99239) (anthropics/claude-code#107237) · Windows: Added /desktop and claude --desktop on Arm computers · Added an Auto-compact window row to /config to see and change the size that /autocompact sets · Self-hosted runner: Added --health-host 127.0.0.1 to the orchestrator, for its health and metrics pages"
   },
   {
-   "title": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data…",
-   "url": "https://x.com/AnthropicAI/status/2127538548119339339",
-   "source": "𝕏 @AnthropicAI",
-   "published_at": "2026-11-30T23:01:32Z",
-   "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
-   "author_name": "Anthropic",
-   "likes": 44211,
-   "story": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later"
+   "title": "A great step for the open weight model movement!",
+   "url": "https://x.com/AndrewYNg/status/2127895067151225017",
+   "source": "𝕏 @AndrewYNg",
+   "published_at": "2026-12-01T22:38:13Z",
+   "text": "A great step for the open weight model movement!",
+   "author_name": "Andrew Ng",
+   "likes": 3279,
+   "story": "AWS plans to move its analytics portfolio onto open-source database DuckDB, starting with Amazon Athena, three months after acquiring DuckDB developer DuckLabs"
   },
   {
    "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
@@ -50,19 +50,19 @@
    "url": "https://deepmind.google/models/gemma/cellgemma/",
    "source": "Hacker News",
    "published_at": "2026-12-02T08:41:23Z",
-   "text": "148 points and 36 comments on Hacker News.",
-   "points": 148,
+   "text": "174 points and 40 comments on Hacker News.",
+   "points": 174,
    "discussion": "https://news.ycombinator.com/item?id=50726701"
   },
   {
-   "title": "A great step for the open weight model movement!",
-   "url": "https://x.com/AndrewYNg/status/2127895067151225017",
-   "source": "𝕏 @AndrewYNg",
-   "published_at": "2026-12-01T22:38:13Z",
-   "text": "A great step for the open weight model movement!",
-   "author_name": "Andrew Ng",
-   "likes": 3225,
-   "story": "AWS plans to move its analytics portfolio onto open-source database DuckDB, starting with Amazon Athena, three months after acquiring DuckDB developer DuckLabs"
+   "title": "I cannot let today pass without expressing that I am intellectually and emotionally saddened by the…",
+   "url": "https://x.com/RayDalio/status/2127928995916206187",
+   "source": "𝕏 @RayDalio",
+   "published_at": "2026-12-02T00:53:02Z",
+   "text": "I cannot let today pass without expressing that I am intellectually and emotionally saddened by the loss of Warren Buffett, who was a great and good man and who was successful in the most important ways. While no person is perfect, Warren was a role model of a level of quality…",
+   "author_name": "Ray Dalio",
+   "likes": 21947,
+   "story": "Warren Buffett, who long shunned tech stocks before approving a $1B Apple bet in 2016 that Berkshire built into a stake worth $175B+ by late 2023, dies at 96"
   },
   {
    "title": "Introducing Claude Haiku 4.5",
@@ -93,7 +93,7 @@
    "published_at": "2026-12-01T17:31:48Z",
    "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
    "author_name": "Mark Gurman",
-   "likes": 1578,
+   "likes": 1581,
    "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
@@ -104,8 +104,8 @@
    "url": "https://www.aboutamazon.com/amazon-ergo",
    "source": "Hacker News",
    "published_at": "2026-12-01T17:52:30Z",
-   "text": "1513 points and 603 comments on Hacker News.",
-   "points": 1513,
+   "text": "1523 points and 603 comments on Hacker News.",
+   "points": 1523,
    "discussion": "https://news.ycombinator.com/item?id=50718402"
   },
   {
@@ -121,8 +121,8 @@
    "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
    "source": "Hacker News",
    "published_at": "2026-12-02T01:56:11Z",
-   "text": "240 points and 129 comments on Hacker News.",
-   "points": 240,
+   "text": "250 points and 137 comments on Hacker News.",
+   "points": 250,
    "discussion": "https://news.ycombinator.com/item?id=50724017"
   },
   {
