@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T12:39:08Z",
+ "generated_at": "2026-12-02T13:11:40Z",
  "items": [
   {
    "title": "House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI chi…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 30916,
+   "likes": 31215,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
@@ -34,15 +34,15 @@
    "published_at": "2026-12-01T22:14:06Z",
    "text": "> be jeff bezos > watch openai, google, anthropic fight for years > say nothing > enjoy > one random tuesday > \"here's a 1.1T model, build on it, also it does 2,200 tokens a second\" > logs off > the entire AI industry:",
    "author_name": "Johan",
-   "likes": 29346,
+   "likes": 30239,
    "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens"
   },
   {
-   "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
-   "url": "https://punchbowl.news/2026-12-01-statement-of-jensen-huang/",
-   "source": "Punchbowl News",
-   "published_at": "2026-12-01T13:59:27Z",
-   "text": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did not divert chips to China, to the best of my knowledge”. 1 Statement of Jensen Huang Chairman Mast, Ranking Member Meeks, Chairman Moolenaar, Ranking Member Khanna …",
+   "title": "House Foreign Affairs Chairman Rep. Brian Mast accused Jensen Huang of “willful blindness” on US na…",
+   "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
+   "source": "Dan Mangan / CNBC",
+   "published_at": "2026-12-02T02:46:24Z",
+   "text": "House Foreign Affairs Chairman Rep. Brian Mast accused Jensen Huang of “willful blindness” on US national security and Nvidia chips during his Tuesday testimony",
    "via": "Techmeme"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://deepmind.google/models/gemma/cellgemma/",
    "source": "Hacker News",
    "published_at": "2026-12-02T08:41:23Z",
-   "text": "231 points and 49 comments on Hacker News.",
-   "points": 231,
+   "text": "253 points and 61 comments on Hacker News.",
+   "points": 253,
    "discussion": "https://news.ycombinator.com/item?id=50726701"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-02T00:53:02Z",
    "text": "I cannot let today pass without expressing that I am intellectually and emotionally saddened by the loss of Warren Buffett, who was a great and good man and who was successful in the most important ways. While no person is perfect, Warren was a role model of a level of quality…",
    "author_name": "Ray Dalio",
-   "likes": 22647,
+   "likes": 22947,
    "story": "Warren Buffett, who long shunned tech stocks before approving a $1B Apple bet in 2016 that Berkshire built into a stake worth $175B+ by late 2023, dies at 96"
   },
   {
@@ -93,7 +93,7 @@
    "published_at": "2026-12-01T17:31:48Z",
    "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
    "author_name": "Mark Gurman",
-   "likes": 1598,
+   "likes": 1600,
    "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
@@ -104,16 +104,16 @@
    "url": "https://www.aboutamazon.com/amazon-ergo",
    "source": "Hacker News",
    "published_at": "2026-12-01T17:52:30Z",
-   "text": "1556 points and 613 comments on Hacker News.",
-   "points": 1556,
+   "text": "1573 points and 622 comments on Hacker News.",
+   "points": 1573,
    "discussion": "https://news.ycombinator.com/item?id=50718402"
   },
   {
-   "title": "Stripe: AI agent orders via Link totaled just ~$20M from Black Friday to Cyber Monday; Shopify says…",
-   "url": "https://www.nytimes.com/2026/12/01/technology/ai-agents-black-friday.html?unlocked_article_code=1.UlE.lCxz.NOVlqnlA8gr5&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-02T08:50:57Z",
-   "text": "Stripe: AI agent orders via Link totaled just ~$20M from Black Friday to Cyber Monday; Shopify says orders involving AI-assisted product discovery rose 560% YoY. A.I. agents bought about $20 million of items for their human owners over the busiest shopping week of the year, according to new data.",
+   "title": "AWS launches Greenlight, an automated reasoning service that turns business rules into formal logic…",
+   "url": "https://www.fastcompany.com/91649738/amazon-thinks-math-can-solve-ai-agents-biggest-problem",
+   "source": "Mark Sullivan / Fast Company",
+   "published_at": "2026-12-01T21:10:52Z",
+   "text": "AWS launches Greenlight, an automated reasoning service that turns business rules into formal logic and blocks AI agents' actions that break them, in preview. Large language models are probability engines, predicting the most likely next word in a sentence or number in a sequence.",
    "via": "Techmeme"
   },
   {
@@ -121,8 +121,8 @@
    "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
    "source": "Hacker News",
    "published_at": "2026-12-02T01:56:11Z",
-   "text": "285 points and 147 comments on Hacker News.",
-   "points": 285,
+   "text": "294 points and 151 comments on Hacker News.",
+   "points": 294,
    "discussion": "https://news.ycombinator.com/item?id=50724017"
   },
   {
