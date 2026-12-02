@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T14:48:08Z",
+ "generated_at": "2026-12-02T15:21:26Z",
  "items": [
   {
    "title": "US House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-02T14:39:16Z",
    "text": "Dots are now included in Plus, Pro, Business, and Enterprise plans worldwide. Yes, even for the EU, the UK, Iceland, Norway, Switzerland, and Liechtenstein. Rolling out now in ChatGPT.",
    "author_name": "OpenAI",
-   "likes": 1492,
+   "likes": 4706,
    "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases",
    "links": [
     "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
@@ -37,8 +37,8 @@
    "published_at": "2026-12-01T22:38:13Z",
    "text": "A great step for the open weight model movement!",
    "author_name": "Andrew Ng",
-   "likes": 3587,
-   "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens"
+   "likes": 3646,
+   "story": "AWS launches Greenlight, an automated reasoning service that uses math logic to enforce business rules and block AI agents' actions that break them, in preview"
   },
   {
    "title": "A White House official says Howard Lutnick will testify on Nvidia before the Senate Banking Committ…",
@@ -49,13 +49,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "The Bitter Lesson Ate Your AI Factory",
-   "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+   "title": "Objections to \"AI\"",
+   "url": "https://eugenrochko.com/robots",
    "source": "Hacker News",
-   "published_at": "2026-12-02T11:52:13Z",
-   "text": "162 points and 157 comments on Hacker News.",
-   "points": 162,
-   "discussion": "https://news.ycombinator.com/item?id=50727922"
+   "published_at": "2026-12-02T14:34:39Z",
+   "text": "183 points and 183 comments on Hacker News.",
+   "points": 183,
+   "discussion": "https://news.ycombinator.com/item?id=50729515"
   },
   {
    "title": "I cannot let today pass without expressing that I am intellectually and emotionally saddened by the…",
@@ -64,7 +64,7 @@
    "published_at": "2026-12-02T00:53:02Z",
    "text": "I cannot let today pass without expressing that I am intellectually and emotionally saddened by the loss of Warren Buffett, who was a great and good man and who was successful in the most important ways. While no person is perfect, Warren was a role model of a level of quality…",
    "author_name": "Ray Dalio",
-   "likes": 23818,
+   "likes": 24003,
    "story": "Warren Buffett, who long shunned tech stocks before approving a $1B Apple bet in 2016 that Berkshire built into a stake worth $175B+ by late 2023, dies at 96"
   },
   {
@@ -96,17 +96,17 @@
    "published_at": "2026-12-02T01:47:50Z",
    "text": "Ro Khanna tells @andersoncooper that Jensen Huang testified that it was Vice President Vance who made the call to Nvidia's board \"to assure them and convince them to reinstate Jensen. That is something I didn't know earlier.\" Khanna adds: \"The vice president has a lot to answer…",
    "author_name": "Kaitlan Collins",
-   "likes": 5664,
+   "likes": 5841,
    "story": "House Foreign Affairs Chairman Rep. Brian Mast accused Jensen Huang of “willful blindness to the crossroads of national security and his chips” during testimony"
   },
   {
-   "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
-   "url": "https://deepmind.google/models/gemma/cellgemma/",
+   "title": "The Bitter Lesson Ate Your AI Factory",
+   "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
    "source": "Hacker News",
-   "published_at": "2026-12-02T08:41:23Z",
-   "text": "362 points and 82 comments on Hacker News.",
-   "points": 362,
-   "discussion": "https://news.ycombinator.com/item?id=50726701"
+   "published_at": "2026-12-02T11:52:13Z",
+   "text": "195 points and 178 comments on Hacker News.",
+   "points": 195,
+   "discussion": "https://news.ycombinator.com/item?id=50727922"
   },
   {
    "title": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for a…",
@@ -115,28 +115,28 @@
    "published_at": "2026-12-01T17:31:48Z",
    "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
    "author_name": "Mark Gurman",
-   "likes": 1621,
-   "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
+   "likes": 1632,
+   "story": "Meta's Muse Charm review: good at agentic tasks and social media, but can't make calls, requires a strong connection, and adds little over Muse's mobile apps",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
    ]
   },
   {
-   "title": "AWS launches Greenlight, an automated reasoning service that turns business rules into formal logic…",
-   "url": "https://www.fastcompany.com/91649738/amazon-thinks-math-can-solve-ai-agents-biggest-problem",
-   "source": "Mark Sullivan / Fast Company",
-   "published_at": "2026-12-01T21:10:52Z",
-   "text": "AWS launches Greenlight, an automated reasoning service that turns business rules into formal logic and blocks AI agents' actions that break them, in preview. Large language models are probability engines, predicting the most likely next word in a sentence or number in a sequence.",
+   "title": "Stripe: AI agent orders via Link totaled just ~$20M from Black Friday to Cyber Monday; Shopify says…",
+   "url": "https://www.nytimes.com/2026/12/01/technology/ai-agents-black-friday.html?unlocked_article_code=1.UlE.lCxz.NOVlqnlA8gr5&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-02T08:50:57Z",
+   "text": "Stripe: AI agent orders via Link totaled just ~$20M from Black Friday to Cyber Monday; Shopify says orders involving AI-assisted product discovery rose 560% YoY. A.I. agents bought about $20 million of items for their human owners over the busiest shopping week of the year, according to new data.",
    "via": "Techmeme"
   },
   {
-   "title": "Amazon Ergo: A fast, cost-effective open-weights model",
-   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
+   "url": "https://deepmind.google/models/gemma/cellgemma/",
    "source": "Hacker News",
-   "published_at": "2026-12-01T17:52:30Z",
-   "text": "1642 points and 642 comments on Hacker News.",
-   "points": 1642,
-   "discussion": "https://news.ycombinator.com/item?id=50718402"
+   "published_at": "2026-12-02T08:41:23Z",
+   "text": "390 points and 85 comments on Hacker News.",
+   "points": 390,
+   "discussion": "https://news.ycombinator.com/item?id=50726701"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
