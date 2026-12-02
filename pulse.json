@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T03:33:54Z",
+ "generated_at": "2026-12-02T04:06:15Z",
  "items": [
   {
-   "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
-   "url": "https://punchbowl.news/2026-12-01-statement-of-jensen-huang/",
-   "source": "Punchbowl News",
-   "published_at": "2026-12-01T13:59:27Z",
-   "text": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did not divert chips to China, to the best of my knowledge”. 1 Statement of Jensen Huang Chairman Mast, Ranking Member Meeks, Chairman Moolenaar, Ranking Member Khanna …",
+   "title": "House Foreign Affairs Chairman Rep. Brian Mast accused Jensen Huang of “willful blindness” on US na…",
+   "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
+   "source": "Dan Mangan / CNBC",
+   "published_at": "2026-12-02T02:46:24Z",
+   "text": "House Foreign Affairs Chairman Rep. Brian Mast accused Jensen Huang of “willful blindness” on US national security and Nvidia chips during his Tuesday testimony",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 25371,
+   "likes": 25829,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
@@ -34,15 +34,15 @@
    "published_at": "2026-12-01T18:12:06Z",
    "text": "Ergo is a new open model from Amazon. 1.1 trillion parameter mixture-of-experts model, 55 billion active parameters per token. Fine-tune it, modify it, and build it into your commercial products. Run it on your hardware or on Bedrock. (1 of 4)",
    "author_name": "Jeff Bezos",
-   "likes": 109371,
+   "likes": 112569,
    "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens"
   },
   {
-   "title": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs i…",
-   "url": "https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html",
-   "source": "Kif Leswing / CNBC",
-   "published_at": "2026-12-01T10:37:11Z",
-   "text": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027. Nvidia announced Tuesday that it has developed an artificial intelligence system that's designed to be launched into space.",
+   "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
+   "url": "https://punchbowl.news/2026-12-01-statement-of-jensen-huang/",
+   "source": "Punchbowl News",
+   "published_at": "2026-12-01T13:59:27Z",
+   "text": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did not divert chips to China, to the best of my knowledge”. 1 Statement of Jensen Huang Chairman Mast, Ranking Member Meeks, Chairman Moolenaar, Ranking Member Khanna …",
    "via": "Techmeme"
   },
   {
@@ -50,22 +50,19 @@
    "url": "https://www.aboutamazon.com/amazon-ergo",
    "source": "Hacker News",
    "published_at": "2026-12-01T17:52:30Z",
-   "text": "1104 points and 448 comments on Hacker News.",
-   "points": 1104,
+   "text": "1135 points and 465 comments on Hacker News.",
+   "points": 1135,
    "discussion": "https://news.ycombinator.com/item?id=50718402"
   },
   {
-   "title": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for a…",
-   "url": "https://x.com/markgurman/status/2127817958038949948",
-   "source": "𝕏 @markgurman",
-   "published_at": "2026-12-01T17:31:48Z",
-   "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
-   "author_name": "Mark Gurman",
-   "likes": 1459,
-   "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
-   "links": [
-    "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
-   ]
+   "title": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data…",
+   "url": "https://x.com/AnthropicAI/status/2127538548119339339",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-11-30T23:01:32Z",
+   "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
+   "author_name": "Anthropic",
+   "likes": 43839,
+   "story": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later"
   },
   {
    "title": "Introducing Claude Haiku 4.5",
@@ -82,6 +79,36 @@
    "text": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April . We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what are the trade-offs in these things that we decide to go ahead and build?"
   },
   {
+   "title": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs i…",
+   "url": "https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html",
+   "source": "Kif Leswing / CNBC",
+   "published_at": "2026-12-01T10:37:11Z",
+   "text": "Nvidia unveils Kyber Galaxy, a space-designed AI system that packs 72 Rubin GPUs and 36 Vera CPUs into a compact box, set to launch via SpaceX in 2027. Nvidia announced Tuesday that it has developed an artificial intelligence system that's designed to be launched into space.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for a…",
+   "url": "https://x.com/markgurman/status/2127817958038949948",
+   "source": "𝕏 @markgurman",
+   "published_at": "2026-12-01T17:31:48Z",
+   "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
+   "author_name": "Mark Gurman",
+   "likes": 1476,
+   "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
+   "links": [
+    "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
+   ]
+  },
+  {
+   "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+   "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+   "source": "Hacker News",
+   "published_at": "2026-12-01T16:27:59Z",
+   "text": "352 points and 155 comments on Hacker News.",
+   "points": 352,
+   "discussion": "https://news.ycombinator.com/item?id=50717029"
+  },
+  {
    "title": "Investigation: Nvidia favored business as usual over US rules to limit China; $800M+ of chips went…",
    "url": "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html?unlocked_article_code=1.UlE.DsXL.ngWRmGfgfQfo&smid=url-share",
    "source": "New York Times",
@@ -90,29 +117,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
-   "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
-   "source": "Hacker News",
-   "published_at": "2026-12-01T16:27:59Z",
-   "text": "346 points and 153 comments on Hacker News.",
-   "points": 346,
-   "discussion": "https://news.ycombinator.com/item?id=50717029"
-  },
-  {
-   "title": "AWS launches Greenlight, an automated reasoning service that turns business rules into formal logic…",
-   "url": "https://www.fastcompany.com/91649738/amazon-thinks-math-can-solve-ai-agents-biggest-problem",
-   "source": "Mark Sullivan / Fast Company",
-   "published_at": "2026-12-01T21:10:52Z",
-   "text": "AWS launches Greenlight, an automated reasoning service that turns business rules into formal logic and blocks AI agents' actions that break them, in preview. Large language models are probability engines, predicting the most likely next word in a sentence or number in a sequence.",
-   "via": "Techmeme"
-  },
-  {
    "title": "Caveling-2-Mini (post-trained/fine-tuned Inkling-2-Mini)",
    "url": "https://caveman.so/news/introducing-caveling-2-mini",
    "source": "Hacker News",
    "published_at": "2026-12-01T21:20:01Z",
-   "text": "90 points and 13 comments on Hacker News.",
-   "points": 90,
+   "text": "96 points and 14 comments on Hacker News.",
+   "points": 96,
    "discussion": "https://news.ycombinator.com/item?id=50721160"
   },
   {
@@ -121,14 +131,6 @@
    "source": "Anthropic",
    "published_at": "2026-12-02T03:00:59Z",
    "text": "We're upgrading our smartest model. Across agentic coding, computer use, tool use, search, and finance, Opus 4.6 is an industry-leading model."
-  },
-  {
-   "title": "Sources: OpenAI is on track to burn $45B in cash this year, up ~80% from projections, and $40B in 2…",
-   "url": "https://www.theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts",
-   "source": "The Information",
-   "published_at": "2026-12-01T18:55:53Z",
-   "text": "Sources: OpenAI is on track to burn $45B in cash this year, up ~80% from projections, and $40B in 2027; it expects $35B in 2026 revenue, up 16% from projections. OpenAI's spending accelerated sharply in the second half of 2026, putting the AI company on track to burn $45 billion in cash …",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
