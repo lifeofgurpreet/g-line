@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T22:22:52Z",
+ "generated_at": "2026-12-02T22:55:59Z",
  "items": [
   {
    "title": "US House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI…",
@@ -11,17 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "Dots are now included in Plus, Pro, Business, and Enterprise plans worldwide. Yes, even for the EU,…",
-   "url": "https://x.com/OpenAI/status/2128136924430991456",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-02T14:39:16Z",
-   "text": "Dots are now included in Plus, Pro, Business, and Enterprise plans worldwide. Yes, even for the EU, the UK, Iceland, Norway, Switzerland, and Liechtenstein. Rolling out now in ChatGPT.",
-   "author_name": "OpenAI",
-   "likes": 12949,
-   "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases",
-   "links": [
-    "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
-   ]
+   "title": "Today we’re launching Gemini 4 Live + Gemini 4 Live Translate. Gemini 4 Live is over 3x faster (0.3…",
+   "url": "https://x.com/sundarpichai/status/2128176058906399018",
+   "source": "𝕏 @sundarpichai",
+   "published_at": "2026-12-02T17:14:46Z",
+   "text": "Today we’re launching Gemini 4 Live + Gemini 4 Live Translate. Gemini 4 Live is over 3x faster (0.39s TTFA) compared to Gemini 3.8 Live and reaches 79.6% on Tau Voice v2 with high thinking for multi-step tasks. Gemini 4 Live Translate supports 70+ languages and nearly halves…",
+   "author_name": "Sundar Pichai",
+   "likes": 8043,
+   "story": "Google launches Gemini 4 Live, saying it is 3x+ faster than Gemini 3.8 Live, and Gemini 4 Live Translate, which cuts initial translation latency nearly in half"
   },
   {
    "title": "Claude Code 2.1.334 released",
@@ -31,21 +28,31 @@
    "text": "Added a search box to /model when the list has more than 25 models, matching names and model IDs; press ↓ for s and number keys (anthropics/claude-code#99239) (anthropics/claude-code#107237) · Windows: Added /desktop and claude --desktop on Arm computers · Added an Auto-compact window row to /config to see and change the size that /autocompact sets · Self-hosted runner: Added --health-host 127.0.0.1 to the orchestrator, for its health and metrics pages"
   },
   {
-   "title": "We’re releasing two new Gemini Audio models: 🔵 Gemini 4 Live: Fast, natural voice conversations, pl…",
-   "url": "https://x.com/GoogleDeepMind/status/2128176059686248660",
-   "source": "𝕏 @GoogleDeepMind",
-   "published_at": "2026-12-02T17:14:46Z",
-   "text": "We’re releasing two new Gemini Audio models: 🔵 Gemini 4 Live: Fast, natural voice conversations, plus optional thinking for complex tasks. 🔵 Gemini 4 Live Translate: Quicker, more accurate spoken translation across 70+ languages. h…",
-   "author_name": "Google DeepMind",
-   "likes": 3109,
-   "story": "Google launches Gemini 4 Live, saying it is 3x+ faster than Gemini 3.8 Live, and Gemini 4 Live Translate, which cuts initial translation latency nearly in half"
+   "title": "Dots come to Plus today! And the EU. Also a redesign of the ChatGPT app I like much better.",
+   "url": "https://x.com/sama/status/2128248766792618217",
+   "source": "𝕏 @sama",
+   "published_at": "2026-12-02T22:03:41Z",
+   "text": "Dots come to Plus today! And the EU. Also a redesign of the ChatGPT app I like much better.",
+   "author_name": "Sam Altman",
+   "likes": 1752,
+   "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases"
   },
   {
-   "title": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington, DC; he had been…",
-   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-gtc.html",
-   "source": "Kif Leswing / CNBC",
-   "published_at": "2026-12-02T15:38:14Z",
-   "text": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington, DC; he had been absent on GTC's first day as he testified on Capitol Hill. Nvidia CEO Jensen Huang made a surprise appearance at the company's GTC conference in Washington D.C. on Wednesday.",
+   "title": "Customers can now run our models inside their own data centers with AWS AI Factories through Amazon…",
+   "url": "https://x.com/OpenAI/status/2128193948124619259",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-02T18:25:51Z",
+   "text": "Customers can now run our models inside their own data centers with AWS AI Factories through Amazon Bedrock. @AWScloud builds and operates the dedicated infrastructure. Inference stays within the customer's security perimeter, and teams can use the same Amazon Bedrock APIs they…",
+   "author_name": "OpenAI",
+   "likes": 2412,
+   "story": "AWS and Anthropic say enterprise customers will be able to run Claude in their own data centers for the first time, available via AWS' AI Factories and Bedrock"
+  },
+  {
+   "title": "Jensen Huang's return is unlikely to help China overcome severe AI constraints, exacerbated by new…",
+   "url": "https://www.nytimes.com/2026/12/01/opinion/international-world/china-ai-jensen-huang-nvidia.html?unlocked_article_code=1.U1E.ogAt.NU6-2Cr29ccY&smid=url-share",
+   "source": "Chris Miller / New York Tim…",
+   "published_at": "2026-12-02T12:06:13Z",
+   "text": "Jensen Huang's return is unlikely to help China overcome severe AI constraints, exacerbated by new US remote access rules, as Congress moves for tougher curbs",
    "via": "Techmeme"
   },
   {
@@ -53,8 +60,8 @@
    "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
    "source": "Hacker News",
    "published_at": "2026-12-02T20:28:54Z",
-   "text": "288 points and 136 comments on Hacker News.",
-   "points": 288,
+   "text": "344 points and 177 comments on Hacker News.",
+   "points": 344,
    "discussion": "https://news.ycombinator.com/item?id=50735572"
   },
   {
@@ -72,6 +79,23 @@
    "text": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April . We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what are the trade-offs in these things that we decide to go ahead and build?"
   },
   {
+   "title": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington, DC; he had been…",
+   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-gtc.html",
+   "source": "Kif Leswing / CNBC",
+   "published_at": "2026-12-02T15:38:14Z",
+   "text": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington, DC; he had been absent on GTC's first day as he testified on Capitol Hill. Nvidia CEO Jensen Huang made a surprise appearance at the company's GTC conference in Washington D.C. on Wednesday.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+   "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+   "source": "Hacker News",
+   "published_at": "2026-12-02T21:26:00Z",
+   "text": "218 points and 35 comments on Hacker News.",
+   "points": 218,
+   "discussion": "https://news.ycombinator.com/item?id=50736464"
+  },
+  {
    "title": "The US Senate Banking Committee says Commerce Secretary Howard Lutnick will testify behind closed d…",
    "url": "https://www.cnbc.com/2026/12/02/howard-lutnick-nvidia-china-senate-banking.html",
    "source": "Luke Fountain / CNBC",
@@ -80,29 +104,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
-   "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
-   "source": "Hacker News",
-   "published_at": "2026-12-02T21:26:00Z",
-   "text": "139 points and 10 comments on Hacker News.",
-   "points": 139,
-   "discussion": "https://news.ycombinator.com/item?id=50736464"
-  },
-  {
-   "title": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientif…",
-   "url": "https://www.ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235",
-   "source": "Stephen Morris / Financial…",
-   "published_at": "2026-12-02T15:30:02Z",
-   "text": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientific progress using AI and hired 43 staff; the startup is a PBC. Investor in Jeffrey Dean's Discovery Loop predicts it could be ‘the most valuable company in the world’",
-   "via": "Techmeme"
-  },
-  {
    "title": "Nvidia Partners with SpaceX to Launch Datacenters into Space",
    "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
    "source": "Hacker News",
    "published_at": "2026-12-02T15:41:51Z",
-   "text": "208 points and 615 comments on Hacker News.",
-   "points": 208,
+   "text": "227 points and 657 comments on Hacker News.",
+   "points": 227,
    "discussion": "https://news.ycombinator.com/item?id=50730556"
   },
   {
@@ -113,21 +120,12 @@
    "text": "What is and isn't blocked by our cyber classifiers, and a first draft of our jailbreak severity framework"
   },
   {
-   "title": "Prepared remarks: Bernie Sanders declares AI a national emergency, citing existential risks and cal…",
-   "url": "https://www.axios.com/2026/12/02/bernie-sanders-ai-national-emergency",
-   "source": "Maria Curi / Axios",
-   "published_at": "2026-12-02T14:03:08Z",
-   "text": "Prepared remarks: Bernie Sanders declares AI a national emergency, citing existential risks and calling for immediate action; he plans an AI moratorium in 2027. Sen. Bernie Sanders (I-Vt.) will declare AI a national emergency on the Senate floor Wednesday and call for immediate action …",
+   "title": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientif…",
+   "url": "https://www.ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235",
+   "source": "Stephen Morris / Financial…",
+   "published_at": "2026-12-02T15:30:02Z",
+   "text": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientific progress using AI and hired 43 staff; the startup is a PBC. Investor in Jeffrey Dean's Discovery Loop predicts it could be ‘the most valuable company in the world’",
    "via": "Techmeme"
-  },
-  {
-   "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
-   "url": "https://deepmind.google/models/gemma/cellgemma/",
-   "source": "Hacker News",
-   "published_at": "2026-12-02T08:41:23Z",
-   "text": "558 points and 108 comments on Hacker News.",
-   "points": 558,
-   "discussion": "https://news.ycombinator.com/item?id=50726701"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
