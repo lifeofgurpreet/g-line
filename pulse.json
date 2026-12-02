@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T20:46:32Z",
+ "generated_at": "2026-12-02T21:19:33Z",
  "items": [
   {
    "title": "US House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-02T14:39:16Z",
    "text": "Dots are now included in Plus, Pro, Business, and Enterprise plans worldwide. Yes, even for the EU, the UK, Iceland, Norway, Switzerland, and Liechtenstein. Rolling out now in ChatGPT.",
    "author_name": "OpenAI",
-   "likes": 12253,
+   "likes": 12472,
    "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases",
    "links": [
     "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
@@ -37,7 +37,7 @@
    "published_at": "2026-12-02T17:14:46Z",
    "text": "We’re releasing two new Gemini Audio models: 🔵 Gemini 4 Live: Fast, natural voice conversations, plus optional thinking for complex tasks. 🔵 Gemini 4 Live Translate: Quicker, more accurate spoken translation across 70+ languages. h…",
    "author_name": "Google DeepMind",
-   "likes": 2752,
+   "likes": 2864,
    "story": "Google launches Gemini 4 Live, saying it is 3x+ faster than Gemini 3.8 Live, and Gemini 4 Live Translate, which cuts initial translation latency nearly in half"
   },
   {
@@ -49,13 +49,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
-   "url": "https://deepmind.google/models/gemma/cellgemma/",
+   "title": "Anthropic and OpenAI should release their secret internal models",
+   "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
    "source": "Hacker News",
-   "published_at": "2026-12-02T08:41:23Z",
-   "text": "539 points and 108 comments on Hacker News.",
-   "points": 539,
-   "discussion": "https://news.ycombinator.com/item?id=50726701"
+   "published_at": "2026-12-02T20:28:54Z",
+   "text": "71 points and 18 comments on Hacker News.",
+   "points": 71,
+   "discussion": "https://news.ycombinator.com/item?id=50735572"
   },
   {
    "title": "I just got out of an 11-hour hearing with Jensen Huang. He confirmed JD Vance called him and offere…",
@@ -64,7 +64,7 @@
    "published_at": "2026-12-02T04:09:41Z",
    "text": "I just got out of an 11-hour hearing with Jensen Huang. He confirmed JD Vance called him and offered to tell NVIDIA’s board to reinstate him and that he was not a threat. The White House also solicited a ballroom donation while reviewing chip export policies. JD Vance and the…",
    "author_name": "Rep. Ro Khanna",
-   "likes": 5239,
+   "likes": 5356,
    "story": "US House lawmakers say they were unsatisfied with Jensen Huang's answers after 11+ hours of questioning under oath; Huang did not invoke the Fifth Amendment"
   },
   {
@@ -94,26 +94,26 @@
    "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
    "source": "Hacker News",
    "published_at": "2026-12-02T15:41:51Z",
-   "text": "151 points and 457 comments on Hacker News.",
-   "points": 151,
+   "text": "177 points and 512 comments on Hacker News.",
+   "points": 177,
    "discussion": "https://news.ycombinator.com/item?id=50730556"
   },
   {
-   "title": "AWS and Anthropic say enterprise customers will be able to run Claude in their own data centers for…",
-   "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
-   "source": "Julie Bort / TechCrunch",
-   "published_at": "2026-12-02T16:16:04Z",
-   "text": "AWS and Anthropic say enterprise customers will be able to run Claude in their own data centers for the first time, available via AWS' AI Factories and Bedrock. Amazon Web Services and its close partner Anthropic announced Tuesday at the AWS re:Invent conference that enterprise customers …",
+   "title": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientif…",
+   "url": "https://www.ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235",
+   "source": "Stephen Morris / Financial…",
+   "published_at": "2026-12-02T15:30:02Z",
+   "text": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientific progress using AI and hired 43 staff; the startup is a PBC. Investor in Jeffrey Dean's Discovery Loop predicts it could be ‘the most valuable company in the world’",
    "via": "Techmeme"
   },
   {
-   "title": "Finding faster quantum algorithms with agents and formal verification",
-   "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+   "title": "Truss: A programming language optimized for agent-written software",
+   "url": "https://github.com/finiteloop/truss",
    "source": "Hacker News",
-   "published_at": "2026-12-02T16:20:23Z",
-   "text": "71 points and 16 comments on Hacker News.",
-   "points": 71,
-   "discussion": "https://news.ycombinator.com/item?id=50731215"
+   "published_at": "2026-12-02T18:51:35Z",
+   "text": "65 points and 35 comments on Hacker News.",
+   "points": 65,
+   "discussion": "https://news.ycombinator.com/item?id=50733838"
   },
   {
    "title": "Fable 5's cyber safeguards and our jailbreak framework",
@@ -123,11 +123,11 @@
    "text": "What is and isn't blocked by our cyber classifiers, and a first draft of our jailbreak severity framework"
   },
   {
-   "title": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientif…",
-   "url": "https://www.ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235",
-   "source": "Stephen Morris / Financial…",
-   "published_at": "2026-12-02T15:30:02Z",
-   "text": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientific progress using AI and hired 43 staff; the startup is a PBC. Investor in Jeffrey Dean's Discovery Loop predicts it could be ‘the most valuable company in the world’",
+   "title": "AWS and Anthropic say enterprise customers will be able to run Claude in their own data centers for…",
+   "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
+   "source": "Julie Bort / TechCrunch",
+   "published_at": "2026-12-02T16:16:04Z",
+   "text": "AWS and Anthropic say enterprise customers will be able to run Claude in their own data centers for the first time, available via AWS' AI Factories and Bedrock. Amazon Web Services and its close partner Anthropic announced Tuesday at the AWS re:Invent conference that enterprise customers …",
    "via": "Techmeme"
   }
  ],
