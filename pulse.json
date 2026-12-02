@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-01T23:47:41Z",
+ "generated_at": "2026-12-02T00:20:16Z",
  "items": [
   {
    "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 21297,
+   "likes": 21886,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-01T22:38:13Z",
    "text": "A great step for the open weight model movement!",
    "author_name": "Andrew Ng",
-   "likes": 593,
+   "likes": 841,
    "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens"
   },
   {
@@ -44,7 +44,7 @@
    "published_at": "2026-11-30T23:01:32Z",
    "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
    "author_name": "Anthropic",
-   "likes": 43489,
+   "likes": 43540,
    "story": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later"
   },
   {
@@ -60,8 +60,8 @@
    "url": "https://www.aboutamazon.com/amazon-ergo",
    "source": "Hacker News",
    "published_at": "2026-12-01T17:52:30Z",
-   "text": "815 points and 351 comments on Hacker News.",
-   "points": 815,
+   "text": "850 points and 363 comments on Hacker News.",
+   "points": 850,
    "discussion": "https://news.ycombinator.com/item?id=50718402"
   },
   {
@@ -71,7 +71,7 @@
    "published_at": "2026-12-01T17:31:48Z",
    "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
    "author_name": "Mark Gurman",
-   "likes": 1300,
+   "likes": 1320,
    "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
@@ -106,7 +106,7 @@
    "published_at": "2026-12-01T09:13:23Z",
    "text": "Samsung Heavy Industries is building the world's first floating data center on a river in Texas. It's going to suck up all the river water to cool the GPUs. I'd like to live on it. I bet it's got a real peaceful constant background hum that gives you a great night's sleep.",
    "author_name": "Andrew Curran",
-   "likes": 918,
+   "likes": 925,
    "story": "Samsung Heavy Industries is nearing completion on the basic design of a Texas-based floating data center with two 50MW units, targeting a US hyperscaler client"
   },
   {
@@ -114,16 +114,16 @@
    "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
    "source": "Hacker News",
    "published_at": "2026-12-01T16:27:59Z",
-   "text": "315 points and 140 comments on Hacker News.",
-   "points": 315,
+   "text": "319 points and 140 comments on Hacker News.",
+   "points": 319,
    "discussion": "https://news.ycombinator.com/item?id=50717029"
   },
   {
-   "title": "Internal docs: Megaspeed logged $13.3B across 110 contract approvals in 2024 and 2025 for export-co…",
-   "url": "https://www.reuters.com/world/china/megaspeed-records-reveal-13-billion-nvidia-deals-with-alibaba-unit-inspur-linked-2026-12-01/",
-   "source": "Laurie Chen / Reuters",
-   "published_at": "2026-12-01T10:41:04Z",
-   "text": "Internal docs: Megaspeed logged $13.3B across 110 contract approvals in 2024 and 2025 for export-controlled Nvidia hardware, including a $2.12B Alibaba deposit. Megaspeed, the Singapore firm once controlled by Alice Huang and now at the centre of a chip-smuggling scandal …",
+   "title": "AWS launches Greenlight, an automated reasoning service that turns business rules into formal logic…",
+   "url": "https://www.fastcompany.com/91649738/amazon-thinks-math-can-solve-ai-agents-biggest-problem",
+   "source": "Mark Sullivan / Fast Company",
+   "published_at": "2026-12-01T21:10:52Z",
+   "text": "AWS launches Greenlight, an automated reasoning service that turns business rules into formal logic and blocks AI agents' actions that break them, in preview. Large language models are probability engines, predicting the most likely next word in a sentence or number in a sequence.",
    "via": "Techmeme"
   },
   {
