@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T09:58:02Z",
+ "generated_at": "2026-12-02T10:31:00Z",
  "items": [
   {
    "title": "House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI chi…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 29583,
+   "likes": 29843,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-11-30T23:01:32Z",
    "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
    "author_name": "Anthropic",
-   "likes": 44167,
+   "likes": 44194,
    "story": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://deepmind.google/models/gemma/cellgemma/",
    "source": "Hacker News",
    "published_at": "2026-12-02T08:41:23Z",
-   "text": "88 points and 15 comments on Hacker News.",
-   "points": 88,
+   "text": "112 points and 23 comments on Hacker News.",
+   "points": 112,
    "discussion": "https://news.ycombinator.com/item?id=50726701"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-01T17:31:48Z",
    "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
    "author_name": "Mark Gurman",
-   "likes": 1566,
+   "likes": 1575,
    "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
@@ -82,23 +82,6 @@
    "text": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April . We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what are the trade-offs in these things that we decide to go ahead and build?"
   },
   {
-   "title": "House Foreign Affairs Chairman Rep. Brian Mast accused Jensen Huang of “willful blindness” on US na…",
-   "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
-   "source": "Dan Mangan / CNBC",
-   "published_at": "2026-12-02T02:46:24Z",
-   "text": "House Foreign Affairs Chairman Rep. Brian Mast accused Jensen Huang of “willful blindness” on US national security and Nvidia chips during his Tuesday testimony",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Amazon Ergo: A fast, cost-effective open-weights model",
-   "url": "https://www.aboutamazon.com/amazon-ergo",
-   "source": "Hacker News",
-   "published_at": "2026-12-01T17:52:30Z",
-   "text": "1473 points and 594 comments on Hacker News.",
-   "points": 1473,
-   "discussion": "https://news.ycombinator.com/item?id=50718402"
-  },
-  {
    "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
    "url": "https://punchbowl.news/2026-12-01-statement-of-jensen-huang/",
    "source": "Punchbowl News",
@@ -107,12 +90,29 @@
    "via": "Techmeme"
   },
   {
+   "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "source": "Hacker News",
+   "published_at": "2026-12-01T17:52:30Z",
+   "text": "1494 points and 597 comments on Hacker News.",
+   "points": 1494,
+   "discussion": "https://news.ycombinator.com/item?id=50718402"
+  },
+  {
+   "title": "A White House official says Howard Lutnick will testify on Nvidia before the Senate Banking Committ…",
+   "url": "https://www.politico.com/live-updates/2026/12/01/congress/white-house-says-lutnick-will-testify-on-nvidia-after-gop-outrage-01188114",
+   "source": "Politico",
+   "published_at": "2026-12-02T02:35:51Z",
+   "text": "A White House official says Howard Lutnick will testify on Nvidia before the Senate Banking Committee after Chair Tim Scott threatened to “compel” him to appear. A White House official said late Tuesday that Commerce Secretary Howard Lutnick will testify before the Senate Banking Committee …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Code-driven AI illustrations are more useful than images from image models",
    "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
    "source": "Hacker News",
    "published_at": "2026-12-02T01:56:11Z",
-   "text": "217 points and 116 comments on Hacker News.",
-   "points": 217,
+   "text": "226 points and 120 comments on Hacker News.",
+   "points": 226,
    "discussion": "https://news.ycombinator.com/item?id=50724017"
   },
   {
@@ -123,11 +123,11 @@
    "text": "We're upgrading our smartest model. Across agentic coding, computer use, tool use, search, and finance, Opus 4.6 is an industry-leading model."
   },
   {
-   "title": "A White House official says Howard Lutnick will testify on Nvidia before the Senate Banking Committ…",
-   "url": "https://www.politico.com/live-updates/2026/12/01/congress/white-house-says-lutnick-will-testify-on-nvidia-after-gop-outrage-01188114",
-   "source": "Politico",
-   "published_at": "2026-12-02T02:35:51Z",
-   "text": "A White House official says Howard Lutnick will testify on Nvidia before the Senate Banking Committee after Chair Tim Scott threatened to “compel” him to appear. A White House official said late Tuesday that Commerce Secretary Howard Lutnick will testify before the Senate Banking Committee …",
+   "title": "Stripe: AI agent orders via Link totaled just ~$20M from Black Friday to Cyber Monday; Shopify says…",
+   "url": "https://www.nytimes.com/2026/12/01/technology/ai-agents-black-friday.html?unlocked_article_code=1.UlE.lCxz.NOVlqnlA8gr5&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-02T08:50:57Z",
+   "text": "Stripe: AI agent orders via Link totaled just ~$20M from Black Friday to Cyber Monday; Shopify says orders involving AI-assisted product discovery rose 560% YoY. A.I. agents bought about $20 million of items for their human owners over the busiest shopping week of the year, according to new data.",
    "via": "Techmeme"
   }
  ],
