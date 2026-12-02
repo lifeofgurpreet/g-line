@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T16:59:07Z",
+ "generated_at": "2026-12-02T17:31:20Z",
  "items": [
   {
    "title": "US House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-02T14:39:16Z",
    "text": "Dots are now included in Plus, Pro, Business, and Enterprise plans worldwide. Yes, even for the EU, the UK, Iceland, Norway, Switzerland, and Liechtenstein. Rolling out now in ChatGPT.",
    "author_name": "OpenAI",
-   "likes": 9204,
+   "likes": 9964,
    "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases",
    "links": [
     "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
@@ -31,21 +31,31 @@
    "text": "Added a search box to /model when the list has more than 25 models, matching names and model IDs; press ↓ for s and number keys (anthropics/claude-code#99239) (anthropics/claude-code#107237) · Windows: Added /desktop and claude --desktop on Arm computers · Added an Auto-compact window row to /config to see and change the size that /autocompact sets · Self-hosted runner: Added --health-host 127.0.0.1 to the orchestrator, for its health and metrics pages"
   },
   {
+   "title": "Gemini 4 Live and Gemini 4 Live Translate are here!! A huge step towards real-time conversational A…",
+   "url": "https://x.com/OfficialLoganK/status/2128177250336166383",
+   "source": "𝕏 @OfficialLoganK",
+   "published_at": "2026-12-02T17:19:30Z",
+   "text": "Gemini 4 Live and Gemini 4 Live Translate are here!! A huge step towards real-time conversational AI, with 2,000 preset voices, 3x faster time to first audio, custom voice replication, proactive video, faster translation, and more! Available in the Gemini API right now.",
+   "author_name": "Logan Kilpatrick",
+   "likes": 362,
+   "story": "Google launches Gemini 4 Live, saying it is 3x+ faster than Gemini 3.8 Live, and Gemini 4 Live Translate, which cuts initial translation latency nearly in half"
+  },
+  {
    "title": "A great step for the open weight model movement!",
    "url": "https://x.com/AndrewYNg/status/2127895067151225017",
    "source": "𝕏 @AndrewYNg",
    "published_at": "2026-12-01T22:38:13Z",
    "text": "A great step for the open weight model movement!",
    "author_name": "Andrew Ng",
-   "likes": 3818,
+   "likes": 3870,
    "story": "AWS and Anthropic say enterprise customers will be able to run Claude in their own data centers for the first time, available via AWS' AI Factories and Bedrock"
   },
   {
-   "title": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington DC; he was absent…",
-   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-gtc.html",
-   "source": "Kif Leswing / CNBC",
-   "published_at": "2026-12-02T15:38:14Z",
-   "text": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington DC; he was absent on its first day as he testified on Capitol Hill. Nvidia CEO Jensen Huang made a surprise appearance at the company's GTC conference in Washington D.C. on Wednesday.",
+   "title": "The US Senate Banking Committee says Commerce Secretary Howard Lutnick will testify behind closed d…",
+   "url": "https://www.cnbc.com/2026/12/02/howard-lutnick-nvidia-china-senate-banking.html",
+   "source": "Luke Fountain / CNBC",
+   "published_at": "2026-12-02T17:06:45Z",
+   "text": "The US Senate Banking Committee says Commerce Secretary Howard Lutnick will testify behind closed doors on Nvidia chip exports on December 17. Commerce Secretary Howard Lutnick has agreed to appear under oath before the Senate Banking Committee on Dec. 17, the committee said Wednesday.",
    "via": "Techmeme"
   },
   {
@@ -53,8 +63,8 @@
    "url": "https://eugenrochko.com/robots",
    "source": "Hacker News",
    "published_at": "2026-12-02T14:34:39Z",
-   "text": "351 points and 484 comments on Hacker News.",
-   "points": 351,
+   "text": "379 points and 518 comments on Hacker News.",
+   "points": 379,
    "discussion": "https://news.ycombinator.com/item?id=50729515"
   },
   {
@@ -64,7 +74,7 @@
    "published_at": "2026-12-02T01:47:50Z",
    "text": "Ro Khanna tells @andersoncooper that Jensen Huang testified that it was Vice President Vance who made the call to Nvidia's board \"to assure them and convince them to reinstate Jensen. That is something I didn't know earlier.\" Khanna adds: \"The vice president has a lot to answer…",
    "author_name": "Kaitlan Collins",
-   "likes": 6251,
+   "likes": 6356,
    "story": "US House lawmakers say they were unsatisfied with Jensen Huang's answers after 11+ hours of questioning under oath; Huang did not invoke the Fifth Amendment"
   },
   {
@@ -82,11 +92,11 @@
    "text": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April . We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what are the trade-offs in these things that we decide to go ahead and build?"
   },
   {
-   "title": "A White House official says Howard Lutnick will testify on Nvidia before the Senate Banking Committ…",
-   "url": "https://www.politico.com/live-updates/2026/12/01/congress/white-house-says-lutnick-will-testify-on-nvidia-after-gop-outrage-01188114",
-   "source": "Politico",
-   "published_at": "2026-12-02T02:35:51Z",
-   "text": "A White House official says Howard Lutnick will testify on Nvidia before the Senate Banking Committee after Chair Tim Scott threatened to “compel” him to appear. A White House official said late Tuesday that Commerce Secretary Howard Lutnick will testify before the Senate Banking Committee …",
+   "title": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington DC; he had been a…",
+   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-gtc.html",
+   "source": "Kif Leswing / CNBC",
+   "published_at": "2026-12-02T15:38:14Z",
+   "text": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington DC; he had been absent on GTC's first day as he testified on Capitol Hill. Nvidia CEO Jensen Huang made a surprise appearance at the company's GTC conference in Washington D.C. on Wednesday.",
    "via": "Techmeme"
   },
   {
@@ -94,26 +104,26 @@
    "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
    "source": "Hacker News",
    "published_at": "2026-12-02T14:48:05Z",
-   "text": "116 points and 96 comments on Hacker News.",
-   "points": 116,
+   "text": "134 points and 111 comments on Hacker News.",
+   "points": 134,
    "discussion": "https://news.ycombinator.com/item?id=50729675"
   },
   {
-   "title": "Jeff Dean's Discovery Loop raised a $1.2B seed led by Radical Ventures to accelerate scientific pro…",
-   "url": "https://www.ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235",
-   "source": "Stephen Morris / Financial…",
-   "published_at": "2026-12-02T15:30:02Z",
-   "text": "Jeff Dean's Discovery Loop raised a $1.2B seed led by Radical Ventures to accelerate scientific progress using AI and hired 43 staff; the startup is a PBC. Investor in Jeffrey Dean's Discovery Loop predicts it could be ‘the most valuable company in the world’",
+   "title": "Jensen Huang's return is unlikely to help China overcome severe AI constraints, exacerbated by new…",
+   "url": "https://www.nytimes.com/2026/12/01/opinion/international-world/china-ai-jensen-huang-nvidia.html?unlocked_article_code=1.U1E.ogAt.NU6-2Cr29ccY&smid=url-share",
+   "source": "Chris Miller / New York Tim…",
+   "published_at": "2026-12-02T12:06:13Z",
+   "text": "Jensen Huang's return is unlikely to help China overcome severe AI constraints, exacerbated by new US remote access rules, as Congress moves for tougher curbs. Jensen Huang has set Washington on edge with his eagerness to help Chinese companies get access to Nvidia's advanced chips.",
    "via": "Techmeme"
   },
   {
-   "title": "The Bitter Lesson Ate Your AI Factory",
-   "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+   "title": "AI 'Prepping' for the Medium Term",
+   "url": "https://anil.recoil.org/notes/ai-prepping",
    "source": "Hacker News",
-   "published_at": "2026-12-02T11:52:13Z",
-   "text": "255 points and 221 comments on Hacker News.",
-   "points": 255,
-   "discussion": "https://news.ycombinator.com/item?id=50727922"
+   "published_at": "2026-12-02T16:04:33Z",
+   "text": "67 points and 52 comments on Hacker News.",
+   "points": 67,
+   "discussion": "https://news.ycombinator.com/item?id=50730923"
   },
   {
    "title": "Fable 5's cyber safeguards and our jailbreak framework",
@@ -121,14 +131,6 @@
    "source": "Anthropic",
    "published_at": "2026-12-02T13:54:20Z",
    "text": "What is and isn't blocked by our cyber classifiers, and a first draft of our jailbreak severity framework"
-  },
-  {
-   "title": "Nvidia's combative “fixer” Tim Teter is under heavy scrutiny in DC over China sales; hours before H…",
-   "url": "https://www.ft.com/content/3b61c0c4-b3b6-4826-bbbb-1874c034e900",
-   "source": "Financial Times",
-   "published_at": "2026-12-02T12:41:06Z",
-   "text": "Nvidia's combative “fixer” Tim Teter is under heavy scrutiny in DC over China sales; hours before Huang admitted his affair, Teter called it “salacious gossip”. Chip group's general counsel faces questions over Jensen Huang's affairs and suspected chip smuggling by Nvidia customers",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
