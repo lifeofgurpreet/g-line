@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T11:35:10Z",
+ "generated_at": "2026-12-02T12:07:22Z",
  "items": [
   {
    "title": "House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI chi…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 30360,
+   "likes": 30613,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
@@ -34,8 +34,8 @@
    "published_at": "2026-12-01T22:38:13Z",
    "text": "A great step for the open weight model movement!",
    "author_name": "Andrew Ng",
-   "likes": 3279,
-   "story": "AWS plans to move its analytics portfolio onto open-source database DuckDB, starting with Amazon Athena, three months after acquiring DuckDB developer DuckLabs"
+   "likes": 3321,
+   "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens"
   },
   {
    "title": "Prepared remarks: Jensen Huang says Nvidia complied with all US export controls and “Megaspeed did…",
@@ -50,8 +50,8 @@
    "url": "https://deepmind.google/models/gemma/cellgemma/",
    "source": "Hacker News",
    "published_at": "2026-12-02T08:41:23Z",
-   "text": "174 points and 40 comments on Hacker News.",
-   "points": 174,
+   "text": "196 points and 46 comments on Hacker News.",
+   "points": 196,
    "discussion": "https://news.ycombinator.com/item?id=50726701"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-02T00:53:02Z",
    "text": "I cannot let today pass without expressing that I am intellectually and emotionally saddened by the loss of Warren Buffett, who was a great and good man and who was successful in the most important ways. While no person is perfect, Warren was a role model of a level of quality…",
    "author_name": "Ray Dalio",
-   "likes": 21947,
+   "likes": 22306,
    "story": "Warren Buffett, who long shunned tech stocks before approving a $1B Apple bet in 2016 that Berkshire built into a stake worth $175B+ by late 2023, dies at 96"
   },
   {
@@ -93,7 +93,7 @@
    "published_at": "2026-12-01T17:31:48Z",
    "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
    "author_name": "Mark Gurman",
-   "likes": 1581,
+   "likes": 1591,
    "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
@@ -104,8 +104,8 @@
    "url": "https://www.aboutamazon.com/amazon-ergo",
    "source": "Hacker News",
    "published_at": "2026-12-01T17:52:30Z",
-   "text": "1523 points and 603 comments on Hacker News.",
-   "points": 1523,
+   "text": "1539 points and 608 comments on Hacker News.",
+   "points": 1539,
    "discussion": "https://news.ycombinator.com/item?id=50718402"
   },
   {
@@ -121,8 +121,8 @@
    "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
    "source": "Hacker News",
    "published_at": "2026-12-02T01:56:11Z",
-   "text": "250 points and 137 comments on Hacker News.",
-   "points": 250,
+   "text": "268 points and 137 comments on Hacker News.",
+   "points": 268,
    "discussion": "https://news.ycombinator.com/item?id=50724017"
   },
   {
