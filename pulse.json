@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T08:21:03Z",
+ "generated_at": "2026-12-02T08:53:07Z",
  "items": [
   {
-   "title": "Rep. Greg Meeks says Nvidia CEO Jensen Huang admitted under oath before Congress that some Nvidia A…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-02/jensen-huang-admits-nvidia-ai-chips-were-diverted-to-china",
-   "source": "Vlad Savov / Bloomberg",
-   "published_at": "2026-12-02T04:41:00Z",
-   "text": "Rep. Greg Meeks says Nvidia CEO Jensen Huang admitted under oath before Congress that some Nvidia AI chips were diverted to China, reversing years of denials",
+   "title": "House Foreign Affairs Chairman Rep. Brian Mast accused Jensen Huang of “willful blindness” on US na…",
+   "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
+   "source": "Dan Mangan / CNBC",
+   "published_at": "2026-12-02T02:46:24Z",
+   "text": "House Foreign Affairs Chairman Rep. Brian Mast accused Jensen Huang of “willful blindness” on US national security and Nvidia chips during his Tuesday testimony. Nvidia CEO Jensen Huang exhibited “willful blindness” about U.S. national security and his company's advanced semiconductors during …",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-01T17:02:27Z",
    "text": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help accelerate cancer research. Working with our academic partners, we ran 1M+ simulations across nearly 20k human genes + 15k small molecules to…",
    "author_name": "Sundar Pichai",
-   "likes": 28809,
+   "likes": 29055,
    "story": "Google DeepMind releases CellGemma, an open foundation model for predicting cellular responses to therapeutic candidates, built on the Gemma 4 E4B architecture"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-01T18:12:06Z",
    "text": "Ergo is a new open model from Amazon. 1.1 trillion parameter mixture-of-experts model, 55 billion active parameters per token. Fine-tune it, modify it, and build it into your commercial products. Run it on your hardware or on Bedrock. (1 of 4)",
    "author_name": "Jeff Bezos",
-   "likes": 130628,
+   "likes": 132357,
    "story": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://www.aboutamazon.com/amazon-ergo",
    "source": "Hacker News",
    "published_at": "2026-12-01T17:52:30Z",
-   "text": "1402 points and 566 comments on Hacker News.",
-   "points": 1402,
+   "text": "1433 points and 578 comments on Hacker News.",
+   "points": 1433,
    "discussion": "https://news.ycombinator.com/item?id=50718402"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-11-30T23:01:32Z",
    "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making…",
    "author_name": "Anthropic",
-   "likes": 44092,
+   "likes": 44122,
    "story": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later"
   },
   {
@@ -79,11 +79,11 @@
    "text": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April . We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what are the trade-offs in these things that we decide to go ahead and build?"
   },
   {
-   "title": "House Foreign Affairs Chairman Rep. Brian Mast accused Jensen Huang of “willful blindness” on US na…",
-   "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
-   "source": "Dan Mangan / CNBC",
-   "published_at": "2026-12-02T02:46:24Z",
-   "text": "House Foreign Affairs Chairman Rep. Brian Mast accused Jensen Huang of “willful blindness” on US national security and Nvidia chips during his Tuesday testimony. Nvidia CEO Jensen Huang exhibited “willful blindness” about U.S. national security and his company's advanced semiconductors during …",
+   "title": "House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI chi…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-02/jensen-huang-admits-nvidia-ai-chips-were-diverted-to-china",
+   "source": "Vlad Savov / Bloomberg",
+   "published_at": "2026-12-02T04:41:00Z",
+   "text": "House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI chips were diverted to China, reversing years of denials. Nvidia Corp. Chief Executive Officer Jensen Huang said under oath that his company's highly prized AI chips were diverted into China …",
    "via": "Techmeme"
   },
   {
@@ -93,7 +93,7 @@
    "published_at": "2026-12-01T17:31:48Z",
    "text": "NEW: I've been testing Meta's $299 Muse Charm, which goes on sale today through the Muse app, for an exclusive review. It's the clearest sign yet that dedicated AI devices could eventually take over much of what we do on our phones.",
    "author_name": "Mark Gurman",
-   "likes": 1549,
+   "likes": 1553,
    "story": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone"
@@ -104,16 +104,16 @@
    "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
    "source": "Hacker News",
    "published_at": "2026-12-02T01:56:11Z",
-   "text": "161 points and 96 comments on Hacker News.",
-   "points": 161,
+   "text": "185 points and 105 comments on Hacker News.",
+   "points": 185,
    "discussion": "https://news.ycombinator.com/item?id=50724017"
   },
   {
-   "title": "Sources: Nvidia general counsel and SIA board member Tim Teter, due before Congress Wednesday, help…",
-   "url": "https://www.cbsnews.com/news/nvidia-tim-teter-china-chip-sales-lobbying/",
-   "source": "Isabel Vincent / CBS News",
-   "published_at": "2026-12-02T06:01:42Z",
-   "text": "Sources: Nvidia general counsel and SIA board member Tim Teter, due before Congress Wednesday, helped direct a ~$10.5M lobbying push for US chip sales to China",
+   "title": "The US House passes BAAJA, a permitting overhaul that would speed up energy projects and make data…",
+   "url": "https://www.nytimes.com/2026/12/01/climate/house-pass-baaja-permitting-energy.html?unlocked_article_code=1.UlE.wgEp.NIcrKizcET9-&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-01T23:45:54Z",
+   "text": "The US House passes BAAJA, a permitting overhaul that would speed up energy projects and make data centers pay more for grid power; Trump said he would sign it. The far-reaching bill, the biggest rewrite of environmental laws in a generation, was the target of intense lobbying.",
    "via": "Techmeme"
   },
   {
@@ -121,8 +121,8 @@
    "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
    "source": "Hacker News",
    "published_at": "2026-12-01T16:27:59Z",
-   "text": "383 points and 171 comments on Hacker News.",
-   "points": 383,
+   "text": "390 points and 171 comments on Hacker News.",
+   "points": 390,
    "discussion": "https://news.ycombinator.com/item?id=50717029"
   },
   {
