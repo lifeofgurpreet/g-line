@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-03T03:06:03Z",
+ "generated_at": "2026-12-03T03:37:49Z",
  "items": [
   {
-   "title": "Google launches Gemini 4 Live, saying it is 3x+ faster than Gemini 3.8 Live, and Gemini 4 Live Tran…",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
-   "source": "Google",
-   "published_at": "2026-12-02T17:26:08Z",
-   "text": "Google launches Gemini 4 Live, saying it is 3x+ faster than Gemini 3.8 Live, and Gemini 4 Live Translate, which cuts initial translation latency nearly in half. Gemini 4 Live and Gemini 4 Live Translate deliver faster, higher-quality, real-time audio experiences with proactive video …",
+   "title": "Rep. Brian Mast says Nvidia General Counsel Tim Teter's testimony “absolutely” contradicted what Ho…",
+   "url": "https://www.cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+   "source": "Kevin Breuninger / CNBC",
+   "published_at": "2026-12-03T00:31:03Z",
+   "text": "Rep. Brian Mast says Nvidia General Counsel Tim Teter's testimony “absolutely” contradicted what House committee leaders heard from Jensen Huang a day earlier. Nvidia general counsel Tim Teter testified Wednesday that Megaspeed executive Alice Huang asked Nvidia CEO Jensen Huang …",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-02T23:49:08Z",
    "text": "Good news for builders, the teams at OpenAI and SpaceX have worked hard to reach a new agreement that brings OpenAI models, including Astra, to @Build (formerly Cursor). Together, we've made important technical progress that will allow us to keep our models available in a tool…",
    "author_name": "OpenAI",
-   "likes": 12581,
+   "likes": 13591,
    "story": "OpenAI and SpaceX reach an agreement to bring OpenAI models to Grok Build, formerly Cursor; OpenAI said in August it planned to stop providing models to Cursor"
   },
   {
@@ -28,48 +28,14 @@
    "text": "Added claude mcp add --web to add a remote MCP server as a claude.ai connector from your terminal, on paid plans · Added Tab completion for /model, /effort, /mcp, /advisor, /tui and /color arguments; in these and the /plugin and /config menus, Enter runs what you typed unless you arrow to a row · Added click to view: in fullscreen outside VS Code, in a git repository and a window 110 columns or wider, click a file path in a reply or tool row to see the file beside the chat, at the line named · Added support for cloud sessions loading the plugins and mods in a repository's .claude/skills; a ho…"
   },
   {
-   "title": "Dots come to Plus today! And the EU. Also a redesign of the ChatGPT app I like much better.",
-   "url": "https://x.com/sama/status/2128248766792618217",
-   "source": "𝕏 @sama",
-   "published_at": "2026-12-02T22:03:41Z",
-   "text": "Dots come to Plus today! And the EU. Also a redesign of the ChatGPT app I like much better.",
-   "author_name": "Sam Altman",
-   "likes": 3243,
-   "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases"
-  },
-  {
-   "title": "Rep. Brian Mast says Nvidia General Counsel Tim Teter's testimony “absolutely” contradicted what Ho…",
-   "url": "https://www.cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
-   "source": "Kevin Breuninger / CNBC",
-   "published_at": "2026-12-03T00:31:03Z",
-   "text": "Rep. Brian Mast says Nvidia General Counsel Tim Teter's testimony “absolutely” contradicted what House committee leaders heard from Jensen Huang a day earlier. Nvidia general counsel Tim Teter testified Wednesday that Megaspeed executive Alice Huang asked Nvidia CEO Jensen Huang …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
-   "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
-   "source": "Hacker News",
-   "published_at": "2026-12-02T21:26:00Z",
-   "text": "516 points and 123 comments on Hacker News.",
-   "points": 516,
-   "discussion": "https://news.ycombinator.com/item?id=50736464"
-  },
-  {
-   "title": "YES, AI IS A NATIONAL EMERGENCY Let me be clear: the extraordinarily rapid growth of artificial int…",
-   "url": "https://x.com/SenSanders/status/2128212932865507726",
-   "source": "𝕏 @SenSanders",
-   "published_at": "2026-12-02T19:41:18Z",
-   "text": "YES, AI IS A NATIONAL EMERGENCY Let me be clear: the extraordinarily rapid growth of artificial intelligence poses an unprecedented threat to our economy and the possible loss of many millions of jobs. It poses a threat to privacy rights in America. It poses a threat to the…",
-   "author_name": "Sen. Bernie Sanders",
-   "likes": 7828,
-   "story": "Prepared remarks: Bernie Sanders declares AI a national emergency, citing existential risks and calling for immediate action; he plans an AI moratorium in 2027"
-  },
-  {
-   "title": "Redeploying Claude Fable 5",
-   "url": "https://www.anthropic.com/news/redeploying-fable-5",
-   "source": "Anthropic",
-   "published_at": "2026-12-02T13:54:59Z",
-   "text": "Anthropic is redeploying Claude Fable 5 starting July 1, with updated cyber safeguards and a new jailbreak framework."
+   "title": "Today we’re launching Gemini 4 Live + Gemini 4 Live Translate. Gemini 4 Live is over 3x faster (0.3…",
+   "url": "https://x.com/sundarpichai/status/2128176058906399018",
+   "source": "𝕏 @sundarpichai",
+   "published_at": "2026-12-02T17:14:46Z",
+   "text": "Today we’re launching Gemini 4 Live + Gemini 4 Live Translate. Gemini 4 Live is over 3x faster (0.39s TTFA) compared to Gemini 3.8 Live and reaches 79.6% on Tau Voice v2 with high thinking for multi-step tasks. Gemini 4 Live Translate supports 70+ languages and nearly halves…",
+   "author_name": "Sundar Pichai",
+   "likes": 9508,
+   "story": "Google launches Gemini 4 Live, saying it is 3x+ faster than Gemini 3.8 Live, and Gemini 4 Live Translate, which cuts initial translation latency nearly in half"
   },
   {
    "title": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientif…",
@@ -80,23 +46,67 @@
    "via": "Techmeme"
   },
   {
-   "title": "The frontier model labs not allowing normal humans to have access to frontier models is self-prefer…",
-   "url": "https://x.com/garrytan/status/2128221261881037217",
-   "source": "𝕏 @garrytan",
-   "published_at": "2026-12-02T20:14:23Z",
-   "text": "The frontier model labs not allowing normal humans to have access to frontier models is self-preferencing and should not happen RSI is an accelerant to a future monopoly on superintelligence, and this is a world we should prevent",
-   "author_name": "Garry Tan",
-   "likes": 609,
-   "story": "AI labs should be required to publicly deploy models for 90+ days before using them for RSI; a model too dangerous for the public is too dangerous for RSI"
+   "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+   "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+   "source": "Hacker News",
+   "published_at": "2026-12-02T21:26:00Z",
+   "text": "531 points and 129 comments on Hacker News.",
+   "points": 531,
+   "discussion": "https://news.ycombinator.com/item?id=50736464"
+  },
+  {
+   "title": "Dots come to Plus today! And the EU. Also a redesign of the ChatGPT app I like much better.",
+   "url": "https://x.com/sama/status/2128248766792618217",
+   "source": "𝕏 @sama",
+   "published_at": "2026-12-02T22:03:41Z",
+   "text": "Dots come to Plus today! And the EU. Also a redesign of the ChatGPT app I like much better.",
+   "author_name": "Sam Altman",
+   "likes": 3354,
+   "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases"
+  },
+  {
+   "title": "Joint statement on transition to post-quantum cryptography",
+   "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+   "source": "Anthropic",
+   "published_at": "2026-12-03T03:17:19Z",
+   "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+  },
+  {
+   "title": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington, DC; he had been…",
+   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-gtc.html",
+   "source": "Kif Leswing / CNBC",
+   "published_at": "2026-12-02T15:38:14Z",
+   "text": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington, DC; he had been absent on GTC's first day as he testified on Capitol Hill. Nvidia CEO Jensen Huang made a surprise appearance at the company's GTC conference in Washington D.C. on Wednesday.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "YES, AI IS A NATIONAL EMERGENCY Let me be clear: the extraordinarily rapid growth of artificial int…",
+   "url": "https://x.com/SenSanders/status/2128212932865507726",
+   "source": "𝕏 @SenSanders",
+   "published_at": "2026-12-02T19:41:18Z",
+   "text": "YES, AI IS A NATIONAL EMERGENCY Let me be clear: the extraordinarily rapid growth of artificial intelligence poses an unprecedented threat to our economy and the possible loss of many millions of jobs. It poses a threat to privacy rights in America. It poses a threat to the…",
+   "author_name": "Sen. Bernie Sanders",
+   "likes": 8215,
+   "story": "Prepared remarks: Bernie Sanders declares AI a national emergency, citing existential risks and calling for immediate action; he plans an AI moratorium in 2027"
   },
   {
    "title": "Anthropic and OpenAI should release their secret internal models",
    "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
    "source": "Hacker News",
    "published_at": "2026-12-02T20:28:54Z",
-   "text": "570 points and 376 comments on Hacker News.",
-   "points": 570,
+   "text": "591 points and 382 comments on Hacker News.",
+   "points": 591,
    "discussion": "https://news.ycombinator.com/item?id=50735572"
+  },
+  {
+   "title": "The frontier model labs not allowing normal humans to have access to frontier models is self-prefer…",
+   "url": "https://x.com/garrytan/status/2128221261881037217",
+   "source": "𝕏 @garrytan",
+   "published_at": "2026-12-02T20:14:23Z",
+   "text": "The frontier model labs not allowing normal humans to have access to frontier models is self-preferencing and should not happen RSI is an accelerant to a future monopoly on superintelligence, and this is a world we should prevent",
+   "author_name": "Garry Tan",
+   "likes": 625,
+   "story": "AI labs should be required to publicly deploy models for 90+ days before using them for RSI; a model too dangerous for the public is too dangerous for RSI"
   },
   {
    "title": "The US Senate Banking Committee says Commerce Secretary Howard Lutnick will testify behind closed d…",
@@ -111,24 +121,16 @@
    "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
    "source": "Hacker News",
    "published_at": "2026-12-02T15:41:51Z",
-   "text": "338 points and 998 comments on Hacker News.",
-   "points": 338,
+   "text": "347 points and 1029 comments on Hacker News.",
+   "points": 347,
    "discussion": "https://news.ycombinator.com/item?id=50730556"
   },
   {
-   "title": "Fable 5's cyber safeguards and our jailbreak framework",
-   "url": "https://www.anthropic.com/news/fable-safeguards-jailbreak-framework",
+   "title": "Redeploying Claude Fable 5",
+   "url": "https://www.anthropic.com/news/redeploying-fable-5",
    "source": "Anthropic",
-   "published_at": "2026-12-02T13:54:20Z",
-   "text": "What is and isn't blocked by our cyber classifiers, and a first draft of our jailbreak severity framework"
-  },
-  {
-   "title": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington, DC; he had been…",
-   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-gtc.html",
-   "source": "Kif Leswing / CNBC",
-   "published_at": "2026-12-02T15:38:14Z",
-   "text": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington, DC; he had been absent on GTC's first day as he testified on Capitol Hill. Nvidia CEO Jensen Huang made a surprise appearance at the company's GTC conference in Washington D.C. on Wednesday.",
-   "via": "Techmeme"
+   "published_at": "2026-12-02T13:54:59Z",
+   "text": "Anthropic is redeploying Claude Fable 5 starting July 1, with updated cyber safeguards and a new jailbreak framework."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
