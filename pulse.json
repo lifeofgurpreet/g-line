@@ -1,14 +1,41 @@
 {
  "schema": 1,
- "generated_at": "2026-12-03T00:01:16Z",
+ "generated_at": "2026-12-03T00:56:02Z",
  "items": [
   {
    "title": "US House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-02/jensen-huang-admits-nvidia-ai-chips-were-diverted-to-china",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-02/jensen-huang-admits-nvidia-ai-chips-were-diverted-to-china?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjIxNjkxMiwiZXhwIjoxNzk2ODIxNzEyLCJhcnRpY2xlSWQiOiJUUEVGS0NLSzNOWUYwMCIsImJjb25uZWN0SWQiOiJFOTUyQTVENzk3QjI0N0IzQTE4NkIyQzg2RjhDMDU5RCJ9.-RaqbP4ze6LaFu2GSr9Ve7CEYWyU6spk0qcVeNlu4ko",
    "source": "Mackenzie Hawkins / Bloombe…",
    "published_at": "2026-12-02T04:41:00Z",
    "text": "US House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI chips were “diverted to China”, reversing years of denials. Nvidia Corp. Chief Executive Officer Jensen Huang acknowledged under oath that his company's highly prized AI chips …",
    "via": "Techmeme"
+  },
+  {
+   "title": "Good news for builders, the teams at OpenAI and SpaceX have worked hard to reach a new agreement th…",
+   "url": "https://x.com/OpenAI/status/2128275305320399293",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-02T23:49:08Z",
+   "text": "Good news for builders, the teams at OpenAI and SpaceX have worked hard to reach a new agreement that brings OpenAI models, including Astra, to @Build (formerly Cursor). Together, we've made important technical progress that will allow us to keep our models available in a tool…",
+   "author_name": "OpenAI",
+   "likes": 6595,
+   "story": "OpenAI and SpaceX reach an agreement to bring OpenAI models to Grok Build, formerly Cursor; OpenAI said in August it planned to stop providing models to Cursor"
+  },
+  {
+   "title": "Claude Code 2.1.335 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+   "source": "Claude Code releases",
+   "published_at": "2026-12-03T00:17:36Z",
+   "text": "Added claude mcp add --web to add a remote MCP server as a claude.ai connector from your terminal, on paid plans · Added Tab completion for /model, /effort, /mcp, /advisor, /tui and /color arguments; in these and the /plugin and /config menus, Enter runs what you typed unless you arrow to a row · Added click to view: in fullscreen outside VS Code, in a git repository and a window 110 columns or wider, click a file path in a reply or tool row to see the file beside the chat, at the line named · Added support for cloud sessions loading the plugins and mods in a repository's .claude/skills; a ho…"
+  },
+  {
+   "title": "The best AI safety proposals are ones that harness the competitive dynamics of the industry rather…",
+   "url": "https://x.com/amasad/status/2128279527873028432",
+   "source": "𝕏 @amasad",
+   "published_at": "2026-12-03T00:05:55Z",
+   "text": "The best AI safety proposals are ones that harness the competitive dynamics of the industry rather than fight them. Tying RSI to public deployment is an elegant example of this.",
+   "author_name": "Amjad Masad",
+   "likes": 85,
+   "story": "AI labs should be required to publicly deploy models for 90+ days before using them for RSI; a model too dangerous for the public is too dangerous for RSI"
   },
   {
    "title": "Today we’re launching Gemini 4 Live + Gemini 4 Live Translate. Gemini 4 Live is over 3x faster (0.3…",
@@ -17,35 +44,8 @@
    "published_at": "2026-12-02T17:14:46Z",
    "text": "Today we’re launching Gemini 4 Live + Gemini 4 Live Translate. Gemini 4 Live is over 3x faster (0.39s TTFA) compared to Gemini 3.8 Live and reaches 79.6% on Tau Voice v2 with high thinking for multi-step tasks. Gemini 4 Live Translate supports 70+ languages and nearly halves…",
    "author_name": "Sundar Pichai",
-   "likes": 8472,
+   "likes": 8770,
    "story": "Google launches Gemini 4 Live, saying it is 3x+ faster than Gemini 3.8 Live, and Gemini 4 Live Translate, which cuts initial translation latency nearly in half"
-  },
-  {
-   "title": "Claude Code 2.1.334 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
-   "source": "Claude Code releases",
-   "published_at": "2026-12-01T22:12:28Z",
-   "text": "Added a search box to /model when the list has more than 25 models, matching names and model IDs; press ↓ for s and number keys (anthropics/claude-code#99239) (anthropics/claude-code#107237) · Windows: Added /desktop and claude --desktop on Arm computers · Added an Auto-compact window row to /config to see and change the size that /autocompact sets · Self-hosted runner: Added --health-host 127.0.0.1 to the orchestrator, for its health and metrics pages"
-  },
-  {
-   "title": "Dots come to Plus today! And the EU. Also a redesign of the ChatGPT app I like much better.",
-   "url": "https://x.com/sama/status/2128248766792618217",
-   "source": "𝕏 @sama",
-   "published_at": "2026-12-02T22:03:41Z",
-   "text": "Dots come to Plus today! And the EU. Also a redesign of the ChatGPT app I like much better.",
-   "author_name": "Sam Altman",
-   "likes": 2402,
-   "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases"
-  },
-  {
-   "title": "Customers can now run our models inside their own data centers with AWS AI Factories through Amazon…",
-   "url": "https://x.com/OpenAI/status/2128193948124619259",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-02T18:25:51Z",
-   "text": "Customers can now run our models inside their own data centers with AWS AI Factories through Amazon Bedrock. @AWScloud builds and operates the dedicated infrastructure. Inference stays within the customer's security perimeter, and teams can use the same Amazon Bedrock APIs they…",
-   "author_name": "OpenAI",
-   "likes": 2645,
-   "story": "AWS and Anthropic say enterprise customers will be able to run Claude in their own data centers for the first time, available via AWS' AI Factories and Bedrock"
   },
   {
    "title": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington, DC; he had been…",
@@ -60,9 +60,34 @@
    "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
    "source": "Hacker News",
    "published_at": "2026-12-02T21:26:00Z",
-   "text": "328 points and 71 comments on Hacker News.",
-   "points": 328,
+   "text": "401 points and 93 comments on Hacker News.",
+   "points": 401,
    "discussion": "https://news.ycombinator.com/item?id=50736464"
+  },
+  {
+   "title": "Dots come to Plus today! And the EU. Also a redesign of the ChatGPT app I like much better.",
+   "url": "https://x.com/sama/status/2128248766792618217",
+   "source": "𝕏 @sama",
+   "published_at": "2026-12-02T22:03:41Z",
+   "text": "Dots come to Plus today! And the EU. Also a redesign of the ChatGPT app I like much better.",
+   "author_name": "Sam Altman",
+   "likes": 2733,
+   "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases"
+  },
+  {
+   "title": "Redeploying Claude Fable 5",
+   "url": "https://www.anthropic.com/news/redeploying-fable-5",
+   "source": "Anthropic",
+   "published_at": "2026-12-02T13:54:59Z",
+   "text": "Anthropic is redeploying Claude Fable 5 starting July 1, with updated cyber safeguards and a new jailbreak framework."
+  },
+  {
+   "title": "Rep. Brian Mast says Nvidia General Counsel Tim Teter's testimony “absolutely” contradicted what Ho…",
+   "url": "https://www.cnbc.com/2026/12/02/nvidia-tim-teter-jensen-huang-china-congress.html",
+   "source": "Kevin Breuninger / CNBC",
+   "published_at": "2026-12-03T00:31:03Z",
+   "text": "Rep. Brian Mast says Nvidia General Counsel Tim Teter's testimony “absolutely” contradicted what House committee leaders heard from Jensen Huang a day earlier. Nvidia general counsel Tim Teter testified Wednesday that Megaspeed executive Alice Huang asked Nvidia CEO Jensen Huang …",
+   "via": "Techmeme"
   },
   {
    "title": "YES, AI IS A NATIONAL EMERGENCY Let me be clear: the extraordinarily rapid growth of artificial int…",
@@ -71,15 +96,17 @@
    "published_at": "2026-12-02T19:41:18Z",
    "text": "YES, AI IS A NATIONAL EMERGENCY Let me be clear: the extraordinarily rapid growth of artificial intelligence poses an unprecedented threat to our economy and the possible loss of many millions of jobs. It poses a threat to privacy rights in America. It poses a threat to the…",
    "author_name": "Sen. Bernie Sanders",
-   "likes": 5191,
+   "likes": 6118,
    "story": "Prepared remarks: Bernie Sanders declares AI a national emergency, citing existential risks and calling for immediate action; he plans an AI moratorium in 2027"
   },
   {
-   "title": "Redeploying Claude Fable 5",
-   "url": "https://www.anthropic.com/news/redeploying-fable-5",
-   "source": "Anthropic",
-   "published_at": "2026-12-02T13:54:59Z",
-   "text": "Anthropic is redeploying Claude Fable 5 starting July 1, with updated cyber safeguards and a new jailbreak framework."
+   "title": "Anthropic and OpenAI should release their secret internal models",
+   "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+   "source": "Hacker News",
+   "published_at": "2026-12-02T20:28:54Z",
+   "text": "493 points and 316 comments on Hacker News.",
+   "points": 493,
+   "discussion": "https://news.ycombinator.com/item?id=50735572"
   },
   {
    "title": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientif…",
@@ -90,29 +117,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic and OpenAI should release their secret internal models",
-   "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
-   "source": "Hacker News",
-   "published_at": "2026-12-02T20:28:54Z",
-   "text": "437 points and 263 comments on Hacker News.",
-   "points": 437,
-   "discussion": "https://news.ycombinator.com/item?id=50735572"
-  },
-  {
-   "title": "The US Senate Banking Committee says Commerce Secretary Howard Lutnick will testify behind closed d…",
-   "url": "https://www.cnbc.com/2026/12/02/howard-lutnick-nvidia-china-senate-banking.html",
-   "source": "Luke Fountain / CNBC",
-   "published_at": "2026-12-02T17:06:45Z",
-   "text": "The US Senate Banking Committee says Commerce Secretary Howard Lutnick will testify behind closed doors on Nvidia chip exports on December 17. Commerce Secretary Howard Lutnick plans to testify publicly before the Senate banking committee on Dec. 17, the Commerce Department confirmed Wednesday …",
-   "via": "Techmeme"
-  },
-  {
    "title": "Nvidia partners with SpaceX to launch datacenters into space",
    "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
    "source": "Hacker News",
    "published_at": "2026-12-02T15:41:51Z",
-   "text": "265 points and 771 comments on Hacker News.",
-   "points": 265,
+   "text": "292 points and 849 comments on Hacker News.",
+   "points": 292,
    "discussion": "https://news.ycombinator.com/item?id=50730556"
   },
   {
@@ -121,14 +131,6 @@
    "source": "Anthropic",
    "published_at": "2026-12-02T13:54:20Z",
    "text": "What is and isn't blocked by our cyber classifiers, and a first draft of our jailbreak severity framework"
-  },
-  {
-   "title": "Nvidia's combative “fixer” Tim Teter is under heavy scrutiny in DC over China sales; hours before H…",
-   "url": "https://www.ft.com/content/3b61c0c4-b3b6-4826-bbbb-1874c034e900",
-   "source": "Financial Times",
-   "published_at": "2026-12-02T12:41:06Z",
-   "text": "Nvidia's combative “fixer” Tim Teter is under heavy scrutiny in DC over China sales; hours before Huang admitted his affair, Teter called it “salacious gossip”. Chip group's general counsel faces questions over Jensen Huang's affairs and suspected chip smuggling by Nvidia customers",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
