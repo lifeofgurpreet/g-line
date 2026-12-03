@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-03T05:46:05Z",
+ "generated_at": "2026-12-03T06:19:11Z",
  "items": [
   {
    "title": "Rep. Brian Mast says Nvidia General Counsel Tim Teter's testimony “absolutely” contradicted what Ho…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-03T03:18:54Z",
    "text": "Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography: We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of…",
    "author_name": "Anthropic",
-   "likes": 14296,
+   "likes": 17789,
    "story": "NSA urges a faster shift to post-quantum cryptography for national security systems, saying adversaries are already collecting encrypted data to decrypt later"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-02T23:49:08Z",
    "text": "Good news for builders, the teams at OpenAI and SpaceX have worked hard to reach a new agreement that brings OpenAI models, including Astra, to @Build (formerly Cursor). Together, we've made important technical progress that will allow us to keep our models available in a tool…",
    "author_name": "OpenAI",
-   "likes": 16467,
+   "likes": 16957,
    "story": "OpenAI and SpaceX reach an agreement to bring OpenAI models to Grok Build, formerly Cursor; OpenAI said in August it planned to stop providing models to Cursor"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
    "source": "Hacker News",
    "published_at": "2026-12-02T21:26:00Z",
-   "text": "611 points and 144 comments on Hacker News.",
-   "points": 611,
+   "text": "642 points and 148 comments on Hacker News.",
+   "points": 642,
    "discussion": "https://news.ycombinator.com/item?id=50736464"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-02T22:03:41Z",
    "text": "Dots come to Plus today! And the EU. Also a redesign of the ChatGPT app I like much better.",
    "author_name": "Sam Altman",
-   "likes": 3724,
+   "likes": 3814,
    "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases"
   },
   {
@@ -86,7 +86,7 @@
    "published_at": "2026-12-02T19:41:18Z",
    "text": "YES, AI IS A NATIONAL EMERGENCY Let me be clear: the extraordinarily rapid growth of artificial intelligence poses an unprecedented threat to our economy and the possible loss of many millions of jobs. It poses a threat to privacy rights in America. It poses a threat to the…",
    "author_name": "Sen. Bernie Sanders",
-   "likes": 9959,
+   "likes": 10268,
    "story": "Prepared remarks: Bernie Sanders declares AI a national emergency, citing existential risks and calling for immediate action; he plans an AI moratorium in 2027"
   },
   {
@@ -94,8 +94,8 @@
    "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
    "source": "Hacker News",
    "published_at": "2026-12-02T20:28:54Z",
-   "text": "646 points and 411 comments on Hacker News.",
-   "points": 646,
+   "text": "661 points and 420 comments on Hacker News.",
+   "points": 661,
    "discussion": "https://news.ycombinator.com/item?id=50735572"
   },
   {
@@ -105,7 +105,7 @@
    "published_at": "2026-12-02T20:14:23Z",
    "text": "The frontier model labs not allowing normal humans to have access to frontier models is self-preferencing and should not happen RSI is an accelerant to a future monopoly on superintelligence, and this is a world we should prevent",
    "author_name": "Garry Tan",
-   "likes": 670,
+   "likes": 681,
    "story": "AI labs should be required to publicly deploy models for 90+ days before using them for RSI; a model too dangerous for the public is too dangerous for RSI"
   },
   {
@@ -117,13 +117,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Nvidia partners with SpaceX to launch datacenters into space",
-   "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+   "title": "Agent harnesses need their eBPF",
+   "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
    "source": "Hacker News",
-   "published_at": "2026-12-02T15:41:51Z",
-   "text": "392 points and 1122 comments on Hacker News.",
-   "points": 392,
-   "discussion": "https://news.ycombinator.com/item?id=50730556"
+   "published_at": "2026-12-03T03:55:54Z",
+   "text": "64 points and 13 comments on Hacker News.",
+   "points": 64,
+   "discussion": "https://news.ycombinator.com/item?id=50740535"
   },
   {
    "title": "Redeploying Claude Fable 5",
