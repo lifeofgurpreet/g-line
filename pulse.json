@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-03T07:24:52Z",
+ "generated_at": "2026-12-03T07:57:51Z",
  "items": [
   {
    "title": "Rep. Gregory Meeks says Tim Teter testified Alice Huang asked Jensen Huang for a government relatio…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-03T03:18:54Z",
    "text": "Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography: We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of…",
    "author_name": "Anthropic",
-   "likes": 24805,
+   "likes": 28190,
    "story": "NSA urges a faster shift to post-quantum cryptography for national security systems, saying adversaries are already collecting encrypted data to decrypt later"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-02T23:49:08Z",
    "text": "Good news for builders, the teams at OpenAI and SpaceX have worked hard to reach a new agreement that brings OpenAI models, including Astra, to @Build (formerly Cursor). Together, we've made important technical progress that will allow us to keep our models available in a tool…",
    "author_name": "OpenAI",
-   "likes": 17956,
+   "likes": 18356,
    "story": "OpenAI and SpaceX reach an agreement to bring OpenAI models to Grok Build, formerly Cursor; OpenAI said in August it planned to stop providing models to Cursor"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
    "source": "Hacker News",
    "published_at": "2026-12-02T21:26:00Z",
-   "text": "685 points and 151 comments on Hacker News.",
-   "points": 685,
+   "text": "711 points and 155 comments on Hacker News.",
+   "points": 711,
    "discussion": "https://news.ycombinator.com/item?id=50736464"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-02T17:14:46Z",
    "text": "Today we’re launching Gemini 4 Live + Gemini 4 Live Translate. Gemini 4 Live is over 3x faster (0.39s TTFA) compared to Gemini 3.8 Live and reaches 79.6% on Tau Voice v2 with high thinking for multi-step tasks. Gemini 4 Live Translate supports 70+ languages and nearly halves…",
    "author_name": "Sundar Pichai",
-   "likes": 10222,
+   "likes": 10290,
    "story": "Google launches Gemini 4 Live, saying it is 3x+ faster than Gemini 3.8 Live, and Gemini 4 Live Translate, which cuts initial translation latency nearly in half"
   },
   {
@@ -72,11 +72,11 @@
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
-   "title": "Chip sector lobbyists concede they are unlikely to block new US export controls and seek concession…",
-   "url": "https://www.politico.com/news/2026/12/02/jerked-around-chip-industry-frozen-out-of-capitol-hill-debate-01190846",
-   "source": "Ari Hawkins / Politico",
-   "published_at": "2026-12-03T07:02:15Z",
-   "text": "Chip sector lobbyists concede they are unlikely to block new US export controls and seek concessions, as the Nvidia saga erodes their influence on Capitol Hill. Chipmakers are feeling increasingly isolated and frustrated on Capitol Hill as they try to fight off new legislation limiting their ability to sell overseas.",
+   "title": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientif…",
+   "url": "https://www.ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235?accessToken=zwAAAaI3Senjkc9YyyDnNZ9Lw9OjD-6ycaVyNQ.MEUCIG1UUiotx9tfPpU_3Y3u9y1EShzMkA9ffXbK1Sdjuf-6AiEA_-TuXPWpWmsR236zdibHNKQXhFbdFwZtzID-mukWd2M&segmentId=e95a9ae7-622c-6235-5f87-51e412b47e97&shareId=cd374dc1-c39e-450d-bcd0-524fdb8c032c&shareType=enterprise&syn-25a6b1a6=1",
+   "source": "Stephen Morris / Financial…",
+   "published_at": "2026-12-02T15:30:02Z",
+   "text": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientific progress using AI and hired 43 staff; the startup is a PBC. Investor in Jeffrey Dean's Discovery Loop predicts it could be ‘the most valuable company in the world’",
    "via": "Techmeme"
   },
   {
@@ -86,7 +86,7 @@
    "published_at": "2026-12-02T22:03:41Z",
    "text": "Dots come to Plus today! And the EU. Also a redesign of the ChatGPT app I like much better.",
    "author_name": "Sam Altman",
-   "likes": 3973,
+   "likes": 4035,
    "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases"
   },
   {
@@ -94,8 +94,8 @@
    "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
    "source": "Hacker News",
    "published_at": "2026-12-02T20:28:54Z",
-   "text": "684 points and 437 comments on Hacker News.",
-   "points": 684,
+   "text": "695 points and 441 comments on Hacker News.",
+   "points": 695,
    "discussion": "https://news.ycombinator.com/item?id=50735572"
   },
   {
@@ -105,7 +105,7 @@
    "published_at": "2026-12-02T19:41:18Z",
    "text": "YES, AI IS A NATIONAL EMERGENCY Let me be clear: the extraordinarily rapid growth of artificial intelligence poses an unprecedented threat to our economy and the possible loss of many millions of jobs. It poses a threat to privacy rights in America. It poses a threat to the…",
    "author_name": "Sen. Bernie Sanders",
-   "likes": 10915,
+   "likes": 11176,
    "story": "Prepared remarks: Bernie Sanders declares AI a national emergency, citing existential risks and calling for immediate action; he plans an AI moratorium in 2027"
   },
   {
@@ -115,15 +115,15 @@
    "published_at": "2026-12-02T20:14:23Z",
    "text": "The frontier model labs not allowing normal humans to have access to frontier models is self-preferencing and should not happen RSI is an accelerant to a future monopoly on superintelligence, and this is a world we should prevent",
    "author_name": "Garry Tan",
-   "likes": 695,
+   "likes": 702,
    "story": "AI labs should be required to publicly deploy models for 90+ days before using them for RSI; a model too dangerous for the public is too dangerous for RSI"
   },
   {
-   "title": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientif…",
-   "url": "https://www.ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235?accessToken=zwAAAaI3Senjkc9YyyDnNZ9Lw9OjD-6ycaVyNQ.MEUCIG1UUiotx9tfPpU_3Y3u9y1EShzMkA9ffXbK1Sdjuf-6AiEA_-TuXPWpWmsR236zdibHNKQXhFbdFwZtzID-mukWd2M&segmentId=e95a9ae7-622c-6235-5f87-51e412b47e97&shareId=cd374dc1-c39e-450d-bcd0-524fdb8c032c&shareType=enterprise&syn-25a6b1a6=1",
-   "source": "Stephen Morris / Financial…",
-   "published_at": "2026-12-02T15:30:02Z",
-   "text": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientific progress using AI and hired 43 staff; the startup is a PBC. Investor in Jeffrey Dean's Discovery Loop predicts it could be ‘the most valuable company in the world’",
+   "title": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington, DC; he had been…",
+   "url": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-gtc.html",
+   "source": "Kif Leswing / CNBC",
+   "published_at": "2026-12-02T15:38:14Z",
+   "text": "Jensen Huang makes a surprise appearance at Nvidia's GTC conference in Washington, DC; he had been absent on GTC's first day as he testified on Capitol Hill. Nvidia CEO Jensen Huang made a surprise appearance at the company's GTC conference in Washington D.C. on Wednesday.",
    "via": "Techmeme"
   },
   {
@@ -131,8 +131,8 @@
    "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
    "source": "Hacker News",
    "published_at": "2026-12-03T03:55:54Z",
-   "text": "96 points and 19 comments on Hacker News.",
-   "points": 96,
+   "text": "109 points and 21 comments on Hacker News.",
+   "points": 109,
    "discussion": "https://news.ycombinator.com/item?id=50740535"
   }
  ],
