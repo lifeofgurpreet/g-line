@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T23:29:02Z",
+ "generated_at": "2026-12-03T00:01:16Z",
  "items": [
   {
    "title": "US House Rep. Greg Meeks says Jensen Huang admitted under oath before Congress that some Nvidia AI…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-02T17:14:46Z",
    "text": "Today we’re launching Gemini 4 Live + Gemini 4 Live Translate. Gemini 4 Live is over 3x faster (0.39s TTFA) compared to Gemini 3.8 Live and reaches 79.6% on Tau Voice v2 with high thinking for multi-step tasks. Gemini 4 Live Translate supports 70+ languages and nearly halves…",
    "author_name": "Sundar Pichai",
-   "likes": 8247,
+   "likes": 8472,
    "story": "Google launches Gemini 4 Live, saying it is 3x+ faster than Gemini 3.8 Live, and Gemini 4 Live Translate, which cuts initial translation latency nearly in half"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-02T22:03:41Z",
    "text": "Dots come to Plus today! And the EU. Also a redesign of the ChatGPT app I like much better.",
    "author_name": "Sam Altman",
-   "likes": 2127,
+   "likes": 2402,
    "story": "OpenAI rolls out Dots access to ChatGPT Plus subscribers at no extra cost in the US, the UK, the EEA, and Switzerland; US users can now use Wallet for purchases"
   },
   {
@@ -44,7 +44,7 @@
    "published_at": "2026-12-02T18:25:51Z",
    "text": "Customers can now run our models inside their own data centers with AWS AI Factories through Amazon Bedrock. @AWScloud builds and operates the dedicated infrastructure. Inference stays within the customer's security perimeter, and teams can use the same Amazon Bedrock APIs they…",
    "author_name": "OpenAI",
-   "likes": 2517,
+   "likes": 2645,
    "story": "AWS and Anthropic say enterprise customers will be able to run Claude in their own data centers for the first time, available via AWS' AI Factories and Bedrock"
   },
   {
@@ -60,9 +60,19 @@
    "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
    "source": "Hacker News",
    "published_at": "2026-12-02T21:26:00Z",
-   "text": "278 points and 54 comments on Hacker News.",
-   "points": 278,
+   "text": "328 points and 71 comments on Hacker News.",
+   "points": 328,
    "discussion": "https://news.ycombinator.com/item?id=50736464"
+  },
+  {
+   "title": "YES, AI IS A NATIONAL EMERGENCY Let me be clear: the extraordinarily rapid growth of artificial int…",
+   "url": "https://x.com/SenSanders/status/2128212932865507726",
+   "source": "𝕏 @SenSanders",
+   "published_at": "2026-12-02T19:41:18Z",
+   "text": "YES, AI IS A NATIONAL EMERGENCY Let me be clear: the extraordinarily rapid growth of artificial intelligence poses an unprecedented threat to our economy and the possible loss of many millions of jobs. It poses a threat to privacy rights in America. It poses a threat to the…",
+   "author_name": "Sen. Bernie Sanders",
+   "likes": 5191,
+   "story": "Prepared remarks: Bernie Sanders declares AI a national emergency, citing existential risks and calling for immediate action; he plans an AI moratorium in 2027"
   },
   {
    "title": "Redeploying Claude Fable 5",
@@ -72,15 +82,8 @@
    "text": "Anthropic is redeploying Claude Fable 5 starting July 1, with updated cyber safeguards and a new jailbreak framework."
   },
   {
-   "title": "Lenny's Podcast: Coding is solved—now what do we do?",
-   "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-11-29T23:58:09Z",
-   "text": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April . We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what are the trade-offs in these things that we decide to go ahead and build?"
-  },
-  {
    "title": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientif…",
-   "url": "https://www.ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235",
+   "url": "https://www.ft.com/content/58cb20e7-359f-4bc3-a30f-eeb271a57235?accessToken=zwAAAaI3Senjkc9YyyDnNZ9Lw9OjD-6ycaVyNQ.MEUCIG1UUiotx9tfPpU_3Y3u9y1EShzMkA9ffXbK1Sdjuf-6AiEA_-TuXPWpWmsR236zdibHNKQXhFbdFwZtzID-mukWd2M&segmentId=e95a9ae7-622c-6235-5f87-51e412b47e97&shareId=cd374dc1-c39e-450d-bcd0-524fdb8c032c&shareType=enterprise&syn-25a6b1a6=1",
    "source": "Stephen Morris / Financial…",
    "published_at": "2026-12-02T15:30:02Z",
    "text": "Jeff Dean's Discovery Loop, aka Disco Loop, raised a $1.2B seed led by Radical to speed up scientific progress using AI and hired 43 staff; the startup is a PBC. Investor in Jeffrey Dean's Discovery Loop predicts it could be ‘the most valuable company in the world’",
@@ -91,8 +94,8 @@
    "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
    "source": "Hacker News",
    "published_at": "2026-12-02T20:28:54Z",
-   "text": "392 points and 214 comments on Hacker News.",
-   "points": 392,
+   "text": "437 points and 263 comments on Hacker News.",
+   "points": 437,
    "discussion": "https://news.ycombinator.com/item?id=50735572"
   },
   {
@@ -104,12 +107,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "Nvidia Partners with SpaceX to Launch Datacenters into Space",
+   "title": "Nvidia partners with SpaceX to launch datacenters into space",
    "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
    "source": "Hacker News",
    "published_at": "2026-12-02T15:41:51Z",
-   "text": "248 points and 710 comments on Hacker News.",
-   "points": 248,
+   "text": "265 points and 771 comments on Hacker News.",
+   "points": 265,
    "discussion": "https://news.ycombinator.com/item?id=50730556"
   },
   {
@@ -120,11 +123,11 @@
    "text": "What is and isn't blocked by our cyber classifiers, and a first draft of our jailbreak severity framework"
   },
   {
-   "title": "Prepared remarks: Bernie Sanders declares AI a national emergency, citing existential risks and cal…",
-   "url": "https://www.axios.com/2026/12/02/bernie-sanders-ai-national-emergency",
-   "source": "Maria Curi / Axios",
-   "published_at": "2026-12-02T14:03:08Z",
-   "text": "Prepared remarks: Bernie Sanders declares AI a national emergency, citing existential risks and calling for immediate action; he plans an AI moratorium in 2027. Sen. Bernie Sanders (I-Vt.) will declare AI a national emergency on the Senate floor Wednesday and call for immediate action …",
+   "title": "Nvidia's combative “fixer” Tim Teter is under heavy scrutiny in DC over China sales; hours before H…",
+   "url": "https://www.ft.com/content/3b61c0c4-b3b6-4826-bbbb-1874c034e900",
+   "source": "Financial Times",
+   "published_at": "2026-12-02T12:41:06Z",
+   "text": "Nvidia's combative “fixer” Tim Teter is under heavy scrutiny in DC over China sales; hours before Huang admitted his affair, Teter called it “salacious gossip”. Chip group's general counsel faces questions over Jensen Huang's affairs and suspected chip smuggling by Nvidia customers",
    "via": "Techmeme"
   }
  ],
