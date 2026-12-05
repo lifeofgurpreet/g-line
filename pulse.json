@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-05T03:32:40Z",
+ "generated_at": "2026-12-05T04:03:32Z",
  "items": [
   {
    "title": "Nvidia didn't file 10-Q after identifying “material weaknesses in its internal control over financi…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-04T19:21:03Z",
    "text": "OpenAI’s @merettm recently shared the pretraining loss trend for their models. Now our Chief Science Officer, Jared Kaplan, is sharing ours. Jared also discusses the advantages and drawbacks of loss as a measure for pacing the frontier:",
    "author_name": "Anthropic",
-   "likes": 10749,
+   "likes": 10915,
    "story": "An Anthropic co-founder says people overestimate Claude's training compute and most of its 2026 models used less than the 1e26 FLOPs regulatory threshold",
    "links": [
     "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
@@ -37,7 +37,7 @@
    "published_at": "2026-12-04T02:06:17Z",
    "text": "Qwen4-35B-A3B is open-weight under Apache 2.0, ready to tackle your real-world tasks! 🎉 ⚡ Qwen4-35B-A3B: - A native multimodal MoE model (35B total, 3B activated), 1M-token native context. - Outperforms dense Qwen3.8-27B, and matches Qwen3.8-Flash-Next at ~1/3 the size. -…",
    "author_name": "Qwen",
-   "likes": 21901,
+   "likes": 21958,
    "story": "Alibaba launches Qwen4-35B-A3B, an open-weight 35B-parameter multimodal model with 3B active parameters, saying it matches Qwen3.8-Flash-Next at ~1/3 the size"
   },
   {
@@ -53,8 +53,8 @@
    "url": "https://echo.ls/dots-cwc/",
    "source": "Hacker News",
    "published_at": "2026-12-05T00:32:42Z",
-   "text": "256 points and 106 comments on Hacker News.",
-   "points": 256,
+   "text": "296 points and 126 comments on Hacker News.",
+   "points": 296,
    "discussion": "https://news.ycombinator.com/item?id=50768834"
   },
   {
@@ -77,8 +77,8 @@
    "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
    "source": "Hacker News",
    "published_at": "2026-12-05T01:56:13Z",
-   "text": "85 points and 18 comments on Hacker News.",
-   "points": 85,
+   "text": "98 points and 35 comments on Hacker News.",
+   "points": 98,
    "discussion": "https://news.ycombinator.com/item?id=50769342"
   },
   {
@@ -94,8 +94,8 @@
    "url": "https://an.dywa.ng/ecc.html",
    "source": "Hacker News",
    "published_at": "2026-12-04T16:00:11Z",
-   "text": "802 points and 565 comments on Hacker News.",
-   "points": 802,
+   "text": "807 points and 571 comments on Hacker News.",
+   "points": 807,
    "discussion": "https://news.ycombinator.com/item?id=50762585"
   },
   {
