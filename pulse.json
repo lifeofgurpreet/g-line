@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-05T02:30:16Z",
+ "generated_at": "2026-12-05T03:02:12Z",
  "items": [
   {
    "title": "Nvidia didn't file 10-Q after identifying “material weaknesses in its internal control over financi…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-04T19:21:03Z",
    "text": "OpenAI’s @merettm recently shared the pretraining loss trend for their models. Now our Chief Science Officer, Jared Kaplan, is sharing ours. Jared also discusses the advantages and drawbacks of loss as a measure for pacing the frontier:",
    "author_name": "Anthropic",
-   "likes": 10342,
+   "likes": 10556,
    "story": "An Anthropic co-founder says people overestimate Claude's training compute and most of its 2026 models used less than the 1e26 FLOPs regulatory threshold",
    "links": [
     "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
@@ -37,7 +37,7 @@
    "published_at": "2026-12-04T02:06:17Z",
    "text": "Qwen4-35B-A3B is open-weight under Apache 2.0, ready to tackle your real-world tasks! 🎉 ⚡ Qwen4-35B-A3B: - A native multimodal MoE model (35B total, 3B activated), 1M-token native context. - Outperforms dense Qwen3.8-27B, and matches Qwen3.8-Flash-Next at ~1/3 the size. -…",
    "author_name": "Qwen",
-   "likes": 21760,
+   "likes": 21822,
    "story": "Alibaba launches Qwen4-35B-A3B, an open-weight 35B-parameter multimodal model with 3B active parameters, saying it matches Qwen3.8-Flash-Next at ~1/3 the size"
   },
   {
@@ -53,8 +53,8 @@
    "url": "https://echo.ls/dots-cwc/",
    "source": "Hacker News",
    "published_at": "2026-12-05T00:32:42Z",
-   "text": "165 points and 61 comments on Hacker News.",
-   "points": 165,
+   "text": "214 points and 79 comments on Hacker News.",
+   "points": 214,
    "discussion": "https://news.ycombinator.com/item?id=50768834"
   },
   {
@@ -64,7 +64,7 @@
    "published_at": "2026-12-03T03:25:12Z",
    "text": "Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.",
    "author_name": "Matthew Prince 🌥",
-   "likes": 41462,
+   "likes": 41475,
    "story": "Sources: the NSA recently asked OpenAI and Anthropic to pause cryptography research and limit further work to a small team coordinating closely with the agency"
   },
   {
@@ -87,8 +87,8 @@
    "url": "https://an.dywa.ng/ecc.html",
    "source": "Hacker News",
    "published_at": "2026-12-04T16:00:11Z",
-   "text": "782 points and 549 comments on Hacker News.",
-   "points": 782,
+   "text": "791 points and 555 comments on Hacker News.",
+   "points": 791,
    "discussion": "https://news.ycombinator.com/item?id=50762585"
   },
   {
@@ -104,8 +104,8 @@
    "url": "https://spectrum.ieee.org/anthropic-ipo-security",
    "source": "Hacker News",
    "published_at": "2026-12-04T18:03:19Z",
-   "text": "314 points and 176 comments on Hacker News.",
-   "points": 314,
+   "text": "318 points and 180 comments on Hacker News.",
+   "points": 318,
    "discussion": "https://news.ycombinator.com/item?id=50764475"
   },
   {
