@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T21:10:46Z",
+ "generated_at": "2026-12-06T21:42:26Z",
  "items": [
   {
    "title": "Anthropic and OpenAI confirm their researchers found “weaknesses in some of the cryptography that p…",
@@ -11,14 +11,17 @@
    "via": "Techmeme"
   },
   {
-   "title": "Some interesting new reporting from Axios. If this is accurate, the Trump administration asked Anth…",
-   "url": "https://x.com/AndrewCurran_/status/2129630448490025127",
-   "source": "𝕏 @AndrewCurran_",
-   "published_at": "2026-12-06T17:34:00Z",
-   "text": "Some interesting new reporting from Axios. If this is accurate, the Trump administration asked Anthropic, OpenAI, and Google to slow down their work on encryption breaking math. The labs also believe they could plausibly crack modern encryption *now* if they threw enough compute…",
-   "author_name": "Andrew Curran",
-   "likes": 1304,
-   "story": "Sources: Anthropic, OpenAI, and Google told the NSA they could plausibly crack current encryption with enough compute; the NSA at times slows new model releases"
+   "title": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario…",
+   "url": "https://x.com/markgurman/status/2129595993960149107",
+   "source": "𝕏 @markgurman",
+   "published_at": "2026-12-06T15:17:05Z",
+   "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
+   "author_name": "Mark Gurman",
+   "likes": 962,
+   "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, explores TechWoven replacement; OpenAI's device is built around Dots",
+   "links": [
+    "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
+   ]
   },
   {
    "title": "Claude Code 2.1.337 released",
@@ -28,33 +31,30 @@
    "text": "Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key, a spinner for a running Progress, and clickable file paths in a mod's Markdown · Added /plugin install in the terminal: type or paste a git@, https:// or owner/repo address to install a plugin and use it right away · Added picture cards for mods: in the terminal, a Button can hold Box and Image elements as one control · Added built_in to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer"
   },
   {
-   "title": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario…",
-   "url": "https://x.com/markgurman/status/2129595993960149107",
-   "source": "𝕏 @markgurman",
-   "published_at": "2026-12-06T15:17:05Z",
-   "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
-   "author_name": "Mark Gurman",
-   "likes": 935,
-   "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, explores TechWoven replacement; OpenAI's device is built around Dots",
-   "links": [
-    "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
-   ]
+   "title": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's…",
+   "url": "https://x.com/leahfiles/status/2128866713663889780",
+   "source": "𝕏 @leahfiles",
+   "published_at": "2026-12-04T14:59:11Z",
+   "text": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's a textbook prisoner's dilemma. Everyone involved would be safer if they all kept quiet, but each of them has too much to lose to trust the others, so each player's best move, no…",
+   "author_name": "theleahfiles",
+   "likes": 34000,
+   "story": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside derivative complaints targeting Nvidia officers and directors"
   },
   {
-   "title": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside d…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-05/lawyers-suing-nvidia-seize-gold-mine-in-huang-senate-testimony",
-   "source": "Bloomberg",
-   "published_at": "2026-12-05T19:55:54Z",
-   "text": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside derivative complaints targeting Nvidia officers and directors. As Jensen Huang was grilled by senators on Thursday over whether Nvidia Corp. misled the public about chip smuggling to China …",
+   "title": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings after…",
+   "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
+   "source": "Raphael Satter / Reuters",
+   "published_at": "2026-12-06T20:41:07Z",
+   "text": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings after asking Google, OpenAI, and Anthropic to pause such research. The US National Security Agency is weighing sweeping restrictions on AI-powered cryptography research by AI companies …",
    "via": "Techmeme"
   },
   {
-   "title": "Making Open-Source Models Reliable Research Assistants for Mathematicians",
+   "title": "Making open-source models reliable research assistants for mathematicians",
    "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
    "source": "Hacker News",
    "published_at": "2026-12-06T16:04:41Z",
-   "text": "624 points and 239 comments on Hacker News.",
-   "points": 624,
+   "text": "648 points and 249 comments on Hacker News.",
+   "points": 648,
    "discussion": "https://news.ycombinator.com/item?id=50784883"
   },
   {
@@ -64,7 +64,7 @@
    "published_at": "2026-12-05T17:29:59Z",
    "text": "This is like finding a $20 bill on the ground during a quick five minute walk, then quitting your job to walk full time because you have an annualized run rate of $2.1 million dollars. Their business model is just lies and hope.",
    "author_name": "Brandon Bradford",
-   "likes": 5621,
+   "likes": 5627,
    "story": "OpenAI CFO says its ad business “annualized a $3B run rate” off Cyber Monday, “less than a month” after hitting $2B, but “it will take a bit” to become steady"
   },
   {
@@ -87,8 +87,8 @@
    "url": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
    "source": "Hacker News",
    "published_at": "2026-12-06T20:21:36Z",
-   "text": "68 points and 18 comments on Hacker News.",
-   "points": 68,
+   "text": "131 points and 52 comments on Hacker News.",
+   "points": 131,
    "discussion": "https://news.ycombinator.com/item?id=50787332"
   },
   {
@@ -104,8 +104,8 @@
    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
    "source": "Hacker News",
    "published_at": "2026-12-06T13:36:11Z",
-   "text": "490 points and 227 comments on Hacker News.",
-   "points": 490,
+   "text": "510 points and 241 comments on Hacker News.",
+   "points": 510,
    "discussion": "https://news.ycombinator.com/item?id=50783703"
   },
   {
@@ -117,19 +117,20 @@
    "via": "Techmeme"
   },
   {
+   "title": "Local models are good enough now",
+   "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+   "source": "Hacker News",
+   "published_at": "2026-12-06T12:32:50Z",
+   "text": "442 points and 376 comments on Hacker News.",
+   "points": 442,
+   "discussion": "https://news.ycombinator.com/item?id=50783316"
+  },
+  {
    "title": "Economists studying AI's impact on labor markets are now confronting its effects on their own profe…",
    "url": "https://www.ft.com/content/3466afbc-a801-4513-8e3a-bf05690cd7da?accessToken=zwAAAaJFMoNRkc80Zq-8qAFFE9OOOr8FaQzX2g.MEUCIQD_aIdjfkV5XyXREfIaq_J1i_YS4D8TcfuX-JFLF4SGqwIgSw2CltV9pym14Dttb655mTuMTPMCS8EjhboCMY4t6EA&sharetype=gift&token=b0de2f5c-a557-4d19-86c6-234abb53d4cc",
    "source": "Delphine Strauss / Financia…",
    "published_at": "2026-12-06T07:01:30Z",
    "text": "Economists studying AI's impact on labor markets are now confronting its effects on their own profession, where human soft skills may become more important. Soft skills that cannot be replicated by technology may become more important in economics teaching",
-   "via": "Techmeme"
-  },
-  {
-   "title": "A profile of Ron Conway, who helped Democrats win Congress, and his new Project Blueprint to reconc…",
-   "url": "https://sfstandard.com/2026/12/06/ron-conway-project-blueprint-democrats-silicon-valley/",
-   "source": "Emily Shugerman / The San F…",
-   "published_at": "2026-12-06T19:36:41Z",
-   "text": "A profile of Ron Conway, who helped Democrats win Congress, and his new Project Blueprint to reconcile AI companies with a party vowing to rein in AI and tech. When Jensen Huang was reinstated as CEO of Nvidia after a brief yet eventful 11-day ouster, Democrats in Congress were incensed.",
    "via": "Techmeme"
   }
  ],
