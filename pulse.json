@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T19:03:33Z",
+ "generated_at": "2026-12-06T19:35:08Z",
  "items": [
   {
    "title": "Anthropic and OpenAI confirm their researchers found “weaknesses in some of the cryptography that p…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-06T15:17:05Z",
    "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
    "author_name": "Mark Gurman",
-   "likes": 768,
+   "likes": 811,
    "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, explores TechWoven replacement; OpenAI's device is built around Dots",
    "links": [
     "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
@@ -37,15 +37,15 @@
    "published_at": "2026-12-04T14:59:11Z",
    "text": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's a textbook prisoner's dilemma. Everyone involved would be safer if they all kept quiet, but each of them has too much to lose to trust the others, so each player's best move, no…",
    "author_name": "theleahfiles",
-   "likes": 33926,
+   "likes": 33948,
    "story": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside derivative complaints targeting Nvidia officers and directors"
   },
   {
-   "title": "How a now-fired CTO of Float used Claude in a plot to steal the Danish startup's entire codebase, h…",
-   "url": "https://www.bloomberg.com/news/features/2026-12-03/anthropic-s-claude-helped-in-an-insider-plot-to-steal-code-from-a-danish-startup?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjI5NjI1OSwiZXhwIjoxNzk2OTAxMDU5LCJhcnRpY2xlSWQiOiJUUEdEWTNLSVVQU0UwMCIsImJjb25uZWN0SWQiOiI1RTgwNzAzQzhERTM0N0Q4QTY4RkNGM0EwQUZGQjFCQiJ9.g6WuAfRjxrd31qdDKD9mQboML5jefP8K-Xzbj9oCims&leadSource=article-gifting",
-   "source": "Bloomberg",
-   "published_at": "2026-12-06T12:05:58Z",
-   "text": "How a now-fired CTO of Float used Claude in a plot to steal the Danish startup's entire codebase, highlighting how AI tools could supercharge insider threats. To a struggling employee at a Danish startup, Anthropic's chatbot seemed like the ultimate solution to his problems at work.",
+   "title": "UK business secretary rejects calls for a new AI law after warnings from the PM, the king, and MI6'…",
+   "url": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
+   "source": "Kiran Stacey / The Guardian",
+   "published_at": "2026-12-06T17:10:55Z",
+   "text": "UK business secretary rejects calls for a new AI law after warnings from the PM, the king, and MI6's head, saying it could cost the UK access to frontier models. Jonathan Reynolds says move would put British access to cutting edge technology being developed abroad at risk",
    "via": "Techmeme"
   },
   {
@@ -53,8 +53,8 @@
    "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
    "source": "Hacker News",
    "published_at": "2026-12-06T16:04:41Z",
-   "text": "517 points and 168 comments on Hacker News.",
-   "points": 517,
+   "text": "549 points and 197 comments on Hacker News.",
+   "points": 549,
    "discussion": "https://news.ycombinator.com/item?id=50784883"
   },
   {
@@ -75,11 +75,11 @@
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
   },
   {
-   "title": "UK business secretary rejects calls for a new AI law after warnings from the PM, the king, and MI6'…",
-   "url": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
-   "source": "Kiran Stacey / The Guardian",
-   "published_at": "2026-12-06T17:10:55Z",
-   "text": "UK business secretary rejects calls for a new AI law after warnings from the PM, the king, and MI6's head, saying it could cost the UK access to frontier models. Jonathan Reynolds says move would put British access to cutting edge technology being developed abroad at risk",
+   "title": "How a now-fired CTO of Float used Claude in a plot to steal the Danish startup's entire codebase, h…",
+   "url": "https://www.bloomberg.com/news/features/2026-12-03/anthropic-s-claude-helped-in-an-insider-plot-to-steal-code-from-a-danish-startup?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjI5NjI1OSwiZXhwIjoxNzk2OTAxMDU5LCJhcnRpY2xlSWQiOiJUUEdEWTNLSVVQU0UwMCIsImJjb25uZWN0SWQiOiI1RTgwNzAzQzhERTM0N0Q4QTY4RkNGM0EwQUZGQjFCQiJ9.g6WuAfRjxrd31qdDKD9mQboML5jefP8K-Xzbj9oCims&leadSource=article-gifting",
+   "source": "Bloomberg",
+   "published_at": "2026-12-06T12:05:58Z",
+   "text": "How a now-fired CTO of Float used Claude in a plot to steal the Danish startup's entire codebase, highlighting how AI tools could supercharge insider threats. To a struggling employee at a Danish startup, Anthropic's chatbot seemed like the ultimate solution to his problems at work.",
    "via": "Techmeme"
   },
   {
@@ -87,8 +87,8 @@
    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
    "source": "Hacker News",
    "published_at": "2026-12-06T13:36:11Z",
-   "text": "388 points and 174 comments on Hacker News.",
-   "points": 388,
+   "text": "419 points and 185 comments on Hacker News.",
+   "points": 419,
    "discussion": "https://news.ycombinator.com/item?id=50783703"
   },
   {
@@ -104,8 +104,8 @@
    "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
    "source": "Hacker News",
    "published_at": "2026-12-06T12:32:50Z",
-   "text": "382 points and 322 comments on Hacker News.",
-   "points": 382,
+   "text": "389 points and 337 comments on Hacker News.",
+   "points": 389,
    "discussion": "https://news.ycombinator.com/item?id=50783316"
   },
   {
@@ -125,11 +125,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "A growing number of people are turning to AI-powered adult dolls for both physical intimacy and emo…",
-   "url": "https://www.bloomberg.com/features/2026-ai-companionship-robot-girlfriends/?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjM4NDUxNSwiZXhwIjoxNzk2OTg5MzE1LCJhcnRpY2xlSWQiOiJUUEhYR0xLSVAzSUMwMCIsImJjb25uZWN0SWQiOiIzODVFNEE2NEJBNTU0QzA5OTAyRTE3QzM2MjM4OTBBRSJ9.AqEElLXzBPvlfc1C2c8706o5Hf6wJGw3lHG3O6pHw7g",
-   "source": "K. Oanh Ha / Bloomberg",
-   "published_at": "2026-12-05T12:05:51Z",
-   "text": "A growing number of people are turning to AI-powered adult dolls for both physical intimacy and emotional connection as social isolation increases globally",
+   "title": "Sources: this year SoftBank acquired the US arm of data center company SkyVault AI, but then divest…",
+   "url": "https://www.theinformation.com/articles/softbank-quietly-flipped-megaspeed-linked-data-center-firm",
+   "source": "The Information",
+   "published_at": "2026-12-05T21:31:12Z",
+   "text": "Sources: this year SoftBank acquired the US arm of data center company SkyVault AI, but then divested it as concerns about its Megaspeed ties grew. Earlier this year, SoftBank Group acquired the U.S. corporate entity of SkyVault AI, a young data center company led in part by a former executive …",
    "via": "Techmeme"
   }
  ],
