@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T16:55:15Z",
+ "generated_at": "2026-12-06T17:27:49Z",
  "items": [
   {
    "title": "Anthropic and OpenAI confirm their researchers found “weaknesses in some of the cryptography that p…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-06T15:17:05Z",
    "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
    "author_name": "Mark Gurman",
-   "likes": 527,
+   "likes": 614,
    "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, explores TechWoven replacement; OpenAI's device is built around Dots",
    "links": [
     "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
@@ -37,7 +37,7 @@
    "published_at": "2026-12-04T14:59:11Z",
    "text": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's a textbook prisoner's dilemma. Everyone involved would be safer if they all kept quiet, but each of them has too much to lose to trust the others, so each player's best move, no…",
    "author_name": "theleahfiles",
-   "likes": 33801,
+   "likes": 33842,
    "story": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside derivative complaints targeting Nvidia officers and directors"
   },
   {
@@ -53,8 +53,8 @@
    "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
    "source": "Hacker News",
    "published_at": "2026-12-06T16:04:41Z",
-   "text": "176 points and 23 comments on Hacker News.",
-   "points": 176,
+   "text": "285 points and 50 comments on Hacker News.",
+   "points": 285,
    "discussion": "https://news.ycombinator.com/item?id=50784883"
   },
   {
@@ -64,7 +64,7 @@
    "published_at": "2026-12-04T18:07:09Z",
    "text": "Are you kidding me? You’re the chief financial officer of an allegedly $1.25tn company with $750bn+ in commitments, and you’re annualizing off a single day? OpenAI is a clownshow and Sarah Friar is the least trustworthy CFO this side of Colette Kress.",
    "author_name": "Ed Zitron",
-   "likes": 7590,
+   "likes": 7593,
    "story": "OpenAI CFO says its ad business “annualized a $3B run rate” off Cyber Monday, “less than a month” after hitting $2B, but “it will take a bit” to become steady"
   },
   {
@@ -75,6 +75,23 @@
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
   },
   {
+   "title": "UK business secretary rejects calls for a new AI law after warnings from the PM, the king, and MI6'…",
+   "url": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
+   "source": "Kiran Stacey / The Guardian",
+   "published_at": "2026-12-06T17:10:55Z",
+   "text": "UK business secretary rejects calls for a new AI law after warnings from the PM, the king, and MI6's head, saying it could cost the UK access to frontier models. Jonathan Reynolds says move would put British access to cutting edge technology being developed abroad at risk",
+   "via": "Techmeme"
+  },
+  {
+   "title": "LLM UI Smells and How to Avoid Them",
+   "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+   "source": "Hacker News",
+   "published_at": "2026-12-06T13:36:11Z",
+   "text": "276 points and 130 comments on Hacker News.",
+   "points": 276,
+   "discussion": "https://news.ycombinator.com/item?id=50783703"
+  },
+  {
    "title": "The head of MI6 calls for “crisis hotlines” between the West and China on AI and says the world sho…",
    "url": "https://www.bloomberg.com/news/articles/2026-12-05/mi6-chief-urges-ai-crisis-hotlines-for-unprecedented-danger",
    "source": "Alex Wickham / Bloomberg",
@@ -83,13 +100,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "LLM UI Smells and How to Avoid Them",
-   "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+   "title": "Local models are good enough now",
+   "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
    "source": "Hacker News",
-   "published_at": "2026-12-06T13:36:11Z",
-   "text": "240 points and 114 comments on Hacker News.",
-   "points": 240,
-   "discussion": "https://news.ycombinator.com/item?id=50783703"
+   "published_at": "2026-12-06T12:32:50Z",
+   "text": "328 points and 263 comments on Hacker News.",
+   "points": 328,
+   "discussion": "https://news.ycombinator.com/item?id=50783316"
   },
   {
    "title": "Economists studying AI's impact on labor markets are now confronting its effects on their own profe…",
@@ -98,15 +115,6 @@
    "published_at": "2026-12-06T07:01:30Z",
    "text": "Economists studying AI's impact on labor markets are now confronting its effects on their own profession, where human soft skills may become more important. Soft skills that cannot be replicated by technology may become more important in economics teaching",
    "via": "Techmeme"
-  },
-  {
-   "title": "Local models are good enough now",
-   "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
-   "source": "Hacker News",
-   "published_at": "2026-12-06T12:32:50Z",
-   "text": "294 points and 228 comments on Hacker News.",
-   "points": 294,
-   "discussion": "https://news.ycombinator.com/item?id=50783316"
   },
   {
    "title": "Jensen Huang's scandal highlights TSMC and SK Hynix's reliance on Nvidia, and their need to diversi…",
@@ -121,15 +129,7 @@
    "url": "https://www.bloomberg.com/features/2026-ai-companionship-robot-girlfriends/?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjM4NDUxNSwiZXhwIjoxNzk2OTg5MzE1LCJhcnRpY2xlSWQiOiJUUEhYR0xLSVAzSUMwMCIsImJjb25uZWN0SWQiOiIzODVFNEE2NEJBNTU0QzA5OTAyRTE3QzM2MjM4OTBBRSJ9.AqEElLXzBPvlfc1C2c8706o5Hf6wJGw3lHG3O6pHw7g",
    "source": "K. Oanh Ha / Bloomberg",
    "published_at": "2026-12-05T12:05:51Z",
-   "text": "A growing number of people are turning to AI-powered adult dolls for both physical intimacy and emotional connection as social isolation increases globally. In 2023, Jace Colvin was busy running her massage business. Divorced and with little time for dating, she missed the comforting presence of a guy around the house.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Sources: this year SoftBank acquired the US arm of data center company SkyVault AI, but then divest…",
-   "url": "https://www.theinformation.com/articles/softbank-quietly-flipped-megaspeed-linked-data-center-firm",
-   "source": "The Information",
-   "published_at": "2026-12-05T21:31:12Z",
-   "text": "Sources: this year SoftBank acquired the US arm of data center company SkyVault AI, but then divested it as concerns about its Megaspeed ties grew. Earlier this year, SoftBank Group acquired the U.S. corporate entity of SkyVault AI, a young data center company led in part by a former executive …",
+   "text": "A growing number of people are turning to AI-powered adult dolls for both physical intimacy and emotional connection as social isolation increases globally",
    "via": "Techmeme"
   }
  ],
