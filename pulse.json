@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T14:17:07Z",
+ "generated_at": "2026-12-06T14:48:52Z",
  "items": [
   {
    "title": "Anthropic and OpenAI confirm their researchers found “weaknesses in some of the cryptography that p…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-04T14:59:11Z",
    "text": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's a textbook prisoner's dilemma. Everyone involved would be safer if they all kept quiet, but each of them has too much to lose to trust the others, so each player's best move, no…",
    "author_name": "theleahfiles",
-   "likes": 33467,
+   "likes": 33571,
    "story": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside derivative complaints targeting Nvidia officers and directors"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-04T18:07:09Z",
    "text": "Are you kidding me? You’re the chief financial officer of an allegedly $1.25tn company with $750bn+ in commitments, and you’re annualizing off a single day? OpenAI is a clownshow and Sarah Friar is the least trustworthy CFO this side of Colette Kress.",
    "author_name": "Ed Zitron",
-   "likes": 7582,
+   "likes": 7584,
    "story": "OpenAI CFO says its ad business “annualized a $3B run rate” off Cyber Monday, “less than a month” after hitting $2B, but “it will take a bit” to become steady"
   },
   {
@@ -46,13 +46,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "The bitter lesson for agent memory",
-   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+   "title": "LLM UI Smells and How to Avoid Them",
+   "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
    "source": "Hacker News",
-   "published_at": "2026-12-06T00:06:28Z",
-   "text": "409 points and 134 comments on Hacker News.",
-   "points": 409,
-   "discussion": "https://news.ycombinator.com/item?id=50779419"
+   "published_at": "2026-12-06T13:36:11Z",
+   "text": "61 points and 28 comments on Hacker News.",
+   "points": 61,
+   "discussion": "https://news.ycombinator.com/item?id=50783703"
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -70,13 +70,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "I gave Claude a $100 drone and some instructions",
-   "url": "https://oleksgorpynich.com/blog/claude-drone",
+   "title": "The bitter lesson for agent memory",
+   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
    "source": "Hacker News",
-   "published_at": "2026-12-05T23:13:03Z",
-   "text": "250 points and 97 comments on Hacker News.",
-   "points": 250,
-   "discussion": "https://news.ycombinator.com/item?id=50778976"
+   "published_at": "2026-12-06T00:06:28Z",
+   "text": "419 points and 138 comments on Hacker News.",
+   "points": 419,
+   "discussion": "https://news.ycombinator.com/item?id=50779419"
   },
   {
    "title": "The head of MI6 calls for “crisis hotlines” between the West and China on AI and says the world sho…",
@@ -87,13 +87,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Mistral Vibe: The coding agent for chonky codebases",
-   "url": "https://mistral.ai/products/vibe/",
+   "title": "I gave Claude a $100 drone and some instructions",
+   "url": "https://oleksgorpynich.com/blog/claude-drone",
    "source": "Hacker News",
-   "published_at": "2026-12-05T15:38:36Z",
-   "text": "446 points and 152 comments on Hacker News.",
-   "points": 446,
-   "discussion": "https://news.ycombinator.com/item?id=50774578"
+   "published_at": "2026-12-05T23:13:03Z",
+   "text": "263 points and 98 comments on Hacker News.",
+   "points": 263,
+   "discussion": "https://news.ycombinator.com/item?id=50778976"
   },
   {
    "title": "Jensen Huang's scandal highlights TSMC and SK Hynix's reliance on Nvidia, and their need to diversi…",
