@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T18:31:15Z",
+ "generated_at": "2026-12-06T19:03:33Z",
  "items": [
   {
    "title": "Anthropic and OpenAI confirm their researchers found “weaknesses in some of the cryptography that p…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-06T15:17:05Z",
    "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
    "author_name": "Mark Gurman",
-   "likes": 730,
+   "likes": 768,
    "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, explores TechWoven replacement; OpenAI's device is built around Dots",
    "links": [
     "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
@@ -37,7 +37,7 @@
    "published_at": "2026-12-04T14:59:11Z",
    "text": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's a textbook prisoner's dilemma. Everyone involved would be safer if they all kept quiet, but each of them has too much to lose to trust the others, so each player's best move, no…",
    "author_name": "theleahfiles",
-   "likes": 33903,
+   "likes": 33926,
    "story": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside derivative complaints targeting Nvidia officers and directors"
   },
   {
@@ -49,12 +49,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "Tencent solves 65 unsolved math problems with open-weight models and traces",
+   "title": "Making Open-Source Models Reliable Research Assistants for Mathematicians",
    "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
    "source": "Hacker News",
    "published_at": "2026-12-06T16:04:41Z",
-   "text": "456 points and 135 comments on Hacker News.",
-   "points": 456,
+   "text": "517 points and 168 comments on Hacker News.",
+   "points": 517,
    "discussion": "https://news.ycombinator.com/item?id=50784883"
   },
   {
@@ -64,7 +64,7 @@
    "published_at": "2026-12-04T18:07:09Z",
    "text": "Are you kidding me? You’re the chief financial officer of an allegedly $1.25tn company with $750bn+ in commitments, and you’re annualizing off a single day? OpenAI is a clownshow and Sarah Friar is the least trustworthy CFO this side of Colette Kress.",
    "author_name": "Ed Zitron",
-   "likes": 7592,
+   "likes": 7593,
    "story": "OpenAI CFO says its ad business “annualized a $3B run rate” off Cyber Monday, “less than a month” after hitting $2B, but “it will take a bit” to become steady"
   },
   {
@@ -87,8 +87,8 @@
    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
    "source": "Hacker News",
    "published_at": "2026-12-06T13:36:11Z",
-   "text": "350 points and 167 comments on Hacker News.",
-   "points": 350,
+   "text": "388 points and 174 comments on Hacker News.",
+   "points": 388,
    "discussion": "https://news.ycombinator.com/item?id=50783703"
   },
   {
@@ -96,7 +96,7 @@
    "url": "https://www.bloomberg.com/news/articles/2026-12-05/mi6-chief-urges-ai-crisis-hotlines-for-unprecedented-danger",
    "source": "Alex Wickham / Bloomberg",
    "published_at": "2026-12-05T16:02:47Z",
-   "text": "The head of MI6 calls for “crisis hotlines” between the West and China on AI and says the world should prepare for “a period of broad, complex cyber disruption”. The head of Britain's foreign intelligence service, MI6, has called for crisis hotlines to be established between …",
+   "text": "The head of MI6 calls for “crisis hotlines” between the West and China on AI and says the world should prepare for “a period of broad, complex cyber disruption”",
    "via": "Techmeme"
   },
   {
@@ -104,8 +104,8 @@
    "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
    "source": "Hacker News",
    "published_at": "2026-12-06T12:32:50Z",
-   "text": "370 points and 301 comments on Hacker News.",
-   "points": 370,
+   "text": "382 points and 322 comments on Hacker News.",
+   "points": 382,
    "discussion": "https://news.ycombinator.com/item?id=50783316"
   },
   {
