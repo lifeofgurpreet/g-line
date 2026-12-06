@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T13:44:45Z",
+ "generated_at": "2026-12-06T14:17:07Z",
  "items": [
   {
    "title": "Anthropic and OpenAI confirm their researchers found “weaknesses in some of the cryptography that p…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-04T14:59:11Z",
    "text": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's a textbook prisoner's dilemma. Everyone involved would be safer if they all kept quiet, but each of them has too much to lose to trust the others, so each player's best move, no…",
    "author_name": "theleahfiles",
-   "likes": 33417,
+   "likes": 33467,
    "story": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside derivative complaints targeting Nvidia officers and directors"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-04T18:07:09Z",
    "text": "Are you kidding me? You’re the chief financial officer of an allegedly $1.25tn company with $750bn+ in commitments, and you’re annualizing off a single day? OpenAI is a clownshow and Sarah Friar is the least trustworthy CFO this side of Colette Kress.",
    "author_name": "Ed Zitron",
-   "likes": 7580,
+   "likes": 7582,
    "story": "OpenAI CFO says its ad business “annualized a $3B run rate” off Cyber Monday, “less than a month” after hitting $2B, but “it will take a bit” to become steady"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
    "source": "Hacker News",
    "published_at": "2026-12-06T00:06:28Z",
-   "text": "397 points and 130 comments on Hacker News.",
-   "points": 397,
+   "text": "409 points and 134 comments on Hacker News.",
+   "points": 409,
    "discussion": "https://news.ycombinator.com/item?id=50779419"
   },
   {
@@ -66,7 +66,7 @@
    "url": "https://www.ft.com/content/b28b124c-f509-4c3e-80cf-2ae3af68b0f2",
    "source": "Anna Nicolaou / Financial T…",
    "published_at": "2026-12-04T21:46:03Z",
-   "text": "YouTube cuts off subscription royalties for AI-made music, saying it has seen a deluge of “low-effort music” that is pulling “money away from human artists”",
+   "text": "YouTube cuts off subscription royalties for AI-made music, saying it has seen a deluge of “low-effort music” that is pulling “money away from human artists”. Platform says ‘low-effort music’ has been drawing money away from artists",
    "via": "Techmeme"
   },
   {
@@ -74,8 +74,8 @@
    "url": "https://oleksgorpynich.com/blog/claude-drone",
    "source": "Hacker News",
    "published_at": "2026-12-05T23:13:03Z",
-   "text": "241 points and 95 comments on Hacker News.",
-   "points": 241,
+   "text": "250 points and 97 comments on Hacker News.",
+   "points": 250,
    "discussion": "https://news.ycombinator.com/item?id=50778976"
   },
   {
@@ -91,17 +91,9 @@
    "url": "https://mistral.ai/products/vibe/",
    "source": "Hacker News",
    "published_at": "2026-12-05T15:38:36Z",
-   "text": "441 points and 152 comments on Hacker News.",
-   "points": 441,
+   "text": "446 points and 152 comments on Hacker News.",
+   "points": 446,
    "discussion": "https://news.ycombinator.com/item?id=50774578"
-  },
-  {
-   "title": "Nvidia says it can't meet its 10-Q filing deadline and requested an SEC extension as its board prob…",
-   "url": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html",
-   "source": "Jordan Novet / CNBC",
-   "published_at": "2026-12-04T22:07:49Z",
-   "text": "Nvidia says it can't meet its 10-Q filing deadline and requested an SEC extension as its board probes Huang's relationships with staffers; NVDA closed down 7.8%",
-   "via": "Techmeme"
   },
   {
    "title": "Jensen Huang's scandal highlights TSMC and SK Hynix's reliance on Nvidia, and their need to diversi…",
@@ -125,6 +117,14 @@
    "source": "The Information",
    "published_at": "2026-12-05T21:31:12Z",
    "text": "Sources: this year SoftBank acquired the US arm of data center company SkyVault AI, but then divested it as concerns about its Megaspeed ties grew. Earlier this year, SoftBank Group acquired the U.S. corporate entity of SkyVault AI, a young data center company led in part by a former executive …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "As the US and China widened their AI lead this year, remaking the economic order, much of the world…",
+   "url": "https://www.nytimes.com/2026/12/05/world/europe/ai-us-china-arms-race-existential.html?unlocked_article_code=1.VlE.CoXB.UEmyowqsKF1V&smid=url-share",
+   "source": "Jeanna Smialek / New York T…",
+   "published_at": "2026-12-05T15:31:11Z",
+   "text": "As the US and China widened their AI lead this year, remaking the economic order, much of the world was left on the outside looking in and divided into camps. Much of the world has been left on the outside as two superpowers remake the economic order. The upheaval is dividing us into camps.",
    "via": "Techmeme"
   }
  ],
