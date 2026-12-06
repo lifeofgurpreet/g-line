@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T20:39:00Z",
+ "generated_at": "2026-12-06T21:10:46Z",
  "items": [
   {
    "title": "Anthropic and OpenAI confirm their researchers found “weaknesses in some of the cryptography that p…",
@@ -11,17 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario…",
-   "url": "https://x.com/markgurman/status/2129595993960149107",
-   "source": "𝕏 @markgurman",
-   "published_at": "2026-12-06T15:17:05Z",
-   "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
-   "author_name": "Mark Gurman",
-   "likes": 903,
-   "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, explores TechWoven replacement; OpenAI's device is built around Dots",
-   "links": [
-    "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
-   ]
+   "title": "Some interesting new reporting from Axios. If this is accurate, the Trump administration asked Anth…",
+   "url": "https://x.com/AndrewCurran_/status/2129630448490025127",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-12-06T17:34:00Z",
+   "text": "Some interesting new reporting from Axios. If this is accurate, the Trump administration asked Anthropic, OpenAI, and Google to slow down their work on encryption breaking math. The labs also believe they could plausibly crack modern encryption *now* if they threw enough compute…",
+   "author_name": "Andrew Curran",
+   "likes": 1304,
+   "story": "Sources: Anthropic, OpenAI, and Google told the NSA they could plausibly crack current encryption with enough compute; the NSA at times slows new model releases"
   },
   {
    "title": "Claude Code 2.1.337 released",
@@ -31,14 +28,51 @@
    "text": "Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key, a spinner for a running Progress, and clickable file paths in a mod's Markdown · Added /plugin install in the terminal: type or paste a git@, https:// or owner/repo address to install a plugin and use it right away · Added picture cards for mods: in the terminal, a Button can hold Box and Image elements as one control · Added built_in to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer"
   },
   {
-   "title": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's…",
-   "url": "https://x.com/leahfiles/status/2128866713663889780",
-   "source": "𝕏 @leahfiles",
-   "published_at": "2026-12-04T14:59:11Z",
-   "text": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's a textbook prisoner's dilemma. Everyone involved would be safer if they all kept quiet, but each of them has too much to lose to trust the others, so each player's best move, no…",
-   "author_name": "theleahfiles",
-   "likes": 33974,
-   "story": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside derivative complaints targeting Nvidia officers and directors"
+   "title": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario…",
+   "url": "https://x.com/markgurman/status/2129595993960149107",
+   "source": "𝕏 @markgurman",
+   "published_at": "2026-12-06T15:17:05Z",
+   "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
+   "author_name": "Mark Gurman",
+   "likes": 935,
+   "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, explores TechWoven replacement; OpenAI's device is built around Dots",
+   "links": [
+    "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
+   ]
+  },
+  {
+   "title": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside d…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-05/lawyers-suing-nvidia-seize-gold-mine-in-huang-senate-testimony",
+   "source": "Bloomberg",
+   "published_at": "2026-12-05T19:55:54Z",
+   "text": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside derivative complaints targeting Nvidia officers and directors. As Jensen Huang was grilled by senators on Thursday over whether Nvidia Corp. misled the public about chip smuggling to China …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Making Open-Source Models Reliable Research Assistants for Mathematicians",
+   "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+   "source": "Hacker News",
+   "published_at": "2026-12-06T16:04:41Z",
+   "text": "624 points and 239 comments on Hacker News.",
+   "points": 624,
+   "discussion": "https://news.ycombinator.com/item?id=50784883"
+  },
+  {
+   "title": "This is like finding a $20 bill on the ground during a quick five minute walk, then quitting your j…",
+   "url": "https://x.com/BrandonLBradfor/status/2129267050464067913",
+   "source": "𝕏 @BrandonLBradfor",
+   "published_at": "2026-12-05T17:29:59Z",
+   "text": "This is like finding a $20 bill on the ground during a quick five minute walk, then quitting your job to walk full time because you have an annualized run rate of $2.1 million dollars. Their business model is just lies and hope.",
+   "author_name": "Brandon Bradford",
+   "likes": 5621,
+   "story": "OpenAI CFO says its ad business “annualized a $3B run rate” off Cyber Monday, “less than a month” after hitting $2B, but “it will take a bit” to become steady"
+  },
+  {
+   "title": "Anthropic announces closing of initial public offering",
+   "url": "https://www.anthropic.com/news/ipo-close",
+   "source": "Anthropic",
+   "published_at": "2026-12-06T13:34:20Z",
+   "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
   },
   {
    "title": "UK business secretary rejects calls for a new AI law after warnings from the PM, the king, and MI6'…",
@@ -49,30 +83,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Making Open-Source Models Reliable Research Assistants for Mathematicians",
-   "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+   "title": "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI",
+   "url": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
    "source": "Hacker News",
-   "published_at": "2026-12-06T16:04:41Z",
-   "text": "605 points and 229 comments on Hacker News.",
-   "points": 605,
-   "discussion": "https://news.ycombinator.com/item?id=50784883"
-  },
-  {
-   "title": "This is like finding a $20 bill on the ground during a quick five minute walk, then quitting your j…",
-   "url": "https://x.com/BrandonLBradfor/status/2129267050464067913",
-   "source": "𝕏 @BrandonLBradfor",
-   "published_at": "2026-12-05T17:29:59Z",
-   "text": "This is like finding a $20 bill on the ground during a quick five minute walk, then quitting your job to walk full time because you have an annualized run rate of $2.1 million dollars. Their business model is just lies and hope.",
-   "author_name": "Brandon Bradford",
-   "likes": 5609,
-   "story": "OpenAI CFO says its ad business “annualized a $3B run rate” off Cyber Monday, “less than a month” after hitting $2B, but “it will take a bit” to become steady"
-  },
-  {
-   "title": "Anthropic announces closing of initial public offering",
-   "url": "https://www.anthropic.com/news/ipo-close",
-   "source": "Anthropic",
-   "published_at": "2026-12-06T13:34:20Z",
-   "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
+   "published_at": "2026-12-06T20:21:36Z",
+   "text": "68 points and 18 comments on Hacker News.",
+   "points": 68,
+   "discussion": "https://news.ycombinator.com/item?id=50787332"
   },
   {
    "title": "How a now-fired CTO of Float used Claude in a plot to steal the Danish startup's entire codebase, h…",
@@ -87,8 +104,8 @@
    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
    "source": "Hacker News",
    "published_at": "2026-12-06T13:36:11Z",
-   "text": "463 points and 212 comments on Hacker News.",
-   "points": 463,
+   "text": "490 points and 227 comments on Hacker News.",
+   "points": 490,
    "discussion": "https://news.ycombinator.com/item?id=50783703"
   },
   {
@@ -98,15 +115,6 @@
    "published_at": "2026-12-05T16:02:47Z",
    "text": "The head of MI6 calls for “crisis hotlines” between the West and China on AI and says the world should prepare for “a period of broad, complex cyber disruption”",
    "via": "Techmeme"
-  },
-  {
-   "title": "Local models are good enough now",
-   "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
-   "source": "Hacker News",
-   "published_at": "2026-12-06T12:32:50Z",
-   "text": "427 points and 362 comments on Hacker News.",
-   "points": 427,
-   "discussion": "https://news.ycombinator.com/item?id=50783316"
   },
   {
    "title": "Economists studying AI's impact on labor markets are now confronting its effects on their own profe…",
@@ -122,14 +130,6 @@
    "source": "Emily Shugerman / The San F…",
    "published_at": "2026-12-06T19:36:41Z",
    "text": "A profile of Ron Conway, who helped Democrats win Congress, and his new Project Blueprint to reconcile AI companies with a party vowing to rein in AI and tech. When Jensen Huang was reinstated as CEO of Nvidia after a brief yet eventful 11-day ouster, Democrats in Congress were incensed.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Jensen Huang's scandal highlights TSMC and SK Hynix's reliance on Nvidia, and their need to diversi…",
-   "url": "https://www.ft.com/content/557f53e8-f2d7-4595-9525-d7c12f1b2d63",
-   "source": "Financial Times",
-   "published_at": "2026-12-06T06:15:50Z",
-   "text": "Jensen Huang's scandal highlights TSMC and SK Hynix's reliance on Nvidia, and their need to diversify; Nvidia accounts for ~20% of their respective revenues. SK Hynix and TSMC rely on Jensen Huang's company for nearly a fifth of their revenues — The Nvidia scandal's fallout …",
    "via": "Techmeme"
   }
  ],
