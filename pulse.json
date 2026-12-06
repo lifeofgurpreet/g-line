@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T23:19:28Z",
+ "generated_at": "2026-12-06T23:51:25Z",
  "items": [
   {
    "title": "Sources: Anthropic, OpenAI, and Google told the NSA they could plausibly crack current encryption w…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-06T15:17:05Z",
    "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
    "author_name": "Mark Gurman",
-   "likes": 1033,
+   "likes": 1055,
    "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, explores TechWoven replacement; OpenAI's device is built around Dots",
    "links": [
     "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
@@ -37,7 +37,7 @@
    "published_at": "2026-12-04T14:59:11Z",
    "text": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's a textbook prisoner's dilemma. Everyone involved would be safer if they all kept quiet, but each of them has too much to lose to trust the others, so each player's best move, no…",
    "author_name": "theleahfiles",
-   "likes": 34035,
+   "likes": 34039,
    "story": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside derivative complaints targeting Nvidia officers and directors"
   },
   {
@@ -53,8 +53,8 @@
    "url": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
    "source": "Hacker News",
    "published_at": "2026-12-06T20:21:36Z",
-   "text": "303 points and 178 comments on Hacker News.",
-   "points": 303,
+   "text": "341 points and 192 comments on Hacker News.",
+   "points": 341,
    "discussion": "https://news.ycombinator.com/item?id=50787332"
   },
   {
@@ -77,8 +77,8 @@
    "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
    "source": "Hacker News",
    "published_at": "2026-12-06T16:04:41Z",
-   "text": "715 points and 274 comments on Hacker News.",
-   "points": 715,
+   "text": "726 points and 278 comments on Hacker News.",
+   "points": 726,
    "discussion": "https://news.ycombinator.com/item?id=50784883"
   },
   {
@@ -94,8 +94,8 @@
    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
    "source": "Hacker News",
    "published_at": "2026-12-06T13:36:11Z",
-   "text": "594 points and 263 comments on Hacker News.",
-   "points": 594,
+   "text": "622 points and 270 comments on Hacker News.",
+   "points": 622,
    "discussion": "https://news.ycombinator.com/item?id=50783703"
   },
   {
@@ -118,16 +118,16 @@
    "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
    "source": "Hacker News",
    "published_at": "2026-12-06T12:32:50Z",
-   "text": "475 points and 396 comments on Hacker News.",
-   "points": 475,
+   "text": "490 points and 401 comments on Hacker News.",
+   "points": 490,
    "discussion": "https://news.ycombinator.com/item?id=50783316"
   },
   {
-   "title": "The head of MI6 calls for “crisis hotlines” between the West and China on AI and says the world sho…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-05/mi6-chief-urges-ai-crisis-hotlines-for-unprecedented-danger",
-   "source": "Alex Wickham / Bloomberg",
-   "published_at": "2026-12-05T16:02:47Z",
-   "text": "The head of MI6 calls for “crisis hotlines” between the West and China on AI and says the world should prepare for “a period of broad, complex cyber disruption”",
+   "title": "Economists studying AI's impact on labor markets are now confronting its effects on their own profe…",
+   "url": "https://www.ft.com/content/3466afbc-a801-4513-8e3a-bf05690cd7da?accessToken=zwAAAaJFMoNRkc80Zq-8qAFFE9OOOr8FaQzX2g.MEUCIQD_aIdjfkV5XyXREfIaq_J1i_YS4D8TcfuX-JFLF4SGqwIgSw2CltV9pym14Dttb655mTuMTPMCS8EjhboCMY4t6EA&sharetype=gift&token=b0de2f5c-a557-4d19-86c6-234abb53d4cc",
+   "source": "Delphine Strauss / Financia…",
+   "published_at": "2026-12-06T07:01:30Z",
+   "text": "Economists studying AI's impact on labor markets are now confronting its effects on their own profession, where human soft skills may become more important. Soft skills that cannot be replicated by technology may become more important in economics teaching",
    "via": "Techmeme"
   }
  ],
