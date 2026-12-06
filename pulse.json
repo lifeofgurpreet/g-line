@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T15:52:46Z",
+ "generated_at": "2026-12-06T16:24:21Z",
  "items": [
   {
    "title": "Anthropic and OpenAI confirm their researchers found “weaknesses in some of the cryptography that p…",
@@ -11,14 +11,17 @@
    "via": "Techmeme"
   },
   {
-   "title": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's…",
-   "url": "https://x.com/leahfiles/status/2128866713663889780",
-   "source": "𝕏 @leahfiles",
-   "published_at": "2026-12-04T14:59:11Z",
-   "text": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's a textbook prisoner's dilemma. Everyone involved would be safer if they all kept quiet, but each of them has too much to lose to trust the others, so each player's best move, no…",
-   "author_name": "theleahfiles",
-   "likes": 33702,
-   "story": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside derivative complaints targeting Nvidia officers and directors"
+   "title": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario…",
+   "url": "https://x.com/markgurman/status/2129595993960149107",
+   "source": "𝕏 @markgurman",
+   "published_at": "2026-12-06T15:17:05Z",
+   "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
+   "author_name": "Mark Gurman",
+   "likes": 410,
+   "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, explores TechWoven replacement; OpenAI's device is built around Dots",
+   "links": [
+    "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
+   ]
   },
   {
    "title": "Claude Code 2.1.337 released",
@@ -28,14 +31,14 @@
    "text": "Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key, a spinner for a running Progress, and clickable file paths in a mod's Markdown · Added /plugin install in the terminal: type or paste a git@, https:// or owner/repo address to install a plugin and use it right away · Added picture cards for mods: in the terminal, a Button can hold Box and Image elements as one control · Added built_in to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer"
   },
   {
-   "title": "Are you kidding me? You’re the chief financial officer of an allegedly $1.25tn company with $750bn+…",
-   "url": "https://x.com/edzitron/status/2128914014667497716",
-   "source": "𝕏 @edzitron",
-   "published_at": "2026-12-04T18:07:09Z",
-   "text": "Are you kidding me? You’re the chief financial officer of an allegedly $1.25tn company with $750bn+ in commitments, and you’re annualizing off a single day? OpenAI is a clownshow and Sarah Friar is the least trustworthy CFO this side of Colette Kress.",
-   "author_name": "Ed Zitron",
-   "likes": 7588,
-   "story": "OpenAI CFO says its ad business “annualized a $3B run rate” off Cyber Monday, “less than a month” after hitting $2B, but “it will take a bit” to become steady"
+   "title": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's…",
+   "url": "https://x.com/leahfiles/status/2128866713663889780",
+   "source": "𝕏 @leahfiles",
+   "published_at": "2026-12-04T14:59:11Z",
+   "text": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's a textbook prisoner's dilemma. Everyone involved would be safer if they all kept quiet, but each of them has too much to lose to trust the others, so each player's best move, no…",
+   "author_name": "theleahfiles",
+   "likes": 33751,
+   "story": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside derivative complaints targeting Nvidia officers and directors"
   },
   {
    "title": "How a now-fired CTO of Float used Claude in a plot to steal the Danish startup's entire codebase, h…",
@@ -50,9 +53,19 @@
    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
    "source": "Hacker News",
    "published_at": "2026-12-06T13:36:11Z",
-   "text": "164 points and 82 comments on Hacker News.",
-   "points": 164,
+   "text": "195 points and 94 comments on Hacker News.",
+   "points": 195,
    "discussion": "https://news.ycombinator.com/item?id=50783703"
+  },
+  {
+   "title": "Are you kidding me? You’re the chief financial officer of an allegedly $1.25tn company with $750bn+…",
+   "url": "https://x.com/edzitron/status/2128914014667497716",
+   "source": "𝕏 @edzitron",
+   "published_at": "2026-12-04T18:07:09Z",
+   "text": "Are you kidding me? You’re the chief financial officer of an allegedly $1.25tn company with $750bn+ in commitments, and you’re annualizing off a single day? OpenAI is a clownshow and Sarah Friar is the least trustworthy CFO this side of Colette Kress.",
+   "author_name": "Ed Zitron",
+   "likes": 7588,
+   "story": "OpenAI CFO says its ad business “annualized a $3B run rate” off Cyber Monday, “less than a month” after hitting $2B, but “it will take a bit” to become steady"
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -60,23 +73,6 @@
    "source": "Anthropic",
    "published_at": "2026-12-06T13:34:20Z",
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
-  },
-  {
-   "title": "YouTube cuts off subscription royalties for AI-made music, saying it has seen a deluge of “low-effo…",
-   "url": "https://www.ft.com/content/b28b124c-f509-4c3e-80cf-2ae3af68b0f2",
-   "source": "Anna Nicolaou / Financial T…",
-   "published_at": "2026-12-04T21:46:03Z",
-   "text": "YouTube cuts off subscription royalties for AI-made music, saying it has seen a deluge of “low-effort music” that is pulling “money away from human artists”. Platform says ‘low-effort music’ has been drawing money away from artists",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Local models are good enough now",
-   "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
-   "source": "Hacker News",
-   "published_at": "2026-12-06T12:32:50Z",
-   "text": "201 points and 127 comments on Hacker News.",
-   "points": 201,
-   "discussion": "https://news.ycombinator.com/item?id=50783316"
   },
   {
    "title": "The head of MI6 calls for “crisis hotlines” between the West and China on AI and says the world sho…",
@@ -87,21 +83,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "The bitter lesson for agent memory",
-   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+   "title": "Local models are good enough now",
+   "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
    "source": "Hacker News",
-   "published_at": "2026-12-06T00:06:28Z",
-   "text": "432 points and 141 comments on Hacker News.",
-   "points": 432,
-   "discussion": "https://news.ycombinator.com/item?id=50779419"
-  },
-  {
-   "title": "Jensen Huang's scandal highlights TSMC and SK Hynix's reliance on Nvidia, and their need to diversi…",
-   "url": "https://www.ft.com/content/557f53e8-f2d7-4595-9525-d7c12f1b2d63",
-   "source": "Financial Times",
-   "published_at": "2026-12-06T06:15:50Z",
-   "text": "Jensen Huang's scandal highlights TSMC and SK Hynix's reliance on Nvidia, and their need to diversify; Nvidia accounts for ~20% of their respective revenues. SK Hynix and TSMC rely on Jensen Huang's company for nearly a fifth of their revenues — The Nvidia scandal's fallout …",
-   "via": "Techmeme"
+   "published_at": "2026-12-06T12:32:50Z",
+   "text": "254 points and 176 comments on Hacker News.",
+   "points": 254,
+   "discussion": "https://news.ycombinator.com/item?id=50783316"
   },
   {
    "title": "Economists studying AI's impact on labor markets are now confronting its effects on their own profe…",
@@ -112,11 +100,27 @@
    "via": "Techmeme"
   },
   {
+   "title": "Jensen Huang's scandal highlights TSMC and SK Hynix's reliance on Nvidia, and their need to diversi…",
+   "url": "https://www.ft.com/content/557f53e8-f2d7-4595-9525-d7c12f1b2d63",
+   "source": "Financial Times",
+   "published_at": "2026-12-06T06:15:50Z",
+   "text": "Jensen Huang's scandal highlights TSMC and SK Hynix's reliance on Nvidia, and their need to diversify; Nvidia accounts for ~20% of their respective revenues. SK Hynix and TSMC rely on Jensen Huang's company for nearly a fifth of their revenues — The Nvidia scandal's fallout …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Sources: this year SoftBank acquired the US arm of data center company SkyVault AI, but then divest…",
    "url": "https://www.theinformation.com/articles/softbank-quietly-flipped-megaspeed-linked-data-center-firm",
    "source": "The Information",
    "published_at": "2026-12-05T21:31:12Z",
    "text": "Sources: this year SoftBank acquired the US arm of data center company SkyVault AI, but then divested it as concerns about its Megaspeed ties grew. Earlier this year, SoftBank Group acquired the U.S. corporate entity of SkyVault AI, a young data center company led in part by a former executive …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "As the US and China widened their AI lead this year, remaking the economic order, much of the world…",
+   "url": "https://www.nytimes.com/2026/12/05/world/europe/ai-us-china-arms-race-existential.html?unlocked_article_code=1.VlE.CoXB.UEmyowqsKF1V&smid=url-share",
+   "source": "Jeanna Smialek / New York T…",
+   "published_at": "2026-12-05T15:31:11Z",
+   "text": "As the US and China widened their AI lead this year, remaking the economic order, much of the world was left on the outside looking in and divided into camps. Much of the world has been left on the outside as two superpowers remake the economic order. The upheaval is dividing us into camps.",
    "via": "Techmeme"
   }
  ],
