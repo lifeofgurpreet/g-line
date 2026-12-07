@@ -1,24 +1,27 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T20:17:31Z",
+ "generated_at": "2026-12-07T20:49:53Z",
  "items": [
   {
-   "title": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings, afte…",
-   "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
-   "source": "Raphael Satter / Reuters",
-   "published_at": "2026-12-06T20:41:07Z",
-   "text": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings, after asking Google, OpenAI, and Anthropic to pause such research. The US National Security Agency is weighing sweeping restrictions on AI-powered cryptography research by AI companies …",
+   "title": "Dario Amodei says the US should only pause AI if China joins a verifiable global pause; a likelier…",
+   "url": "https://x.com/darioamodei/status/2129780817027379486",
+   "source": "Dario Amodei / @darioamodei",
+   "published_at": "2026-12-07T05:41:12Z",
+   "text": "Dario Amodei says the US should only pause AI if China joins a verifiable global pause; a likelier slowdown pairs regulation in democracies with curbs on China. To reiterate my views across both pacing letters: Anthropic should not unilaterally pause, and the US AI industry should not unilaterally pause, but if there was a truly global, verifiable pause that included China, then yes, we should do it. I think the chances of that happenin...",
    "via": "Techmeme"
   },
   {
-   "title": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is…",
-   "url": "https://x.com/DarioAmodei/status/2129813875638100084",
-   "source": "𝕏 @DarioAmodei",
-   "published_at": "2026-12-07T05:42:52Z",
-   "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
-   "author_name": "Dario Amodei",
-   "likes": 6073,
-   "story": "Dario Amodei proposes pacing AI development globally by having democracies use regulation and crackdowns on chip exports and distillation to slow down China"
+   "title": "Look folks, it’s pretty obvious what this is about... Advanced AI has discovered what I tried to ba…",
+   "url": "https://x.com/RepThomasMassie/status/2129724343496433991",
+   "source": "𝕏 @RepThomasMassie",
+   "published_at": "2026-12-06T23:47:06Z",
+   "text": "Look folks, it’s pretty obvious what this is about... Advanced AI has discovered what I tried to ban legislatively 11 years ago: governments have backdoors into encryption & operating systems. Stopping disclosure is futile. They’re just buying time.",
+   "author_name": "Thomas Massie",
+   "likes": 23341,
+   "story": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings, after asking Google, OpenAI, and Anthropic to pause such research",
+   "links": [
+    "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/"
+   ]
   },
   {
    "title": "Claude Code 2.1.337 released",
@@ -34,18 +37,18 @@
    "published_at": "2026-12-07T14:06:59Z",
    "text": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
    "author_name": "Muse",
-   "likes": 5041,
+   "likes": 5208,
    "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months",
    "links": [
     "https://muse.ai"
    ]
   },
   {
-   "title": "Chinese filings detail Nvidia's 2020 “secret agreement” with China's government to secure its Mella…",
-   "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/",
-   "source": "Josh Boswell / CBS News",
-   "published_at": "2026-12-07T16:40:46Z",
-   "text": "Chinese filings detail Nvidia's 2020 “secret agreement” with China's government to secure its Mellanox acquisition, including supplying Nvidia chips to China. Nvidia made a “secret agreement” in 2020 with the Chinese government that helped state-controlled companies circumvent …",
+   "title": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that al…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-openai-microsoft-unite-to-make-ai-agents-more-useful",
+   "source": "Dina Bass / Bloomberg",
+   "published_at": "2026-12-07T17:01:33Z",
+   "text": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that allow for data and context to be shared across different agents. Nvidia Corp., Microsoft Corp. and OpenAI are forming a new consortium focused on ensuring users can exchange data between various …",
    "via": "Techmeme"
   },
   {
@@ -53,9 +56,19 @@
    "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
    "source": "Hacker News",
    "published_at": "2026-12-07T17:00:54Z",
-   "text": "186 points and 124 comments on Hacker News.",
-   "points": 186,
+   "text": "249 points and 160 comments on Hacker News.",
+   "points": 249,
    "discussion": "https://news.ycombinator.com/item?id=50797510"
+  },
+  {
+   "title": "Pretty surreal to read this from a founder of open source. Whether or not it’s directly true, it’s…",
+   "url": "https://x.com/natolambert/status/2129710976064999872",
+   "source": "𝕏 @natolambert",
+   "published_at": "2026-12-06T22:53:59Z",
+   "text": "Pretty surreal to read this from a founder of open source. Whether or not it’s directly true, it’s worth knowing that powerful entities have many reasons to take down open source AI and could speed it up, or happily not speak up when it’s happening.",
+   "author_name": "Nathan Lambert",
+   "likes": 2076,
+   "story": "JD Vance says Jensen Huang was told he isn't under DOJ investigation, “and he hasn't been”, and Huang's testimony shows Congress should tighten export controls"
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -65,11 +78,11 @@
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
   },
   {
-   "title": "OpenAI claims to have refuted the smooth 4D Poincaré conjecture, a longstanding topology problem; A…",
-   "url": "https://www.nature.com/articles/d41586-026-03994-0",
-   "source": "Davide Castelvecchi / Nature",
-   "published_at": "2026-12-07T02:30:46Z",
-   "text": "OpenAI claims to have refuted the smooth 4D Poincaré conjecture, a longstanding topology problem; Anthropic's Levent Alpöge reportedly obtained similar results. - Davide Castelvecchi — Search author on: — PubMed Google Scholar — The generalized Poincaré conjecture …",
+   "title": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round…",
+   "url": "https://www.ft.com/content/5cc089ff-ccc6-4e43-ad3d-cf637b1c13a3",
+   "source": "Rafe Rosner-Uddin / Financi…",
+   "published_at": "2026-12-07T10:40:48Z",
+   "text": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round, at a $140B+ valuation; sources say Jeff Bezos invested $2B. Rocket company raises additional $10bn in push to challenge SpaceX's dominance of launch market",
    "via": "Techmeme"
   },
   {
@@ -77,16 +90,16 @@
    "url": "https://twitter.com/game00dev/status/2129709935953076495",
    "source": "Hacker News",
    "published_at": "2026-12-06T22:53:09Z",
-   "text": "559 points and 159 comments on Hacker News.",
-   "points": 559,
+   "text": "563 points and 160 comments on Hacker News.",
+   "points": 563,
    "discussion": "https://news.ycombinator.com/item?id=50788769"
   },
   {
-   "title": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that al…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-openai-microsoft-unite-to-make-ai-agents-more-useful",
-   "source": "Dina Bass / Bloomberg",
-   "published_at": "2026-12-07T17:01:33Z",
-   "text": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that allow for data and context to be shared across different agents. Nvidia Corp., Microsoft Corp. and OpenAI are forming a new consortium focused on ensuring users can exchange data between various …",
+   "title": "California lawmakers introduce the Assure Act, which would embed auditors inside AI companies and g…",
+   "url": "https://www.wsj.com/tech/ai/california-assure-act-ai-safety-law-3725ee23?st=51j4Vk&reflink=desktopwebshare_permalink",
+   "source": "Maxwell Zeff / Wall Street…",
+   "published_at": "2026-12-07T18:10:47Z",
+   "text": "California lawmakers introduce the Assure Act, which would embed auditors inside AI companies and give state officials emergency powers to halt model training. A bill aims to address growing public concerns over AI technology developed by OpenAI, Anthropic and other large developers",
    "via": "Techmeme"
   },
   {
@@ -106,11 +119,11 @@
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
-   "title": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round…",
-   "url": "https://www.ft.com/content/5cc089ff-ccc6-4e43-ad3d-cf637b1c13a3",
-   "source": "Rafe Rosner-Uddin / Financi…",
-   "published_at": "2026-12-07T10:40:48Z",
-   "text": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round, at a $140B+ valuation; sources say Jeff Bezos invested $2B. Rocket company raises additional $10bn in push to challenge SpaceX's dominance of launch market",
+   "title": "DatologyAI, which curates and generates AI training data inside customers' private clouds to cut co…",
+   "url": "https://www.reuters.com/technology/ai-data-startup-datology-raises-100-million-1-billion-valuation-2026-12-07/",
+   "source": "Reuters",
+   "published_at": "2026-12-07T11:50:46Z",
+   "text": "DatologyAI, which curates and generates AI training data inside customers' private clouds to cut compute needs, raised a $100M Series B at a $1B valuation. DatologyAI, a startup that curates data for training AI models, has raised $100 million at a $1 billion valuation …",
    "via": "Techmeme"
   },
   {
@@ -121,14 +134,6 @@
    "text": "134 points and 91 comments on Hacker News.",
    "points": 134,
    "discussion": "https://news.ycombinator.com/item?id=50779417"
-  },
-  {
-   "title": "California lawmakers introduce the Assure Act, which would embed auditors inside AI companies and g…",
-   "url": "https://www.wsj.com/tech/ai/california-assure-act-ai-safety-law-3725ee23?st=51j4Vk&reflink=desktopwebshare_permalink",
-   "source": "Maxwell Zeff / Wall Street…",
-   "published_at": "2026-12-07T18:10:47Z",
-   "text": "California lawmakers introduce the Assure Act, which would embed auditors inside AI companies and give state officials emergency powers to halt model training. A bill aims to address growing public concerns over AI technology developed by OpenAI, Anthropic and other large developers",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
