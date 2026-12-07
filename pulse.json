@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T04:07:57Z",
+ "generated_at": "2026-12-07T06:55:37Z",
  "items": [
   {
    "title": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings after…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-06T17:34:00Z",
    "text": "Some interesting new reporting from Axios. If this is accurate, the Trump administration asked Anthropic, OpenAI, and Google to slow down their work on encryption breaking math. The labs also believe they could plausibly crack modern encryption *now* if they threw enough compute…",
    "author_name": "Andrew Curran",
-   "likes": 1804,
+   "likes": 1900,
    "story": "AI labs profit from panics like the one over Anthropic's lattice findings; we need standards, liability, and transparency, not rules that hobble their rivals"
   },
   {
@@ -28,41 +28,27 @@
    "text": "Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key, a spinner for a running Progress, and clickable file paths in a mod's Markdown · Added /plugin install in the terminal: type or paste a git@, https:// or owner/repo address to install a plugin and use it right away · Added picture cards for mods: in the terminal, a Button can hold Box and Image elements as one control · Added built_in to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer"
   },
   {
+   "title": "> China slows itself down a bit because AI is a mundane political threat to the CCP (similar to how…",
+   "url": "https://x.com/teortaxesTex/status/2129806503485817270",
+   "source": "𝕏 @teortaxesTex",
+   "published_at": "2026-12-07T05:13:34Z",
+   "text": "> China slows itself down a bit because AI is a mundane political threat to the CCP (similar to how their tech industry was). It's insufferable how much of a primitive libshit he is. I bet Dario legitimately believes \"what happened to Jack Ma??!\" is a good dunk. NYT audience.",
+   "author_name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+   "likes": 160,
+   "story": "Dario Amodei proposes pacing AI development globally, with democracies introducing regulation while curbing chip exports and distillation to slow down China"
+  },
+  {
    "title": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario…",
    "url": "https://x.com/markgurman/status/2129595993960149107",
    "source": "𝕏 @markgurman",
    "published_at": "2026-12-06T15:17:05Z",
    "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
    "author_name": "Mark Gurman",
-   "likes": 1179,
+   "likes": 1257,
    "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, explores TechWoven replacement; OpenAI's device is built around Dots",
    "links": [
     "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
    ]
-  },
-  {
-   "title": "Sources: the DOJ is investigating Alice Huang for possibly violating the Foreign Agents Registratio…",
-   "url": "https://www.cbsnews.com/news/alice-huang-justice-department-investigation-foreign-agent-violations-nvidia/",
-   "source": "Sarah N. Lynch / CBS News",
-   "published_at": "2026-12-06T23:55:47Z",
-   "text": "Sources: the DOJ is investigating Alice Huang for possibly violating the Foreign Agents Registration Act or acting as an undisclosed foreign government agent. Alice Huang, the former Megaspeed executive who became the focus of a national security controversy involving Nvidia CEO Jensen Huang …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI",
-   "url": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
-   "source": "Hacker News",
-   "published_at": "2026-12-06T20:21:36Z",
-   "text": "527 points and 315 comments on Hacker News.",
-   "points": 527,
-   "discussion": "https://news.ycombinator.com/item?id=50787332"
-  },
-  {
-   "title": "Anthropic announces closing of initial public offering",
-   "url": "https://www.anthropic.com/news/ipo-close",
-   "source": "Anthropic",
-   "published_at": "2026-12-06T13:34:20Z",
-   "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
   },
   {
    "title": "OpenAI claims to have refuted the smooth 4D Poincaré conjecture, a longstanding topology problem; A…",
@@ -73,12 +59,36 @@
    "via": "Techmeme"
   },
   {
+   "title": "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI",
+   "url": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
+   "source": "Hacker News",
+   "published_at": "2026-12-06T20:21:36Z",
+   "text": "590 points and 341 comments on Hacker News.",
+   "points": 590,
+   "discussion": "https://news.ycombinator.com/item?id=50787332"
+  },
+  {
+   "title": "Anthropic announces closing of initial public offering",
+   "url": "https://www.anthropic.com/news/ipo-close",
+   "source": "Anthropic",
+   "published_at": "2026-12-06T13:34:20Z",
+   "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
+  },
+  {
+   "title": "Sources: the DOJ is investigating Alice Huang for possibly violating the Foreign Agents Registratio…",
+   "url": "https://www.cbsnews.com/news/alice-huang-justice-department-investigation-foreign-agent-violations-nvidia/",
+   "source": "Sarah N. Lynch / CBS News",
+   "published_at": "2026-12-06T23:55:47Z",
+   "text": "Sources: the DOJ is investigating Alice Huang for possibly violating the Foreign Agents Registration Act or acting as an undisclosed foreign government agent. Alice Huang, the former Megaspeed executive who became the focus of a national security controversy involving Nvidia CEO Jensen Huang …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Making open-source models reliable research assistants for mathematicians",
    "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
    "source": "Hacker News",
    "published_at": "2026-12-06T16:04:41Z",
-   "text": "822 points and 298 comments on Hacker News.",
-   "points": 822,
+   "text": "855 points and 305 comments on Hacker News.",
+   "points": 855,
    "discussion": "https://news.ycombinator.com/item?id=50784883"
   },
   {
@@ -94,8 +104,8 @@
    "url": "https://twitter.com/game00dev/status/2129709935953076495",
    "source": "Hacker News",
    "published_at": "2026-12-06T22:53:09Z",
-   "text": "221 points and 56 comments on Hacker News.",
-   "points": 221,
+   "text": "312 points and 86 comments on Hacker News.",
+   "points": 312,
    "discussion": "https://news.ycombinator.com/item?id=50788769"
   },
   {
@@ -106,11 +116,11 @@
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
-   "title": "Micron CEO Sanjay Mehrotra says the company is “pretty much out of” NAND storage for smartphones af…",
-   "url": "https://www.tomshardware.com/pc-components/ssds/micron-exits-mobile-nand-after-dropping-its-crucial-retail-business-ceo-shifts-3d-nand-output-to-high-margin-data-center-ssds-keeps-lpddr5x-and-lpddr6",
-   "source": "Anton Shilov / Tom's Hardwa…",
-   "published_at": "2026-12-07T01:56:06Z",
-   "text": "Micron CEO Sanjay Mehrotra says the company is “pretty much out of” NAND storage for smartphones after de-emphasizing it last year to focus on data center SSDs. Now way back? … In an attempt to maximize its earnings and profitability, Micron has been gradually pivoting production …",
+   "title": "Filing: China's Moore Threads delivered 20K GPUs for an AI training cluster, its largest such batch…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-06/china-s-moore-threads-delivers-20-000-gpus-for-ai-cluster",
+   "source": "Bloomberg",
+   "published_at": "2026-12-07T00:56:17Z",
+   "text": "Filing: China's Moore Threads delivered 20K GPUs for an AI training cluster, its largest such batch; the unnamed customer says the cluster is powered on. Moore Threads Technology Co. said it completed delivery of 20,000 graphics processing units for a single artificial intelligence computing cluster …",
    "via": "Techmeme"
   },
   {
@@ -118,17 +128,9 @@
    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
    "source": "Hacker News",
    "published_at": "2026-12-06T13:36:11Z",
-   "text": "826 points and 291 comments on Hacker News.",
-   "points": 826,
+   "text": "891 points and 298 comments on Hacker News.",
+   "points": 891,
    "discussion": "https://news.ycombinator.com/item?id=50783703"
-  },
-  {
-   "title": "UK business secretary rejects calls for a new AI law after warnings from the PM, the king, and MI6'…",
-   "url": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
-   "source": "Kiran Stacey / The Guardian",
-   "published_at": "2026-12-06T17:10:55Z",
-   "text": "UK business secretary rejects calls for a new AI law after warnings from the PM, the king, and MI6's head, saying it could cost the UK access to frontier models. Jonathan Reynolds says move would put British access to cutting edge technology being developed abroad at risk",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
