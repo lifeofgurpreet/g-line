@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T10:31:49Z",
+ "generated_at": "2026-12-07T11:04:28Z",
  "items": [
   {
    "title": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings after…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-07T05:42:52Z",
    "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
    "author_name": "Dario Amodei",
-   "likes": 3227,
+   "likes": 3440,
    "story": "Dario Amodei proposes pacing AI development globally, with democracies introducing regulation while curbing chip exports and distillation to slow down China"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-06T15:17:05Z",
    "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
    "author_name": "Mark Gurman",
-   "likes": 1332,
+   "likes": 1345,
    "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, and explores a TechWoven replacement; OpenAI's device is built on Dots",
    "links": [
     "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
@@ -53,8 +53,8 @@
    "url": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
    "source": "Hacker News",
    "published_at": "2026-12-06T20:21:36Z",
-   "text": "664 points and 363 comments on Hacker News.",
-   "points": 664,
+   "text": "671 points and 368 comments on Hacker News.",
+   "points": 671,
    "discussion": "https://news.ycombinator.com/item?id=50787332"
   },
   {
@@ -77,16 +77,16 @@
    "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
    "source": "Hacker News",
    "published_at": "2026-12-06T16:04:41Z",
-   "text": "919 points and 319 comments on Hacker News.",
-   "points": 919,
+   "text": "921 points and 322 comments on Hacker News.",
+   "points": 921,
    "discussion": "https://news.ycombinator.com/item?id=50784883"
   },
   {
-   "title": "AI models are already capable enough for everyday office work, so companies can win by maximizing o…",
-   "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
-   "source": "Satya Nadella / sn scratchp…",
-   "published_at": "2026-12-06T22:10:47Z",
-   "text": "AI models are already capable enough for everyday office work, so companies can win by maximizing outcomes relative to the cost of intelligence. There are two frontiers we need to pursue: the frontier of building intelligence, and the frontier of building with intelligence.",
+   "title": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round…",
+   "url": "https://www.ft.com/content/5cc089ff-ccc6-4e43-ad3d-cf637b1c13a3",
+   "source": "Rafe Rosner-Uddin / Financi…",
+   "published_at": "2026-12-07T10:40:48Z",
+   "text": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round at a $140B+ valuation; sources say Jeff Bezos invested $2B. Rocket company raises additional $10bn in push to challenge SpaceX's dominance of launch market",
    "via": "Techmeme"
   },
   {
@@ -94,8 +94,8 @@
    "url": "https://twitter.com/game00dev/status/2129709935953076495",
    "source": "Hacker News",
    "published_at": "2026-12-06T22:53:09Z",
-   "text": "422 points and 115 comments on Hacker News.",
-   "points": 422,
+   "text": "444 points and 117 comments on Hacker News.",
+   "points": 444,
    "discussion": "https://news.ycombinator.com/item?id=50788769"
   },
   {
@@ -106,11 +106,11 @@
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
-   "title": "Bankers resent paying frontier AI labs to patch AI-exposed vulnerabilities; BCG estimates global ba…",
-   "url": "https://www.ft.com/content/523d684d-0aca-409b-9ba6-5f8623f189f1",
-   "source": "Financial Times",
-   "published_at": "2026-12-07T08:10:38Z",
-   "text": "Bankers resent paying frontier AI labs to patch AI-exposed vulnerabilities; BCG estimates global banks face a $25B cybersecurity overhaul sooner than expected. Frustration mounts over the cost of protecting the world's financial systems from cyber attacks",
+   "title": "AI models are already capable enough for everyday office work, so companies can win by maximizing o…",
+   "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
+   "source": "Satya Nadella / sn scratchp…",
+   "published_at": "2026-12-06T22:10:47Z",
+   "text": "AI models are already capable enough for everyday office work, so companies can win by maximizing outcomes relative to the cost of intelligence. There are two frontiers we need to pursue: the frontier of building intelligence, and the frontier of building with intelligence.",
    "via": "Techmeme"
   },
   {
@@ -118,16 +118,16 @@
    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
    "source": "Hacker News",
    "published_at": "2026-12-06T13:36:11Z",
-   "text": "965 points and 315 comments on Hacker News.",
-   "points": 965,
+   "text": "980 points and 315 comments on Hacker News.",
+   "points": 980,
    "discussion": "https://news.ycombinator.com/item?id=50783703"
   },
   {
-   "title": "Filing: China's Moore Threads delivered 20K GPUs for an AI training cluster, its largest such batch…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-06/china-s-moore-threads-delivers-20-000-gpus-for-ai-cluster",
-   "source": "Bloomberg",
-   "published_at": "2026-12-07T00:56:17Z",
-   "text": "Filing: China's Moore Threads delivered 20K GPUs for an AI training cluster, its largest such batch; the unnamed customer says the cluster is powered on. Moore Threads Technology Co. said it completed delivery of 20,000 graphics processing units for a single artificial intelligence computing cluster …",
+   "title": "Bankers resent paying frontier AI labs to patch AI-exposed vulnerabilities; BCG estimates global ba…",
+   "url": "https://www.ft.com/content/523d684d-0aca-409b-9ba6-5f8623f189f1",
+   "source": "Financial Times",
+   "published_at": "2026-12-07T08:10:38Z",
+   "text": "Bankers resent paying frontier AI labs to patch AI-exposed vulnerabilities; BCG estimates global banks face a $25B cybersecurity overhaul sooner than expected. Frustration mounts over the cost of protecting the world's financial systems from cyber attacks",
    "via": "Techmeme"
   }
  ],
