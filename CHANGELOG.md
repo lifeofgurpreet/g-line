@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.33.1 (2026-12-07): old and new sessions share one keep-warm limit
+
+- **A session still on 0.32 sees the re-reads a 0.33 session made.** 0.33 counts each
+  hour in its own file, and 0.32 reads only the older count beside the lock file. Each
+  claim is now written to both, so while sessions started before the upgrade are still
+  running, the two versions don't each fill the account's hourly limit. Writing the older
+  count is best effort: if it fails, the claim still stands.
+
 ## 0.33.0 (2026-12-07): a held prompt goes only once, and an account keeps its own readings
 
 - **Cancel really cancels a held prompt.** Before it goes, g-line claims its exact saved ID

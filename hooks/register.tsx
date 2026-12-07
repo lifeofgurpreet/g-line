@@ -2749,7 +2749,10 @@ const ownedLeases = new Map<string, { path: string; owner: string }>()
 // A short, nonblocking kernel transaction. The lock file itself is never
 // unlinked; all contenders lock the same inode. The model call runs after
 // this process exits. Each hour gets its own count, so a delayed writer
-// cannot erase a later hour. The 0.32 count is read conservatively on upgrade.
+// cannot erase a later hour. The 0.32 count is read conservatively on upgrade,
+// and each claim is also written there (best effort), because a session still
+// running 0.32 reads only that link: without it, old and new sessions on one
+// account would each fill the hourly limit. Remove once no 0.32 sessions run.
 const LEASE_TRANSACTION = [
   'use strict; use warnings; use Fcntl qw(:DEFAULT :flock); use Time::HiRes qw(time); use Errno qw(ENOENT);',
   'my ($op,$p,$owner,$arg,$cap,$seen)=@ARGV;',
@@ -2768,7 +2771,7 @@ const LEASE_TRANSACTION = [
   'if (defined $legacy) { $legacy =~ /\\Ah(\\d+)@(\\d{1,9})\\z/ or die "invalid old count"; $n=$2 if $1==$hour && $2>$n; }',
   '$n=$seen if $seen>$n; if ($op eq "count") { print $n; exit 0; }',
   'exit 2 unless $op eq "reserve"; if ($n >= $cap) { print "full:$n"; exit 0; }',
-  '$n++; replace_link($file,"$n"); print "claimed:$n";',
+  '$n++; replace_link($file,"$n"); eval { replace_link("$p.hour","h" . $hour . "@" . $n); 1 }; print "claimed:$n";',
 ].join('\n')
 
 async function leaseTransaction($: EngineInterface, op: string, path: string, owner: string, arg = 0, cap = 0, seen = 0): Promise<string | undefined> {

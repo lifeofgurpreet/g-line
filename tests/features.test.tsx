@@ -97,6 +97,7 @@ function shell(w: World, argv: readonly string[]): unknown {
     if (op !== 'reserve') return no
     if (n >= Number(cap)) return ok('full:' + n)
     links[file] = String(n + 1)
+    links[path + '.hour'] = 'h' + hour + '@' + (n + 1)
     return ok('claimed:' + (n + 1))
   }
   if (cmd === 'ln' && rest[0] === '-s') return links[last] !== undefined ? no : ((links[last] = String(rest[1])), ok())
@@ -3927,8 +3928,15 @@ async function otherProfileCounted($: Engine, on: On, count: number) {
   await w.clock.advance(54 * 60_000)
   // Nothing was made under the profile's own home.
   expect(Object.keys(w.links).filter(path => path.startsWith('/home/someone/'))).toEqual([])
-  return { forks, counted: w.links[`${lock}.hour.${hour}`] }
+  return { forks, counted: w.links[`${lock}.hour.${hour}`], legacy: w.links[`${lock}.hour`], hour }
 }
+
+test('0.33.1: a re-read is also counted in the 0.32 link, so a session still on 0.32 sees it against the same hourly limit', { timeoutMs: 30_000 }, async ($, on) => {
+  const { forks, counted, legacy, hour } = await otherProfileCounted($, on, 1)
+  expect(forks).toBe(1)
+  expect(counted).toBe('2')
+  expect(legacy).toBe(`h${hour}@2`)
+})
 
 test('0.31: profiles with homes of their own share one hourly count per account: another\'s full hour holds this one\'s re-read', { timeoutMs: 30_000 }, async ($, on) => {
   expect((await otherProfileCounted($, on, 2)).forks).toBe(0)
