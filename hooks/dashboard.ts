@@ -86,8 +86,8 @@ const FROM: Record<Source, string> = { engine: 'this session', shared: 'another 
 
 /** Where a window's reading came from and when, as of the page's writing: the page doesn't update itself. */
 function provenance(w: Window | undefined, st: Standing, now: number, offset: number): string {
-  if (!w?.source) return ''
-  const by = FROM[w.source]
+  if (!w) return ''
+  const by = w.source ? FROM[w.source] : 'an unspecified source'
   if (st.age === undefined || w.observed_at === undefined) return `<p class="muted">${esc(`Read by ${by}, at a time it didn't say.`)}</p>`
   const age = st.age < 60 ? 'just before' : `${duration(st.age)} before`
   const behind = st.state === 'old' ? ' It may be behind: use only grows inside a window.' : ''
@@ -112,7 +112,7 @@ function windowsSection(s: DashboardSnapshot): string {
     const when = resets !== undefined ? `, resets ${clock(resets, now, s.utcOffsetMinutes)} (in ${duration(resets - now)})` : ''
     const current = st.state === 'current'
     const read = pace(kind, w, now)
-    const state = read?.kind === 'hot' && !current ? undefined : read
+    const state = current ? read : undefined
     const next = windowNext(s.payload, kind, { now, utcOffsetMinutes: s.utcOffsetMinutes })
     const paceText = state?.kind === 'full' ? 'The window is full.'
       : state?.kind === 'hot' ? `On pace to run out: ${next?.forms[0] ?? ''}.`

@@ -82,11 +82,12 @@ export type Standing = { state: 'current' | 'old' | 'untimed' | 'reset'; age?: n
 export function standing(w: Window | undefined, now: number): Standing {
   const resets = num(w?.resets_at)
   if (resets !== undefined && resets <= now) return { state: 'reset' }
-  if (!w?.source) return { state: 'current' }
-  const at = num(w.observed_at)
-  // Claude Code's own figure before this session's first response is the engine's to keep: shown as it is.
-  if (at === undefined) return { state: w.source === 'engine' ? 'current' : 'untimed' }
-  const age = Math.max(0, now - at)
+  const at = num(w?.observed_at)
+  // Older external payloads omitted provenance entirely. A named source
+  // without a timestamp is not a current observation.
+  if (at === undefined) return { state: w?.source ? 'untimed' : 'current' }
+  if (at > now) return { state: 'untimed' }
+  const age = now - at
   return { state: age >= FRESH_SECONDS ? 'old' : 'current', age }
 }
 
@@ -100,6 +101,7 @@ export const SOURCE_WORD: Record<Source, string> = { engine: '', shared: 'shared
  */
 export function lastReading(name: string, used: number, w: Window | undefined, st: Standing): string[] {
   const from = w?.source ? SOURCE_WORD[w.source] : ''
+  if (st.state === 'untimed' && w?.source === 'engine') return [`${name} ${pct(used)} · age unknown`, `${name} ${pct(used)} age?`]
   const timed = st.state === 'old' && st.age !== undefined
   const age = timed ? `${duration(st.age ?? 0)} old` : 'age unknown'
   const brief = timed ? age : 'age?'
@@ -388,12 +390,12 @@ function windowSegment(p: Payload, kind: 'five_hour' | 'seven_day', o: Options, 
   const head = full ? `${name} ${bar(used)} ${pct(used)}` : `${name} ${pct(used)}`
   const st = standing(window, o.now)
   if (st.state === 'reset') return { key: kind, priority, forms: [`${name} reset, awaiting a reading`, `${short} reset`] }
+  if (st.state !== 'current') return { key: kind, priority, tone: pressure(used), forms: lastReading(short, used, window, st) }
   if (state?.kind === 'full') {
     const after = left !== undefined ? ` (resets in ${duration(left)})` : ''
     return { key: kind, priority, tone: 'bad',
       forms: [`${name} limit reached${after}`, `${short} full` + (left !== undefined ? ` (${duration(left)})` : ''), `${short} full`] }
   }
-  if (st.state !== 'current') return { key: kind, priority, tone: pressure(used), forms: lastReading(short, used, window, st) }
   if (state?.kind === 'hot') {
     // `!` and `~` carry the meaning where the line is drawn dim: a warning, and
     // a projection rather than an appointment. The fill is a duration and the

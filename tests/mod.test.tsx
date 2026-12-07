@@ -26,8 +26,13 @@ function world(on: On, config?: unknown) {
   const tails: (string | undefined)[] = []
   const hints: string[] = []
   on('session.usage', () => ({ value: USAGE }) as never)
+  on('session.measure', ($, e) => ({ changed: e.changed }))
   on('session.id', () => ({ value: 'session-1' }))
   on('session.model', () => ({ value: 'claude-opus-5-5' }))
+  on('turn.step', async function* ($, e) {
+    return { turnId: e.turnId, index: e.index, answer: '', toolUses: [], stopReason: 'end_turn',
+      usage: { input_tokens: 1, output_tokens: 1, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, model: e.model } }
+  })
   on('settings.read', () => ({ value: {} }))
   on('process.run', () => ({ value: { exitCode: 0, stdout: '## main...origin/main\n M a.ts\n', stderr: '' } }) as never)
   on('session.start', ($, e) => ({ cwd: e.cwd }))
@@ -53,9 +58,17 @@ function world(on: On, config?: unknown) {
   return { clock, toasts, writes, tails, hints }
 }
 
+async function observed($: import('claude-code/testing').Engine) {
+  const stream = $.turn.step({ turnId: 'observed', index: 0, model: 'claude-opus-5-5', messageCount: 2 } as never)
+  for await (const _ of stream) { /* drain */ }
+  await stream.result
+  await $.session.measure({ ...USAGE, changed: ['rateLimits'] })
+}
+
 test('two lines: the gauges ride the hint line, the model, cache and timing go on a coloured line under it', { timeoutMs: 30_000 }, async ($, on) => {
   const { clock, toasts, writes, tails } = world(on)
   await $.session.start({ cwd: '/work', surface: 'terminal', isInteractive: true })
+  await observed($)
   expect(writes).toContain('/home/someone/.cache/glanceline/live/session-1')
 
   for (const surface of ['terminal', 'desktop'] as const) {
@@ -93,6 +106,7 @@ test('two lines: the gauges ride the hint line, the model, cache and timing go o
 test('one line, when asked: everything on the hint line, the standing hint shortened to make room', { timeoutMs: 30_000 }, async ($, on) => {
   const { tails, hints } = world(on, { lines: 1 })
   await $.session.start({ cwd: '/work', surface: 'terminal', isInteractive: true })
+  await observed($)
   const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
     props: { ...HINT, hint: '(shift+tab to cycle)' }, viewport: { columns: 140, rows: 40 } })
   // A rewritten hint carries the text itself; the tail stays empty.

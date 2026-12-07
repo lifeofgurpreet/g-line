@@ -64,11 +64,11 @@ export function windowNow(p: Payload, kind: 'five_hour' | 'seven_day', now: numb
   const st = standing(window, now)
   // A window that has reset since its reading: the old percent says nothing of the new one.
   if (st.state === 'reset') return { key: kind, priority, keep: 1, forms: [`${name} reset, awaiting a reading`, `${name} reset`] }
-  if (state?.kind === 'full') return { key: kind, priority, tone: 'bad', keep: 0, forms: [`${name} full`] }
   if (st.state !== 'current') {
     const forms = lastReading(name, used, window, st)
     return { key: kind, priority, tone: pressure(used), keep: forms.length - 1, forms }
   }
+  if (state?.kind === 'full') return { key: kind, priority, tone: 'bad', keep: 0, forms: [`${name} full`] }
   if (state?.kind === 'hot') return { key: kind, priority, tone: 'warn', keep: 0, forms: [`${name} ${pct(used)}!`] }
   return { key: kind, priority, tone: pressure(used), keep: 0, forms: [`${name} ${pct(used)}`] }
 }
@@ -148,7 +148,7 @@ export function windowNext(p: Payload, kind: 'five_hour' | 'seven_day', o: Optio
   if (used === undefined || used < 0 || resets === undefined || resets <= o.now) return undefined
   // An old reading still says when the window resets, but not how fast it fills now.
   const read = pace(kind, window, o.now)
-  const state = read?.kind === 'hot' && standing(window, o.now).state !== 'current' ? undefined : read
+  const state = standing(window, o.now).state === 'current' ? read : undefined
   const at = clock(resets, o.now, o.utcOffsetMinutes)
   const owned = o.zone ? clock(resets, o.now, o.utcOffsetMinutes, o.zone) : undefined
   const left = duration(resets - o.now)

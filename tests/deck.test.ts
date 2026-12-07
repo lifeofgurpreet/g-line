@@ -139,6 +139,16 @@ test('a cold cache keeps its size while there is room, in its shortest form too'
 
 const AT = (age: number, source: 'engine' | 'shared' | 'command' = 'engine') => ({ observed_at: NOW - age, source })
 
+test('0.33: full, old and future readings keep their provenance instead of looking current', () => {
+  const old: Payload = { ...P, rate_limits: { five_hour: { used_percentage: 100, resets_at: NOW + 3600, ...AT(52 * 60, 'command') } } }
+  expect(joined(deck(old, O, {}).now)).toContain('5h last 100% · command 52m old')
+  expect(joined(deck(old, O, {}).next)).not.toContain('back in')
+  const untimed: Payload = { ...P, rate_limits: { five_hour: { used_percentage: 34, resets_at: NOW + 3600, source: 'engine' } } }
+  expect(joined(deck(untimed, O, {}).now)).toContain('age unknown')
+  const future: Payload = { ...P, rate_limits: { five_hour: { used_percentage: 34, resets_at: NOW + 3600, ...AT(-60, 'command') } } }
+  expect(joined(deck(future, O, {}).now)).toContain('age unknown')
+})
+
 test('an old reading says how old wherever it shows, and never shrinks into a current-looking one', async () => {
   const old: Payload = { ...P, rate_limits: { five_hour: { used_percentage: 34, resets_at: NOW + 3600, ...AT(52 * 60, 'command') },
     seven_day: { used_percentage: 20, resets_at: NOW + 86400, ...AT(60) } } }
