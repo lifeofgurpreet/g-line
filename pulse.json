@@ -1,24 +1,27 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T18:40:41Z",
+ "generated_at": "2026-12-07T19:13:11Z",
  "items": [
   {
-   "title": "Chinese filings detail Nvidia's 2020 “secret agreement” with China's government to secure its Mella…",
-   "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/",
-   "source": "Josh Boswell / CBS News",
-   "published_at": "2026-12-07T16:40:46Z",
-   "text": "Chinese filings detail Nvidia's 2020 “secret agreement” with China's government to secure its Mellanox acquisition, including supplying Nvidia chips to China. Nvidia made a “secret agreement” in 2020 with the Chinese government that helped state-controlled companies circumvent …",
+   "title": "Dario Amodei proposes pacing AI development globally by having democracies use regulation and crack…",
+   "url": "https://x.com/darioamodei/status/2129780817027379486",
+   "source": "Dario Amodei / @darioamodei",
+   "published_at": "2026-12-07T05:41:12Z",
+   "text": "Dario Amodei proposes pacing AI development globally by having democracies use regulation and crackdowns on chip exports and distillation to slow down China. To reiterate my views across both pacing letters: Anthropic should not unilaterally pause, and the US AI industry should not unilaterally pause, but if there was a truly global, verifiable pause that included China, then yes, we should do it. I think the chances of that happenin...",
    "via": "Techmeme"
   },
   {
-   "title": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is…",
-   "url": "https://x.com/DarioAmodei/status/2129813875638100084",
-   "source": "𝕏 @DarioAmodei",
-   "published_at": "2026-12-07T05:42:52Z",
-   "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
-   "author_name": "Dario Amodei",
-   "likes": 5860,
-   "story": "Dario Amodei proposes pacing AI development globally by having democracies use regulation and crackdowns on chip exports and distillation to slow down China"
+   "title": "Look folks, it’s pretty obvious what this is about... Advanced AI has discovered what I tried to ba…",
+   "url": "https://x.com/RepThomasMassie/status/2129724343496433991",
+   "source": "𝕏 @RepThomasMassie",
+   "published_at": "2026-12-06T23:47:06Z",
+   "text": "Look folks, it’s pretty obvious what this is about... Advanced AI has discovered what I tried to ban legislatively 11 years ago: governments have backdoors into encryption & operating systems. Stopping disclosure is futile. They’re just buying time.",
+   "author_name": "Thomas Massie",
+   "likes": 22625,
+   "story": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings, after asking Google, OpenAI, and Anthropic to pause such research",
+   "links": [
+    "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/"
+   ]
   },
   {
    "title": "Claude Code 2.1.337 released",
@@ -28,17 +31,14 @@
    "text": "Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key, a spinner for a running Progress, and clickable file paths in a mod's Markdown · Added /plugin install in the terminal: type or paste a git@, https:// or owner/repo address to install a plugin and use it right away · Added picture cards for mods: in the terminal, a Button can hold Box and Image elements as one control · Added built_in to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer"
   },
   {
-   "title": "Look folks, it’s pretty obvious what this is about... Advanced AI has discovered what I tried to ba…",
-   "url": "https://x.com/RepThomasMassie/status/2129724343496433991",
-   "source": "𝕏 @RepThomasMassie",
-   "published_at": "2026-12-06T23:47:06Z",
-   "text": "Look folks, it’s pretty obvious what this is about... Advanced AI has discovered what I tried to ban legislatively 11 years ago: governments have backdoors into encryption & operating systems. Stopping disclosure is futile. They’re just buying time.",
-   "author_name": "Thomas Massie",
-   "likes": 22334,
-   "story": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings, after asking Google, OpenAI, and Anthropic to pause such research",
-   "links": [
-    "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/"
-   ]
+   "title": "Pretty surreal to read this from a founder of open source. Whether or not it’s directly true, it’s…",
+   "url": "https://x.com/natolambert/status/2129710976064999872",
+   "source": "𝕏 @natolambert",
+   "published_at": "2026-12-06T22:53:59Z",
+   "text": "Pretty surreal to read this from a founder of open source. Whether or not it’s directly true, it’s worth knowing that powerful entities have many reasons to take down open source AI and could speed it up, or happily not speak up when it’s happening.",
+   "author_name": "Nathan Lambert",
+   "likes": 2043,
+   "story": "Chinese filings detail Nvidia's 2020 “secret agreement” with China's government to secure its Mellanox acquisition, including supplying Nvidia chips to China"
   },
   {
    "title": "OpenAI claims to have refuted the smooth 4D Poincaré conjecture, a longstanding topology problem; A…",
@@ -49,13 +49,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
-   "url": "https://twitter.com/game00dev/status/2129709935953076495",
+   "title": "They are vibecoding in the field",
+   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
    "source": "Hacker News",
-   "published_at": "2026-12-06T22:53:09Z",
-   "text": "553 points and 159 comments on Hacker News.",
-   "points": 553,
-   "discussion": "https://news.ycombinator.com/item?id=50788769"
+   "published_at": "2026-12-07T17:00:54Z",
+   "text": "83 points and 63 comments on Hacker News.",
+   "points": 83,
+   "discussion": "https://news.ycombinator.com/item?id=50797510"
   },
   {
    "title": "META 🔥: Muse AI agent is now available in EU, including its mobile apps for iOS and Android! If you…",
@@ -64,7 +64,7 @@
    "published_at": "2026-12-07T08:02:49Z",
    "text": "META 🔥: Muse AI agent is now available in EU, including its mobile apps for iOS and Android! If you are new to Muse, use this invite code to get 1 billion Muse tokens extra. Testing time! 👀 h",
    "author_name": "🚨 AI News | TestingCatalog",
-   "likes": 624,
+   "likes": 627,
    "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months"
   },
   {
@@ -83,13 +83,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
-   "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+   "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
+   "url": "https://twitter.com/game00dev/status/2129709935953076495",
    "source": "Hacker News",
-   "published_at": "2026-12-07T07:08:03Z",
-   "text": "210 points and 69 comments on Hacker News.",
-   "points": 210,
-   "discussion": "https://news.ycombinator.com/item?id=50792109"
+   "published_at": "2026-12-06T22:53:09Z",
+   "text": "555 points and 159 comments on Hacker News.",
+   "points": 555,
+   "discussion": "https://news.ycombinator.com/item?id=50788769"
   },
   {
    "title": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that al…",
@@ -100,13 +100,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "I gave Claude a $100 drone and some instructions",
-   "url": "https://oleksgorpynich.com/blog/claude-drone",
+   "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
+   "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
    "source": "Hacker News",
-   "published_at": "2026-12-05T23:13:03Z",
-   "text": "326 points and 123 comments on Hacker News.",
-   "points": 326,
-   "discussion": "https://news.ycombinator.com/item?id=50778976"
+   "published_at": "2026-12-07T07:08:03Z",
+   "text": "219 points and 74 comments on Hacker News.",
+   "points": 219,
+   "discussion": "https://news.ycombinator.com/item?id=50792109"
   },
   {
    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
@@ -124,13 +124,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
-   "url": "https://ghollbeck.github.io/claude-coke-blog/",
+   "title": "I gave Claude a $100 drone and some instructions",
+   "url": "https://oleksgorpynich.com/blog/claude-drone",
    "source": "Hacker News",
-   "published_at": "2026-12-06T00:06:27Z",
-   "text": "134 points and 90 comments on Hacker News.",
-   "points": 134,
-   "discussion": "https://news.ycombinator.com/item?id=50779417"
+   "published_at": "2026-12-05T23:13:03Z",
+   "text": "328 points and 123 comments on Hacker News.",
+   "points": 328,
+   "discussion": "https://news.ycombinator.com/item?id=50778976"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
