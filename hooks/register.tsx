@@ -689,6 +689,9 @@ let lastResponseAt: number | undefined
  * on line 1, steered the guard, and was shared with every session on the new one.
  */
 let ownSince = 0
+/** In-process fence for a request already inside a host dispatch, whose
+ * state reads may still see the dispatch's original snapshot. */
+let accountEpoch = 0
 /** The account is to be read again on the next beat: a reading waits to be shared until it is. */
 let accountDue = false
 
@@ -720,6 +723,7 @@ function ownLimits(list: readonly { kind: string; percentUsed: number; resetsAt?
  * a reading is shared only once the account was read again after it (`shareLimits`).
  */
 function forgetReadings(at: number): void {
+  accountEpoch += 1
   ownSince = at
   activityGeneration += 1
   lastResponseAt = undefined
@@ -4196,11 +4200,15 @@ export const register: Register = (on, options) => {
     // The guard's effort rule, on the main conversation only; a turn keeps one effort throughout.
     const capped = e.agentId === undefined && config.guard.rules.length ? await guardEffortOf($, e).catch(() => undefined) : undefined
     const step = capped ? { ...e, effort: capped } : e
+    const requestEpoch = accountEpoch
     const requestGeneration = (await read($, snap)).accountGeneration
     const result = yield* next(step)
-    if (result.usage && (await read($, snap)).accountGeneration === requestGeneration) lastResponseAt = await nowSeconds($)
-    if (e.agentId === undefined && result.usage) realReq = { at: started, answered: (lastResponseAt ?? started) - started }
-    if (e.agentId === undefined && result.usage) {
+    const answeredAt = result.usage ? await nowSeconds($) : undefined
+    const currentGeneration = (await read($, snap)).accountGeneration
+    const sameAccount = requestEpoch === accountEpoch && currentGeneration === requestGeneration
+    if (answeredAt !== undefined && sameAccount) lastResponseAt = answeredAt
+    if (e.agentId === undefined && result.usage && sameAccount) realReq = { at: started, answered: (answeredAt ?? started) - started }
+    if (e.agentId === undefined && result.usage && sameAccount) {
       const u = result.usage
       const cached = u.cache_read_input_tokens + u.cache_creation_input_tokens > 0
       const prefix = u.input_tokens + u.cache_read_input_tokens + u.cache_creation_input_tokens + u.output_tokens
@@ -4224,6 +4232,7 @@ export const register: Register = (on, options) => {
       // The lifetime the response reports for its own cache write: the figure the countdown and keep-warm stand on.
       const wrote = reportedTtl(u)
       await update($, snap, s => {
+        if (requestEpoch !== accountEpoch || s.accountGeneration !== requestGeneration) return s
         let learned = s.cache?.learned
         // After a compaction the old prefix is gone: this write is the summary,
         // neither a lifetime to learn from nor a cold rebuild.

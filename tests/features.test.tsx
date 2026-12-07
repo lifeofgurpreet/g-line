@@ -4402,3 +4402,27 @@ test('0.33: two loads sharing one host outbox cannot both claim the held ID', { 
   expect(host.read().box.sendingHeld).toBe(true)
   expect(host.otherClaim('intent-1')).toBe(false)
 })
+
+test('0.33: an answer arriving after an observed account switch cannot qualify its old windows', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { account_command: ['acct'], guard: { rules: [{ left: 10, stop: true }] } }
+  let who = 'a@example.com'
+  w.run = argv => argv[0] === 'acct' ? { value: { exitCode: 0, stdout: who, stderr: '' } } : undefined
+  on('prompt.submit', ($, e) => ({ text: e.text }))
+  const request = barrier()
+  on('turn.step', async function* ($, e) {
+    await request.wait()
+    return { turnId: e.turnId, index: e.index, answer: '', toolUses: [], stopReason: 'end_turn',
+      usage: { ...USAGE_ARGS, model: e.model } }
+  })
+  await start($)
+  const answer = step($, 'old-account-request', 0, 'high')
+  await request.reached
+  who = 'b@example.com'
+  await $.command.run({ command: 'g-line', args: 'dashboard' } as never)
+  request.release()
+  await answer
+  await measure($, w, 98)
+  await w.clock.advance(15_000)
+  expect((await $.prompt.submit(typed('new account task'))).drop).toBeUndefined()
+})
