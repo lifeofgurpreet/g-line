@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T03:02:26Z",
+ "generated_at": "2026-12-07T03:35:12Z",
  "items": [
   {
    "title": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings after…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-06T17:34:00Z",
    "text": "Some interesting new reporting from Axios. If this is accurate, the Trump administration asked Anthropic, OpenAI, and Google to slow down their work on encryption breaking math. The labs also believe they could plausibly crack modern encryption *now* if they threw enough compute…",
    "author_name": "Andrew Curran",
-   "likes": 1759,
+   "likes": 1788,
    "story": "AI labs profit from panics like the one over Anthropic's lattice findings; we need standards, liability, and transparency, not rules that hobble their rivals"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-06T15:17:05Z",
    "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
    "author_name": "Mark Gurman",
-   "likes": 1159,
+   "likes": 1170,
    "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, explores TechWoven replacement; OpenAI's device is built around Dots",
    "links": [
     "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
@@ -53,8 +53,8 @@
    "url": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
    "source": "Hacker News",
    "published_at": "2026-12-06T20:21:36Z",
-   "text": "484 points and 295 comments on Hacker News.",
-   "points": 484,
+   "text": "511 points and 302 comments on Hacker News.",
+   "points": 511,
    "discussion": "https://news.ycombinator.com/item?id=50787332"
   },
   {
@@ -77,33 +77,9 @@
    "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
    "source": "Hacker News",
    "published_at": "2026-12-06T16:04:41Z",
-   "text": "804 points and 295 comments on Hacker News.",
-   "points": 804,
+   "text": "819 points and 297 comments on Hacker News.",
+   "points": 819,
    "discussion": "https://news.ycombinator.com/item?id=50784883"
-  },
-  {
-   "title": "Micron CEO Sanjay Mehrotra says the company is “pretty much out of” NAND storage for smartphones af…",
-   "url": "https://www.tomshardware.com/pc-components/ssds/micron-exits-mobile-nand-after-dropping-its-crucial-retail-business-ceo-shifts-3d-nand-output-to-high-margin-data-center-ssds-keeps-lpddr5x-and-lpddr6",
-   "source": "Anton Shilov / Tom's Hardwa…",
-   "published_at": "2026-12-07T01:56:06Z",
-   "text": "Micron CEO Sanjay Mehrotra says the company is “pretty much out of” NAND storage for smartphones after de-emphasizing it last year to focus on data center SSDs. Now way back? … In an attempt to maximize its earnings and profitability, Micron has been gradually pivoting production …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
-   "url": "https://twitter.com/game00dev/status/2129709935953076495",
-   "source": "Hacker News",
-   "published_at": "2026-12-06T22:53:09Z",
-   "text": "178 points and 42 comments on Hacker News.",
-   "points": 178,
-   "discussion": "https://news.ycombinator.com/item?id=50788769"
-  },
-  {
-   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-   "source": "Anthropic",
-   "published_at": "2026-12-05T19:47:04Z",
-   "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
    "title": "AI models are already capable enough for everyday office work, so companies can win by maximizing o…",
@@ -114,12 +90,36 @@
    "via": "Techmeme"
   },
   {
+   "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
+   "url": "https://twitter.com/game00dev/status/2129709935953076495",
+   "source": "Hacker News",
+   "published_at": "2026-12-06T22:53:09Z",
+   "text": "201 points and 50 comments on Hacker News.",
+   "points": 201,
+   "discussion": "https://news.ycombinator.com/item?id=50788769"
+  },
+  {
+   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "source": "Anthropic",
+   "published_at": "2026-12-05T19:47:04Z",
+   "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+  },
+  {
+   "title": "Micron CEO Sanjay Mehrotra says the company is “pretty much out of” NAND storage for smartphones af…",
+   "url": "https://www.tomshardware.com/pc-components/ssds/micron-exits-mobile-nand-after-dropping-its-crucial-retail-business-ceo-shifts-3d-nand-output-to-high-margin-data-center-ssds-keeps-lpddr5x-and-lpddr6",
+   "source": "Anton Shilov / Tom's Hardwa…",
+   "published_at": "2026-12-07T01:56:06Z",
+   "text": "Micron CEO Sanjay Mehrotra says the company is “pretty much out of” NAND storage for smartphones after de-emphasizing it last year to focus on data center SSDs. Now way back? … In an attempt to maximize its earnings and profitability, Micron has been gradually pivoting production …",
+   "via": "Techmeme"
+  },
+  {
    "title": "LLM UI smells and how to avoid them",
    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
    "source": "Hacker News",
    "published_at": "2026-12-06T13:36:11Z",
-   "text": "783 points and 284 comments on Hacker News.",
-   "points": 783,
+   "text": "802 points and 288 comments on Hacker News.",
+   "points": 802,
    "discussion": "https://news.ycombinator.com/item?id=50783703"
   },
   {
