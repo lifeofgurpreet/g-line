@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T00:22:54Z",
+ "generated_at": "2026-12-07T00:54:43Z",
  "items": [
   {
-   "title": "Sources: Anthropic, OpenAI, and Google told the NSA they could plausibly crack current encryption w…",
-   "url": "https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models",
-   "source": "Jim VandeHei / Axios",
-   "published_at": "2026-12-06T18:36:17Z",
-   "text": "Sources: Anthropic, OpenAI, and Google told the NSA they could plausibly crack current encryption with enough compute; the NSA at times slows new model releases. I spent the week bouncing between D.C. and San Francisco and picked up some very illuminating insight into the encryption firestorm.",
+   "title": "Anthropic and OpenAI confirm their researchers found “weaknesses in some of the cryptography that p…",
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "source": "Anthropic",
+   "published_at": "2026-12-05T17:36:36Z",
+   "text": "Anthropic and OpenAI confirm their researchers found “weaknesses in some of the cryptography that protects the internet”, but the findings don't affect NIST PQC. In recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses …",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-06T15:17:05Z",
    "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
    "author_name": "Mark Gurman",
-   "likes": 1077,
+   "likes": 1096,
    "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, explores TechWoven replacement; OpenAI's device is built around Dots",
    "links": [
     "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
@@ -37,7 +37,7 @@
    "published_at": "2026-12-04T14:59:11Z",
    "text": "I've studied game theory for years as a poker player, and the Nvidia scandal is fascinating bc it's a textbook prisoner's dilemma. Everyone involved would be safer if they all kept quiet, but each of them has too much to lose to trust the others, so each player's best move, no…",
    "author_name": "theleahfiles",
-   "likes": 34050,
+   "likes": 34055,
    "story": "Lawyers see Jensen Huang's testimonies as a boon for investor lawsuits, already pending alongside derivative complaints targeting Nvidia officers and directors"
   },
   {
@@ -53,8 +53,8 @@
    "url": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
    "source": "Hacker News",
    "published_at": "2026-12-06T20:21:36Z",
-   "text": "367 points and 220 comments on Hacker News.",
-   "points": 367,
+   "text": "404 points and 245 comments on Hacker News.",
+   "points": 404,
    "discussion": "https://news.ycombinator.com/item?id=50787332"
   },
   {
@@ -77,8 +77,8 @@
    "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
    "source": "Hacker News",
    "published_at": "2026-12-06T16:04:41Z",
-   "text": "740 points and 279 comments on Hacker News.",
-   "points": 740,
+   "text": "756 points and 281 comments on Hacker News.",
+   "points": 756,
    "discussion": "https://news.ycombinator.com/item?id=50784883"
   },
   {
@@ -94,16 +94,26 @@
    "url": "https://twitter.com/game00dev/status/2129709935953076495",
    "source": "Hacker News",
    "published_at": "2026-12-06T22:53:09Z",
-   "text": "64 points and 17 comments on Hacker News.",
-   "points": 64,
+   "text": "89 points and 26 comments on Hacker News.",
+   "points": 89,
    "discussion": "https://news.ycombinator.com/item?id=50788769"
   },
   {
-   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-   "source": "Anthropic",
-   "published_at": "2026-12-05T19:47:04Z",
-   "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+   "title": "AI models are already capable enough for everyday office work, so companies can win by maximizing o…",
+   "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
+   "source": "Satya Nadella / sn scratchp…",
+   "published_at": "2026-12-06T22:10:47Z",
+   "text": "AI models are already capable enough for everyday office work, so companies can win by maximizing outcomes relative to the cost of intelligence. There are two frontiers we need to pursue: the frontier of building intelligence, and the frontier of building with intelligence.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "LLM UI smells and how to avoid them",
+   "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+   "source": "Hacker News",
+   "published_at": "2026-12-06T13:36:11Z",
+   "text": "689 points and 278 comments on Hacker News.",
+   "points": 689,
+   "discussion": "https://news.ycombinator.com/item?id=50783703"
   },
   {
    "title": "How a now-fired CTO of Float used Claude in a plot to steal the Danish startup's entire codebase, h…",
@@ -114,20 +124,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "LLM UI smells and how to avoid them",
-   "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
-   "source": "Hacker News",
-   "published_at": "2026-12-06T13:36:11Z",
-   "text": "655 points and 274 comments on Hacker News.",
-   "points": 655,
-   "discussion": "https://news.ycombinator.com/item?id=50783703"
-  },
-  {
-   "title": "AI models are already capable enough for everyday office work, so companies can win by maximizing o…",
-   "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
-   "source": "Satya Nadella / sn scratchp…",
-   "published_at": "2026-12-06T22:10:47Z",
-   "text": "AI models are already capable enough for everyday office work, so companies can win by maximizing outcomes relative to the cost of intelligence. There are two frontiers we need to pursue: the frontier of building intelligence, and the frontier of building with intelligence.",
+   "title": "Economists studying AI's impact on labor markets are now confronting its effects on their own profe…",
+   "url": "https://www.ft.com/content/3466afbc-a801-4513-8e3a-bf05690cd7da?accessToken=zwAAAaJFMoNRkc80Zq-8qAFFE9OOOr8FaQzX2g.MEUCIQD_aIdjfkV5XyXREfIaq_J1i_YS4D8TcfuX-JFLF4SGqwIgSw2CltV9pym14Dttb655mTuMTPMCS8EjhboCMY4t6EA&sharetype=gift&token=b0de2f5c-a557-4d19-86c6-234abb53d4cc",
+   "source": "Delphine Strauss / Financia…",
+   "published_at": "2026-12-06T07:01:30Z",
+   "text": "Economists studying AI's impact on labor markets are now confronting its effects on their own profession, where human soft skills may become more important. Soft skills that cannot be replicated by technology may become more important in economics teaching",
    "via": "Techmeme"
   }
  ],
