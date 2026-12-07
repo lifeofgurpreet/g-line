@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T13:15:23Z",
+ "generated_at": "2026-12-07T13:48:16Z",
  "items": [
   {
    "title": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings after…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-07T05:42:52Z",
    "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
    "author_name": "Dario Amodei",
-   "likes": 4320,
+   "likes": 4550,
    "story": "Dario Amodei proposes pacing AI development globally, with democracies introducing regulation while curbing chip exports and distillation to slow down China"
   },
   {
@@ -28,14 +28,17 @@
    "text": "Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key, a spinner for a running Progress, and clickable file paths in a mod's Markdown · Added /plugin install in the terminal: type or paste a git@, https:// or owner/repo address to install a plugin and use it right away · Added picture cards for mods: in the terminal, a Button can hold Box and Image elements as one control · Added built_in to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer"
   },
   {
-   "title": "Pretty surreal to read this from a founder of open source. Whether or not it’s directly true, it’s…",
-   "url": "https://x.com/natolambert/status/2129710976064999872",
-   "source": "𝕏 @natolambert",
-   "published_at": "2026-12-06T22:53:59Z",
-   "text": "Pretty surreal to read this from a founder of open source. Whether or not it’s directly true, it’s worth knowing that powerful entities have many reasons to take down open source AI and could speed it up, or happily not speak up when it’s happening.",
-   "author_name": "Nathan Lambert",
-   "likes": 1796,
-   "story": "Sources: the DOJ is investigating Alice Huang for possibly violating the Foreign Agents Registration Act or acting as an undisclosed foreign government agent"
+   "title": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario…",
+   "url": "https://x.com/markgurman/status/2129595993960149107",
+   "source": "𝕏 @markgurman",
+   "published_at": "2026-12-06T15:17:05Z",
+   "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
+   "author_name": "Mark Gurman",
+   "likes": 1397,
+   "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, and explores a TechWoven replacement; OpenAI's device is built on Dots",
+   "links": [
+    "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
+   ]
   },
   {
    "title": "OpenAI claims to have refuted the smooth 4D Poincaré conjecture, a longstanding topology problem; A…",
@@ -50,22 +53,9 @@
    "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
    "source": "Hacker News",
    "published_at": "2026-12-06T16:04:41Z",
-   "text": "940 points and 327 comments on Hacker News.",
-   "points": 940,
+   "text": "944 points and 327 comments on Hacker News.",
+   "points": 944,
    "discussion": "https://news.ycombinator.com/item?id=50784883"
-  },
-  {
-   "title": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario…",
-   "url": "https://x.com/markgurman/status/2129595993960149107",
-   "source": "𝕏 @markgurman",
-   "published_at": "2026-12-06T15:17:05Z",
-   "text": "NEW: Apple has held internal discussions about building an App Store for AI agents. In one scenario, downloading an iPhone app would also automatically install its associated agent — much like iMessage extensions today.",
-   "author_name": "Mark Gurman",
-   "likes": 1384,
-   "story": "Apple needs to reinvent iOS for AI era; sources: Apple weighs an App Store for AI agents, and explores a TechWoven replacement; OpenAI's device is built on Dots",
-   "links": [
-    "https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjU2OTU4OSwiZXhwIjoxNzk3MTc0Mzg5LCJhcnRpY2xlSWQiOiJUUE1QTzFUM0JaTFowMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.Y1Qz_H4H-Urru7d6NVf1QUa1yLXcc0Zo4OrdIggIDyM"
-   ]
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -73,6 +63,23 @@
    "source": "Anthropic",
    "published_at": "2026-12-06T13:34:20Z",
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
+  },
+  {
+   "title": "Sources: the DOJ is investigating Alice Huang for possibly violating the Foreign Agents Registratio…",
+   "url": "https://www.cbsnews.com/news/alice-huang-justice-department-investigation-foreign-agent-violations-nvidia/",
+   "source": "Sarah N. Lynch / CBS News",
+   "published_at": "2026-12-06T23:55:47Z",
+   "text": "Sources: the DOJ is investigating Alice Huang for possibly violating the Foreign Agents Registration Act or acting as an undisclosed foreign government agent. Alice Huang, the former Megaspeed executive who became the focus of a national security controversy involving Nvidia CEO Jensen Huang …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
+   "url": "https://twitter.com/game00dev/status/2129709935953076495",
+   "source": "Hacker News",
+   "published_at": "2026-12-06T22:53:09Z",
+   "text": "500 points and 144 comments on Hacker News.",
+   "points": 500,
+   "discussion": "https://news.ycombinator.com/item?id=50788769"
   },
   {
    "title": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round…",
@@ -83,29 +90,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
-   "url": "https://twitter.com/game00dev/status/2129709935953076495",
-   "source": "Hacker News",
-   "published_at": "2026-12-06T22:53:09Z",
-   "text": "491 points and 140 comments on Hacker News.",
-   "points": 491,
-   "discussion": "https://news.ycombinator.com/item?id=50788769"
-  },
-  {
-   "title": "AI models are already capable enough for everyday office work, so companies can win by maximizing o…",
-   "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
-   "source": "Satya Nadella / sn scratchp…",
-   "published_at": "2026-12-06T22:10:47Z",
-   "text": "AI models are already capable enough for everyday office work, so companies can win by maximizing outcomes relative to the cost of intelligence. There are two frontiers we need to pursue: the frontier of building intelligence, and the frontier of building with intelligence.",
-   "via": "Techmeme"
-  },
-  {
    "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
    "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
    "source": "Hacker News",
    "published_at": "2026-12-07T07:08:03Z",
-   "text": "87 points and 19 comments on Hacker News.",
-   "points": 87,
+   "text": "98 points and 21 comments on Hacker News.",
+   "points": 98,
    "discussion": "https://news.ycombinator.com/item?id=50792109"
   },
   {
@@ -116,6 +106,14 @@
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
+   "title": "AI models are already capable enough for everyday office work, so companies can win by maximizing o…",
+   "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
+   "source": "Satya Nadella / sn scratchp…",
+   "published_at": "2026-12-06T22:10:47Z",
+   "text": "AI models are already capable enough for everyday office work, so companies can win by maximizing outcomes relative to the cost of intelligence. There are two frontiers we need to pursue: the frontier of building intelligence, and the frontier of building with intelligence.",
+   "via": "Techmeme"
+  },
+  {
    "title": "Bankers resent paying frontier AI labs to patch AI-exposed vulnerabilities; BCG estimates global ba…",
    "url": "https://www.ft.com/content/523d684d-0aca-409b-9ba6-5f8623f189f1",
    "source": "Financial Times",
@@ -124,11 +122,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Datology, which curates and generates AI training data inside customers' private clouds to cut comp…",
-   "url": "https://www.reuters.com/technology/ai-data-startup-datology-raises-100-million-1-billion-valuation-2026-12-07/",
-   "source": "Reuters",
-   "published_at": "2026-12-07T11:50:46Z",
-   "text": "Datology, which curates and generates AI training data inside customers' private clouds to cut compute needs, raised a $100M Series B at a $1B valuation. DatologyAI, a startup that curates data for training AI models, has raised $100 million at a $1 billion valuation …",
+   "title": "Turkish conglomerate Koc agrees to acquire a 75% stake in German data center cooling systems maker…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/koc-to-acquire-guntner-in-1-8-billion-data-center-cooling-bet",
+   "source": "Bloomberg",
+   "published_at": "2026-12-07T11:20:40Z",
+   "text": "Turkish conglomerate Koc agrees to acquire a 75% stake in German data center cooling systems maker Güntner, in a deal valuing it at €1.69B, closing in H1 2027. Koc Holding AS agreed to buy a controlling stake in Güntner Group GmbH in a deal valuing the German manufacturer …",
    "via": "Techmeme"
   }
  ],
