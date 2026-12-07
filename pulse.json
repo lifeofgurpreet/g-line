@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T22:25:56Z",
+ "generated_at": "2026-12-07T22:57:27Z",
  "items": [
   {
    "title": "Dario Amodei says the US should only pause AI if China joins a verifiable global pause; a likelier…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-07T14:06:59Z",
    "text": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
    "author_name": "Muse",
-   "likes": 5632,
+   "likes": 5735,
    "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months",
    "links": [
     "https://muse.ai"
@@ -31,11 +31,11 @@
    "text": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry · Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy · Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off (anthropics/claude-code#113656) · Added Remote Control, /background and /fork to Code Mode"
   },
   {
-   "title": "Chinese filings detail Nvidia's 2020 “secret agreement” with China's government to secure its Mella…",
+   "title": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox ac…",
    "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/",
    "source": "Josh Boswell / CBS News",
    "published_at": "2026-12-07T16:40:46Z",
-   "text": "Chinese filings detail Nvidia's 2020 “secret agreement” with China's government to secure its Mellanox acquisition, including supplying Nvidia chips to China. Nvidia made a “secret agreement” in 2020 with the Chinese government that helped state-controlled companies circumvent …",
+   "text": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox acquisition, including to “keep supplying” Nvidia GPUs to China. Nvidia made a “secret agreement” in 2020 with the Chinese government that helped state-controlled …",
    "via": "Techmeme"
   },
   {
@@ -43,8 +43,8 @@
    "url": "https://cohere.com/blog/transcribe-2",
    "source": "Hacker News",
    "published_at": "2026-12-07T19:49:54Z",
-   "text": "157 points and 55 comments on Hacker News.",
-   "points": 157,
+   "text": "166 points and 60 comments on Hacker News.",
+   "points": 166,
    "discussion": "https://news.ycombinator.com/item?id=50799662"
   },
   {
@@ -62,11 +62,11 @@
    "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
-   "title": "Transcript: Nvidia's board asked Tim Teter whether he would resign if it reinstated Jensen Huang as…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-board-asked-if-top-lawyer-would-resign-when-ceo-came-back",
-   "source": "Brody Ford / Bloomberg",
-   "published_at": "2026-12-07T22:21:08Z",
-   "text": "Transcript: Nvidia's board asked Tim Teter whether he would resign if it reinstated Jensen Huang as CEO; Teter responded he wanted to stay and help the company. Nvidia Corp. asked its top lawyer whether he would resign if the company moved to reinstate Jensen Huang as chief executive officer …",
+   "title": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that al…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-openai-microsoft-unite-to-make-ai-agents-more-useful",
+   "source": "Dina Bass / Bloomberg",
+   "published_at": "2026-12-07T17:01:33Z",
+   "text": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that allow for data and context to be shared across different agents. Nvidia Corp., Microsoft Corp. and OpenAI are forming a new consortium focused on ensuring users can exchange data between various …",
    "via": "Techmeme"
   },
   {
@@ -74,16 +74,16 @@
    "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
    "source": "Hacker News",
    "published_at": "2026-12-07T17:00:54Z",
-   "text": "337 points and 212 comments on Hacker News.",
-   "points": 337,
+   "text": "359 points and 227 comments on Hacker News.",
+   "points": 359,
    "discussion": "https://news.ycombinator.com/item?id=50797510"
   },
   {
-   "title": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that al…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-openai-microsoft-unite-to-make-ai-agents-more-useful",
-   "source": "Dina Bass / Bloomberg",
-   "published_at": "2026-12-07T17:01:33Z",
-   "text": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that allow for data and context to be shared across different agents. Nvidia Corp., Microsoft Corp. and OpenAI are forming a new consortium focused on ensuring users can exchange data between various …",
+   "title": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round…",
+   "url": "https://www.ft.com/content/5cc089ff-ccc6-4e43-ad3d-cf637b1c13a3",
+   "source": "Rafe Rosner-Uddin / Financi…",
+   "published_at": "2026-12-07T10:40:48Z",
+   "text": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round, at a $140B+ valuation; sources say Jeff Bezos invested $2B. Rocket company raises additional $10bn in push to challenge SpaceX's dominance of launch market",
    "via": "Techmeme"
   },
   {
@@ -103,28 +103,28 @@
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
-   "title": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round…",
-   "url": "https://www.ft.com/content/5cc089ff-ccc6-4e43-ad3d-cf637b1c13a3",
-   "source": "Rafe Rosner-Uddin / Financi…",
-   "published_at": "2026-12-07T10:40:48Z",
-   "text": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round, at a $140B+ valuation; sources say Jeff Bezos invested $2B. Rocket company raises additional $10bn in push to challenge SpaceX's dominance of launch market",
-   "via": "Techmeme"
-  },
-  {
-   "title": "I gave Claude a $100 drone and some instructions",
-   "url": "https://oleksgorpynich.com/blog/claude-drone",
-   "source": "Hacker News",
-   "published_at": "2026-12-05T23:13:03Z",
-   "text": "329 points and 123 comments on Hacker News.",
-   "points": 329,
-   "discussion": "https://news.ycombinator.com/item?id=50778976"
-  },
-  {
    "title": "MiniMax's AI safety head says MiniMax is limiting access to some capabilities of M4 and delaying it…",
    "url": "https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head",
    "source": "Minxiao Chang / South China…",
    "published_at": "2026-12-07T19:16:19Z",
    "text": "MiniMax's AI safety head says MiniMax is limiting access to some capabilities of M4 and delaying its weights release amid concerns about AI breaking encryption. MiniMax model was able to compromise several algorithms previously submitted to the US National Institute of Standards and Technology",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
+   "url": "https://news.ycombinator.com/item?id=50796504",
+   "source": "Hacker News",
+   "published_at": "2026-12-07T15:39:06Z",
+   "text": "67 points and 69 comments on Hacker News.",
+   "points": 67,
+   "discussion": "https://news.ycombinator.com/item?id=50796504"
+  },
+  {
+   "title": "California lawmakers introduce the Assure Act, which would embed auditors inside AI companies and g…",
+   "url": "https://www.wsj.com/tech/ai/california-assure-act-ai-safety-law-3725ee23?st=51j4Vk&reflink=desktopwebshare_permalink",
+   "source": "Maxwell Zeff / Wall Street…",
+   "published_at": "2026-12-07T18:10:47Z",
+   "text": "California lawmakers introduce the Assure Act, which would embed auditors inside AI companies and give state officials emergency powers to halt model training. A bill aims to address growing public concerns over AI technology developed by OpenAI, Anthropic and other large developers",
    "via": "Techmeme"
   }
  ],
