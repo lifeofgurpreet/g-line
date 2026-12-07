@@ -1,23 +1,23 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T17:05:10Z",
+ "generated_at": "2026-12-07T17:37:34Z",
  "items": [
   {
-   "title": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings, afte…",
-   "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
-   "source": "Raphael Satter / Reuters",
-   "published_at": "2026-12-06T20:41:07Z",
-   "text": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings, after asking Google, OpenAI, and Anthropic to pause such research. The US National Security Agency is weighing sweeping restrictions on AI-powered cryptography research by AI companies …",
+   "title": "Chinese filings detail Nvidia's 2020 “secret agreement” with China's government to secure its Mella…",
+   "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/",
+   "source": "Josh Boswell / CBS News",
+   "published_at": "2026-12-07T16:40:46Z",
+   "text": "Chinese filings detail Nvidia's 2020 “secret agreement” with China's government to secure its Mellanox acquisition, including supplying Nvidia chips to China. Nvidia made a “secret agreement” in 2020 with the Chinese government that helped state-controlled companies circumvent …",
    "via": "Techmeme"
   },
   {
-   "title": "1. CEOs write laws to regulate themselves 2. They set up a PAC to fund politicians 3. Those same po…",
-   "url": "https://x.com/RepThomasMassie/status/2129941016354709886",
-   "source": "𝕏 @RepThomasMassie",
-   "published_at": "2026-12-07T14:08:05Z",
-   "text": "1. CEOs write laws to regulate themselves 2. They set up a PAC to fund politicians 3. Those same politicians pass the laws 4. A regulatory agency gets broad discretion 5. Industry molds regulatory operations 6. Consumers suffer We’re roughly @ step 3 of regulatory capture in AI.",
-   "author_name": "Thomas Massie",
-   "likes": 7120,
+   "title": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is…",
+   "url": "https://x.com/DarioAmodei/status/2129813875638100084",
+   "source": "𝕏 @DarioAmodei",
+   "published_at": "2026-12-07T05:42:52Z",
+   "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
+   "author_name": "Dario Amodei",
+   "likes": 5655,
    "story": "Dario Amodei proposes pacing AI development globally by having democracies use regulation and crackdowns on chip exports and distillation to slow down China"
   },
   {
@@ -28,14 +28,17 @@
    "text": "Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key, a spinner for a running Progress, and clickable file paths in a mod's Markdown · Added /plugin install in the terminal: type or paste a git@, https:// or owner/repo address to install a plugin and use it right away · Added picture cards for mods: in the terminal, a Button can hold Box and Image elements as one control · Added built_in to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer"
   },
   {
-   "title": "Pretty surreal to read this from a founder of open source. Whether or not it’s directly true, it’s…",
-   "url": "https://x.com/natolambert/status/2129710976064999872",
-   "source": "𝕏 @natolambert",
-   "published_at": "2026-12-06T22:53:59Z",
-   "text": "Pretty surreal to read this from a founder of open source. Whether or not it’s directly true, it’s worth knowing that powerful entities have many reasons to take down open source AI and could speed it up, or happily not speak up when it’s happening.",
-   "author_name": "Nathan Lambert",
-   "likes": 1992,
-   "story": "Jensen Huang's ouster stems from his support for open-source AI, which threatens AI labs; Anthropic and the EA movement “did the dirty work by spreading rumors”"
+   "title": "Look folks, it’s pretty obvious what this is about... Advanced AI has discovered what I tried to ba…",
+   "url": "https://x.com/RepThomasMassie/status/2129724343496433991",
+   "source": "𝕏 @RepThomasMassie",
+   "published_at": "2026-12-06T23:47:06Z",
+   "text": "Look folks, it’s pretty obvious what this is about... Advanced AI has discovered what I tried to ban legislatively 11 years ago: governments have backdoors into encryption & operating systems. Stopping disclosure is futile. They’re just buying time.",
+   "author_name": "Thomas Massie",
+   "likes": 21658,
+   "story": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings, after asking Google, OpenAI, and Anthropic to pause such research",
+   "links": [
+    "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/"
+   ]
   },
   {
    "title": "OpenAI claims to have refuted the smooth 4D Poincaré conjecture, a longstanding topology problem; A…",
@@ -50,8 +53,8 @@
    "url": "https://twitter.com/game00dev/status/2129709935953076495",
    "source": "Hacker News",
    "published_at": "2026-12-06T22:53:09Z",
-   "text": "539 points and 157 comments on Hacker News.",
-   "points": 539,
+   "text": "544 points and 157 comments on Hacker News.",
+   "points": 544,
    "discussion": "https://news.ycombinator.com/item?id=50788769"
   },
   {
@@ -61,7 +64,7 @@
    "published_at": "2026-12-07T08:02:49Z",
    "text": "META 🔥: Muse AI agent is now available in EU, including its mobile apps for iOS and Android! If you are new to Muse, use this invite code to get 1 billion Muse tokens extra. Testing time! 👀 h",
    "author_name": "🚨 AI News | TestingCatalog",
-   "likes": 605,
+   "likes": 614,
    "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months"
   },
   {
@@ -72,23 +75,6 @@
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
   },
   {
-   "title": "Sources: the DOJ is investigating whether Alice Huang violated the Foreign Agents Registration Act,…",
-   "url": "https://www.cbsnews.com/news/alice-huang-justice-department-investigation-foreign-agent-violations-nvidia/",
-   "source": "Sarah N. Lynch / CBS News",
-   "published_at": "2026-12-06T23:55:47Z",
-   "text": "Sources: the DOJ is investigating whether Alice Huang violated the Foreign Agents Registration Act, such as by acting as an undisclosed foreign government agent. Alice Huang, the former Megaspeed executive who became the focus of a national security controversy involving Nvidia CEO Jensen Huang …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
-   "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
-   "source": "Hacker News",
-   "published_at": "2026-12-07T07:08:03Z",
-   "text": "184 points and 55 comments on Hacker News.",
-   "points": 184,
-   "discussion": "https://news.ycombinator.com/item?id=50792109"
-  },
-  {
    "title": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round…",
    "url": "https://www.ft.com/content/5cc089ff-ccc6-4e43-ad3d-cf637b1c13a3",
    "source": "Rafe Rosner-Uddin / Financi…",
@@ -97,12 +83,29 @@
    "via": "Techmeme"
   },
   {
+   "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
+   "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+   "source": "Hacker News",
+   "published_at": "2026-12-07T07:08:03Z",
+   "text": "192 points and 62 comments on Hacker News.",
+   "points": 192,
+   "discussion": "https://news.ycombinator.com/item?id=50792109"
+  },
+  {
+   "title": "Greg Brockman has become OpenAI's de facto number two, overseeing more than half the company, as he…",
+   "url": "https://www.ft.com/content/e75dabaf-1e94-41b7-8d85-8e10d5e69cf8",
+   "source": "Financial Times",
+   "published_at": "2026-12-07T06:50:46Z",
+   "text": "Greg Brockman has become OpenAI's de facto number two, overseeing more than half the company, as he is tasked with bringing discipline and focus before its IPO. The pragmatic engineer has stepped out of Sam Altman's shadow and is tasked with bringing discipline and focus before IPO.",
+   "via": "Techmeme"
+  },
+  {
    "title": "Maxwell made DeepSeek-v4.1-Flash on B200s faster than comparable GB300s",
    "url": "https://www.doubleai.com/research/gb300-speed-on-b200-hardware",
    "source": "Hacker News",
    "published_at": "2026-12-07T08:28:33Z",
-   "text": "94 points and 32 comments on Hacker News.",
-   "points": 94,
+   "text": "98 points and 32 comments on Hacker News.",
+   "points": 98,
    "discussion": "https://news.ycombinator.com/item?id=50792703"
   },
   {
@@ -113,11 +116,11 @@
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
-   "title": "Greg Brockman has become OpenAI's de facto number two, overseeing more than half the company, as he…",
-   "url": "https://www.ft.com/content/e75dabaf-1e94-41b7-8d85-8e10d5e69cf8",
-   "source": "Financial Times",
-   "published_at": "2026-12-07T06:50:46Z",
-   "text": "Greg Brockman has become OpenAI's de facto number two, overseeing more than half the company, as he is tasked with bringing discipline and focus before its IPO. The pragmatic engineer has stepped out of Sam Altman's shadow and is tasked with bringing discipline and focus before IPO.",
+   "title": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that al…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-openai-microsoft-unite-to-make-ai-agents-more-useful",
+   "source": "Dina Bass / Bloomberg",
+   "published_at": "2026-12-07T17:01:33Z",
+   "text": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that allow for data and context to be shared across different agents. Nvidia Corp., Microsoft Corp. and OpenAI are forming a new consortium focused on ensuring users can exchange data between various …",
    "via": "Techmeme"
   },
   {
