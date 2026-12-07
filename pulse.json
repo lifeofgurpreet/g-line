@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T14:21:11Z",
+ "generated_at": "2026-12-07T14:54:47Z",
  "items": [
   {
    "title": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings, afte…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-07T05:42:52Z",
    "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
    "author_name": "Dario Amodei",
-   "likes": 4749,
+   "likes": 4917,
    "story": "Dario Amodei proposes pacing AI development globally, with democracies introducing regulation while curbing chip exports and distillation to slow down China"
   },
   {
@@ -34,8 +34,8 @@
    "published_at": "2026-12-06T22:53:59Z",
    "text": "Pretty surreal to read this from a founder of open source. Whether or not it’s directly true, it’s worth knowing that powerful entities have many reasons to take down open source AI and could speed it up, or happily not speak up when it’s happening.",
    "author_name": "Nathan Lambert",
-   "likes": 1872,
-   "story": "Sources: the DOJ is investigating Alice Huang for possibly violating the Foreign Agents Registration Act or acting as an undisclosed foreign government agent"
+   "likes": 1893,
+   "story": "Sources: the DOJ is investigating whether Alice Huang violated the Foreign Agents Registration Act, such as by acting as an undisclosed foreign government agent"
   },
   {
    "title": "OpenAI claims to have refuted the smooth 4D Poincaré conjecture, a longstanding topology problem; A…",
@@ -46,13 +46,23 @@
    "via": "Techmeme"
   },
   {
-   "title": "Making open-source models reliable research assistants for mathematicians",
-   "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+   "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
+   "url": "https://twitter.com/game00dev/status/2129709935953076495",
    "source": "Hacker News",
-   "published_at": "2026-12-06T16:04:41Z",
-   "text": "953 points and 328 comments on Hacker News.",
-   "points": 953,
-   "discussion": "https://news.ycombinator.com/item?id=50784883"
+   "published_at": "2026-12-06T22:53:09Z",
+   "text": "517 points and 151 comments on Hacker News.",
+   "points": 517,
+   "discussion": "https://news.ycombinator.com/item?id=50788769"
+  },
+  {
+   "title": "META 🔥: Muse AI agent is now available in EU, including its mobile apps for iOS and Android! If you…",
+   "url": "https://x.com/testingcatalog/status/2129849096051601865",
+   "source": "𝕏 @testingcatalog",
+   "published_at": "2026-12-07T08:02:49Z",
+   "text": "META 🔥: Muse AI agent is now available in EU, including its mobile apps for iOS and Android! If you are new to Muse, use this invite code to get 1 billion Muse tokens extra. Testing time! 👀 h",
+   "author_name": "🚨 AI News | TestingCatalog",
+   "likes": 555,
+   "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, with plans to expand to Meta's AI glasses in the coming months"
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -70,37 +80,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
-   "url": "https://twitter.com/game00dev/status/2129709935953076495",
-   "source": "Hacker News",
-   "published_at": "2026-12-06T22:53:09Z",
-   "text": "510 points and 145 comments on Hacker News.",
-   "points": 510,
-   "discussion": "https://news.ycombinator.com/item?id=50788769"
-  },
-  {
-   "title": "AI models are already capable enough for everyday office work, so companies can win by maximizing o…",
-   "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
-   "source": "Satya Nadella / sn scratchp…",
-   "published_at": "2026-12-06T22:10:47Z",
-   "text": "AI models are already capable enough for everyday office work, so companies can win by maximizing outcomes relative to the cost of intelligence. There are two frontiers we need to pursue: the frontier of building intelligence, and the frontier of building with intelligence.",
-   "via": "Techmeme"
-  },
-  {
    "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
    "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
    "source": "Hacker News",
    "published_at": "2026-12-07T07:08:03Z",
-   "text": "116 points and 32 comments on Hacker News.",
-   "points": 116,
+   "text": "138 points and 37 comments on Hacker News.",
+   "points": 138,
    "discussion": "https://news.ycombinator.com/item?id=50792109"
-  },
-  {
-   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-   "source": "Anthropic",
-   "published_at": "2026-12-05T19:47:04Z",
-   "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
    "title": "Greg Brockman has become OpenAI's de facto number two, overseeing more than half the company, as he…",
@@ -111,19 +97,35 @@
    "via": "Techmeme"
   },
   {
-   "title": "Turkish conglomerate Koc agrees to acquire a 75% stake in German data center cooling systems maker…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-07/koc-to-acquire-guntner-in-1-8-billion-data-center-cooling-bet",
-   "source": "Bloomberg",
-   "published_at": "2026-12-07T11:20:40Z",
-   "text": "Turkish conglomerate Koc agrees to acquire a 75% stake in German data center cooling systems maker Güntner, in a deal valuing it at €1.69B, closing in H1 2027. Koc Holding AS agreed to buy a controlling stake in Güntner Group GmbH in a deal valuing the German manufacturer …",
+   "title": "Maxwell made DeepSeek-v4.1-Flash on B200s faster than comparable GB300s",
+   "url": "https://www.doubleai.com/research/gb300-speed-on-b200-hardware",
+   "source": "Hacker News",
+   "published_at": "2026-12-07T08:28:33Z",
+   "text": "68 points and 18 comments on Hacker News.",
+   "points": 68,
+   "discussion": "https://news.ycombinator.com/item?id=50792703"
+  },
+  {
+   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "source": "Anthropic",
+   "published_at": "2026-12-05T19:47:04Z",
+   "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+  },
+  {
+   "title": "AI models are already capable enough for everyday office work, so companies can win by maximizing o…",
+   "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
+   "source": "Satya Nadella / sn scratchp…",
+   "published_at": "2026-12-06T22:10:47Z",
+   "text": "AI models are already capable enough for everyday office work, so companies can win by maximizing outcomes relative to the cost of intelligence. There are two frontiers we need to pursue: the frontier of building intelligence, and the frontier of building with intelligence.",
    "via": "Techmeme"
   },
   {
-   "title": "Bankers resent paying frontier AI labs to patch AI-exposed vulnerabilities; BCG estimates global ba…",
-   "url": "https://www.ft.com/content/523d684d-0aca-409b-9ba6-5f8623f189f1",
-   "source": "Financial Times",
-   "published_at": "2026-12-07T08:10:38Z",
-   "text": "Bankers resent paying frontier AI labs to patch AI-exposed vulnerabilities; BCG estimates global banks face a $25B cybersecurity overhaul sooner than expected. Frustration mounts over the cost of protecting the world's financial systems from cyber attacks",
+   "title": "Datology, which curates and generates AI training data inside customers' private clouds to cut comp…",
+   "url": "https://www.reuters.com/technology/ai-data-startup-datology-raises-100-million-1-billion-valuation-2026-12-07/",
+   "source": "Reuters",
+   "published_at": "2026-12-07T11:50:46Z",
+   "text": "Datology, which curates and generates AI training data inside customers' private clouds to cut compute needs, raised a $100M Series B at a $1B valuation. DatologyAI, a startup that curates data for training AI models, has raised $100 million at a $1 billion valuation …",
    "via": "Techmeme"
   }
  ],
