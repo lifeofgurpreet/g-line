@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T17:37:34Z",
+ "generated_at": "2026-12-07T18:09:10Z",
  "items": [
   {
    "title": "Chinese filings detail Nvidia's 2020 “secret agreement” with China's government to secure its Mella…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-07T05:42:52Z",
    "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
    "author_name": "Dario Amodei",
-   "likes": 5655,
+   "likes": 5759,
    "story": "Dario Amodei proposes pacing AI development globally by having democracies use regulation and crackdowns on chip exports and distillation to slow down China"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-06T23:47:06Z",
    "text": "Look folks, it’s pretty obvious what this is about... Advanced AI has discovered what I tried to ban legislatively 11 years ago: governments have backdoors into encryption & operating systems. Stopping disclosure is futile. They’re just buying time.",
    "author_name": "Thomas Massie",
-   "likes": 21658,
+   "likes": 21995,
    "story": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings, after asking Google, OpenAI, and Anthropic to pause such research",
    "links": [
     "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/"
@@ -53,8 +53,8 @@
    "url": "https://twitter.com/game00dev/status/2129709935953076495",
    "source": "Hacker News",
    "published_at": "2026-12-06T22:53:09Z",
-   "text": "544 points and 157 comments on Hacker News.",
-   "points": 544,
+   "text": "546 points and 158 comments on Hacker News.",
+   "points": 546,
    "discussion": "https://news.ycombinator.com/item?id=50788769"
   },
   {
@@ -64,7 +64,7 @@
    "published_at": "2026-12-07T08:02:49Z",
    "text": "META 🔥: Muse AI agent is now available in EU, including its mobile apps for iOS and Android! If you are new to Muse, use this invite code to get 1 billion Muse tokens extra. Testing time! 👀 h",
    "author_name": "🚨 AI News | TestingCatalog",
-   "likes": 614,
+   "likes": 618,
    "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months"
   },
   {
@@ -87,33 +87,9 @@
    "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
    "source": "Hacker News",
    "published_at": "2026-12-07T07:08:03Z",
-   "text": "192 points and 62 comments on Hacker News.",
-   "points": 192,
+   "text": "203 points and 67 comments on Hacker News.",
+   "points": 203,
    "discussion": "https://news.ycombinator.com/item?id=50792109"
-  },
-  {
-   "title": "Greg Brockman has become OpenAI's de facto number two, overseeing more than half the company, as he…",
-   "url": "https://www.ft.com/content/e75dabaf-1e94-41b7-8d85-8e10d5e69cf8",
-   "source": "Financial Times",
-   "published_at": "2026-12-07T06:50:46Z",
-   "text": "Greg Brockman has become OpenAI's de facto number two, overseeing more than half the company, as he is tasked with bringing discipline and focus before its IPO. The pragmatic engineer has stepped out of Sam Altman's shadow and is tasked with bringing discipline and focus before IPO.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Maxwell made DeepSeek-v4.1-Flash on B200s faster than comparable GB300s",
-   "url": "https://www.doubleai.com/research/gb300-speed-on-b200-hardware",
-   "source": "Hacker News",
-   "published_at": "2026-12-07T08:28:33Z",
-   "text": "98 points and 32 comments on Hacker News.",
-   "points": 98,
-   "discussion": "https://news.ycombinator.com/item?id=50792703"
-  },
-  {
-   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-   "source": "Anthropic",
-   "published_at": "2026-12-05T19:47:04Z",
-   "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
    "title": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that al…",
@@ -124,12 +100,37 @@
    "via": "Techmeme"
   },
   {
-   "title": "Poland-based Viktor, which builds an AI agent that operates like a virtual coworker, raised a $100M…",
-   "url": "https://www.forbes.com/sites/iainmartin/2026/12/07/this-2-billion-polish-ai-startup-wants-to-run-your-business/",
-   "source": "Iain Martin / Forbes",
-   "published_at": "2026-12-07T15:30:47Z",
-   "text": "Poland-based Viktor, which builds an AI agent that operates like a virtual coworker, raised a $100M Series B led by DST at a $2B valuation, up from $450M in May. Polish agentic startup Viktor's valuation has quadrupled to $2 billion just ten months after its launch.",
+   "title": "I gave Claude a $100 drone and some instructions",
+   "url": "https://oleksgorpynich.com/blog/claude-drone",
+   "source": "Hacker News",
+   "published_at": "2026-12-05T23:13:03Z",
+   "text": "326 points and 123 comments on Hacker News.",
+   "points": 326,
+   "discussion": "https://news.ycombinator.com/item?id=50778976"
+  },
+  {
+   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "source": "Anthropic",
+   "published_at": "2026-12-05T19:47:04Z",
+   "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+  },
+  {
+   "title": "Greg Brockman has become OpenAI's de facto number two, overseeing more than half the company, as he…",
+   "url": "https://www.ft.com/content/e75dabaf-1e94-41b7-8d85-8e10d5e69cf8",
+   "source": "Financial Times",
+   "published_at": "2026-12-07T06:50:46Z",
+   "text": "Greg Brockman has become OpenAI's de facto number two, overseeing more than half the company, as he is tasked with bringing discipline and focus before its IPO. The pragmatic engineer has stepped out of Sam Altman's shadow and is tasked with bringing discipline and focus before IPO.",
    "via": "Techmeme"
+  },
+  {
+   "title": "Claude Coke: Would Al agents buy cocaine from the dark web?",
+   "url": "https://ghollbeck.github.io/claude-coke-blog/",
+   "source": "Hacker News",
+   "published_at": "2026-12-06T00:06:27Z",
+   "text": "134 points and 89 comments on Hacker News.",
+   "points": 134,
+   "discussion": "https://news.ycombinator.com/item?id=50779417"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
