@@ -1,27 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T16:00:34Z",
+ "generated_at": "2026-12-07T17:05:10Z",
  "items": [
   {
-   "title": "Dario Amodei proposes pacing AI development globally by having democracies use regulation and crack…",
-   "url": "https://x.com/darioamodei/status/2129780817027379486",
-   "source": "Dario Amodei / @darioamodei",
-   "published_at": "2026-12-07T05:41:12Z",
-   "text": "Dario Amodei proposes pacing AI development globally by having democracies use regulation and crackdowns on chip exports and distillation to slow down China. To reiterate my views across both pacing letters: Anthropic should not unilaterally pause, and the US AI industry should not unilaterally pause, but if there was a truly global, verifiable pause that included China, then yes, we should do it. I think the chances of that happenin...",
+   "title": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings, afte…",
+   "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
+   "source": "Raphael Satter / Reuters",
+   "published_at": "2026-12-06T20:41:07Z",
+   "text": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings, after asking Google, OpenAI, and Anthropic to pause such research. The US National Security Agency is weighing sweeping restrictions on AI-powered cryptography research by AI companies …",
    "via": "Techmeme"
   },
   {
-   "title": "Look folks, it’s pretty obvious what this is about... Advanced AI has discovered what I tried to ba…",
-   "url": "https://x.com/RepThomasMassie/status/2129724343496433991",
+   "title": "1. CEOs write laws to regulate themselves 2. They set up a PAC to fund politicians 3. Those same po…",
+   "url": "https://x.com/RepThomasMassie/status/2129941016354709886",
    "source": "𝕏 @RepThomasMassie",
-   "published_at": "2026-12-06T23:47:06Z",
-   "text": "Look folks, it’s pretty obvious what this is about... Advanced AI has discovered what I tried to ban legislatively 11 years ago: governments have backdoors into encryption & operating systems. Stopping disclosure is futile. They’re just buying time.",
+   "published_at": "2026-12-07T14:08:05Z",
+   "text": "1. CEOs write laws to regulate themselves 2. They set up a PAC to fund politicians 3. Those same politicians pass the laws 4. A regulatory agency gets broad discretion 5. Industry molds regulatory operations 6. Consumers suffer We’re roughly @ step 3 of regulatory capture in AI.",
    "author_name": "Thomas Massie",
-   "likes": 20445,
-   "story": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings, after asking Google, OpenAI, and Anthropic to pause such research",
-   "links": [
-    "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/"
-   ]
+   "likes": 7120,
+   "story": "Dario Amodei proposes pacing AI development globally by having democracies use regulation and crackdowns on chip exports and distillation to slow down China"
   },
   {
    "title": "Claude Code 2.1.337 released",
@@ -37,8 +34,8 @@
    "published_at": "2026-12-06T22:53:59Z",
    "text": "Pretty surreal to read this from a founder of open source. Whether or not it’s directly true, it’s worth knowing that powerful entities have many reasons to take down open source AI and could speed it up, or happily not speak up when it’s happening.",
    "author_name": "Nathan Lambert",
-   "likes": 1954,
-   "story": "Sources: the DOJ is investigating whether Alice Huang violated the Foreign Agents Registration Act, such as by acting as an undisclosed foreign government agent"
+   "likes": 1992,
+   "story": "Jensen Huang's ouster stems from his support for open-source AI, which threatens AI labs; Anthropic and the EA movement “did the dirty work by spreading rumors”"
   },
   {
    "title": "OpenAI claims to have refuted the smooth 4D Poincaré conjecture, a longstanding topology problem; A…",
@@ -53,8 +50,8 @@
    "url": "https://twitter.com/game00dev/status/2129709935953076495",
    "source": "Hacker News",
    "published_at": "2026-12-06T22:53:09Z",
-   "text": "528 points and 156 comments on Hacker News.",
-   "points": 528,
+   "text": "539 points and 157 comments on Hacker News.",
+   "points": 539,
    "discussion": "https://news.ycombinator.com/item?id=50788769"
   },
   {
@@ -64,15 +61,22 @@
    "published_at": "2026-12-07T08:02:49Z",
    "text": "META 🔥: Muse AI agent is now available in EU, including its mobile apps for iOS and Android! If you are new to Muse, use this invite code to get 1 billion Muse tokens extra. Testing time! 👀 h",
    "author_name": "🚨 AI News | TestingCatalog",
-   "likes": 592,
-   "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, with plans to expand to Meta's AI glasses in the coming months"
+   "likes": 605,
+   "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months"
   },
   {
-   "title": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round…",
-   "url": "https://www.ft.com/content/5cc089ff-ccc6-4e43-ad3d-cf637b1c13a3",
-   "source": "Rafe Rosner-Uddin / Financi…",
-   "published_at": "2026-12-07T10:40:48Z",
-   "text": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round at a $140B+ valuation; sources say Jeff Bezos invested $2B. Rocket company raises additional $10bn in push to challenge SpaceX's dominance of launch market",
+   "title": "Anthropic announces closing of initial public offering",
+   "url": "https://www.anthropic.com/news/ipo-close",
+   "source": "Anthropic",
+   "published_at": "2026-12-06T13:34:20Z",
+   "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
+  },
+  {
+   "title": "Sources: the DOJ is investigating whether Alice Huang violated the Foreign Agents Registration Act,…",
+   "url": "https://www.cbsnews.com/news/alice-huang-justice-department-investigation-foreign-agent-violations-nvidia/",
+   "source": "Sarah N. Lynch / CBS News",
+   "published_at": "2026-12-06T23:55:47Z",
+   "text": "Sources: the DOJ is investigating whether Alice Huang violated the Foreign Agents Registration Act, such as by acting as an undisclosed foreign government agent. Alice Huang, the former Megaspeed executive who became the focus of a national security controversy involving Nvidia CEO Jensen Huang …",
    "via": "Techmeme"
   },
   {
@@ -80,9 +84,33 @@
    "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
    "source": "Hacker News",
    "published_at": "2026-12-07T07:08:03Z",
-   "text": "162 points and 47 comments on Hacker News.",
-   "points": 162,
+   "text": "184 points and 55 comments on Hacker News.",
+   "points": 184,
    "discussion": "https://news.ycombinator.com/item?id=50792109"
+  },
+  {
+   "title": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round…",
+   "url": "https://www.ft.com/content/5cc089ff-ccc6-4e43-ad3d-cf637b1c13a3",
+   "source": "Rafe Rosner-Uddin / Financi…",
+   "published_at": "2026-12-07T10:40:48Z",
+   "text": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round, at a $140B+ valuation; sources say Jeff Bezos invested $2B. Rocket company raises additional $10bn in push to challenge SpaceX's dominance of launch market",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Maxwell made DeepSeek-v4.1-Flash on B200s faster than comparable GB300s",
+   "url": "https://www.doubleai.com/research/gb300-speed-on-b200-hardware",
+   "source": "Hacker News",
+   "published_at": "2026-12-07T08:28:33Z",
+   "text": "94 points and 32 comments on Hacker News.",
+   "points": 94,
+   "discussion": "https://news.ycombinator.com/item?id=50792703"
+  },
+  {
+   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "source": "Anthropic",
+   "published_at": "2026-12-05T19:47:04Z",
+   "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
    "title": "Greg Brockman has become OpenAI's de facto number two, overseeing more than half the company, as he…",
@@ -93,44 +121,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Maxwell made DeepSeek-v4.1-Flash on B200s faster than comparable GB300s",
-   "url": "https://www.doubleai.com/research/gb300-speed-on-b200-hardware",
-   "source": "Hacker News",
-   "published_at": "2026-12-07T08:28:33Z",
-   "text": "83 points and 24 comments on Hacker News.",
-   "points": 83,
-   "discussion": "https://news.ycombinator.com/item?id=50792703"
-  },
-  {
-   "title": "Bankers resent paying frontier AI labs to patch AI-exposed vulnerabilities; BCG estimates global ba…",
-   "url": "https://www.ft.com/content/523d684d-0aca-409b-9ba6-5f8623f189f1",
-   "source": "Financial Times",
-   "published_at": "2026-12-07T08:10:38Z",
-   "text": "Bankers resent paying frontier AI labs to patch AI-exposed vulnerabilities; BCG estimates global banks face a $25B cybersecurity overhaul sooner than expected. Frustration mounts over the cost of protecting the world's financial systems from cyber attacks",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Sources: AI video startup Higgsfield nears an extension to its $400M Series B that takes the round…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-07/ai-video-startup-higgsfield-nears-15-billion-valuation",
-   "source": "Bloomberg",
-   "published_at": "2026-12-07T12:40:41Z",
-   "text": "Sources: AI video startup Higgsfield nears an extension to its $400M Series B that takes the round to $1.5B+ and values it at ~$15B, up from $5.4B in August. Higgsfield Inc. is preparing to close new funding that would value the artificial intelligence video startup at about $15 billion …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Datology, which curates and generates AI training data inside customers' private clouds to cut comp…",
-   "url": "https://www.reuters.com/technology/ai-data-startup-datology-raises-100-million-1-billion-valuation-2026-12-07/",
-   "source": "Reuters",
-   "published_at": "2026-12-07T11:50:46Z",
-   "text": "Datology, which curates and generates AI training data inside customers' private clouds to cut compute needs, raised a $100M Series B at a $1B valuation. DatologyAI, a startup that curates data for training AI models, has raised $100 million at a $1 billion valuation …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "AI models are already capable enough for everyday office work, so companies can win by maximizing o…",
-   "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
-   "source": "Satya Nadella / sn scratchp…",
-   "published_at": "2026-12-06T22:10:47Z",
-   "text": "AI models are already capable enough for everyday office work, so companies can win by maximizing outcomes relative to the cost of intelligence",
+   "title": "Poland-based Viktor, which builds an AI agent that operates like a virtual coworker, raised a $100M…",
+   "url": "https://www.forbes.com/sites/iainmartin/2026/12/07/this-2-billion-polish-ai-startup-wants-to-run-your-business/",
+   "source": "Iain Martin / Forbes",
+   "published_at": "2026-12-07T15:30:47Z",
+   "text": "Poland-based Viktor, which builds an AI agent that operates like a virtual coworker, raised a $100M Series B led by DST at a $2B valuation, up from $450M in May. Polish agentic startup Viktor's valuation has quadrupled to $2 billion just ten months after its launch.",
    "via": "Techmeme"
   }
  ],
