@@ -322,7 +322,7 @@ export type Command =
   | { kind: 'set'; setting: Setting; value: boolean | string | 'toggle' }
   | { kind: 'all'; value: boolean }
   | { kind: 'reset'; setting?: Setting }
-  | { kind: 'guard'; action: 'status' | 'once' | 'resume' | 'on' | 'off' | 'cancel' | 'why' | 'on here' | 'off here' }
+  | { kind: 'guard'; action: 'status' | 'once' | 'resume' | 'after-reset' | 'recover' | 'on' | 'off' | 'cancel' | 'why' | 'on here' | 'off here' }
   | { kind: 'guard'; action: 'pause'; seconds: number }
   | { kind: 'guard'; action: 'simulate'; window: '5h' | 'week'; used: number }
   | { kind: 'guard'; action: 'simulate'; window?: undefined; used?: undefined }
@@ -402,7 +402,7 @@ function guardCommand(rest: string[]): Command {
   if ((action === 'off' || action === 'on') && more.length === 1 && (more[0] === 'here' || more[0] === 'me')) {
     return { kind: 'guard', action: action === 'off' ? 'off here' : 'on here' }
   }
-  if (more.length === 0 && (action === 'status' || action === 'once' || action === 'resume' || action === 'on' || action === 'off' || action === 'cancel' || action === 'why')) {
+  if (more.length === 0 && (action === 'status' || action === 'once' || action === 'resume' || action === 'after-reset' || action === 'recover' || action === 'on' || action === 'off' || action === 'cancel' || action === 'why')) {
     return { kind: 'guard', action }
   }
   return { kind: 'error', text: '/g-line guard, then why, once, off here, on here, pause [30m], resume, simulate 5h 96, cancel, on or off.' }

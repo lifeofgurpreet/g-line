@@ -13,6 +13,11 @@ const COMPACTED = '/home/someone/.cache/g-line/compacted/session-1.json'
 const SUMMARY = [{ role: 'user', text: 'Summary of the conversation so far.', toolUses: [] }]
 const USAGE_ARGS = { input_tokens: 4, output_tokens: 300, cache_read_input_tokens: 9400, cache_creation_input_tokens: 596 }
 
+function sharedRow(store: Record<string, unknown>, subject: string): unknown {
+  const prefix = 'g-line-limits:v2:' + subject + ':'
+  return store[prefix + 'peer'] ?? Object.entries(store).find(([key]) => key.startsWith(prefix))?.[1]
+}
+
 type World = {
   clock: ReturnType<typeof mock.clock>
   toasts: string[]
@@ -36,6 +41,7 @@ type World = {
   links?: Record<string, string>
   /** The home the system names for this user (`getpwuid`), where it differs from `$HOME`. */
   userHome?: string
+  beforeStoreRead?: (key: string) => Promise<void>
 }
 
 /** Where a lease's lock file lives in these worlds (`lease:resume:machine` → `resume_machine`). */
@@ -53,7 +59,46 @@ function shell(w: World, argv: readonly string[]): unknown {
   const [cmd, ...rest] = argv
   const last = String(argv[argv.length - 1])
   if (cmd === 'mkdir') return ok()
-  if (cmd === 'perl') return w.userHome ? ok(w.userHome) : no
+  if (cmd === 'perl') {
+    if (rest[1]?.includes('getpwuid')) return w.userHome ? ok(w.userHome) : no
+    const [, , op, path, owner, arg, cap, seen] = rest
+    if (!path || !owner) return no
+    const now = w.clock.now()
+    const parse = (text: string | undefined) => text === undefined ? ['', 0] as const : text.match(/^([a-zA-Z0-9_.-]+)@(\d+)$/)
+    const current = parse(links[path])
+    if (!current || w.files[path] !== undefined) return no
+    const who = links[path] === undefined ? '' : current[1]
+    const until = links[path] === undefined ? 0 : Number(current[2])
+    if (op === 'take') {
+      const breaker = links[path + '.break']
+      if (breaker !== undefined) {
+        const expiry = Number(breaker.split('@')[1])
+        if (expiry <= now) delete links[path + '.break']
+        return no
+      }
+      if (until > now || Number(arg) <= now) return no
+      links[path] = owner + '@' + arg
+      return ok('taken')
+    }
+    if (op === 'release') {
+      if (who === owner) delete links[path]
+      return ok('released')
+    }
+    const hour = Math.floor(now / 3_600_000)
+    if (who !== owner || until <= now || hour !== Number(arg)) return no
+    const file = path + '.hour.' + hour
+    const stored = links[file]
+    const legacy = links[path + '.hour']
+    if (stored !== undefined && !/^\d+$/.test(stored)) return no
+    if (legacy !== undefined && !/^h\d+@\d+$/.test(legacy)) return no
+    const old = legacy?.split('@')
+    const n = Math.max(Number(stored ?? 0), old?.[0] === 'h' + hour ? Number(old[1]) : 0, Number(seen))
+    if (op === 'count') return ok(String(n))
+    if (op !== 'reserve') return no
+    if (n >= Number(cap)) return ok('full:' + n)
+    links[file] = String(n + 1)
+    return ok('claimed:' + (n + 1))
+  }
   if (cmd === 'ln' && rest[0] === '-s') return links[last] !== undefined ? no : ((links[last] = String(rest[1])), ok())
   if (cmd === 'readlink' && links[last] !== undefined) return ok(`${links[last]}\n`)
   if (cmd === 'readlink' && last.includes('/.cache/g-line/lease/')) return no
@@ -78,12 +123,15 @@ function world(on: On, stored: Record<string, unknown> = {}, kept?: Record<strin
   const w: World = {
     clock: mock.clock(on, { now: NOW * 1000 }), toasts: [], notes: [], suggested: [], copied: [],
     usage: { cost: 1, tokens: 600_000, percent: 60, limits: [] }, agents: [], notifySent: true, toolError: false, writes: [],
-    files: {},
+    files: {}, userHome: '/home/someone',
   }
   mock.env(on, { HOME: '/home/someone', ...env })
   if (kept) {
     // A store the test reads back: what the mod saved, as it saved it.
-    on('store.get', ($, e) => ({ value: kept[e.key] }) as never)
+    on('store.get', async ($, e) => {
+      await w.beforeStoreRead?.(e.key)
+      return { value: kept[e.key] } as never
+    })
     on('store.set', ($, e) => {
       kept[e.key] = e.value
       return { value: undefined } as never
@@ -368,16 +416,18 @@ test('the same call failing three times in a row raises one toast; the calls the
 test('0.29: the coach names a lower effort in its heads-up, never switches it, and leaves the prompt box alone', { timeoutMs: 30_000 }, async ($, on) => {
   const w = world(on)
   w.config = { coach: true }
+  engineBelow(on)
   let switched = false
   on('config.set', () => {
     switched = true
     return { value: undefined } as never
   })
   await start($)
+  await step($, 'observed', 0, 'high')
   await $.session.measure({ context: { tokens: 1, window: 1_000_000, percent: 1 },
     rateLimits: [{ kind: 'five_hour', percentUsed: 50, resetsAt: ISO(NOW + 3 * 3600) }], cost: { usd: 1 }, changed: ['rateLimits'] })
   await w.clock.settle()
-  expect(w.toasts.some(t => /^5-hour limit: out at .* less per hour: try \/model\.$/.test(t))).toBe(true)
+  expect(w.toasts.some(t => /^5-hour limit: out at .* less per hour: try \/effort medium\.$/.test(t))).toBe(true)
   // A suggestion in the prompt box can be replaced but never taken back: one left by a window
   // that has since cooled sat there for hours with nothing saying why. The heads-up says it instead.
   expect(w.suggested).toEqual([])
@@ -387,7 +437,9 @@ test('0.29: the coach names a lower effort in its heads-up, never switches it, a
 test('the coach has spoken for this window in another session: only the plain heads-up', { timeoutMs: 30_000 }, async ($, on) => {
   const resets = NOW + 3 * 3600
   const w = world(on, { [`coach:five_hour:${resets}`]: NOW - 600 })
+  engineBelow(on)
   await start($)
+  await step($, 'observed', 0, 'high')
   await $.session.measure({ context: { tokens: 1, window: 1_000_000, percent: 1 },
     rateLimits: [{ kind: 'five_hour', percentUsed: 50, resetsAt: ISO(resets) }], cost: { usd: 1 }, changed: ['rateLimits'] })
   await w.clock.settle()
@@ -397,7 +449,9 @@ test('the coach has spoken for this window in another session: only the plain he
 
 test('a weekly window on pace to run out gets the plain heads-up, no coaching', { timeoutMs: 30_000 }, async ($, on) => {
   const w = world(on)
+  engineBelow(on)
   await start($)
+  await step($, 'observed', 0, 'high')
   await $.session.measure({ context: { tokens: 1, window: 1_000_000, percent: 1 },
     rateLimits: [{ kind: 'seven_day', percentUsed: 98, resetsAt: ISO(NOW + 86400) }], cost: { usd: 1 }, changed: ['rateLimits'] })
   await w.clock.settle()
@@ -509,7 +563,9 @@ test('export_state writes the figures as JSON for other bars, and only when aske
 
 test('the coach is off by default: a hot window gets the plain heads-up and nothing in the prompt box', { timeoutMs: 30_000 }, async ($, on) => {
   const w = world(on)
+  engineBelow(on)
   await start($)
+  await step($, 'observed', 0, 'high')
   await $.session.measure({ context: { tokens: 1, window: 1_000_000, percent: 1 },
     rateLimits: [{ kind: 'five_hour', percentUsed: 50, resetsAt: ISO(NOW + 3 * 3600) }], cost: { usd: 1 }, changed: ['rateLimits'] })
   await w.clock.settle()
@@ -2156,7 +2212,7 @@ test('the roster: line 2 counts the other sessions on this machine and which wai
   expect(kept['s:session-1']).toBeUndefined()
 })
 
-test('a turn stopped by the usage limit: told when it resets; with guard.resume one "continue" goes after the reset, shown and cancellable', { timeoutMs: 30_000 }, async ($, on) => {
+test('a generic turn error never schedules a prompt; an explicit after-reset plan goes once, shown and cancellable', { timeoutMs: 30_000 }, async ($, on) => {
   const kept: Record<string, unknown> = {}
   const w = world(on, {}, kept)
   w.config = { guard: { resume: true } }
@@ -2164,15 +2220,18 @@ test('a turn stopped by the usage limit: told when it resets; with guard.resume 
   hintBelow(on)
   on('session.end', ($, e) => ({ sessionId: e.sessionId }) as never)
   const stopped = async (id: string) => {
+    const previousLease = w.links?.[LEASE('resume_machine')]
     w.usage.limits = [{ kind: 'five_hour', percentUsed: 100, resetsAt: ISO(Math.floor(w.clock.now() / 1000) + 3600) }]
     await $.turn.start({ text: 'go', turnId: id })
     await $.turn.complete({ answer: '', durationMs: 4000, isAborted: false, turnId: id, reason: 'error' } as never)
     await w.clock.advance(10)
+    expect(w.links?.[LEASE('resume_machine')]).toBe(previousLease)
+    await $.command.run({ command: 'g-line', args: 'guard after-reset' } as never)
   }
   await start($)
   await stopped('t1')
   expect(w.notes.some(n => /^Usage limit: g-line sends "continue" at \d\d:\d\d, after the 5-hour reset\. \/g-line guard cancel stops it\.$/.test(n.text))).toBe(true)
-  expect(w.links?.[LEASE('resume_machine')]).toMatch(/^session-1@\d+$/)
+  expect(w.links?.[LEASE('resume_machine')]).toMatch(/^session-1-[a-z0-9-]+@\d+$/)
   const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
     props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 200, rows: 40 } })
   expect(await ui.find({ type: 'Text', text: /^resumes \d\d:\d\d$/ })).toBeDefined()
@@ -2207,7 +2266,7 @@ test('without guard.resume a limit stop is only said, with the reset on your clo
   await $.turn.start({ text: 'go', turnId: 't1' })
   await $.turn.complete({ answer: '', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'error' } as never)
   await w.clock.advance(10)
-  expect(w.toasts.some(t => /^◆ the 5-hour limit stopped this turn · resets ~\d\d:\d\d$/.test(t))).toBe(true)
+  expect(w.toasts.some(t => /^◆ the 5-hour window reads full · resets ~\d\d:\d\d$/.test(t))).toBe(true)
   await w.clock.advance(3 * 3600_000)
   expect(seen.prompts).toEqual([])
   w.usage.limits = [{ kind: 'five_hour', percentUsed: 30, resetsAt: ISO(Math.floor(w.clock.now() / 1000) + 2 * 3600) }]
@@ -2352,6 +2411,7 @@ test('a planned "continue" is dropped by /clear, by the session ending, and by a
     await $.turn.start({ text: 'go', turnId: id })
     await $.turn.complete({ answer: '', durationMs: 4000, isAborted: false, turnId: id, reason: 'error' } as never)
     await w.clock.advance(10)
+    await $.command.run({ command: 'g-line', args: 'guard after-reset' } as never)
   }
   await start($)
   await stopped('t1')
@@ -2450,16 +2510,16 @@ test('sessions on the same account share usage: an idle one reads what another j
   expect(await $.prompt.submit(typed('at 84'))).toEqual({ text: 'at 84' })
   const resets = Math.floor(w.clock.now() / 1000) + 2 * 3600
   // Another session on the same account, and one on another account, wrote theirs.
-  store['g-line-limits:team@example.com'] = { at: w.clock.now(), limits: [{ kind: 'five_hour', percentUsed: 88, resetsAt: resets, at: Math.floor(w.clock.now() / 1000), src: 'engine' }] }
-  store['g-line-limits:other@example.com'] = { at: w.clock.now(), limits: [{ kind: 'five_hour', percentUsed: 99, resetsAt: resets }] }
+  store['g-line-limits:v2:team@example.com:peer'] = { subject: 'team@example.com', at: w.clock.now(), limits: [{ kind: 'five_hour', percentUsed: 88, resetsAt: resets, at: Math.floor(w.clock.now() / 1000), src: 'engine' }] }
+  store['g-line-limits:v2:other@example.com:peer'] = { subject: 'other@example.com', at: w.clock.now(), limits: [{ kind: 'five_hour', percentUsed: 99, resetsAt: resets }] }
   await w.clock.advance(15_000)
   // The guard reads the shared 88%: 12% left, at its stop.
   expect((await $.prompt.submit(typed('at 88'))).drop).toMatch(/12% of the 5-hour window left/)
   // This session's own lower reading doesn't take it back.
   await measure($, w, 85)
   await w.clock.advance(15_000)
-  expect((store['g-line-limits:team@example.com'] as { limits: { percentUsed: number }[] }).limits[0]?.percentUsed).toBe(88)
-  expect((store['g-line-limits:other@example.com'] as { limits: { percentUsed: number }[] }).limits[0]?.percentUsed).toBe(99)
+  expect((sharedRow(store, 'team@example.com') as { limits: { percentUsed: number }[] }).limits[0]?.percentUsed).toBe(88)
+  expect((sharedRow(store, 'other@example.com') as { limits: { percentUsed: number }[] }).limits[0]?.percentUsed).toBe(99)
 })
 
 // ------------------------------------------------------------ 0.15.0
@@ -2467,7 +2527,7 @@ test('sessions on the same account share usage: an idle one reads what another j
 test('a usage_command reading from another machine reaches the guard; only a newer observation lowers it', { timeoutMs: 30_000 }, async ($, on) => {
   const store: Record<string, unknown> = {}
   const w = world(on, {}, store)
-  const held = () => (store['g-line-limits:team@example.com'] as { limits: { percentUsed: number }[] }).limits[0]?.percentUsed
+  const held = () => (sharedRow(store, 'team@example.com') as { limits: { percentUsed: number }[] }).limits[0]?.percentUsed
   w.config = { account_command: ['acct'], usage_command: ['usage'], guard: { rules: [{ left: 12, stop: true }] } }
   let printed = ''
   let calls = 0
@@ -2739,7 +2799,9 @@ test('0.25.0: on a phone the figures take more rows, and Pulse\'s row, before on
   w.config = { pulse: true, tz: 'Asia/Kathmandu', account_command: ['acct'] }
   w.run = argv => (argv[0] === 'acct' ? { value: { exitCode: 0, stdout: 'me@example.com\n', stderr: '' } } : undefined)
   feedServer(on)
+  engineBelow(on)
   await start($)
+  await step($, 'observed', 0, 'high')
   const at = Math.floor(w.clock.now() / 1000)
   w.usage.limits = [{ kind: 'five_hour', percentUsed: 3, resetsAt: ISO(at + 8 * 3600 + 45 * 60 + 30) },
     { kind: 'seven_day', percentUsed: 30, resetsAt: ISO(at + 2 * 86400 + 9 * 3600 + 30) }]
@@ -2852,15 +2914,15 @@ test('0.29: an account switch takes the old account\'s windows off the line, out
   await step($, 't1', 0, 'high')
   await measure($, w, 30, 4 * 3600)
   await w.clock.advance(30_000)
-  expect((store['g-line-limits:first@example.com'] as { limits: { percentUsed: number }[] }).limits[0]?.percentUsed).toBe(30)
+  expect((sharedRow(store, 'first@example.com') as { limits: { percentUsed: number }[] }).limits[0]?.percentUsed).toBe(30)
   // The account manager switches accounts while the session sits idle; another session on the
   // second account has shared its window: 81% used, resetting in an hour.
   const at = Math.floor(w.clock.now() / 1000)
-  store['g-line-limits:second@example.com'] = { at: at * 1000, limits: [{ kind: 'five_hour', percentUsed: 81, resetsAt: at + 3600, at }] }
+  store['g-line-limits:v2:second@example.com:peer'] = { subject: 'second@example.com', at: at * 1000, limits: [{ kind: 'five_hour', percentUsed: 81, resetsAt: at + 3600, at }] }
   who = 'second@example.com'
   await w.clock.advance(10 * 60_000 + 30_000)
   // The second account's entry still says 81%: the first account's later-resetting 30% was not written over it.
-  const second = (store['g-line-limits:second@example.com'] as { limits: { percentUsed: number; resetsAt: number }[] }).limits
+  const second = (sharedRow(store, 'second@example.com') as { limits: { percentUsed: number; resetsAt: number }[] }).limits
   expect(second.map(l => l.percentUsed)).toEqual([81])
   // Line 1 reads the second account's window, and the stop rule (25% left) holds the prompt on it.
   const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint', props: HINT_PROPS as never, viewport: { columns: 200, rows: 40 } })
@@ -2873,7 +2935,7 @@ test('0.29: an account switch takes the old account\'s windows off the line, out
   // until a response arrives on the second account.
   await $.session.measure({ context: { tokens: 100_000, window: 1_000_000, percent: 10 }, rateLimits: w.usage.limits, cost: { usd: 1 }, changed: ['rateLimits'] })
   await w.clock.advance(15_000)
-  expect((store['g-line-limits:second@example.com'] as { limits: { percentUsed: number }[] }).limits.map(l => l.percentUsed)).toEqual([81])
+  expect((sharedRow(store, 'second@example.com') as { limits: { percentUsed: number }[] }).limits.map(l => l.percentUsed)).toEqual([81])
 })
 
 test('0.31: g-line never reads the conversation: a long idle stretch, with or without hooks.json\'s notes, asks for no messages', { timeoutMs: 30_000 }, async ($, on) => {
@@ -3205,7 +3267,7 @@ test('0.29: idle sessions on one account don\'t rewrite the shared usage reading
   let writes = 0
   const kept = new Proxy(raw, {
     set(target, key, value) {
-      if (key === 'g-line-limits:team@example.com') writes += 1
+      if (String(key).startsWith('g-line-limits:v2:team@example.com:')) writes += 1
       return Reflect.set(target, key, value)
     },
   })
@@ -3221,7 +3283,7 @@ test('0.29: idle sessions on one account don\'t rewrite the shared usage reading
   writes = 0
   await w.clock.advance(20 * 15_000)
   expect(writes).toBeLessThanOrEqual(1)
-  expect((raw['g-line-limits:team@example.com'] as { limits: { percentUsed: number }[] }).limits[0]?.percentUsed).toBe(40)
+  expect((sharedRow(raw, 'team@example.com') as { limits: { percentUsed: number }[] }).limits[0]?.percentUsed).toBe(40)
 })
 
 test('0.29: an account_command that keeps failing is said once, listed in the pane, and the row goes when it answers again', { timeoutMs: 30_000 }, async ($, on) => {
@@ -3460,7 +3522,7 @@ test('0.29: during a turn on a newly switched account, the new account\'s readin
   await step($, 't0', 0, 'high')
   await measure($, w, 30, 4 * 3600)
   await w.clock.advance(30_000)
-  expect((store['g-line-limits:first@example.com'] as { limits: { percentUsed: number }[] }).limits.map(l => l.percentUsed)).toEqual([30])
+  expect((sharedRow(store, 'first@example.com') as { limits: { percentUsed: number }[] }).limits.map(l => l.percentUsed)).toEqual([30])
   // Switched while idle; the person's next turn runs on the second account for a few minutes.
   who = 'second@example.com'
   await w.clock.advance(5 * 60_000)
@@ -3469,7 +3531,7 @@ test('0.29: during a turn on a newly switched account, the new account\'s readin
   await measure($, w, 81, 3600)
   await w.clock.advance(60_000)
   // The first account's shared entry must not carry the second account's 81%: sessions still on the first would take it up.
-  const first = (store['g-line-limits:first@example.com'] as { limits: { percentUsed: number }[] } | undefined)?.limits ?? []
+  const first = (sharedRow(store, 'first@example.com') as { limits: { percentUsed: number }[] } | undefined)?.limits ?? []
   expect(first.map(l => l.percentUsed)).not.toContain(81)
 })
 
@@ -3815,7 +3877,7 @@ test('0.31: an account switch that passes through an unreadable account reading 
   await ui.unmount()
   // Until 0.31 the empty reading hid the switch: the first account's 30% read as the second's, and was shared under its name.
   expect(tails[tails.length - 1]).not.toMatch(/5h 30%/)
-  expect(store['g-line-limits:second@example.com']).toBeUndefined()
+  expect(sharedRow(store, 'second@example.com')).toBeUndefined()
 })
 
 test('0.31: readings say where they came from: a usage_command\'s old figure reads as old on line 1, and the pane names its source', { timeoutMs: 30_000 }, async ($, on) => {
@@ -3865,7 +3927,7 @@ async function otherProfileCounted($: Engine, on: On, count: number) {
   await w.clock.advance(54 * 60_000)
   // Nothing was made under the profile's own home.
   expect(Object.keys(w.links).filter(path => path.startsWith('/home/someone/'))).toEqual([])
-  return { forks, counted: w.links[`${lock}.hour`] }
+  return { forks, counted: w.links[`${lock}.hour.${hour}`] }
 }
 
 test('0.31: profiles with homes of their own share one hourly count per account: another\'s full hour holds this one\'s re-read', { timeoutMs: 30_000 }, async ($, on) => {
@@ -3875,17 +3937,32 @@ test('0.31: profiles with homes of their own share one hourly count per account:
 test('0.31: a re-read under another profile\'s count adds to it, beside the lock file in the user\'s own home', { timeoutMs: 30_000 }, async ($, on) => {
   const { forks, counted } = await otherProfileCounted($, on, 1)
   expect(forks).toBe(1)
-  expect(counted).toMatch(/^h\d+@2$/)
+  expect(counted).toBe('2')
 })
 
 /** What a reload of the mod finds: the outbox the last load saved, kept by the host until the new load writes its own. */
 function lastLoadSaved(on: On, box: Record<string, unknown>) {
-  let kept = true
+  let version = 1
+  const host = {
+    read: () => ({ box, version }),
+    otherClaim: (id: string) => {
+      const held = box.held as { id?: string } | undefined
+      if (held?.id !== id || box.sendingHeld) return false
+      box = { ...box, sendingHeld: true }
+      version += 1
+      return true
+    },
+  }
   on('state.set', ($, e, next) => {
-    if ((e as { key?: string }).key === 'outbox') kept = false
+    if (e.key === 'outbox') {
+      if (e.ifVersion !== undefined && e.ifVersion !== version) return { value: { isSet: false, version } } as never
+      box = e.value as Record<string, unknown>
+      return { value: { isSet: true, version: ++version } } as never
+    }
     return next(e)
   })
-  on('state.get', ($, e, next) => (kept && (e as { key?: string }).key === 'outbox' ? { value: { value: box, version: 1 } } : next(e)) as never)
+  on('state.get', ($, e, next) => (e.key === 'outbox' ? { value: { value: box, version } } : next(e)) as never)
+  return host
 }
 
 test('0.31: a held prompt survives a reload of the mod, and goes once the guard lets go', { timeoutMs: 30_000 }, async ($, on) => {
@@ -3985,7 +4062,7 @@ test('0.31: a turn\'s closing line says how far the account\'s plan windows move
   await shared.unmount()
 })
 
-test('0.31: a "continue" planned after a limit survives a reload, and goes at its time', { timeoutMs: 30_000 }, async ($, on) => {
+test('0.33: a confirmed plan survives a reload with its original text and lease', { timeoutMs: 30_000 }, async ($, on) => {
   const w = world(on)
   w.config = { guard: { resume: true } }
   const subs: string[] = []
@@ -3993,12 +4070,14 @@ test('0.31: a "continue" planned after a limit survives a reload, and goes at it
     subs.push(e.text)
     return { text: e.text }
   })
-  lastLoadSaved(on, { session: 'session-1', resume: { at: NOW * 1000 + 90_000, window: '5h', key: 'machine' } })
+  const due = NOW * 1000 + 90_000
+  w.links = { [LEASE('resume_machine')]: 'session-1-original@' + (due + 900_000) }
+  lastLoadSaved(on, { session: 'session-1', resume: { id: 'plan-1', at: due, reset: due, expiresAt: due + 900_000, window: '5h', key: 'machine', conversation: 'session-1', leaseToken: 'session-1-original', text: 'original instruction' } })
   await start($)
   await w.clock.advance(60_000)
   expect(subs).toEqual([])
   await w.clock.advance(60_000)
-  expect(subs).toEqual(['continue'])
+  expect(subs).toEqual(['original instruction'])
 })
 
 test('0.31: a "continue" being sent when the mod reloaded is only said, never sent again', { timeoutMs: 30_000 }, async ($, on) => {
@@ -4061,7 +4140,7 @@ test('0.32: with usage_shared, sessions on one account share one run of the usag
     return <Text>{e.props.hint}</Text>
   })
   // Another session on the account ran it a moment ago.
-  store['usage-run:team@example.com'] = { at: w.clock.now(), command: 'usage', line: line(44) }
+  store['usage-run:v2:team@example.com'] = { subject: 'team@example.com', at: w.clock.now(), command: 'usage', line: line(44) }
   await start($)
   await w.clock.advance(15_000)
   expect(runs).toBe(0)
@@ -4071,7 +4150,7 @@ test('0.32: with usage_shared, sessions on one account share one run of the usag
   // Its run grows old: this session runs the command and publishes its own line for the others.
   await w.clock.advance(135_000)
   expect(runs).toBe(1)
-  expect((store['usage-run:team@example.com'] as { line: string }).line).toBe(line(61))
+  expect((store['usage-run:v2:team@example.com'] as { line: string }).line).toBe(line(61))
 })
 
 test('0.32: without usage_shared, each session runs its own usage_command', { timeoutMs: 30_000 }, async ($, on) => {
@@ -4082,11 +4161,11 @@ test('0.32: without usage_shared, each session runs its own usage_command', { ti
   w.run = argv => (argv[0] === 'acct' ? { value: { exitCode: 0, stdout: 'team@example.com\n', stderr: '' } }
     : argv[0] === 'usage' ? (runs += 1, { value: { exitCode: 0, stdout: '{}\n', stderr: '' } }) : undefined)
   engineBelow(on)
-  store['usage-run:team@example.com'] = { at: w.clock.now(), command: 'usage', line: '{}' }
+  store['usage-run:v2:team@example.com'] = { subject: 'team@example.com', at: w.clock.now(), command: 'usage', line: '{}' }
   await start($)
   await w.clock.advance(15_000)
   expect(runs).toBe(1)
-  expect(store['usage-run:team@example.com']).toEqual({ at: NOW * 1000, command: 'usage', line: '{}' })
+  expect(store['usage-run:v2:team@example.com']).toEqual({ subject: 'team@example.com', at: NOW * 1000, command: 'usage', line: '{}' })
 })
 
 test('0.32: a shared usage run is used only when it is the same command and account, not from the future, and well formed', { timeoutMs: 30_000 }, async ($, on) => {
@@ -4099,16 +4178,16 @@ test('0.32: a shared usage run is used only when it is the same command and acco
   engineBelow(on)
   const now = w.clock.now()
   // Another command's run, another account's, one dated ahead, and a malformed copy: none stands in for this session's run.
-  store['usage-run:team@example.com'] = { at: now, command: 'usage', line: '{}' }
-  store['usage-run:other@example.com'] = { at: now, command: 'usage\u0000--fast', line: '{}' }
+  store['usage-run:v2:team@example.com'] = { subject: 'team@example.com', at: now, command: 'usage', line: '{}' }
+  store['usage-run:v2:other@example.com'] = { subject: 'other@example.com', at: now, command: 'usage\u0000--fast', line: '{}' }
   await start($)
   await w.clock.advance(15_000)
   expect(runs).toBe(1)
-  expect(store['usage-run:team@example.com']).toEqual(expect.objectContaining({ command: 'usage\u0000--fast', line: '{}' }))
-  store['usage-run:team@example.com'] = { at: w.clock.now() + 10 * 60_000, command: 'usage\u0000--fast', line: '{}' }
+  expect(store['usage-run:v2:team@example.com']).toEqual(expect.objectContaining({ command: 'usage\u0000--fast', line: '{}' }))
+  store['usage-run:v2:team@example.com'] = { subject: 'team@example.com', at: w.clock.now() + 10 * 60_000, command: 'usage\u0000--fast', line: '{}' }
   await w.clock.advance(135_000)
   expect(runs).toBe(2)
-  store['usage-run:team@example.com'] = { at: 'soon', command: 'usage\u0000--fast', line: 7 }
+  store['usage-run:v2:team@example.com'] = { subject: 'team@example.com', at: 'soon', command: 'usage\u0000--fast', line: 7 }
   await w.clock.advance(135_000)
   expect(runs).toBe(3)
 })
@@ -4170,8 +4249,12 @@ test('0.33: a failed held dispatch save admits no SDK submission', { timeoutMs: 
   w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
   const seen = engineBelow(on)
   boxBelow(on)
+  let fail = true
   on('state.set', ($, e, next) => {
-    if (e.key === 'outbox' && (e.value as { sendingHeld?: boolean }).sendingHeld) throw new Error('host write unavailable')
+    if (fail && e.key === 'outbox' && (e.value as { sendingHeld?: boolean }).sendingHeld) {
+      fail = false
+      return { value: { isSet: false, version: 0 } } as never
+    }
     return next(e)
   })
   await start($)
@@ -4181,6 +4264,9 @@ test('0.33: a failed held dispatch save admits no SDK submission', { timeoutMs: 
   await measure($, w, 3, 5 * 3600)
   await w.clock.advance(15_000)
   expect(seen.prompts).toEqual([])
+  // The durable pending ID may be retried, but the denied claim never sent.
+  await w.clock.advance(30_000)
+  expect(seen.prompts).toEqual(['finish the report'])
 })
 
 test('0.33: a suspended share cannot put account A windows on account B', { timeoutMs: 30_000 }, async ($, on) => {
@@ -4192,15 +4278,14 @@ test('0.33: a suspended share cannot put account A windows on account B', { time
   const seen = engineBelow(on)
   const gate = barrier()
   let armed = false
-  on('store.get', async ($, e, next) => {
-    if (armed && e.key.startsWith('g-line-limits:')) {
+  w.beforeStoreRead = async key => {
+    if (armed && key.startsWith('g-line-limits:')) {
       armed = false
       await gate.wait()
     }
-    return next(e)
-  })
+  }
   await start($)
-  store['g-line-limits:a@example.com'] = { limits: [{ kind: 'five_hour', percentUsed: 98, resetsAt: NOW + 3600, at: NOW }] }
+  store['g-line-limits:v2:a@example.com:peer'] = { subject: 'a@example.com', limits: [{ kind: 'five_hour', percentUsed: 98, resetsAt: NOW + 3600, at: NOW }] }
   armed = true
   const beat = w.clock.advance(15_000)
   await gate.reached
@@ -4215,7 +4300,7 @@ test('0.33: a suspended share cannot put account A windows on account B', { time
 test('0.33: a fork settling between timeout and cleanup is counted', { timeoutMs: 30_000 }, async ($, on) => {
   const kept: Record<string, unknown> = {}
   const w = world(on, {}, kept)
-  w.config = { guard: { keep_warm: { after: '45m', max: 1, min_context: '50k' } } }
+  w.config = { guard: { keep_warm: { after: '45m', max: 1, min_context: '50k', per_hour: 1 } } }
   engineBelow(on)
   const fork = barrier()
   const audit = barrier()
@@ -4232,11 +4317,88 @@ test('0.33: a fork settling between timeout and cleanup is counted', { timeoutMs
   await audit.reached
   fork.release()
   // Let the real fork settle before releasing the deadline's audit.
-  await Promise.resolve()
-  await Promise.resolve()
+  // A sequence of host round trips lets fork settlement reach the plugin
+  // before the paused audit completes.
+  for (let i = 0; i < 5; i++) await $.command.run({ command: 'g-line', args: 'guard why' } as never)
   audit.release()
   await beat
   await w.clock.advance(15_000)
   const day = Object.entries(kept).find(([key]) => key.startsWith('d:'))?.[1] as { warms?: number } | undefined
   expect(day?.warms).toBe(1)
+})
+
+test('0.33: cancel after SDK admission says the send is already in progress', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  const admitted = barrier()
+  const submissions: string[] = []
+  boxBelow(on)
+  on('prompt.submit', async ($, e) => {
+    if (e.origin?.kind === 'plugin') {
+      submissions.push(e.text)
+      await admitted.wait()
+    }
+    return { text: e.text }
+  })
+  await start($)
+  await measure($, w, 95)
+  await w.clock.advance(15_000)
+  expect((await $.prompt.submit(typed('finish the report'))).drop).toBeDefined()
+  await measure($, w, 3, 5 * 3600)
+  const beat = w.clock.advance(15_000)
+  await admitted.reached
+  await $.command.run({ command: 'g-line', args: 'guard cancel' } as never)
+  expect(w.toasts.some(t => t.includes('already handing the prompt'))).toBe(true)
+  admitted.release()
+  await beat
+  await w.clock.advance(30_000)
+  expect(submissions).toEqual(['finish the report'])
+})
+
+test('0.33: a resumed callback must own its exact lease, not a successor lease', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { resume: true } }
+  const seen = engineBelow(on)
+  const due = NOW * 1000 + 90_000
+  w.links = { [LEASE('resume_machine')]: 'session-2-successor@' + (due + 900_000) }
+  lastLoadSaved(on, { session: 'session-1', resume: { id: 'plan-1', at: due, reset: due, expiresAt: due + 900_000,
+    window: '5h', key: 'machine', conversation: 'session-1', leaseToken: 'session-1-original', text: 'original instruction' } })
+  await start($)
+  await w.clock.advance(120_000)
+  expect(seen.prompts).toEqual([])
+  expect(w.links[LEASE('resume_machine')]).toBe('session-2-successor@' + (due + 900_000))
+})
+
+test('0.33: an unreadable canonical home never falls back to the profile home for a paid fork', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { keep_warm: { after: '45m', min_context: '50k' } } }
+  w.userHome = undefined
+  engineBelow(on)
+  let forks = 0
+  on('model.fork', () => { forks++; return READ_BACK as never })
+  await start($)
+  await measure($, w, 40)
+  await oneTurn($, 't1')
+  await w.clock.advance(54 * 60_000)
+  expect(forks).toBe(0)
+  expect(Object.keys(w.links ?? {})).toEqual([])
+})
+
+test('0.33: two loads sharing one host outbox cannot both claim the held ID', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  const seen = engineBelow(on)
+  const host = lastLoadSaved(on, { session: 'session-1', held: { id: 'intent-1', text: 'finish the report',
+    at: NOW * 1000, key: 'machine', epoch: 'x', bridges: 0 } })
+  await start($)
+  await measure($, w, 95)
+  await w.clock.advance(15_000)
+  // An old load still has its pending ID. It wins the host CAS before
+  // this load observes the lifted hold.
+  expect(host.otherClaim('intent-1')).toBe(true)
+  await measure($, w, 3, 5 * 3600)
+  await w.clock.advance(30_000)
+  expect(seen.prompts).toEqual([])
+  expect(host.read().box.sendingHeld).toBe(true)
+  expect(host.otherClaim('intent-1')).toBe(false)
 })

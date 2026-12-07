@@ -95,7 +95,7 @@ test('parseUsage takes a window\'s observed_at; without one, or one from a wrong
   expect(parseUsage('{"seven_day":{"used_percentage":21,"resets_at":"2026-10-28T00:00:00Z"}}', 1234)?.[0]?.at).toBeUndefined()
   // A reading from more than five minutes ahead is a wrong clock, not a fresh figure.
   expect(parseUsage(line, Date.parse('2026-10-26T02:50:00Z') / 1000)?.[0]?.at).toBeUndefined()
-  expect(parseUsage(line, Date.parse('2026-10-26T02:53:00Z') / 1000)?.[0]?.at).toBeDefined()
+  expect(parseUsage(line, Date.parse('2026-10-26T02:53:00Z') / 1000)?.[0]?.at).toBeUndefined()
 })
 
 test('parseUsage reads the first line as JSON and nothing else', () => {

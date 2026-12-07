@@ -1477,8 +1477,12 @@ export function accountIdentity(line: string | null | undefined): string {
 
 /** The store's name for an account's share of keep-warm and resume: its reading, or the machine's when there is none. */
 export function accountKey(account: string | null | undefined): string {
-  const a = accountIdentity(account).toLowerCase().replace(/[^a-z0-9@._+-]+/g, '_').slice(0, 80)
-  return a || 'machine'
+  const a = accountIdentity(account).toLowerCase()
+  if (!a) return 'machine'
+  // Keep ordinary account names readable; reserve ~ for the v2 reversible
+  // encoding. An escaped subject can never collide with a plain one.
+  if (/^[a-z0-9@._+-]+$/.test(a) && a !== 'machine') return a
+  return '~2-' + Array.from(a, c => c.codePointAt(0)!.toString(16)).join('-')
 }
 
 /** A lease on `key` for `holder` until `until` (ms): free, expired, or already the holder's. */
@@ -1504,7 +1508,7 @@ export function leaseOf(text: string): { holder: string; until: number } | undef
 
 /** The lock file's name for a lease key (`lease:warm:me@example.com` → `warm_me@example.com`). */
 export function leaseFile(key: string): string {
-  return key.replace(/^lease:/, '').replace(/[^A-Za-z0-9@._+-]+/g, '_').slice(0, 120) || 'machine'
+  return key.replace(/^lease:/, '').replace(/[^A-Za-z0-9@._+~-]+/g, '_') || 'machine'
 }
 
 /** `kept warm 2× · $0.18` for line 2 while re-reads hold the cache; the cost only when known. */

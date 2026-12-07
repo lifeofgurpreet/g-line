@@ -135,7 +135,7 @@ export function rosterRow(e: RosterEntry, nowMs: number, mine: boolean): string 
 }
 
 /** The store key under which sessions on this machine share one account's usage readings. */
-export const LIMITS_PREFIX = 'g-line-limits:'
+export const LIMITS_PREFIX = 'g-line-limits:v2:'
 
 /**
  * `at`: when the reading was observed (epoch seconds); none when its source
@@ -168,27 +168,29 @@ function replaces(a: Limit, b: Limit): boolean {
  */
 export function mergeLimits(own: readonly Limit[] | undefined, shared: unknown, nowSeconds: number): Limit[] {
   const out = new Map<string, Limit>()
-  for (const l of own ?? []) out.set(l.kind, l)
+  for (const l of own ?? []) {
+    if (!Number.isFinite(l.percentUsed)) continue
+    const { at, resetsAt, ...rest } = l
+    out.set(l.kind, { ...rest, ...(at !== undefined && Number.isFinite(at) && at <= nowSeconds ? { at } : {}), ...(Number.isFinite(resetsAt) ? { resetsAt } : {}) })
+  }
   const list = Array.isArray(shared) ? shared : []
   for (const raw of list) {
     if (!raw || typeof raw !== 'object') continue
     const s = raw as Partial<Limit>
     if (typeof s.kind !== 'string' || typeof s.percentUsed !== 'number' || !Number.isFinite(s.percentUsed)) continue
-    if (typeof s.resetsAt !== 'number' || s.resetsAt <= nowSeconds) continue
+    if (typeof s.resetsAt !== 'number' || !Number.isFinite(s.resetsAt) || s.resetsAt <= nowSeconds) continue
     const mine = out.get(s.kind)
-    const at = typeof s.at === 'number' && Number.isFinite(s.at) ? { at: s.at } : {}
+    const at = typeof s.at === 'number' && Number.isFinite(s.at) && s.at <= nowSeconds ? { at: s.at } : {}
     const src = typeof s.src === 'string' && SOURCES.includes(s.src) ? { src: s.src } : {}
     const theirs: Limit = { kind: s.kind, percentUsed: s.percentUsed, resetsAt: s.resetsAt, ...at, ...src }
-    if (!mine || mine.resetsAt === undefined) {
-      if (!mine) out.set(s.kind, theirs)
+    if (!mine || mine.resetsAt === undefined || mine.resetsAt <= nowSeconds) {
+      out.set(s.kind, theirs)
       continue
     }
     // Resets read a fraction apart from one request to the next: within a minute is the same window.
     // The reading is taken whole (its percent, time and source); the reset first read stays, so it doesn't drift.
     if (Math.abs(mine.resetsAt - s.resetsAt) <= 60) {
       if (replaces(theirs, mine)) out.set(s.kind, { ...theirs, resetsAt: mine.resetsAt })
-    } else if (mine.resetsAt <= nowSeconds) {
-      out.set(s.kind, theirs)
     } else if (mine.at !== undefined && theirs.at !== undefined && mine.at !== theirs.at) {
       // Two windows, both readings timed: the one observed last is the window the account is in now.
       // A later reset alone doesn't say so: a reading that isn't this account's (written under its
@@ -240,7 +242,7 @@ export function parseUsage(stdout: string, nowSeconds?: number): Limit[] | undef
       const resetsAt = typeof at === 'string' ? Date.parse(at) / 1000 : NaN
       if (typeof pct !== 'number' || !Number.isFinite(pct) || pct < 0 || !Number.isFinite(resetsAt)) continue
       const observed = typeof seen === 'string' ? Date.parse(seen) / 1000 : NaN
-      const sane = Number.isFinite(observed) && (nowSeconds === undefined || observed <= nowSeconds + 300)
+      const sane = Number.isFinite(observed) && (nowSeconds === undefined || observed <= nowSeconds)
       out.push({ kind, percentUsed: Math.min(100, pct), resetsAt: Math.floor(resetsAt),
         ...(sane ? { at: Math.floor(observed) } : {}), src: 'command' })
     }

@@ -5,8 +5,10 @@
  */
 export type Outbox = {
   session?: string
-  held?: { text: string; at: number; key: string; epoch: string; bridges: number }
-  resume?: { at: number; window: '5h' | 'week'; key: string }
+  held?: { id?: string; text: string; at: number; key: string; generation?: number; epoch: string; bridges: number }
+  /** Text of an unresolved dispatch, never sent automatically. */
+  recoveryHeld?: { id?: string; text: string; at: number; key: string; generation?: number; epoch: string; bridges: number }
+  resume?: { id?: string; at: number; window: '5h' | 'week'; key: string; text?: string; expiresAt?: number; reset?: number; conversation?: string; generation?: number; leaseToken?: string }
   /** The held prompt was being handed to Claude Code. */
   sendingHeld?: boolean
   /** The planned "continue" was being handed to Claude Code (`resume` is it). */
@@ -90,6 +92,11 @@ export type Snap = {
   }
   git?: { branch?: string; dirty?: boolean } | null
   account?: string | null
+  accountSubject?: string | null
+  accountConfirmedAt?: number
+  /** Changes whenever the observed account subject changes; survives a module reload. */
+  accountGeneration?: number
+  accountChangedAt?: number
   /**
    * The last account the command named. A reading that names none (a failure, an empty line) is no
    * new account: the one after it is compared with this, so readings can't pass from one account

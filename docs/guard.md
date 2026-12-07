@@ -103,6 +103,8 @@ five minutes. A cache written before the window filled keeps its hour. A stop ru
 | `/g-line guard once` | Lets the next prompt through |
 | `/g-line guard pause` | Lets everything through for an hour (or `pause 30m`) in every session on the machine |
 | `/g-line guard resume` | Ends the pause |
+| `/g-line guard after-reset` | Explicitly schedules the configured resume prompt after a currently full window resets |
+| `/g-line guard recover` | Copies a saved held prompt without sending it |
 | `/g-line guard off here` | Frees this session (your prompts, effort and agents run as you set them) until `/g-line guard on here` or the session ends |
 | `/g-line guard off` | Turns your rules off until `/g-line guard on` |
 | `/g-line guard cancel` | Drops a queued prompt or a planned resume |
@@ -337,7 +339,8 @@ lifts. If the hold turns into an account switched off, the prompt goes back into
 A held prompt and a planned resume outlive a reload of g-line's code (an update, or an edit while
 you develop it): the host keeps them for the conversation, and the new load picks them up. One
 that was being handed to Claude Code at the moment of the reload may have gone, so it isn't sent a
-second time: the held prompt comes back to your box or clipboard, said, and a resume is only said.
+second time: delivery is uncertain; check before resending. Old plans without a recorded identity
+and ownership are not sent automatically.
 Neither is ever carried into another conversation.
 
 ## Keep-warm
@@ -463,16 +466,20 @@ counts the week's cold rebuilds by those reasons.
 
 ## Resume after a limit
 
-When a turn ends on an error while a usage window reads full, the limit stopped it, and g-line
-says so with the reset on your clock. With `"resume": true` in `guard` (off by default), it also
-plans one prompt, `continue` (or your `"resume": { "text": "...", "jitter": "5m" }`), for just
+When a turn ends on an error while a usage window reads full, g-line says the window reads
+full, with the reset on your clock. Claude Code's generic turn error
+doesn't say whether a usage limit caused it, so g-line never plans a prompt from that error alone.
+With `"resume": true` in `guard` (off by default), type `/g-line guard after-reset` to
+plan one prompt, `continue` (or your `"resume": { "text": "...", "jitter": "5m" }`), for just
 after the reset plus up to 5 random minutes, so sessions don't all start at once. You get a
 notification, line 2 reads `resumes 14:17`, and `/g-line guard cancel` drops it.
 
 One session per account holds the plan (a lock file in `~/.cache/g-line/lease/`); the others say so and
 wait for you. A prompt you type before the reset, a `/clear`, or the session ending drops the
-plan. At the reset nothing is sent while the guard is off or paused or a turn is running, and a
-toast says which. The prompt reaches Claude as a message from the g-line plugin. g-line writes
+plan. At the reset nothing is sent while the guard is off or paused or a turn is running, or
+if the plan has expired, its lease has changed, or the account cannot be confirmed. The scheduled
+text is the text you confirmed, not whatever the configuration says later. The prompt reaches
+Claude as a message from the g-line plugin. g-line writes
 no handoff file.
 
 ## Seeing what it does

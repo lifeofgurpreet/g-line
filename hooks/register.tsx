@@ -705,10 +705,10 @@ const sameFigure = (a: Figure, b: Figure) => a.percentUsed === b.percentUsed && 
  * time it held; any other has none: one the engine had at start is its own, of
  * unknown age.
  */
-function ownLimits(list: readonly { kind: string; percentUsed: number; resetsAt?: string }[], held: Snap['rateLimits']): Snap['rateLimits'] {
-  if (ownSince && (lastResponseAt === undefined || lastResponseAt * 1000 < ownSince)) return []
+function ownLimits(list: readonly { kind: string; percentUsed: number; resetsAt?: string }[], held: Snap['rateLimits'], observed: number | undefined): Snap['rateLimits'] {
+  if (ownSince && (observed === undefined || observed * 1000 < ownSince)) return []
   return limitsOf(list).map(l => {
-    const at = lastResponseAt ?? held?.find(h => h.kind === l.kind && h.src === 'engine' && sameFigure(h, l))?.at
+    const at = observed ?? held?.find(h => h.kind === l.kind && h.src === 'engine' && sameFigure(h, l))?.at
     return at !== undefined ? { ...l, at } : l
   })
 }
@@ -719,13 +719,16 @@ function ownLimits(list: readonly { kind: string; percentUsed: number; resetsAt?
  * figure waits for the next response. Nothing it shared needs taking back:
  * a reading is shared only once the account was read again after it (`shareLimits`).
  */
-async function forgetReadings($: EngineInterface): Promise<void> {
-  ownSince = await nowMs($)
+function forgetReadings(at: number): void {
+  ownSince = at
+  activityGeneration += 1
+  lastResponseAt = undefined
   shared = undefined
   fed = undefined
   fedBanked = undefined
   usageAt = 0
   steadyWindows = undefined
+  verdict = { active: {}, rules: [] }
 }
 
 /** This session's reading with what other sessions on the same account last shared, and `usage_command` printed. */
@@ -751,24 +754,26 @@ async function refreshUsage($: EngineInterface): Promise<void> {
   if (now - usageAt < 120_000) return
   usageAt = now
   try {
-    const account = (await read($, snap)).account
+    const started = await read($, snap)
+    const account = started.account
     if (!account) {
       usageAt = 0
       return
     }
     const key = accountKey(account)
+    const subject = started.accountSubject ?? accountIdentity(account).toLowerCase()
     // With `usage_shared`, a run another session on this account made in the last two minutes is this one's too.
-    const copy = config.usageShared ? await sharedUsage($, key, command, now) : undefined
+    const copy = config.usageShared ? await sharedUsage($, key, subject, command, now) : undefined
     const stdout = copy ?? await runUsage($, command)
     if (stdout === undefined) return
     // The account changed while the command ran: its figures are for the one before.
-    if ((await read($, snap)).account !== account) {
+    if ((await read($, snap)).accountGeneration !== started.accountGeneration || (await read($, snap)).account !== account) {
       usageAt = 0
       return
     }
     // This session's own run, for the others on the account (`usage_shared`): published only now it's known to be this account's.
     if (config.usageShared && copy === undefined && stdout.length <= 4000) {
-      await $.store.set(`${USAGE_SHARED}${key}`, { at: now, command: command.join('\u0000'), line: stdout }).catch(() => undefined)
+      await $.store.set(`${USAGE_SHARED}${key}`, { subject, at: now, command: command.join('\u0000'), line: stdout }).catch(() => undefined)
     }
     // A good run that names no banked resets clears the last count: it may have been used.
     const banked = parseBanked(stdout)
@@ -777,11 +782,11 @@ async function refreshUsage($: EngineInterface): Promise<void> {
     if (!limits) return
     const at = (await nowMs($)) / 1000
     fed = { account: key, limits: mergeLimits(fed?.account === key ? fed.limits : [], limits, at) }
-    const s = await read($, snap)
-    const merged = mergeLimits(s.rateLimits, limits, at)
-    if (JSON.stringify(merged) !== JSON.stringify(s.rateLimits ?? [])) {
-      await update($, snap, x => ({ ...x, rateLimits: merged, peaks: peaksOf(x, merged) }))
-    }
+    await update($, snap, x => {
+      if (x.accountGeneration !== started.accountGeneration || x.account !== account) return x
+      const merged = mergeLimits(x.rateLimits, limits, at)
+      return { ...x, rateLimits: merged, peaks: peaksOf(x, merged) }
+    })
   } catch (error) {
     // the command failed or ran out of time: the readings stand
     await commandFailed($, 'usage_command', error)
@@ -801,7 +806,7 @@ async function runUsage($: EngineInterface, command: string[]): Promise<string |
 }
 
 /** Where a shared run of the `usage_command` is kept, per account: one session runs it, the others read its line. */
-const USAGE_SHARED = 'usage-run:'
+const USAGE_SHARED = 'usage-run:v2:'
 
 /**
  * The line another session's run of the same command printed for this
@@ -810,10 +815,10 @@ const USAGE_SHARED = 'usage-run:'
  * where it runs (its directory, its environment) mustn't stand in for another
  * session's. Sessions share a store only within one Claude Code config dir.
  */
-async function sharedUsage($: EngineInterface, key: string, command: string[], now: number): Promise<string | undefined> {
+async function sharedUsage($: EngineInterface, key: string, subject: string, command: string[], now: number): Promise<string | undefined> {
   try {
-    const copy = (await $.store.get(`${USAGE_SHARED}${key}`)) as { at?: unknown; command?: unknown; line?: unknown } | undefined
-    if (!copy || typeof copy.at !== 'number' || typeof copy.line !== 'string' || copy.command !== command.join('\u0000')) return undefined
+    const copy = (await $.store.get(`${USAGE_SHARED}${key}`)) as { subject?: unknown; at?: unknown; command?: unknown; line?: unknown } | undefined
+    if (!copy || copy.subject !== subject || typeof copy.at !== 'number' || !Number.isFinite(copy.at) || typeof copy.line !== 'string' || copy.command !== command.join('\u0000')) return undefined
     if (now - copy.at >= 115_000 || copy.at > now + 5_000) return undefined
     noteStarted('your usage_command (another session\'s run, shared)')
     // Another session's good run of the same command: the command works.
@@ -913,19 +918,45 @@ async function noticesNow($: EngineInterface): Promise<Notice[]> {
  * on the same account just spent. Only with an account reading, so two
  * accounts never mix.
  */
+const limitsWriter = Math.random().toString(36).slice(2)
+let sharingLimits = false
+
 async function shareLimits($: EngineInterface): Promise<void> {
+  if (sharingLimits) return
+  sharingLimits = true
+  try {
+    await shareLimitsOnce($)
+  } finally {
+    sharingLimits = false
+  }
+}
+
+async function shareLimitsOnce($: EngineInterface): Promise<void> {
   const s = await read($, snap)
-  if (!config.accountCommand || !s.account) return
+  if (!config.accountCommand || !s.account || !sessionId) return
   try {
     const key = accountKey(s.account)
-    const value = await $.store.get(`${LIMITS_PREFIX}${key}`)
-    const stored = value && typeof value === 'object' ? (value as { limits?: unknown }).limits : undefined
-    const theirs = relayed(stored)
-    shared = { account: key, limits: theirs }
-    const merged = mergeLimits(s.rateLimits, theirs, (await nowMs($)) / 1000)
-    if (JSON.stringify(merged) !== JSON.stringify(s.rateLimits ?? [])) {
-      await update($, snap, x => ({ ...x, rateLimits: merged, peaks: peaksOf(x, merged) }))
+    const subject = s.accountSubject ?? accountIdentity(s.account).toLowerCase()
+    const prefix = `${LIMITS_PREFIX}${key}:`
+    const writer = `${prefix}${sessionId}:${limitsWriter}`
+    const keys = (await $.store.keys()).filter(k => k.startsWith(prefix)).sort()
+    const now = (await nowMs($)) / 1000
+    let stored: unknown
+    let theirs: Limit[] = []
+    for (const slot of keys) {
+      const row = await $.store.get(slot) as { subject?: unknown; limits?: unknown } | undefined
+      if (row?.subject !== subject) continue
+      if (slot === writer) stored = row.limits
+      else theirs = mergeLimits(theirs, relayed(row.limits), now)
     }
+    let merged: Limit[] | undefined
+    await update($, snap, x => {
+      if (x.accountGeneration !== s.accountGeneration || x.account !== s.account) return x
+      merged = mergeLimits(x.rateLimits, theirs, now)
+      return { ...x, rateLimits: merged, peaks: peaksOf(x, merged) }
+    })
+    if (!merged || (await read($, snap)).accountGeneration !== s.accountGeneration) return
+    shared = { account: key, limits: theirs }
     // A reading is the account's it was taken under, and that is known only once the account has been
     // read again after it: an account manager can switch accounts under a running turn, and its
     // responses then carry the new account's windows while this session still holds the old name.
@@ -938,9 +969,11 @@ async function shareLimits($: EngineInterface): Promise<void> {
     // Written only when it says something the store doesn't: thirty idle sessions on one account
     // each rewrote the same readings every beat.
     // The store keeps where each reading was taken (an engine or a command), not who passed it on.
-    const origin = merged.map(l => (l.src === 'shared' ? { ...l, src: 'engine' as const } : l))
+    // Each module load owns its row. A delayed writer can neither overwrite
+    // a peer nor turn a relayed reading into a new observation.
+    const origin = merged.filter(l => l.src !== 'shared')
     if (origin.length && !sameLimits(origin, stored)) {
-      await $.store.set(`${LIMITS_PREFIX}${key}`, { at: await nowMs($), limits: origin })
+      await $.store.set(writer, { subject, at: await nowMs($), limits: origin })
     }
   } catch {
     // the store is busy: this session's own reading stands
@@ -1202,11 +1235,14 @@ async function watchCompaction($: EngineInterface): Promise<void> {
 }
 
 async function measure($: EngineInterface): Promise<void> {
+  const began = await read($, snap)
+  const observed = lastResponseAt
   const usage = await $.session.usage()
   const seconds = await nowSeconds($)
-  const was = await read($, snap)
-  const limits = withShared(was.account, ownLimits(usage.rateLimits, was.rateLimits), seconds)
-  await update($, snap, s => ({
+  await update($, snap, s => {
+    if (s.accountGeneration !== began.accountGeneration) return s
+    const limits = withShared(s.account, ownLimits(usage.rateLimits, s.rateLimits, observed), seconds)
+    return {
     ...s,
     startedAt: usage.startedAt,
     context: { tokens: usage.context.tokens, window: usage.context.window, percent: usage.context.percent },
@@ -1214,7 +1250,8 @@ async function measure($: EngineInterface): Promise<void> {
     costUsd: usage.cost?.usd,
     peaks: peaksOf(s, limits),
     cache: shrunk(s.cache, usage.context.tokens),
-  }))
+    }
+  })
 }
 
 async function refreshGit($: EngineInterface, force = false): Promise<void> {
@@ -1266,10 +1303,12 @@ async function readAccount($: EngineInterface): Promise<void> {
     }
     mended('account_command')
     const confirmedAt = accountAt
-    accountAt = await nowMs($)
+    const observedAt = await nowMs($)
     // A command that colours its output still names the account: the escapes go, the words stay.
     // Read as it came, a coloured line was no account at all, and nothing said so.
-    const line = str(clean(run.stdout.split('\n')[0] ?? '', 120), 120)
+    const raw = run.stdout.split('\n')[0] ?? ''
+    const line = raw.length <= 4096 ? str(clean(raw, 4096), 4096) : undefined
+    accountMissed = !line
     const was = await read($, snap)
     const before = was.account || was.knownAccount
     // Another account: caches are kept per organization, so the cache this
@@ -1279,12 +1318,16 @@ async function readAccount($: EngineInterface): Promise<void> {
     // idle and the turn after it ran on the new one before this reading).
     // Compared with the last account named, so a reading that named none between two accounts can't
     // carry the first one's figures over to the second.
-    const moved = !!before && !!line && accountIdentity(before) !== accountIdentity(line)
+    const subject = line ? accountIdentity(line).toLowerCase() : null
+    const moved = !!before && !!line && accountIdentity(before).toLowerCase() !== subject
     const cold = (c: Snap['cache']) => moved && !!c?.cached && c.lastAt * 1000 <= confirmedAt
-    if (moved) await forgetReadings($)
-    await update($, snap, s => ({ ...s, account: line ?? null, ...(line ? { knownAccount: line } : {}),
-      ...(moved ? { rateLimits: [], peaks: {} } : {}),
+    const changed = !!before && (was.accountSubject ?? (was.account ? accountIdentity(was.account).toLowerCase() : null)) !== subject
+    if (moved || changed) forgetReadings(observedAt)
+    else ownSince = was.accountChangedAt ?? ownSince
+    await update($, snap, s => ({ ...s, account: line ?? null, accountSubject: subject, accountConfirmedAt: line ? observedAt : 0, ...(line ? { knownAccount: line } : {}),
+      ...(moved || changed ? { rateLimits: [], peaks: {}, accountGeneration: (s.accountGeneration ?? 0) + 1, accountChangedAt: observedAt } : {}),
       cache: cold(s.cache) && s.cache ? { ...s.cache, accountChanged: true } : s.cache }))
+    accountAt = line ? observedAt : 0
     if (cold((await read($, snap)).cache)) {
       await toast($, '◆ account changed · the next turn starts a new cache', 10_000)
     }
@@ -1551,7 +1594,7 @@ async function receiptOf($: EngineInterface, e: { durationMs: number; usage?: { 
     const usage = await $.session.usage()
     if (usage.cost && live?.costAt !== undefined) cost = Math.max(0, usage.cost.usd - live.costAt)
     if (usage.context.tokens !== undefined && live?.contextAt !== undefined) context = usage.context.tokens - live.contextAt
-    planEnd = planPointsOf(ownLimits(usage.rateLimits, ended.rateLimits))
+    planEnd = planPointsOf(ownLimits(usage.rateLimits, ended.rateLimits, lastResponseAt))
   } catch {
     // no ledger: the receipt shows what the turn's usage says
   }
@@ -1697,8 +1740,7 @@ type DayEntry = Partial<Record<'cost' | 'turns' | 'tools' | 'colds' | 'agents' |
 let dayWrites: Promise<void> = Promise.resolve()
 
 /** Changes this session's entry for the day `at` falls on, after any change still being written, then sums every session's. */
-function changeDay($: EngineInterface, at: number, change: (old: DayEntry) => DayEntry): Promise<void> {
-  const id = sessionId
+function changeDay($: EngineInterface, at: number, change: (old: DayEntry) => DayEntry, id = sessionId): Promise<void> {
   if (!id) return Promise.resolve()
   const key = `d:${dayOf(at, offsetAt(at))}:${id}`
   const write = dayWrites.then(async () => {
@@ -1724,10 +1766,10 @@ function addToDay($: EngineInterface, r: Receipt, cold: boolean, at: number): Pr
 }
 
 /** A request g-line made between turns, into the day's ledger: a re-read counts as one (`warms`), a compaction only by its cost. */
-function addWarmToDay($: EngineInterface, cost: number | undefined, at: number, kind: 'warm' | 'compact' = 'warm'): Promise<void> {
+function addWarmToDay($: EngineInterface, cost: number | undefined, at: number, kind: 'warm' | 'compact' = 'warm', id = sessionId): Promise<void> {
   return changeDay($, at, old => kind === 'compact'
     ? { ...old, cost: (old.cost ?? 0) + (cost ?? 0), compacts: (old.compacts ?? 0) + 1 }
-    : { ...old, cost: (old.cost ?? 0) + (cost ?? 0), warms: (old.warms ?? 0) + 1, warmCost: (old.warmCost ?? 0) + (cost ?? 0) })
+    : { ...old, cost: (old.cost ?? 0) + (cost ?? 0), warms: (old.warms ?? 0) + 1, warmCost: (old.warmCost ?? 0) + (cost ?? 0) }, id)
 }
 
 async function refreshLedger($: EngineInterface, at: number): Promise<void> {
@@ -1910,8 +1952,8 @@ type Row = { key: string; text: string; tone?: Tone; bold?: boolean }
 /** Where a reading came from and when, for the pane: `read 3m ago (14:02) by this session`. */
 function readFrom(l: { at?: number; src?: Source }, seconds: number): string {
   const from = l.src === 'command' ? 'by your usage_command' : l.src === 'shared' ? 'by another session here' : 'by this session'
-  if (l.at === undefined) return `${from}, at a time it didn't say`
-  const age = Math.max(0, seconds - l.at)
+  if (l.at === undefined || !Number.isFinite(l.at) || l.at > seconds) return `${from}, at a time it didn't say`
+  const age = seconds - l.at
   return `read ${age < 60 ? 'just now' : `${ago(age * 1000)} ago`} (${clock(l.at, seconds, zoneClock)}) ${from}${age >= FRESH_SECONDS ? ', so the figure may be behind' : ''}`
 }
 
@@ -2011,7 +2053,7 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
         continue
       }
       const old = l.at !== undefined && seconds - l.at >= FRESH_SECONDS
-      rows.push({ key: `w-${l.kind}`, ...(old || (l.at === undefined && l.src !== 'engine') ? { tone: 'warn' as const } : {}),
+      rows.push({ key: `w-${l.kind}`, ...(old || l.at === undefined || l.at > seconds ? { tone: 'warn' as const } : {}),
         text: `${name} ${pct(l.percentUsed)} used, resets ${clock(at, seconds, zoneClock)} (in ${ago((at - seconds) * 1000)}) · ${readFrom(l, seconds)}` })
     }
   }
@@ -2022,7 +2064,7 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
     rows.push({ key: 'w-banked', ...(words.soon ? { tone: 'warn' as const } : {}), text: `${words.count}${when}` })
   }
   if (resumePlan) {
-    rows.push({ key: 'w-resume', tone: 'accent', text: `"${config.guard.resume?.text ?? 'continue'}" goes at ${clock(Math.floor(resumePlan.at / 1000), seconds, zoneClock)}, after the reset (/g-line guard cancel)` })
+    rows.push({ key: 'w-resume', tone: 'accent', text: `"${resumePlan.text}" goes at ${clock(Math.floor(resumePlan.at / 1000), seconds, zoneClock)}, after the reset (/g-line guard cancel)` })
   }
   if (config.roster && others.length) {
     rows.push({ key: 'h-roster', text: 'Sessions on this machine', bold: true })
@@ -2071,7 +2113,7 @@ async function cardText($: EngineInterface, seconds: number): Promise<string[]> 
     totals: t, cost: s.costUsd,
     // Weighted by tokens over the whole session, not an average of turns.
     cacheHit: t.inputTokens ? ((t.cacheRead ?? 0) / t.inputTokens) * 100 : undefined,
-    fiveHour: p.rate_limits?.five_hour?.used_percentage,
+    fiveHour: currentPercent(p.rate_limits?.five_hour, seconds),
     agentsNow: (await read($, agents)).filter(row => isActive(row.status)).length,
     today: (await read($, ledgerAtom))?.today,
   })
@@ -2376,7 +2418,7 @@ let passOnce: string | undefined
 let heldPrompt: { text: string; at: number; epoch: string } | undefined
 const HELD_AGAIN_MS = 3 * 60_000
 /** The typed prompt the guard holds to send when it lets go (`guard.queue`), and the cache re-reads made for it. */
-let queued: { text: string; at: number; key: string; epoch: string; bridges: number } | undefined
+let queued: { id: string; text: string; at: number; key: string; generation?: number; epoch: string; bridges: number } | undefined
 let bridging = false
 /**
  * What g-line started since the audit log was last written, by purpose: a
@@ -2419,9 +2461,14 @@ function forkOutcome(r: Awaited<ReturnType<typeof warmFork>>, prefix: number, co
 }
 
 /** The held prompt, while it is being handed to Claude Code. */
-let sendingHeld = false
+let sendingHeld: string | undefined
+const OUTBOX_REF = { plugin: 'g-line', key: 'outbox' } as const
+let nextIntent = 0
+function intentId(at: number): string {
+  return [at, ++nextIntent, Math.random().toString(36).slice(2)].join('-')
+}
 /** The planned "continue", while it is being handed to Claude Code: kept in the saved outbox until it has gone. */
-let resumeSending: { at: number; window: WindowName; key: string } | undefined
+let resumeSending: ResumeIntent | undefined
 
 /**
  * What g-line promised to send, as the host keeps it across a reload of the
@@ -2429,16 +2476,18 @@ let resumeSending: { at: number; window: WindowName; key: string } | undefined
  * conversation they belong to, and which of them was being sent. Saved after
  * every change to either.
  */
-async function saveOutbox($: EngineInterface): Promise<void> {
-  const box: Outbox = {
+async function saveOutbox($: EngineInterface, slot: 'held' | 'resume' | 'both' = 'held', expectedId?: string): Promise<void> {
+  const held = queued ? { ...queued } : undefined
+  const plan = resumePlan ? resumeData(resumePlan) : resumeSending
+  await update($, outbox, old => {
+    if (expectedId && (slot === 'resume' ? old.resume?.id : old.held?.id) !== expectedId) return old
+    return {
+    ...(old.session === sessionId ? old : {}),
     ...(sessionId ? { session: sessionId } : {}),
-    ...(queued ? { held: { ...queued } } : {}),
-    ...(resumePlan ? { resume: { at: resumePlan.at, window: resumePlan.window, key: resumePlan.key } }
-      : resumeSending ? { resume: resumeSending } : {}),
-    ...(sendingHeld ? { sendingHeld: true } : {}),
-    ...(resumeSending ? { sendingResume: true } : {}),
-  }
-  await update($, outbox, () => box).catch(() => undefined)
+    ...(slot !== 'resume' ? { held, sendingHeld: held?.id === sendingHeld && !!held } : {}),
+    ...(slot !== 'held' ? { resume: plan, sendingResume: !!resumeSending } : {}),
+    }
+  }).catch(() => undefined)
 }
 
 /**
@@ -2449,11 +2498,13 @@ async function saveOutbox($: EngineInterface): Promise<void> {
  * the "continue" is only said.
  */
 async function restoreOutbox($: EngineInterface): Promise<void> {
-  const box = await read($, outbox).catch(() => ({}) as Outbox)
+  const saved = await $.state.get(OUTBOX_REF).catch(() => undefined)
+  const box = saved?.value
+  if (!box || !saved) return
   if (!box.held && !box.resume) return
   if (!sessionId) return
   if (box.session !== sessionId) {
-    await update($, outbox, () => ({})).catch(() => undefined)
+    await $.state.set(OUTBOX_REF, {}, { ifVersion: saved.version }).catch(() => undefined)
     // Another conversation's prompt isn't this one's to send, nor to put in its box: the clipboard keeps it, said.
     if (box.held) {
       const copied = await $.ui.copy({ text: box.held.text }).then(r => r.isCopied, () => false)
@@ -2461,19 +2512,40 @@ async function restoreOutbox($: EngineInterface): Promise<void> {
     }
     return
   }
+  let changed: Outbox | undefined
   if (box.held && !queued) {
-    if (box.sendingHeld) await giveBack($, box.held.text, 'g-line reloaded while sending it, so it may have gone')
-    else queued = { ...box.held }
+    if (box.sendingHeld) {
+      changed = { ...box, held: undefined, sendingHeld: false, recoveryHeld: box.held }
+      await giveBack($, box.held.text, 'g-line reloaded while sending it, so it may have gone')
+      tell($, '◆ Delivery uncertain · check before resending', 10_000)
+    } else if (!box.held.id && config.accountCommand) {
+      changed = { ...box, held: undefined, recoveryHeld: box.held }
+      await giveBack($, box.held.text, 'it was held before account identity was recorded')
+    } else if (!box.held.id) {
+      const migrated = { ...box.held, id: intentId(box.held.at) }
+      changed = { ...box, held: migrated }
+    } else queued = { ...box.held, id: box.held.id }
   }
   if (box.resume && !resumePlan) {
-    if (box.sendingResume) tell($, `◆ "${config.guard.resume?.text ?? 'continue'}" after the reset may have gone: g-line reloaded while sending it`, 10_000)
-    else if (config.guard.resume) {
+    if (box.sendingResume) {
+      changed = { ...(changed ?? box), resume: undefined, sendingResume: false }
+      tell($, `◆ "${box.resume.text ?? 'continue'}" after the reset may have gone: g-line reloaded while sending it`, 10_000)
+    }
+    else if (config.guard.resume && completePlan(box.resume) && box.resume.conversation === sessionId) {
       const plan = box.resume
       const at = await nowMs($)
-      resumePlan = { ...plan, timer: $.clock.after(Math.max(1000, plan.at - at), () => void resumeNow($)) as unknown as { cancel: () => void } }
+      if (at < plan.expiresAt) armResume($, plan, at)
+      else tell($, '◆ the after-reset plan expired · schedule it again if needed', 10_000)
+    } else {
+      tell($, '◆ an old after-reset plan needs review · it will not be sent automatically', 10_000)
     }
   }
-  await saveOutbox($)
+  // A reload must not overwrite a claim that landed after its read. A valid
+  // pending intent is read-only here; only migration/recovery writes.
+  if (changed) {
+    const savedAgain = await $.state.set(OUTBOX_REF, changed, { ifVersion: saved.version }).catch(() => undefined)
+    if (savedAgain?.isSet && changed.held?.id && !changed.sendingHeld) queued = { ...changed.held, id: changed.held.id }
+  }
   await update($, tick, n => n + 1)
 }
 /** The effort the guard set for the running main-loop turn, kept for each of its steps. */
@@ -2523,6 +2595,7 @@ let simulation: Simulation | undefined
 let interactive = true
 let blindSaid = false
 let warming = false
+let activityGeneration = 0
 let warmJitter = 0
 /** Keep-warm holds this conversation's cache now: Claude Code's idle compaction is deferred. */
 let holding = false
@@ -2546,20 +2619,24 @@ const EFFORT_LEVELS = ['low', 'medium', 'high', 'xhigh', 'max'] as const
  * would write the whole conversation again, the dearest thing a keep-warm can do.
  * Undefined when no answer came in time.
  */
-async function warmFork($: EngineInterface, s: Snap): Promise<Awaited<ReturnType<EngineInterface['model']['fork']>> | undefined> {
+async function warmFork($: EngineInterface, s: Snap, at: number): Promise<Awaited<ReturnType<EngineInterface['model']['fork']>> | undefined> {
   const sent = EFFORT_LEVELS.find(level => level === s.effort)
   // Only where the guard ran the turn lower than the session is set: otherwise the fork's own default is that level.
   const effort = sent && s.effortSet && s.effortSet !== sent ? { effort: sent } : {}
+  const id = sessionId
   const fork = $.model.fork({ prompt: WARM_PROMPT, ...effort })
+  // Retain the actual settled result even when it wins after the UI deadline
+  // but before the caller has reached its cleanup.
+  const settled = fork.then(x => x, () => undefined)
   const r = await Promise.race([fork, $.clock.sleep(WARM_FORK_MS).then(() => undefined)])
   // Past the deadline the request still runs and is still paid for: nothing else goes out until it settles
   // (`forkInFlight`), and its lease is given back then (`afterFork`). The deadline was a free slot until 0.30.1.
-  if (r === undefined) forkInFlight = fork.then(x => x, () => undefined).finally(() => { forkInFlight = undefined })
+  if (r === undefined) forkInFlight = { settled, at, id }
   return r
 }
 
 /** A re-read or bridge that outran its deadline and hasn't settled yet. */
-let forkInFlight: Promise<Awaited<ReturnType<EngineInterface['model']['fork']>> | undefined> | undefined
+let forkInFlight: { settled: Promise<Awaited<ReturnType<EngineInterface['model']['fork']>> | undefined>; at: number; id?: string } | undefined
 
 /**
  * Gives the lease back once the request it guarded has settled: now, or when
@@ -2572,9 +2649,12 @@ async function afterFork($: EngineInterface, lease: string): Promise<void> {
     await releaseLease($, lease)
     return
   }
-  void late.then(async r => {
-    if (r && 'usage' in r && r.usage) await addWarmToDay($, undefined, await nowMs($))
-  }).finally(() => releaseLease($, lease).catch(() => undefined))
+  void late.settled.then(async r => {
+    if (r && 'usage' in r && r.usage) await addWarmToDay($, undefined, late.at, 'warm', late.id)
+  }).finally(async () => {
+    await releaseLease($, lease).catch(() => undefined)
+    if (forkInFlight === late) forkInFlight = undefined
+  })
 }
 
 async function readGuardEnv($: EngineInterface): Promise<void> {
@@ -2645,8 +2725,8 @@ async function userHome($: EngineInterface): Promise<string | undefined> {
   }
   // Not kept: asked again the next time a lock is needed. Meanwhile this profile's own home, said in the pane.
   ownHome = undefined
-  fault('user home', 'the system named no home for this user (perl getpwuid); keep-warm\'s lock files are under $HOME, so another profile on the account keeps its own', await nowMs($).catch(() => 0))
-  return (await $.env.get('HOME')) || undefined
+  fault('user home', 'the system named no home for this user (perl getpwuid); paid requests wait for the shared lock files', await nowMs($).catch(() => 0))
+  return undefined
 }
 
 async function leasePath($: EngineInterface, key: string): Promise<string | undefined> {
@@ -2660,32 +2740,40 @@ async function leasePath($: EngineInterface, key: string): Promise<string | unde
  * machine counts into the one file. Written only with the lease held. 0 when
  * there's no count for this hour; undefined when it can't be read.
  */
-async function hourCount($: EngineInterface, key: string, hour: number): Promise<number | undefined> {
-  const path = await leasePath($, `lease:warm:${key}`)
-  if (!path) return undefined
-  const held = await linkLease($, `${path}.hour`)
-  if (held === undefined) return undefined
-  return held && held.holder === `h${hour}` ? held.until : 0
-}
+const ownedLeases = new Map<string, { path: string; owner: string }>()
 
-/** Sets the account's count for this hour, with its lease held: a new link renamed over the old, read back. */
-async function setHourCount($: EngineInterface, key: string, hour: number, count: number): Promise<boolean> {
-  const path = await leasePath($, `lease:warm:${key}`)
-  const me = sessionId ?? ''
-  if (!path || !/^[A-Za-z0-9_.-]+$/.test(me)) return false
-  noteStarted('keep-warm lock files')
-  const run = (argv: string[]) => $.process.run(argv, { timeoutMs: 2000 })
-  const spare = `${path}.hour.${me}`
+// A short, nonblocking kernel transaction. The lock file itself is never
+// unlinked; all contenders lock the same inode. The model call runs after
+// this process exits. Each hour gets its own count, so a delayed writer
+// cannot erase a later hour. The 0.32 count is read conservatively on upgrade.
+const LEASE_TRANSACTION = [
+  'use strict; use warnings; use Fcntl qw(:DEFAULT :flock); use Time::HiRes qw(time); use Errno qw(ENOENT);',
+  'my ($op,$p,$owner,$arg,$cap,$seen)=@ARGV;',
+  'sysopen(my $lock, "$p.txn", O_CREAT|O_RDWR, 0600) or exit 2; flock($lock,LOCK_EX|LOCK_NB) or exit 2;',
+  'my $now=int(time()*1000);',
+  'sub link_at { my ($p)=@_; my $t=readlink($p); return $t if defined $t; return undef if $! == ENOENT; die "unreadable link"; }',
+  'sub lease { my ($t)=@_; return ("",0) unless defined $t; $t =~ /\\A([A-Za-z0-9_.-]+)@(\\d{1,16})\\z/ or die "invalid lease"; return ($1,0+$2); }',
+  'sub replace_link { my ($p,$value)=@_; my $tmp="$p.$owner"; symlink($value,$tmp) or die "create"; rename($tmp,$p) or do { unlink($tmp); die "rename"; }; }',
+  'my ($who,$until)=lease(link_at($p));',
+  'if ($op eq "take") { my ($breaker,$expiry)=lease(link_at("$p.break")); if ($breaker ne "") { exit 3 if $expiry>$now; unlink("$p.break") or exit 2; exit 3; } exit 3 if $until>$now; exit 3 if $arg<=$now; replace_link($p,$owner . "@" . $arg); print "taken"; exit 0; }',
+  'if ($op eq "release") { if ($who eq $owner) { unlink($p) or exit 2; } print "released"; exit 0; }',
+  'exit 3 unless $who eq $owner && $until>$now;',
+  'my $hour=int($now/3600000); exit 3 unless $hour==$arg; my $file="$p.hour.$hour";',
+  'my $old=link_at($file); my $legacy=link_at("$p.hour"); my $n=0;',
+  'if (defined $old) { $old =~ /\\A(\\d{1,9})\\z/ or die "invalid count"; $n=0+$1; }',
+  'if (defined $legacy) { $legacy =~ /\\Ah(\\d+)@(\\d{1,9})\\z/ or die "invalid old count"; $n=$2 if $1==$hour && $2>$n; }',
+  '$n=$seen if $seen>$n; if ($op eq "count") { print $n; exit 0; }',
+  'exit 2 unless $op eq "reserve"; if ($n >= $cap) { print "full:$n"; exit 0; }',
+  '$n++; replace_link($file,"$n"); print "claimed:$n";',
+].join('\n')
+
+async function leaseTransaction($: EngineInterface, op: string, path: string, owner: string, arg = 0, cap = 0, seen = 0): Promise<string | undefined> {
   try {
-    await run(['rm', '-f', spare])
-    if ((await run(['ln', '-s', leaseText(`h${hour}`, count), spare])).exitCode !== 0) return false
-    if ((await run(['mv', '-f', spare, `${path}.hour`])).exitCode !== 0) {
-      await run(['rm', '-f', spare])
-      return false
-    }
-    return (await hourCount($, key, hour)) === count
+    noteStarted('keep-warm lock files')
+    const r = await $.process.run(['perl', '-e', LEASE_TRANSACTION, op, path, owner, String(arg), String(cap), String(seen)], { timeoutMs: 2000 })
+    return r.exitCode === 0 ? r.stdout.trim() : undefined
   } catch {
-    return false
+    return undefined
   }
 }
 
@@ -2702,7 +2790,7 @@ async function linkLease($: EngineInterface, path: string): Promise<{ holder: st
     const r = await $.process.run(['readlink', path], { timeoutMs: 2000 })
     if (r.exitCode === 0) {
       // A link in no form of ours names nobody who could give it back: it's taken over like an expired one.
-      return leaseOf(r.stdout) ?? { holder: '', until: 0 }
+      return leaseOf(r.stdout)
     }
     // No link: nothing there is free; something else there (a plain file, no permission) is unknown.
     return (await $.process.run(['test', '-e', path], { timeoutMs: 2000 })).exitCode === 0 ? undefined : null
@@ -2712,8 +2800,6 @@ async function linkLease($: EngineInterface, path: string): Promise<{ holder: st
 }
 
 /** How long a break lock (`<lock>.break`) is good for: the few commands of a takeover. */
-const BREAK_MS = 10_000
-
 /**
  * Takes the machine-wide lease `key` until `until` (ms) for this session.
  * Free, it's created (`ln -s`, whole or not at all: of two sessions one
@@ -2724,54 +2810,29 @@ const BREAK_MS = 10_000
  * answer is no: what it guards is a request nobody asked for this minute.
  */
 async function takeLease($: EngineInterface, key: string, until: number): Promise<boolean> {
-  const me = sessionId ?? ''
   const path = await leasePath($, key)
-  if (!path || !/^[A-Za-z0-9_.-]+$/.test(me)) return false
-  const target = leaseText(me, until)
-  noteStarted('keep-warm lock files')
-  const run = (argv: string[]) => $.process.run(argv, { timeoutMs: 2000 })
+  const me = sessionId ?? ''
+  if (!path || !/^[A-Za-z0-9_.-]+$/.test(me) || ownedLeases.has(key)) return false
+  const owner = me + '-' + intentId(Math.floor(until))
   try {
-    await run(['mkdir', '-p', path.slice(0, path.lastIndexOf('/'))])
-    if ((await run(['ln', '-s', target, path])).exitCode !== 0) {
-      const held = await linkLease($, path)
-      const at = await nowMs($)
-      if (held === undefined || (held !== null && !leaseFree(held, me, at))) return false
-      const brk = `${path}.break`
-      if ((await run(['ln', '-s', leaseText(me, at + BREAK_MS), brk])).exitCode !== 0) {
-        // Another session is taking it over now, or died doing so: a break lock past its time goes, and the next beat tries.
-        const b = await linkLease($, brk)
-        if (b && b.until <= at) await run(['rm', '-f', brk])
-        return false
-      }
-      try {
-        const still = await linkLease($, path)
-        const same = held === null ? still === null : !!still && still.holder === held.holder && still.until === held.until
-        if (!same) return false
-        const spare = `${path}.${me}`
-        await run(['rm', '-f', spare])
-        if ((await run(['ln', '-s', target, spare])).exitCode !== 0) return false
-        if ((await run(['mv', '-f', spare, path])).exitCode !== 0) {
-          await run(['rm', '-f', spare])
-          return false
-        }
-      } finally {
-        await run(['rm', '-f', brk])
-      }
-    }
-    const now = await linkLease($, path)
-    return !!now && now.holder === me && now.until === Math.floor(until)
+    noteStarted('keep-warm lock files')
+    if ((await $.process.run(['mkdir', '-p', path.slice(0, path.lastIndexOf('/'))], { timeoutMs: 2000 })).exitCode !== 0) return false
+    if (await leaseTransaction($, 'take', path, owner, Math.floor(until)) !== 'taken') return false
+    ownedLeases.set(key, { path, owner })
+    return true
   } catch {
     return false
   }
 }
 
 /** Gives the lease back, only if it's still this session's. */
-async function releaseLease($: EngineInterface, key: string): Promise<void> {
-  const held = await leaseNow($, key)
-  const path = await leasePath($, key)
-  if (!path || !held || held.holder !== (sessionId ?? '')) return
-  noteStarted('keep-warm lock files')
-  await $.process.run(['rm', '-f', path], { timeoutMs: 2000 }).catch(() => undefined)
+async function releaseLease($: EngineInterface, key: string, token?: string): Promise<void> {
+  const held = ownedLeases.get(key)
+  const owner = token ?? held?.owner
+  const path = held?.owner === owner ? held?.path : await leasePath($, key)
+  if (!path || !owner) return
+  await leaseTransaction($, 'release', path, owner)
+  if (ownedLeases.get(key)?.owner === owner) ownedLeases.delete(key)
 }
 
 /** Seconds the guard stays paused; 0 when it isn't. */
@@ -2792,6 +2853,7 @@ async function drainSegment($: EngineInterface): Promise<Segment | undefined> {
   if (!config.guard.drain || offHere) return undefined
   const at = await nowMs($)
   const s = await read($, snap)
+  if (currentPercent(payload(s, at / 1000, ttl, idle).rate_limits?.seven_day, at / 1000) === undefined) return undefined
   if (!drainText(config.guard, factsOf(s, at))) return undefined
   const left = 100 - (s.rateLimits?.find(l => l.kind === 'seven_day')?.percentUsed ?? 100)
   return { key: 'guard', priority: 40, tone: 'ok', forms: [`use it: ${Math.round(left)}% of the week left`, `${Math.round(left)}% wk left`] }
@@ -2802,6 +2864,7 @@ async function drainNudge($: EngineInterface): Promise<void> {
   if (!config.guard.drain) return
   const at = await nowMs($)
   const s = await read($, snap)
+  if (currentPercent(payload(s, at / 1000, ttl, idle).rate_limits?.seven_day, at / 1000) === undefined) return
   const account = config.accountCommand ? s.account : undefined
   const text = drainText(config.guard, factsOf(s, at), account)
   const reset = s.rateLimits?.find(l => l.kind === 'seven_day')?.resetsAt
@@ -2902,7 +2965,7 @@ async function guardPrompt($: EngineInterface, e: { origin: { kind: string }; co
     // A new prompt is a new task: the one held before it isn't sent behind its back.
     const old = queued
     queued = undefined
-    await saveOutbox($)
+    await saveOutbox($, 'held', old?.id)
     if (old && old.text.trim() !== typed) await giveBack($, old.text, 'you sent another')
     tell($, '◆ not held for later · g-line can send text only, not an attachment or @file; send it when the hold lifts', 8000)
   }
@@ -2910,7 +2973,7 @@ async function guardPrompt($: EngineInterface, e: { origin: { kind: string }; co
     if (queued && queued.text.trim() !== typed) tell($, '◆ this prompt replaces the one g-line was holding', 6000)
     // The text exactly as typed: leading spaces and the last newline can matter in code.
     const raw = typeof e.text === 'string' ? e.text : typed
-    queued = { text: raw, at, key: accountKey(s.account), epoch, bridges: queued?.text.trim() === typed ? queued.bridges : 0 }
+    queued = { id: intentId(at), text: raw, at, key: accountKey(s.account), generation: s.accountGeneration, epoch, bridges: queued?.text.trim() === typed ? queued.bridges : 0 }
     await saveOutbox($)
     const lift = liftsAt(v.stop, at, offsetAt(at))
     const expires = payload(s, at / 1000, ttl, idle).prompt_cache?.expires_at ?? undefined
@@ -3027,6 +3090,7 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
   }
   if (holding && (!k || warmOff || warmRested || c.compactedTo !== undefined)) await holdCache($, false, now)
   if (!k) return look(config.guard.on ? 'off' : 'guard-off')
+  if (config.accountCommand && !s.account) return look('account')
   if (await read($, hidden)) return look('hidden')
   if (warmOff) return look('stopped')
   // An Esc, or a cache that was gone: the stretch rests, and nothing more is owed to it.
@@ -3107,31 +3171,37 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
     warmNow = 'due, waiting for the account\'s lock file (another session took it, or it can\'t be made)'
     return
   }
-  const claim = await claimHour($, key, Math.floor(now / 3600), thisHour, k.perHour)
-  if (claim !== 'claimed') {
-    await releaseLease($, `lease:warm:${key}`)
-    if (claim === 'full') look('hourly')
-    else warmNow = 'due, but the account\'s hourly count beside its lock file can\'t be read or written'
-    return
-  }
   // The stretch this re-read belongs to: one still in flight when the person's next turn starts is that turn's, not this one's.
   const stretch = realReq?.at
   // The re-read went, and whether the audit has it yet: one that went is logged whatever follows.
   let went = false
   let logged = false
   try {
+    const activity = activityGeneration
     const quiet = !(await read($, agents)).some(row => isActive(row.status))
     const before = quiet ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
+    if (config.accountCommand) await refreshAccount($)
+    const current = await read($, snap)
+    if (activityGeneration !== activity || current.accountGeneration !== s.accountGeneration || current.cache?.lastAt !== c.lastAt || (await read($, turnNow)) ||
+        (config.accountCommand && (accountMissed || !current.account || accountKey(current.account) !== key))) return
+    const dispatchAt = await nowMs($)
+    const claim = await claimHour($, key, Math.floor(dispatchAt / 3_600_000), thisHour, k.perHour)
+    if (claim !== 'claimed') {
+      if (claim === 'full') look('hourly')
+      else warmNow = 'due, but the account\'s hourly count beside its lock file can\'t be read or written'
+      return
+    }
+    if (activityGeneration !== activity) return
     went = true
-    const r = await warmFork($, s)
+    const r = await warmFork($, s, dispatchAt)
     const usage = r && 'usage' in r ? r.usage : undefined
     const after = usage && before !== undefined ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
     // What the re-read cost, where the session's own ledger counted it and nothing else ran beside it.
     // A turn that began meanwhile has the session's spend since in its own receipt: the re-read's figure isn't known apart from it.
-    const overlapped = realReq?.at !== stretch || (await read($, turnNow)) !== null
+    const overlapped = activityGeneration !== activity || realReq?.at !== stretch || (await read($, turnNow)) !== null
     const cost = !overlapped && before !== undefined && after !== undefined && after > before ? after - before : undefined
     // An answered re-read was spent, whatever it found and whenever it ended: the hour counts it and the day's ledger has it.
-    if (usage) await addWarmToDay($, cost, now * 1000)
+    if (usage) await addWarmToDay($, cost, dispatchAt)
     await logAction($, 'keep-warm re-read', forkOutcome(r, c.prefix, cost))
     logged = true
     if (!r || overlapped) {
@@ -3191,10 +3261,10 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
  * can't be read: nothing goes out on a count nobody knows.
  */
 async function hourNow($: EngineInterface, key: string, hour: number, seen: number): Promise<number | undefined> {
-  const counted = await hourCount($, key, hour)
-  if (counted === undefined) return undefined
-  const stored = Number(await $.store.get(`warm:${key}:${hour}`).catch(() => 0)) || 0
-  return Math.max(seen, stored, counted)
+  const held = ownedLeases.get(`lease:warm:${key}`)
+  if (!held) return undefined
+  const raw = await leaseTransaction($, 'count', held.path, held.owner, hour, 0, seen)
+  return raw !== undefined && /^\d+$/.test(raw) ? Number(raw) : undefined
 }
 
 /**
@@ -3204,22 +3274,15 @@ async function hourNow($: EngineInterface, key: string, hour: number, seen: numb
  * which keep-warm looks at every beat without starting a process. False when
  * the machine's count can't be written: then nothing is sent.
  */
-async function reserveHour($: EngineInterface, key: string, hour: number, counted: number): Promise<boolean> {
-  if (!(await setHourCount($, key, hour, counted + 1))) return false
-  await $.store.set(`warm:${key}:${hour}`, counted + 1).catch(() => undefined)
-  return true
-}
-
 /** Keep-warm's claim on the hour, its lease held: `full` at the hourly limit, `failed` when the count can't be read or written. */
 async function claimHour($: EngineInterface, key: string, hour: number, seen: number, perHour: number): Promise<'claimed' | 'full' | 'failed'> {
-  const n = await hourNow($, key, hour, seen)
-  if (n === undefined) return 'failed'
-  if (n >= perHour) {
-    // Kept in this profile's store too, so its every-beat look sees the hour is spent without starting a process.
-    await $.store.set(`warm:${key}:${hour}`, n).catch(() => undefined)
-    return 'full'
-  }
-  return (await reserveHour($, key, hour, n)) ? 'claimed' : 'failed'
+  const held = ownedLeases.get(`lease:warm:${key}`)
+  if (!held) return 'failed'
+  const raw = await leaseTransaction($, 'reserve', held.path, held.owner, hour, perHour, seen)
+  const match = /^(claimed|full):(\d+)$/.exec(raw ?? '')
+  if (!match) return 'failed'
+  void $.store.set(`warm:${key}:${hour}`, Number(match[2])).catch(() => undefined)
+  return match[1] === 'claimed' ? 'claimed' : 'full'
 }
 
 /** Set while keep-warm's own compaction runs: its PostCompact note mustn't be taken for Claude Code's. */
@@ -3298,7 +3361,7 @@ async function queueTick($: EngineInterface): Promise<void> {
 async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Promise<void> {
   if (!config.guard.on || !config.guard.queue) {
     queued = undefined
-    await saveOutbox($)
+    await saveOutbox($, 'held', q.id)
     return
   }
   if (await read($, turnNow)) return
@@ -3307,9 +3370,9 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
   const s = await read($, snap)
   // Cancelled, replaced or sent while this beat waited: nothing more is done with it.
   if (queued !== q) return
-  if (accountKey(s.account) !== q.key) {
+  if (accountKey(s.account) !== q.key || s.accountGeneration !== q.generation) {
     queued = undefined
-    await saveOutbox($)
+    await saveOutbox($, 'held', q.id)
     await giveBack($, q.text, 'the account changed')
     return
   }
@@ -3319,13 +3382,13 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
     // A switched-off account isn't back within a wait worth holding a prompt for (it isn't queued at all then).
     if (v.stop.rule.off) {
       queued = undefined
-      await saveOutbox($)
+      await saveOutbox($, 'held', q.id)
       await giveBack($, q.text, 'this account is switched off')
       await update($, tick, n => n + 1)
       return
     }
     q.epoch = epochOf(s.account, v.stop)
-    await saveOutbox($)
+    await saveOutbox($, 'held', q.id)
     await update($, tick, n => n + 1)
   }
   if (!v.stop || (await heldBack($))) {
@@ -3334,15 +3397,25 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
     if ((await read($, turnNow)) || queued !== q) return
     // Kept until Claude Code takes it: cleared before the send until 0.30, a refused send lost it. Marked
     // as sending first: a reload of the mod in between can't know whether it went, so it won't send it again.
-    sendingHeld = true
-    await saveOutbox($)
-    const sent = await $.prompt.submit({ text: q.text, asUser: true }).catch((err: unknown) => ({ drop: err instanceof Error ? err.message : 'refused' }))
-    sendingHeld = false
+    if (config.accountCommand) {
+      await refreshAccount($)
+      const current = await read($, snap)
+      if (accountMissed || !current.account || accountKey(current.account) !== q.key || current.accountGeneration !== q.generation) return
+    }
+    const held = await $.state.get(OUTBOX_REF).catch(() => undefined)
+    if (!held || held.value?.session !== sessionId || held.value?.held?.id !== q.id || held.value.sendingHeld || held.value.sendingResume || queued !== q || resumeSending) return
+    const claimed = await $.state.set(OUTBOX_REF, { ...held.value, sendingHeld: true }, { ifVersion: held.version }).catch(() => undefined)
+    if (!claimed?.isSet || queued !== q) return
+    sendingHeld = q.id
+    const sent = await $.prompt.submit({ text: q.text, asUser: true }).catch(() => undefined)
+    sendingHeld = undefined
+    if (queued === q) queued = undefined
+    // Settle this ID before the audit, without clearing a replacement or the resume slot.
+    const { held: previous, sendingHeld: _sending, ...rest } = held.value
+    await $.state.set(OUTBOX_REF, { ...rest, ...(!sent || ('drop' in sent && sent.drop) ? { recoveryHeld: previous } : {}) }, { ifVersion: claimed.version }).catch(() => undefined)
     // In its own words: an engine's refusal can quote the prompt or a path, which the audit never shows.
     await logAction($, 'sent the prompt it held for you', sent && !('drop' in sent && sent.drop) ? 'Claude Code took it' : 'Claude Code didn\'t take it; it went back to you')
     // Said whatever happened meanwhile: a `/clear` or a prompt you typed cleared the queue, and this one went or didn't.
-    if (queued === q) queued = undefined
-    await saveOutbox($)
     if (sent && !('drop' in sent && sent.drop)) {
       // The person's own copy is theirs to clear: emptying the box could take an edit made a moment before.
       let copy = false
@@ -3352,7 +3425,8 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
         // the box is the person's
       }
       tell($, `◆ sent the prompt g-line was holding${copy ? ' · your copy is still in the prompt box' : ''}`, 8000)
-    } else await giveBack($, q.text, 'drop' in sent && sent.drop ? String(sent.drop) : 'Claude Code refused it')
+    } else if (sent) await giveBack($, q.text, 'drop' in sent && sent.drop ? String(sent.drop) : 'Claude Code refused it')
+    else await giveBack($, q.text, 'delivery uncertain · check before resending')
     await update($, tick, n => n + 1)
     return
   }
@@ -3375,6 +3449,7 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
   let bridged = false
   let bridgeLogged = false
   try {
+    const activity = activityGeneration
     // The count as it stands with the lease held: another session, in any profile, may have re-read since this one looked.
     const counted = await hourNow($, key, Math.floor(at / 3_600_000), thisHour)
     if (counted === undefined || queued !== q) return
@@ -3383,20 +3458,26 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
       return
     }
     // Reserved before it goes: a reservation that can't be written sends nothing.
-    if (!(await reserveHour($, key, Math.floor(at / 3_600_000), counted))) return
     const quiet = !(await read($, agents)).some(row => isActive(row.status))
     const before = quiet ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
     // Counted on the held prompt before it goes, and saved: a reload meanwhile mustn't promise one more.
     q.bridges += 1
-    await saveOutbox($)
+    await saveOutbox($, 'held', q.id)
+    if (config.accountCommand) await refreshAccount($)
+    const current = await read($, snap)
+    if (queued !== q || activityGeneration !== activity || current.accountGeneration !== s.accountGeneration || current.cache?.lastAt !== c.lastAt || (await read($, turnNow)) ||
+        (config.accountCommand && (accountMissed || !current.account || accountKey(current.account) !== key))) return
+    const dispatchAt = await nowMs($)
+    if (await claimHour($, key, Math.floor(dispatchAt / 3_600_000), counted, k.perHour) !== 'claimed') return
+    if (queued !== q || activityGeneration !== activity) return
     bridged = true
-    const r = await warmFork($, s)
+    const r = await warmFork($, s, dispatchAt)
     const usage = r && 'usage' in r ? r.usage : undefined
     const after = usage && before !== undefined ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
     // A turn that began meanwhile has the spend since in its own receipt.
-    const overlapped = (await read($, turnNow)) !== null
+    const overlapped = activityGeneration !== activity || (await read($, turnNow)) !== null
     const cost = !overlapped && before !== undefined && after !== undefined && after > before ? after - before : undefined
-    if (usage) await addWarmToDay($, cost, at)
+    if (usage) await addWarmToDay($, cost, dispatchAt)
     await logAction($, 're-read to keep your held prompt\'s cache', forkOutcome(r, c.prefix, cost))
     bridgeLogged = true
     if (readBack(c.prefix, usage)) {
@@ -3412,7 +3493,7 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
   } finally {
     if (bridged && !bridgeLogged) await logAction($, 're-read to keep your held prompt\'s cache', 'ended in an error after it went')
     await afterFork($, lease)
-    if (queued === q) await saveOutbox($)
+    if (queued === q) await saveOutbox($, 'held', q.id)
   }
 }
 
@@ -3437,7 +3518,27 @@ async function giveBack($: EngineInterface, text: string, why: string): Promise<
       // nowhere else to put it
     }
   }
-  tell($, `◆ didn't send the held prompt · ${why}${where || ` · it read: ${text.length > 60 ? `${text.slice(0, 59)}…` : text}`}`, 12_000)
+  if (!where) {
+    const at = await nowMs($)
+    await update($, outbox, box => ({ ...box, recoveryHeld: { id: intentId(at), text, at, key: '', epoch: '', bridges: 0 } })).catch(() => undefined)
+    where = ' · /g-line guard recover retrieves the saved text'
+  }
+  tell($, `◆ didn't send the held prompt · ${why}${where}`, 12_000)
+}
+
+/** Deliberate recovery only; never submits the saved text. */
+async function recoverHeld($: EngineInterface): Promise<void> {
+  const recovered = (await read($, outbox)).recoveryHeld
+  if (!recovered) {
+    tell($, '◆ no held prompt in recovery', 6000)
+    return
+  }
+  if (await $.ui.copy({ text: recovered.text }).then(r => r.isCopied, () => false)) {
+    tell($, '◆ recovered text copied · check before resending', 8000)
+  } else if (!(await $.prompt.read().catch(() => ({ text: 'busy' }))).text.trim() &&
+      await $.prompt.fill({ text: recovered.text, mode: 'append' }).then(r => r.isFilled, () => false)) {
+    tell($, '◆ recovered text in your prompt box · check before resending', 8000)
+  } else tell($, '◆ could not copy or fill the prompt box · the recovered text stays saved', 8000)
 }
 
 /** The person typed in this session: on its account, it's the one keep-warm keeps (`sessions: last`). */
@@ -3648,7 +3749,23 @@ async function leaveRoster($: EngineInterface): Promise<void> {
 // ---------------------------------------------------------------- resume
 
 /** A turn stopped on a usage limit: the one prompt planned for after the reset, until sent or cancelled. */
-let resumePlan: { at: number; window: WindowName; key: string; timer?: { cancel: () => void } } | undefined
+type ResumeIntent = { id: string; at: number; window: WindowName; key: string; text: string; expiresAt: number; reset: number; conversation: string; generation?: number; leaseToken: string }
+type ResumeTimer = ResumeIntent & { timer?: { cancel: () => void } }
+let resumePlan: ResumeTimer | undefined
+
+function completePlan(plan: NonNullable<Outbox['resume']>): plan is ResumeIntent {
+  return !!plan.id && typeof plan.text === 'string' && Number.isFinite(plan.at) && Number.isFinite(plan.expiresAt) && Number.isFinite(plan.reset) &&
+    (plan.expiresAt ?? 0) > plan.at && !!plan.conversation && !!plan.leaseToken
+}
+
+function resumeData(plan: ResumeTimer): ResumeIntent {
+  const { timer: _timer, ...intent } = plan
+  return intent
+}
+
+function armResume($: EngineInterface, plan: ResumeIntent, now: number): void {
+  resumePlan = { ...plan, timer: $.clock.after(Math.max(1000, plan.at - now), () => void resumeNow($, plan.id)) as unknown as { cancel: () => void } }
+}
 
 /**
  * A main-loop turn ended on an error while a usage window reads full: the
@@ -3656,62 +3773,89 @@ let resumePlan: { at: number; window: WindowName; key: string; timer?: { cancel:
  * reset (plus jitter), held by one session per account, shown on line 2 and
  * cancelled with `/g-line guard cancel`.
  */
-async function limitStopped($: EngineInterface): Promise<void> {
+async function limitStopped($: EngineInterface, requested = false): Promise<void> {
   await measure($).catch(() => undefined)
   const s = await read($, snap)
   const at = await nowMs($)
   const r = config.guard.resume
   const plan = resumeAt(s.rateLimits ?? [], at, r && config.guard.on ? Math.random() * r.jitter : 0)
-  if (!plan) return
+  if (!plan) {
+    if (requested) tell($, '◆ no full usage window with a known future reset', 6000)
+    return
+  }
   const when = clock(Math.floor(plan.at / 1000), at / 1000, zoneClock)
   const name = plan.window === '5h' ? '5-hour' : 'weekly'
-  if (!r || !config.guard.on || resumePlan) {
+  if (!requested || !r || !config.guard.on || resumePlan || !sessionId || (config.accountCommand && !s.account)) {
     // Keyed by the reset itself, not the jittered plan, so one limit is said once.
     const reset = resumeAt(s.rateLimits ?? [], at, 0)?.at ?? plan.at
-    if (await once($, `limit:${plan.window}:${Math.floor(reset / 60_000)}`)) await toast($, `◆ the ${name} limit stopped this turn · resets ~${when}`, 12_000)
+    if (await once($, `limit:${plan.window}:${Math.floor(reset / 60_000)}`)) await toast($, `◆ the ${name} window reads full · resets ~${when}${r ? ' · to schedule your prompt: /g-line guard after-reset' : ''}`, 12_000)
     return
   }
   const key = accountKey(s.account)
-  if (!(await takeLease($, `lease:resume:${key}`, plan.at + 15 * 60_000))) {
+  const expiresAt = plan.at + 15 * 60_000
+  const lease = `lease:resume:${key}`
+  if (!(await takeLease($, lease, expiresAt))) {
     await toast($, `◆ the ${name} limit stopped this turn · another session here goes on after the reset`, 12_000)
     return
   }
-  resumePlan = { ...plan, key }
-  resumePlan.timer = $.clock.after(Math.max(1000, plan.at - at), () => void resumeNow($)) as unknown as { cancel: () => void }
-  await saveOutbox($)
+  const leaseToken = ownedLeases.get(lease)?.owner
+  if (!leaseToken) return
+  const reset = resumeAt(s.rateLimits ?? [], at, 0)?.at ?? plan.at
+  armResume($, { ...plan, id: intentId(at), key, text: r.text, conversation: sessionId, generation: s.accountGeneration, reset, expiresAt, leaseToken }, at)
+  await saveOutbox($, 'resume')
   await heads($, `Usage limit: g-line sends "${r.text}" at ${when}, after the ${name} reset. /g-line guard cancel stops it.`, 'Usage limit', true)
   await update($, tick, n => n + 1)
 }
 
-async function resumeNow($: EngineInterface): Promise<void> {
+async function resumeNow($: EngineInterface, id: string): Promise<void> {
   const plan = resumePlan
-  if (!plan || !config.guard.resume) return
-  resumePlan = undefined
-  await saveOutbox($)
-  await releaseLease($, `lease:resume:${plan.key}`)
+  if (!plan || plan.id !== id || !config.guard.resume || sendingHeld || resumeSending) return
+  const lease = `lease:resume:${plan.key}`
+  const at = await nowMs($)
+  if (config.accountCommand) await refreshAccount($)
+  const s = await read($, snap)
+  const owner = await leaseNow($, lease)
   // Said whatever the toasts setting: g-line is about to type for the person, or chose not to.
-  if (!config.guard.on || (await heldBack($)) || (await read($, turnNow))) {
-    tell($, `◆ didn't send "${config.guard.resume.text}" · ${!config.guard.on ? 'the guard is off' : (await read($, turnNow)) ? 'a turn is already running' : 'the guard is paused'}`, 8000)
+  const paused = await heldBack($)
+  if (!config.guard.on || paused || (await read($, turnNow)) || plan.expiresAt <= at || at < plan.at ||
+      plan.conversation !== sessionId || owner?.holder !== plan.leaseToken || owner.until <= at) {
+    if (resumePlan === plan) await dropResume($)
+    tell($, paused ? `◆ didn't send "${plan.text}" · the guard is paused` : '◆ after-reset prompt not sent · the plan is no longer eligible', 8000)
     return
   }
   // The plan was made for the account that hit its limit: on another one now, it isn't that account's to send.
-  if (accountKey((await read($, snap)).account) !== plan.key) {
-    tell($, `◆ didn't send "${config.guard.resume.text}" · the account changed since the limit`, 8000)
+  if (accountKey(s.account) !== plan.key || s.accountGeneration !== plan.generation || (config.accountCommand && (accountMissed || !s.account))) {
+    if (resumePlan === plan) await dropResume($)
+    tell($, '◆ after-reset prompt not sent · the account changed or could not be confirmed', 8000)
     return
   }
-  resumeSending = { at: plan.at, window: plan.window, key: plan.key }
-  await saveOutbox($)
-  const sent = await $.prompt.submit({ text: config.guard.resume.text }).catch(() => undefined)
+  const held = await $.state.get(OUTBOX_REF).catch(() => undefined)
+  if (!held || held.value?.session !== sessionId || held.value?.resume?.id !== id || held.value.sendingResume || held.value.sendingHeld || resumePlan !== plan || sendingHeld) return
+  const claimed = await $.state.set(OUTBOX_REF, { ...held.value, sendingResume: true }, { ifVersion: held.version }).catch(() => undefined)
+  if (!claimed?.isSet || resumePlan !== plan || sendingHeld) return
+  const dispatchAt = await nowMs($)
+  const currentLease = await leaseNow($, lease)
+  if (resumePlan !== plan || dispatchAt >= plan.expiresAt || currentLease?.holder !== plan.leaseToken || currentLease.until <= dispatchAt ||
+      await $.session.id().catch(() => undefined) !== plan.conversation) {
+    if (resumePlan === plan) await dropResume($)
+    return
+  }
+  resumeSending = resumeData(plan)
+  const sent = await $.prompt.submit({ text: plan.text }).catch(() => undefined)
   resumeSending = undefined
-  await saveOutbox($)
-  await logAction($, `sent "${config.guard.resume.text}" after the limit's reset`, sent && !sent.drop ? 'Claude Code took it' : 'Claude Code didn\'t take it')
-  tell($, sent && !sent.drop ? `◆ sent "${config.guard.resume.text}" after the reset` : `◆ "${config.guard.resume.text}" after the reset didn't go through${sent?.drop ? ` · ${sent.drop}` : ''}`, 10_000)
+  if (resumePlan === plan) resumePlan = undefined
+  const { resume: _plan, sendingResume: _sending, ...rest } = held.value
+  await $.state.set(OUTBOX_REF, rest, { ifVersion: claimed.version }).catch(() => undefined)
+  await releaseLease($, lease, plan.leaseToken)
+  await logAction($, 'sent the planned prompt after the reset', sent && !sent.drop ? 'Claude Code took it' : 'Claude Code did not confirm it')
+  tell($, sent && !sent.drop ? `◆ sent "${plan.text}" after the reset` : '◆ after-reset prompt delivery uncertain or refused · check before resending', 10_000)
   await update($, tick, n => n + 1)
 }
 
 /** Drops the plan, its timer and its lease, quietly: what's left is the caller's to say. */
 async function dropResume($: EngineInterface): Promise<boolean> {
   const plan = resumePlan
+  if (plan && resumeSending?.id === plan.id) return false
   resumePlan = undefined
   try {
     plan?.timer?.cancel()
@@ -3719,8 +3863,8 @@ async function dropResume($: EngineInterface): Promise<boolean> {
     // the timer had fired
   }
   if (plan) {
-    await saveOutbox($)
-    await releaseLease($, `lease:resume:${plan.key}`)
+    await saveOutbox($, 'resume', plan.id)
+    await releaseLease($, `lease:resume:${plan.key}`, plan.leaseToken)
   }
   return !!plan
 }
@@ -3728,8 +3872,12 @@ async function dropResume($: EngineInterface): Promise<boolean> {
 async function cancelResume($: EngineInterface): Promise<void> {
   const had = await dropResume($)
   const held = queued
+  if ((held && sendingHeld === held.id) || resumeSending) {
+    tell($, '◆ already handing the prompt to Claude Code · check delivery before resending', 8000)
+    return
+  }
   queued = undefined
-  await saveOutbox($)
+  await saveOutbox($, 'held', held?.id)
   tell($, held ? 'g-line won\'t send the prompt it was holding; it\'s still in your prompt box if you left it there.'
     : had ? 'g-line won\'t send anything after the reset.' : 'g-line has nothing planned after a reset.', 6000)
   await update($, tick, n => n + 1)
@@ -3895,6 +4043,8 @@ async function runCommand($: EngineInterface, e: { command: string; args: string
     case 'guard':
       if (asked.action === 'simulate') await simulate($, asked.window, asked.used)
       else if (asked.action === 'cancel') await cancelResume($)
+      else if (asked.action === 'after-reset') await limitStopped($, true)
+      else if (asked.action === 'recover') await recoverHeld($)
       else await guardCommandRun($, asked.action, asked.action === 'pause' ? asked.seconds : undefined)
       return {}
     case 'card':
@@ -3966,22 +4116,27 @@ export const register: Register = (on, options) => {
   })
 
   on('session.measure', async ($, e, next) => {
+    const began = await read($, snap)
+    const observed = lastResponseAt
     const seconds = await nowSeconds($)
-    const was = await read($, snap)
-    const limits = withShared(was.account, ownLimits(e.rateLimits, was.rateLimits), seconds)
-    await update($, snap, s => ({
+    await update($, snap, s => {
+      if (s.accountGeneration !== began.accountGeneration) return s
+      const limits = withShared(s.account, ownLimits(e.rateLimits, s.rateLimits, observed), seconds)
+      return {
       ...s,
       context: { tokens: e.context.tokens, window: e.context.window, percent: e.context.percent },
       rateLimits: limits,
       costUsd: e.cost?.usd ?? s.costUsd,
       peaks: peaksOf(s, limits),
       cache: shrunk(s.cache, e.context.tokens),
-    }))
+      }
+    })
     void nudge($)
     return next(e)
   })
 
   on('turn.start', async ($, e, next) => {
+    activityGeneration += 1
     // A subagent's run is a turn too, and every hook hears its start: the
     // record is the main loop's, so it's left alone (a subagent's would wipe
     // the guard's note and leave the session reading busy while idle).
@@ -3994,7 +4149,7 @@ export const register: Register = (on, options) => {
       const usage = await $.session.usage()
       costAt = usage.cost?.usd ?? 0
       contextAt = usage.context.tokens
-      planAt = planPointsOf(ownLimits(usage.rateLimits, began.rateLimits))
+      planAt = planPointsOf(ownLimits(usage.rateLimits, began.rateLimits, lastResponseAt))
     } catch {
       // the receipt leaves cost, context and the plan's movement out
     }
@@ -4041,8 +4196,9 @@ export const register: Register = (on, options) => {
     // The guard's effort rule, on the main conversation only; a turn keeps one effort throughout.
     const capped = e.agentId === undefined && config.guard.rules.length ? await guardEffortOf($, e).catch(() => undefined) : undefined
     const step = capped ? { ...e, effort: capped } : e
+    const requestGeneration = (await read($, snap)).accountGeneration
     const result = yield* next(step)
-    if (result.usage) lastResponseAt = await nowSeconds($)
+    if (result.usage && (await read($, snap)).accountGeneration === requestGeneration) lastResponseAt = await nowSeconds($)
     if (e.agentId === undefined && result.usage) realReq = { at: started, answered: (lastResponseAt ?? started) - started }
     if (e.agentId === undefined && result.usage) {
       const u = result.usage
@@ -4279,7 +4435,7 @@ export const register: Register = (on, options) => {
     const out = await next(e)
     if (held && queued === held && (e.origin?.kind === 'composer' || e.origin?.kind === 'bridge') && !e.command && !('drop' in out && out.drop)) {
       queued = undefined
-      await saveOutbox($)
+      await saveOutbox($, 'held', held.id)
     }
     return out
   }).catch(($, e, next) => next(e))
@@ -4384,7 +4540,8 @@ export const register: Register = (on, options) => {
     if (!live) return next(e)
     await read($, tick)
     const s = await read($, snap)
-    const fiveHour = s.rateLimits?.find(l => l.kind === 'five_hour')?.percentUsed
+    const seconds = await nowSeconds($)
+    const fiveHour = currentPercent(payload(s, seconds, ttl, idle).rate_limits?.five_hour, seconds)
     const parts = spinnerParts(live, fiveHour)
     const shown = e.props.message ?? e.props.word
     const lead = shown.endsWith('…') || shown.endsWith('...') ? '' : e.props.suffix
