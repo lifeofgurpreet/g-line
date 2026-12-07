@@ -1,31 +1,14 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T21:53:18Z",
+ "generated_at": "2026-12-07T22:25:56Z",
  "items": [
   {
-   "title": "MiniMax's AI safety head says MiniMax is limiting access to some capabilities of M4 and delaying it…",
-   "url": "https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head",
-   "source": "Minxiao Chang / South China…",
-   "published_at": "2026-12-07T19:16:19Z",
-   "text": "MiniMax's AI safety head says MiniMax is limiting access to some capabilities of M4 and delaying its weights release amid concerns about AI breaking encryption. MiniMax model was able to compromise several algorithms previously submitted to the US National Institute of Standards and Technology",
+   "title": "Dario Amodei says the US should only pause AI if China joins a verifiable global pause; a likelier…",
+   "url": "https://x.com/darioamodei/status/2129780817027379486",
+   "source": "Dario Amodei / @darioamodei",
+   "published_at": "2026-12-07T05:41:12Z",
+   "text": "Dario Amodei says the US should only pause AI if China joins a verifiable global pause; a likelier slowdown pairs regulation in democracies with curbs on China. To reiterate my views across both pacing letters: Anthropic should not unilaterally pause, and the US AI industry should not unilaterally pause, but if there was a truly global, verifiable pause that included China, then yes, we should do it. I think the chances of that happenin...",
    "via": "Techmeme"
-  },
-  {
-   "title": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is…",
-   "url": "https://x.com/DarioAmodei/status/2129813875638100084",
-   "source": "𝕏 @DarioAmodei",
-   "published_at": "2026-12-07T05:42:52Z",
-   "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
-   "author_name": "Dario Amodei",
-   "likes": 6247,
-   "story": "Dario Amodei says the US should only pause AI if China joins a verifiable global pause; a likelier slowdown pairs regulation in democracies with curbs on China"
-  },
-  {
-   "title": "Claude Code 2.1.339 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
-   "source": "Claude Code releases",
-   "published_at": "2026-12-07T21:23:46Z",
-   "text": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry · Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy · Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off (anthropics/claude-code#113656) · Added Remote Control, /background and /fork to Code Mode"
   },
   {
    "title": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
@@ -34,11 +17,18 @@
    "published_at": "2026-12-07T14:06:59Z",
    "text": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
    "author_name": "Muse",
-   "likes": 5506,
+   "likes": 5632,
    "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months",
    "links": [
     "https://muse.ai"
    ]
+  },
+  {
+   "title": "Claude Code 2.1.339 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+   "source": "Claude Code releases",
+   "published_at": "2026-12-07T21:23:46Z",
+   "text": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry · Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy · Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off (anthropics/claude-code#113656) · Added Remote Control, /background and /fork to Code Mode"
   },
   {
    "title": "Chinese filings detail Nvidia's 2020 “secret agreement” with China's government to secure its Mella…",
@@ -53,8 +43,8 @@
    "url": "https://cohere.com/blog/transcribe-2",
    "source": "Hacker News",
    "published_at": "2026-12-07T19:49:54Z",
-   "text": "128 points and 46 comments on Hacker News.",
-   "points": 128,
+   "text": "157 points and 55 comments on Hacker News.",
+   "points": 157,
    "discussion": "https://news.ycombinator.com/item?id=50799662"
   },
   {
@@ -65,6 +55,30 @@
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
   },
   {
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-07T21:46:56Z",
+   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
+  },
+  {
+   "title": "Transcript: Nvidia's board asked Tim Teter whether he would resign if it reinstated Jensen Huang as…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-board-asked-if-top-lawyer-would-resign-when-ceo-came-back",
+   "source": "Brody Ford / Bloomberg",
+   "published_at": "2026-12-07T22:21:08Z",
+   "text": "Transcript: Nvidia's board asked Tim Teter whether he would resign if it reinstated Jensen Huang as CEO; Teter responded he wanted to stay and help the company. Nvidia Corp. asked its top lawyer whether he would resign if the company moved to reinstate Jensen Huang as chief executive officer …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "They are vibecoding in the field",
+   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+   "source": "Hacker News",
+   "published_at": "2026-12-07T17:00:54Z",
+   "text": "337 points and 212 comments on Hacker News.",
+   "points": 337,
+   "discussion": "https://news.ycombinator.com/item?id=50797510"
+  },
+  {
    "title": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that al…",
    "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-openai-microsoft-unite-to-make-ai-agents-more-useful",
    "source": "Dina Bass / Bloomberg",
@@ -73,29 +87,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "They are vibecoding in the field",
-   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
-   "source": "Hacker News",
-   "published_at": "2026-12-07T17:00:54Z",
-   "text": "317 points and 190 comments on Hacker News.",
-   "points": 317,
-   "discussion": "https://news.ycombinator.com/item?id=50797510"
-  },
-  {
-   "title": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round…",
-   "url": "https://www.ft.com/content/5cc089ff-ccc6-4e43-ad3d-cf637b1c13a3",
-   "source": "Rafe Rosner-Uddin / Financi…",
-   "published_at": "2026-12-07T10:40:48Z",
-   "text": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round, at a $140B+ valuation; sources say Jeff Bezos invested $2B. Rocket company raises additional $10bn in push to challenge SpaceX's dominance of launch market",
-   "via": "Techmeme"
-  },
-  {
    "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
    "url": "https://twitter.com/game00dev/status/2129709935953076495",
    "source": "Hacker News",
    "published_at": "2026-12-06T22:53:09Z",
-   "text": "569 points and 161 comments on Hacker News.",
-   "points": 569,
+   "text": "570 points and 162 comments on Hacker News.",
+   "points": 570,
    "discussion": "https://news.ycombinator.com/item?id=50788769"
   },
   {
@@ -106,11 +103,11 @@
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
-   "title": "California lawmakers introduce the Assure Act, which would embed auditors inside AI companies and g…",
-   "url": "https://www.wsj.com/tech/ai/california-assure-act-ai-safety-law-3725ee23?st=51j4Vk&reflink=desktopwebshare_permalink",
-   "source": "Maxwell Zeff / Wall Street…",
-   "published_at": "2026-12-07T18:10:47Z",
-   "text": "California lawmakers introduce the Assure Act, which would embed auditors inside AI companies and give state officials emergency powers to halt model training. A bill aims to address growing public concerns over AI technology developed by OpenAI, Anthropic and other large developers",
+   "title": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round…",
+   "url": "https://www.ft.com/content/5cc089ff-ccc6-4e43-ad3d-cf637b1c13a3",
+   "source": "Rafe Rosner-Uddin / Financi…",
+   "published_at": "2026-12-07T10:40:48Z",
+   "text": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round, at a $140B+ valuation; sources say Jeff Bezos invested $2B. Rocket company raises additional $10bn in push to challenge SpaceX's dominance of launch market",
    "via": "Techmeme"
   },
   {
@@ -123,11 +120,11 @@
    "discussion": "https://news.ycombinator.com/item?id=50778976"
   },
   {
-   "title": "DatologyAI, which curates and generates AI training data inside customers' private clouds to cut co…",
-   "url": "https://www.reuters.com/technology/ai-data-startup-datology-raises-100-million-1-billion-valuation-2026-12-07/",
-   "source": "Reuters",
-   "published_at": "2026-12-07T11:50:46Z",
-   "text": "DatologyAI, which curates and generates AI training data inside customers' private clouds to cut compute needs, raised a $100M Series B at a $1B valuation. DatologyAI, a startup that curates data for training AI models, has raised $100 million at a $1 billion valuation …",
+   "title": "MiniMax's AI safety head says MiniMax is limiting access to some capabilities of M4 and delaying it…",
+   "url": "https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head",
+   "source": "Minxiao Chang / South China…",
+   "published_at": "2026-12-07T19:16:19Z",
+   "text": "MiniMax's AI safety head says MiniMax is limiting access to some capabilities of M4 and delaying its weights release amid concerns about AI breaking encryption. MiniMax model was able to compromise several algorithms previously submitted to the US National Institute of Standards and Technology",
    "via": "Techmeme"
   }
  ],
