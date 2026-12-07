@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.33.0 (2026-12-07): a held prompt goes only once, and an account keeps its own readings
+
+- **Cancel really cancels a held prompt.** Before it goes, g-line claims its exact saved ID
+  with Claude Code's conditional state write. A cancelled or replaced ID cannot be sent.
+  A claim that couldn't be saved goes nowhere. If the send was already in progress when
+  g-line reloaded, delivery is uncertain; check before resending. `/g-line guard recover`
+  retrieves saved text without sending it.
+- **A planned prompt keeps its words and its owner.** Claude Code's generic error doesn't
+  say a limit stopped the turn. With resume configured, use `/g-line guard after-reset`
+  to schedule one prompt explicitly. The plan expires, and it won't send on a different
+  account, under another session's lease, or into a different conversation.
+- **Readings belong to the account that was observed.** A switch clears the old windows;
+  a command or sharing read that started before the switch cannot install its result
+  in the new account's figures. Each session load writes its own sharing row, so a
+  delayed writer cannot overwrite another session's newer observation.
+- **A live window wins over an expired or missing reset.** A reset near the old clock
+  time doesn't make an expired window live again. An old full reading says how old it is.
+- **Keep-warm's hourly reservation is a short kernel-locked transaction.** Each request
+  has its own ownership token and each hour its own counter. When the shared home,
+  lease or count cannot be read, no re-read is sent. A fork that answers after its
+  deadline is kept for the ledger even when it settles during cleanup.
+
 ## 0.32.0 (2026-12-02): see everything g-line did, and fewer processes while you're away
 
 - **`/g-line audit` lists what g-line itself did in this session.** You can also press `a` in the pane.
