@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T14:54:47Z",
+ "generated_at": "2026-12-07T15:26:57Z",
  "items": [
   {
    "title": "Sources: the NSA is weighing security clearances and a first look at AI cryptography findings, afte…",
@@ -17,8 +17,8 @@
    "published_at": "2026-12-07T05:42:52Z",
    "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
    "author_name": "Dario Amodei",
-   "likes": 4917,
-   "story": "Dario Amodei proposes pacing AI development globally, with democracies introducing regulation while curbing chip exports and distillation to slow down China"
+   "likes": 5113,
+   "story": "Dario Amodei proposes pacing AI development globally by having democracies use regulation and crackdowns on chip exports and distillation to slow down China"
   },
   {
    "title": "Claude Code 2.1.337 released",
@@ -34,7 +34,7 @@
    "published_at": "2026-12-06T22:53:59Z",
    "text": "Pretty surreal to read this from a founder of open source. Whether or not it’s directly true, it’s worth knowing that powerful entities have many reasons to take down open source AI and could speed it up, or happily not speak up when it’s happening.",
    "author_name": "Nathan Lambert",
-   "likes": 1893,
+   "likes": 1930,
    "story": "Sources: the DOJ is investigating whether Alice Huang violated the Foreign Agents Registration Act, such as by acting as an undisclosed foreign government agent"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://twitter.com/game00dev/status/2129709935953076495",
    "source": "Hacker News",
    "published_at": "2026-12-06T22:53:09Z",
-   "text": "517 points and 151 comments on Hacker News.",
-   "points": 517,
+   "text": "521 points and 156 comments on Hacker News.",
+   "points": 521,
    "discussion": "https://news.ycombinator.com/item?id=50788769"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-07T08:02:49Z",
    "text": "META 🔥: Muse AI agent is now available in EU, including its mobile apps for iOS and Android! If you are new to Muse, use this invite code to get 1 billion Muse tokens extra. Testing time! 👀 h",
    "author_name": "🚨 AI News | TestingCatalog",
-   "likes": 555,
+   "likes": 572,
    "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, with plans to expand to Meta's AI glasses in the coming months"
   },
   {
@@ -84,8 +84,8 @@
    "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
    "source": "Hacker News",
    "published_at": "2026-12-07T07:08:03Z",
-   "text": "138 points and 37 comments on Hacker News.",
-   "points": 138,
+   "text": "148 points and 43 comments on Hacker News.",
+   "points": 148,
    "discussion": "https://news.ycombinator.com/item?id=50792109"
   },
   {
@@ -101,8 +101,8 @@
    "url": "https://www.doubleai.com/research/gb300-speed-on-b200-hardware",
    "source": "Hacker News",
    "published_at": "2026-12-07T08:28:33Z",
-   "text": "68 points and 18 comments on Hacker News.",
-   "points": 68,
+   "text": "74 points and 20 comments on Hacker News.",
+   "points": 74,
    "discussion": "https://news.ycombinator.com/item?id=50792703"
   },
   {
@@ -113,19 +113,19 @@
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
-   "title": "AI models are already capable enough for everyday office work, so companies can win by maximizing o…",
-   "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
-   "source": "Satya Nadella / sn scratchp…",
-   "published_at": "2026-12-06T22:10:47Z",
-   "text": "AI models are already capable enough for everyday office work, so companies can win by maximizing outcomes relative to the cost of intelligence. There are two frontiers we need to pursue: the frontier of building intelligence, and the frontier of building with intelligence.",
-   "via": "Techmeme"
-  },
-  {
    "title": "Datology, which curates and generates AI training data inside customers' private clouds to cut comp…",
    "url": "https://www.reuters.com/technology/ai-data-startup-datology-raises-100-million-1-billion-valuation-2026-12-07/",
    "source": "Reuters",
    "published_at": "2026-12-07T11:50:46Z",
    "text": "Datology, which curates and generates AI training data inside customers' private clouds to cut compute needs, raised a $100M Series B at a $1B valuation. DatologyAI, a startup that curates data for training AI models, has raised $100 million at a $1 billion valuation …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "AI models are already capable enough for everyday office work, so companies can win by maximizing o…",
+   "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
+   "source": "Satya Nadella / sn scratchp…",
+   "published_at": "2026-12-06T22:10:47Z",
+   "text": "AI models are already capable enough for everyday office work, so companies can win by maximizing outcomes relative to the cost of intelligence. There are two frontiers we need to pursue: the frontier of building intelligence, and the frontier of building with intelligence.",
    "via": "Techmeme"
   }
  ],
