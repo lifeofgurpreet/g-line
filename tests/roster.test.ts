@@ -189,3 +189,13 @@ test('sameLimits: a reset a second apart is the same reading, so sessions don\'t
   expect(sameLimits(a, [])).toBe(false)
   expect(sameLimits(a, 'junk')).toBe(false)
 })
+
+test('0.33: a live anchored reading replaces an unanchored full window', () => {
+  const next = { kind: 'five_hour', percentUsed: 5, resetsAt: 6030, at: 6000 }
+  expect(mergeLimits([{ kind: 'five_hour', percentUsed: 98, at: 5900 }], [next], 6000)).toEqual([next])
+})
+
+test('0.33: a reset within jitter tolerance cannot revive an expired anchor', () => {
+  const next = { kind: 'five_hour', percentUsed: 5, resetsAt: 6030, at: 6000 }
+  expect(mergeLimits([{ kind: 'five_hour', percentUsed: 98, resetsAt: 5999, at: 5900 }], [next], 6000)).toEqual([next])
+})

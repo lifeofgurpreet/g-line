@@ -4131,3 +4131,112 @@ test('0.32: the audit lists a held prompt sent for you, in its own words, never 
   expect(await pane.find({ type: 'Text', text: /secret|\/home\/me/ })).toBeUndefined()
   await pane.unmount()
 })
+
+/** A one-shot deterministic interleaving: the test sees admission before releasing it. */
+function barrier() {
+  let arrive!: () => void
+  let release!: () => void
+  const reached = new Promise<void>(resolve => { arrive = resolve })
+  const until = new Promise<void>(resolve => { release = resolve })
+  return { reached, release, wait: () => { arrive(); return until } }
+}
+
+test('0.33: cancelling while the final held dispatch save is suspended wins', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  const seen = engineBelow(on)
+  boxBelow(on)
+  const gate = barrier()
+  let paused = false
+  on('state.set', async ($, e, next) => {
+    if (!paused && e.key === 'outbox' && (e.value as { sendingHeld?: boolean }).sendingHeld) { paused = true; await gate.wait() }
+    return next(e)
+  })
+  await start($)
+  await measure($, w, 95)
+  await w.clock.advance(15_000)
+  expect((await $.prompt.submit(typed('finish the report'))).drop).toBeDefined()
+  await measure($, w, 3, 5 * 3600)
+  const beat = w.clock.advance(15_000)
+  await gate.reached
+  await $.command.run({ command: 'g-line', args: 'guard cancel' } as never)
+  gate.release()
+  await beat
+  expect(seen.prompts).toEqual([])
+})
+
+test('0.33: a failed held dispatch save admits no SDK submission', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  const seen = engineBelow(on)
+  boxBelow(on)
+  on('state.set', ($, e, next) => {
+    if (e.key === 'outbox' && (e.value as { sendingHeld?: boolean }).sendingHeld) throw new Error('host write unavailable')
+    return next(e)
+  })
+  await start($)
+  await measure($, w, 95)
+  await w.clock.advance(15_000)
+  expect((await $.prompt.submit(typed('finish the report'))).drop).toBeDefined()
+  await measure($, w, 3, 5 * 3600)
+  await w.clock.advance(15_000)
+  expect(seen.prompts).toEqual([])
+})
+
+test('0.33: a suspended share cannot put account A windows on account B', { timeoutMs: 30_000 }, async ($, on) => {
+  const store: Record<string, unknown> = {}
+  const w = world(on, {}, store)
+  w.config = { account_command: ['acct'], guard: { rules: [{ left: 10, stop: true }] } }
+  let who = 'a@example.com'
+  w.run = argv => argv[0] === 'acct' ? { value: { exitCode: 0, stdout: who, stderr: '' } } : undefined
+  const seen = engineBelow(on)
+  const gate = barrier()
+  let armed = false
+  on('store.get', async ($, e, next) => {
+    if (armed && e.key.startsWith('g-line-limits:')) {
+      armed = false
+      await gate.wait()
+    }
+    return next(e)
+  })
+  await start($)
+  store['g-line-limits:a@example.com'] = { limits: [{ kind: 'five_hour', percentUsed: 98, resetsAt: NOW + 3600, at: NOW }] }
+  armed = true
+  const beat = w.clock.advance(15_000)
+  await gate.reached
+  who = 'b@example.com'
+  await $.command.run({ command: 'g-line', args: 'dashboard' } as never)
+  gate.release()
+  await beat
+  expect((await $.prompt.submit(typed('new account task'))).drop).toBeUndefined()
+  expect(seen.prompts).toContain('new account task')
+})
+
+test('0.33: a fork settling between timeout and cleanup is counted', { timeoutMs: 30_000 }, async ($, on) => {
+  const kept: Record<string, unknown> = {}
+  const w = world(on, {}, kept)
+  w.config = { guard: { keep_warm: { after: '45m', max: 1, min_context: '50k' } } }
+  engineBelow(on)
+  const fork = barrier()
+  const audit = barrier()
+  on('model.fork', async () => { await fork.wait(); return READ_BACK as never })
+  on('state.set', async ($, e, next) => {
+    if (e.key === 'audit' && JSON.stringify(e.value).includes('no answer within two minutes')) await audit.wait()
+    return next(e)
+  })
+  await start($)
+  await measure($, w, 40)
+  await oneTurn($, 't1')
+  const beat = w.clock.advance(54 * 60_000)
+  await fork.reached
+  await audit.reached
+  fork.release()
+  // Let the real fork settle before releasing the deadline's audit.
+  await Promise.resolve()
+  await Promise.resolve()
+  audit.release()
+  await beat
+  await w.clock.advance(15_000)
+  const day = Object.entries(kept).find(([key]) => key.startsWith('d:'))?.[1] as { warms?: number } | undefined
+  expect(day?.warms).toBe(1)
+})
