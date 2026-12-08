@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T19:56:37Z",
+ "generated_at": "2026-12-08T20:28:38Z",
  "items": [
   {
    "title": "Unsealed indictment: the DOJ adds Chinese CEO Shuwei Shao to a prosecution alleging $2.5B in Nvidia…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-08T17:02:42Z",
    "text": "Nano Banana 3 is here. 🍌 Our most precise image model yet is built for step-by-step editing - letting you isolate objects, split scenes into layers, and create transparent backgrounds.…",
    "author_name": "Google DeepMind",
-   "likes": 15452,
+   "likes": 17441,
    "story": "Google launches Nano Banana 3, offering precise object-level editing and enhanced typographic control, with the ability to generate up to four images at once"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-08T19:17:31Z",
    "text": "Would be more impactful if you released them open weights ontop of the api rollouts.",
    "author_name": "Nathan Lambert",
-   "likes": 41,
+   "likes": 52,
    "story": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $0.07/1M input and $0.35/1M output tokens, 30% below Ember 1.0"
   },
   {
@@ -44,15 +44,15 @@
    "published_at": "2026-12-08T14:29:53Z",
    "text": "AI safety can’t wait. That’s why today we’re calling for action on five fronts to help address it: • Place legal limits on the development and use of the most dangerous AI capabilities • Adopt safety regulation, including government evaluations, for advanced frontier models •…",
    "author_name": "Satya Nadella",
-   "likes": 2319,
+   "likes": 2418,
    "story": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KYC requirements, banning RSI with unlimited compute, and more"
   },
   {
-   "title": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely r…",
-   "url": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html?unlocked_article_code=1.WFE.sg8U.T6zQNXsoLHwJ",
-   "source": "New York Times",
-   "published_at": "2026-12-07T23:51:14Z",
-   "text": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it sometime in November, raising fears at the NSA. Recent discoveries by Anthropic and OpenAI in a common encryption standard on the internet has incited alarm within the Trump administration.",
+   "title": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjectur…",
+   "url": "https://x.com/__alpoge__/status/2130080183470411888",
+   "source": "Levent / @__alpoge__",
+   "published_at": "2026-12-08T02:33:15Z",
+   "text": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjecture, effective Mordell and Roth, Vojta's conjecture, and more. a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude. 1. abc (over number fields, uniform, optimal to first order, Szpiro, ...) 2. effective Roth (subspace, ...) 3. effective Mordell (Shafarevich, ...) 4. Vojta (Bombieri-Lang, ...) 5...",
    "via": "Techmeme"
   },
   {
@@ -60,8 +60,8 @@
    "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
    "source": "Hacker News",
    "published_at": "2026-12-08T14:48:53Z",
-   "text": "423 points and 305 comments on Hacker News.",
-   "points": 423,
+   "text": "448 points and 334 comments on Hacker News.",
+   "points": 448,
    "discussion": "https://news.ycombinator.com/item?id=50809071"
   },
   {
@@ -71,7 +71,7 @@
    "published_at": "2026-12-08T17:12:37Z",
    "text": "Anthropic has updated their usage policy: 'Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on.'",
    "author_name": "Andrew Curran",
-   "likes": 1253,
+   "likes": 1373,
    "story": "Anthropic updates its Usage Policy to prohibit using Claude to develop methods to break widely used cryptography or solve the math problems behind its security"
   },
   {
@@ -89,11 +89,11 @@
    "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
-   "title": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjectur…",
-   "url": "https://x.com/__alpoge__/status/2130080183470411888",
-   "source": "Levent / @__alpoge__",
-   "published_at": "2026-12-08T02:33:15Z",
-   "text": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjecture, effective Mordell and Roth, Vojta's conjecture, and more. a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude. 1. abc (over number fields, uniform, optimal to first order, Szpiro, ...) 2. effective Roth (subspace, ...) 3. effective Mordell (Shafarevich, ...) 4. Vojta (Bombieri-Lang, ...) 5...",
+   "title": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely r…",
+   "url": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html?unlocked_article_code=1.WFE.sg8U.T6zQNXsoLHwJ",
+   "source": "New York Times",
+   "published_at": "2026-12-07T23:51:14Z",
+   "text": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it sometime in November, raising fears at the NSA. Recent discoveries by Anthropic and OpenAI in a common encryption standard on the internet has incited alarm within the Trump administration.",
    "via": "Techmeme"
   },
   {
@@ -101,8 +101,8 @@
    "url": "https://openrouter.ai/state-of-ai/2026",
    "source": "Hacker News",
    "published_at": "2026-12-08T17:00:16Z",
-   "text": "133 points and 41 comments on Hacker News.",
-   "points": 133,
+   "text": "154 points and 55 comments on Hacker News.",
+   "points": 154,
    "discussion": "https://news.ycombinator.com/item?id=50810899"
   },
   {
@@ -118,8 +118,8 @@
    "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
    "source": "Hacker News",
    "published_at": "2026-12-08T17:50:55Z",
-   "text": "67 points and 37 comments on Hacker News.",
-   "points": 67,
+   "text": "79 points and 48 comments on Hacker News.",
+   "points": 79,
    "discussion": "https://news.ycombinator.com/item?id=50811663"
   },
   {
