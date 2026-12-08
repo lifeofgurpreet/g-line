@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T22:36:31Z",
+ "generated_at": "2026-12-08T23:09:20Z",
  "items": [
   {
    "title": "Unsealed indictment: DOJ charges Chinese exec Shuwei Shao with conspiring with a Super Micro co-fou…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-08T17:02:42Z",
    "text": "Nano Banana 3 is here. 🍌 Our most precise image model yet is built for step-by-step editing - letting you isolate objects, split scenes into layers, and create transparent backgrounds.…",
    "author_name": "Google DeepMind",
-   "likes": 23099,
+   "likes": 24082,
    "story": "Google launches Nano Banana 3, offering precise object-level editing and enhanced typographic control, with the ability to generate up to four images at once"
   },
   {
@@ -28,14 +28,14 @@
    "text": "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization · Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials · Added warnings when a plugin that your organization set up can't be installed, and when claude -p can't save its transcript · Gateway: Added managed.require_loaded_settings, which refuses requests from people whose Claude Code hasn't loaded your organization's settings"
   },
   {
-   "title": "sparks of genuine self-awareness in these models",
-   "url": "https://x.com/willdepue/status/2130419463128531120",
-   "source": "𝕏 @willdepue",
-   "published_at": "2026-12-08T21:49:15Z",
-   "text": "sparks of genuine self-awareness in these models",
-   "author_name": "will depue",
-   "likes": 73,
-   "story": "OpenAI says an internal model showed instances of “update-aware reasoning” during post-training, weighing how its actions in training might shape future models"
+   "title": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discov…",
+   "url": "https://x.com/OpenAI/status/2130429982266843333",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-08T22:31:03Z",
+   "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
+   "author_name": "OpenAI",
+   "likes": 933,
+   "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
   },
   {
    "title": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious e…",
@@ -44,62 +44,8 @@
    "published_at": "2026-12-08T21:07:54Z",
    "text": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human…",
    "author_name": "Dario Amodei",
-   "likes": 2084,
-   "story": "Dario Amodei says Anthropic is “broadly happy to see” state AI safety bills unveiled this week, expects “movement on serious efforts in Congress” next month"
-  },
-  {
-   "title": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KY…",
-   "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
-   "source": "Brad Smith / Microsoft",
-   "published_at": "2026-12-08T12:36:42Z",
-   "text": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KYC requirements, banning RSI with unlimited compute, and more. AI must remain under human control. Yet in 2026, AI systems have defied instructions, AI-enabled cyberattacks have penetrated …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
-   "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
-   "source": "Hacker News",
-   "published_at": "2026-12-08T14:48:53Z",
-   "text": "557 points and 421 comments on Hacker News.",
-   "points": 557,
-   "discussion": "https://news.ycombinator.com/item?id=50809071"
-  },
-  {
-   "title": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at ag…",
-   "url": "https://x.com/alexandr_wang/status/2130332213539639763",
-   "source": "𝕏 @alexandr_wang",
-   "published_at": "2026-12-08T16:02:34Z",
-   "text": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at agents, coding and multimodal tasks, and it costs about half as much per task",
-   "author_name": "Alexandr Wang",
-   "likes": 3513,
-   "story": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $0.07/1M input and $0.35/1M output tokens, 30% below Ember 1.0"
-  },
-  {
-   "title": "Anthropic announces closing of initial public offering",
-   "url": "https://www.anthropic.com/news/ipo-close",
-   "source": "Anthropic",
-   "published_at": "2026-12-06T13:34:20Z",
-   "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
-  },
-  {
-   "title": "Apple has made progress on the robot's operating system, internally dubbed FlashPalazzo, and has ma…",
-   "url": "https://x.com/markgurman/status/2130402250111558051",
-   "source": "𝕏 @markgurman",
-   "published_at": "2026-12-08T20:40:52Z",
-   "text": "Apple has made progress on the robot's operating system, internally dubbed FlashPalazzo, and has made the arm's movements silent. The remaining challenges are AI-related: Apple is still finalizing which models to use on the device, code-named J595.",
-   "author_name": "Mark Gurman",
-   "likes": 100,
-   "story": "Sources: Apple is pushing to launch a HomeView version with a robotic arm that moves the screen before the end of 2027, with a preview as early as WWDC in June",
-   "links": [
-    "https://www.bloomberg.com/news/articles/2026-12-08/apple-eyes-2027-launch-for-ai-powered-homeview-with-a-robotic-arm-larger-screen?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njc2MDk2OSwiZXhwIjoxNzk3MzY1NzY5LCJhcnRpY2xlSWQiOiJUUE9aVkpLSkg2VkEwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.y1EmzNMCeqNcG60ZclH2853E_rLnOGilQdK_wIR_w5M"
-   ]
-  },
-  {
-   "title": "A web app for running live transcription through Cohere Transcribe 2",
-   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-07T21:46:56Z",
-   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
+   "likes": 2422,
+   "story": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KYC requirements, banning RSI with unlimited compute, and more"
   },
   {
    "title": "Anthropic updates its Usage Policy to prohibit using Claude to develop methods to break widely used…",
@@ -110,23 +56,47 @@
    "via": "Techmeme"
   },
   {
-   "title": "Some new details from the NYT: it was ECC. You don't need quantum. (I took a lot of heat for saying…",
-   "url": "https://x.com/AndrewCurran_/status/2130207214120169839",
-   "source": "𝕏 @AndrewCurran_",
-   "published_at": "2026-12-08T07:45:51Z",
-   "text": "Some new details from the NYT: it was ECC. You don't need quantum. (I took a lot of heat for saying this at the time) Anthropic found it in October, and OpenAI discovered something very similar in November. At that point the NSA asked both of them to stop working on research of…",
-   "author_name": "Andrew Curran",
-   "likes": 1536,
-   "story": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it sometime in November, raising fears at the NSA"
+   "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+   "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+   "source": "Hacker News",
+   "published_at": "2026-12-08T14:48:53Z",
+   "text": "570 points and 435 comments on Hacker News.",
+   "points": 570,
+   "discussion": "https://news.ycombinator.com/item?id=50809071"
   },
   {
-   "title": "State of AI, 2026",
-   "url": "https://openrouter.ai/state-of-ai/2026",
-   "source": "Hacker News",
-   "published_at": "2026-12-08T17:00:16Z",
-   "text": "224 points and 86 comments on Hacker News.",
-   "points": 224,
-   "discussion": "https://news.ycombinator.com/item?id=50810899"
+   "title": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at ag…",
+   "url": "https://x.com/alexandr_wang/status/2130332213539639763",
+   "source": "𝕏 @alexandr_wang",
+   "published_at": "2026-12-08T16:02:34Z",
+   "text": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at agents, coding and multimodal tasks, and it costs about half as much per task",
+   "author_name": "Alexandr Wang",
+   "likes": 3575,
+   "story": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $0.07/1M input and $0.35/1M output tokens, 30% below Ember 1.0"
+  },
+  {
+   "title": "Anthropic announces closing of initial public offering",
+   "url": "https://www.anthropic.com/news/ipo-close",
+   "source": "Anthropic",
+   "published_at": "2026-12-06T13:34:20Z",
+   "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
+  },
+  {
+   "title": "sparks of genuine self-awareness in these models",
+   "url": "https://x.com/willdepue/status/2130419463128531120",
+   "source": "𝕏 @willdepue",
+   "published_at": "2026-12-08T21:49:15Z",
+   "text": "sparks of genuine self-awareness in these models",
+   "author_name": "will depue",
+   "likes": 97,
+   "story": "OpenAI says an internal model showed instances of “update-aware reasoning” during post-training, weighing how its actions in training might shape future models"
+  },
+  {
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-07T21:46:56Z",
+   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
    "title": "Canva launches Cora, an AI assistant that generates designs across its tools, saying it will cut Ca…",
@@ -135,6 +105,38 @@
    "published_at": "2026-12-08T18:35:54Z",
    "text": "Canva launches Cora, an AI assistant that generates designs across its tools, saying it will cut Canva's AI costs by 90%, after an April AI revamp drove them up. Canva today released a new AI assistant, called Cora, that works across the platform's features to create designs, which Canva says will sharply reduce its AI costs.",
    "via": "Techmeme"
+  },
+  {
+   "title": "Well, the link is down at the moment because it's getting mobbed, but he says he's solved essential…",
+   "url": "https://x.com/AndrewCurran_/status/2130100890073956827",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-12-08T00:43:22Z",
+   "text": "Well, the link is down at the moment because it's getting mobbed, but he says he's solved essentially all the major open problems in number theory, and Claude may have helped find something completely novel to do it. A dragon's hoard, as I said.",
+   "author_name": "Andrew Curran",
+   "likes": 2440,
+   "story": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjecture, effective Mordell and Roth, Vojta's conjecture, and more"
+  },
+  {
+   "title": "State of AI, 2026",
+   "url": "https://openrouter.ai/state-of-ai/2026",
+   "source": "Hacker News",
+   "published_at": "2026-12-08T17:00:16Z",
+   "text": "248 points and 93 comments on Hacker News.",
+   "points": 248,
+   "discussion": "https://news.ycombinator.com/item?id=50810899"
+  },
+  {
+   "title": "Apple has made progress on the robot's operating system, internally dubbed FlashPalazzo, and has ma…",
+   "url": "https://x.com/markgurman/status/2130402250111558051",
+   "source": "𝕏 @markgurman",
+   "published_at": "2026-12-08T20:40:52Z",
+   "text": "Apple has made progress on the robot's operating system, internally dubbed FlashPalazzo, and has made the arm's movements silent. The remaining challenges are AI-related: Apple is still finalizing which models to use on the device, code-named J595.",
+   "author_name": "Mark Gurman",
+   "likes": 113,
+   "story": "Sources: Apple is pushing to launch a HomeView version with a robotic arm that moves the screen before the end of 2027, with a preview as early as WWDC in June",
+   "links": [
+    "https://www.bloomberg.com/news/articles/2026-12-08/apple-eyes-2027-launch-for-ai-powered-homeview-with-a-robotic-arm-larger-screen?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njc2MDk2OSwiZXhwIjoxNzk3MzY1NzY5LCJhcnRpY2xlSWQiOiJUUE9aVkpLSkg2VkEwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.y1EmzNMCeqNcG60ZclH2853E_rLnOGilQdK_wIR_w5M"
+   ]
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
