@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T15:04:25Z",
+ "generated_at": "2026-12-08T15:37:45Z",
  "items": [
   {
    "title": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjectur…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-08T14:29:53Z",
    "text": "AI safety can’t wait. That’s why today we’re calling for action on five fronts to help address it: • Place legal limits on the development and use of the most dangerous AI capabilities • Adopt safety regulation, including government evaluations, for advanced frontier models •…",
    "author_name": "Satya Nadella",
-   "likes": 582,
+   "likes": 987,
    "story": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt frontier AI releases, limits on “dangerous” capabilities like RSI, KYC, and more"
   },
   {
@@ -34,25 +34,25 @@
    "published_at": "2026-12-08T07:45:51Z",
    "text": "Some new details from the NYT: it was ECC. You don't need quantum. (I took a lot of heat for saying this at the time) Anthropic found it in October, and OpenAI discovered something very similar in November. At that point the NSA asked both of them to stop working on research of…",
    "author_name": "Andrew Curran",
-   "likes": 1096,
+   "likes": 1171,
    "story": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it sometime in November, raising fears at the NSA"
   },
   {
-   "title": "Sources: Chinese smugglers have turned to the UK, France, Germany, and Denmark to purchase Nvidia A…",
-   "url": "https://www.ft.com/content/e743600e-c23c-4e10-960b-421d689f8fa0?accessToken=zwAAAaLruQAZk88o4wGGsw1DttO7B8A2Ebo5stPnQ2AOwjxOENOWC0IdaJ-PoNO8hCR4-otFxNOyd3riaJjPLwE.MEUCIQDxjaoTdMWBHXk8ZDtaHoOthQCmQCFMziN0eEN44fLPpAIgMImvCYfLZuMDYgWhoQ6PELynIA1APvCZgQ8Bsw5-E9E&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
-   "source": "Financial Times",
-   "published_at": "2026-12-08T06:15:58Z",
-   "text": "Sources: Chinese smugglers have turned to the UK, France, Germany, and Denmark to purchase Nvidia AI chips after a US crackdown on illegal trading via SE Asia. US crackdown on illegal trading through south-east Asia has left Beijing's technology sector racing to shore up AI computing power",
+   "title": "Transcript: Tim Teter said Nvidia blocked several Supermicro deals over concerns about potential en…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-blocked-some-super-micro-deals-over-concerns-about-smuggled-chips",
+   "source": "Bloomberg",
+   "published_at": "2026-12-08T00:55:48Z",
+   "text": "Transcript: Tim Teter said Nvidia blocked several Supermicro deals over concerns about potential end users; Nvidia tracks who buys its chips via server makers",
    "via": "Techmeme"
   },
   {
-   "title": "Nvidia legal chief distances himself from customer vetting over smuggling",
-   "url": "https://www.ft.com/content/6be18d8a-aa05-40f9-9189-b0620d50e2af",
+   "title": "Jeveration: A frozen vision-language model –> 512 px image as one decision",
+   "url": "https://carol-lyh.github.io/Jeveration/",
    "source": "Hacker News",
-   "published_at": "2026-12-08T12:56:20Z",
-   "text": "62 points and 49 comments on Hacker News.",
-   "points": 62,
-   "discussion": "https://news.ycombinator.com/item?id=50807583"
+   "published_at": "2026-12-08T07:54:20Z",
+   "text": "121 points and 17 comments on Hacker News.",
+   "points": 121,
+   "discussion": "https://news.ycombinator.com/item?id=50805459"
   },
   {
    "title": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude knock up a…",
@@ -61,7 +61,7 @@
    "published_at": "2026-12-07T21:48:48Z",
    "text": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude knock up a UI that includes a live transcription mode, details here:",
    "author_name": "Simon Willison",
-   "likes": 636,
+   "likes": 648,
    "story": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version",
    "links": [
     "https://simonwillison.net/2026/Dec/7/transcribe-2/"
@@ -75,6 +75,23 @@
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
   },
   {
+   "title": "Sources: Chinese smugglers have turned to the UK, France, Germany, and Denmark to purchase Nvidia A…",
+   "url": "https://www.ft.com/content/e743600e-c23c-4e10-960b-421d689f8fa0?accessToken=zwAAAaLruQAZk88o4wGGsw1DttO7B8A2Ebo5stPnQ2AOwjxOENOWC0IdaJ-PoNO8hCR4-otFxNOyd3riaJjPLwE.MEUCIQDxjaoTdMWBHXk8ZDtaHoOthQCmQCFMziN0eEN44fLPpAIgMImvCYfLZuMDYgWhoQ6PELynIA1APvCZgQ8Bsw5-E9E&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
+   "source": "Financial Times",
+   "published_at": "2026-12-08T06:15:58Z",
+   "text": "Sources: Chinese smugglers have turned to the UK, France, Germany, and Denmark to purchase Nvidia AI chips after a US crackdown on illegal trading via SE Asia. US crackdown on illegal trading through south-east Asia has left Beijing's technology sector racing to shore up AI computing power",
+   "via": "Techmeme"
+  },
+  {
+   "title": "They are vibecoding in the field",
+   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+   "source": "Hacker News",
+   "published_at": "2026-12-07T17:00:54Z",
+   "text": "640 points and 339 comments on Hacker News.",
+   "points": 640,
+   "discussion": "https://news.ycombinator.com/item?id=50797510"
+  },
+  {
    "title": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news arti…",
    "url": "https://www.nytimes.com/2026/12/08/business/media/spacex-ai-new-york-times.html?unlocked_article_code=1.WVE.18y3.J0d3qjQR3Ayj&smid=url-share",
    "source": "Karen Weise / New York Times",
@@ -83,13 +100,20 @@
    "via": "Techmeme"
   },
   {
-   "title": "They are vibecoding in the field",
-   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+   "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+   "url": "https://cohere.com/blog/transcribe-2",
    "source": "Hacker News",
-   "published_at": "2026-12-07T17:00:54Z",
-   "text": "635 points and 337 comments on Hacker News.",
-   "points": 635,
-   "discussion": "https://news.ycombinator.com/item?id=50797510"
+   "published_at": "2026-12-07T19:49:54Z",
+   "text": "403 points and 115 comments on Hacker News.",
+   "points": 403,
+   "discussion": "https://news.ycombinator.com/item?id=50799662"
+  },
+  {
+   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "source": "Anthropic",
+   "published_at": "2026-12-05T19:47:04Z",
+   "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
    "title": "Sources: Amazon is favored over Google and OpenAI to build the UK's largest data center, in Teessid…",
@@ -100,37 +124,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Jeveration: A frozen vision-language model –> 512 px image as one decision",
-   "url": "https://carol-lyh.github.io/Jeveration/",
+   "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
+   "url": "https://news.ycombinator.com/item?id=50796504",
    "source": "Hacker News",
-   "published_at": "2026-12-08T07:54:20Z",
-   "text": "111 points and 17 comments on Hacker News.",
-   "points": 111,
-   "discussion": "https://news.ycombinator.com/item?id=50805459"
-  },
-  {
-   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-   "source": "Anthropic",
-   "published_at": "2026-12-05T19:47:04Z",
-   "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
-  },
-  {
-   "title": "An analysis of 28K messages between the Tumbler Ridge shooting suspect and ChatGPT: the suspect pus…",
-   "url": "https://www.wsj.com/tech/ai/openai-mass-school-shooting-tumbler-ridge-chatgpt-1410b91f?st=o7Trmh&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-08T06:02:54Z",
-   "text": "An analysis of 28K messages between the Tumbler Ridge shooting suspect and ChatGPT: the suspect pushed past ChatGPT's refusals hundreds of times to plan attacks. A Journal analysis found the shooter planned violence and role-played or imagined mass shootings in dozens of chats and pushed past ChatGPT's refusals hundreds of times",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
-   "url": "https://cohere.com/blog/transcribe-2",
-   "source": "Hacker News",
-   "published_at": "2026-12-07T19:49:54Z",
-   "text": "396 points and 115 comments on Hacker News.",
-   "points": 396,
-   "discussion": "https://news.ycombinator.com/item?id=50799662"
+   "published_at": "2026-12-07T15:39:06Z",
+   "text": "441 points and 394 comments on Hacker News.",
+   "points": 441,
+   "discussion": "https://news.ycombinator.com/item?id=50796504"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
