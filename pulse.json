@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T08:01:13Z",
+ "generated_at": "2026-12-08T08:34:11Z",
  "items": [
   {
-   "title": "Transcript: Tim Teter pointed to the role of executives Jay Puri and Raymond Teh in vetting Nvidia'…",
-   "url": "https://www.ft.com/content/6be18d8a-aa05-40f9-9189-b0620d50e2af",
-   "source": "Financial Times",
-   "published_at": "2026-12-08T05:45:48Z",
-   "text": "Transcript: Tim Teter pointed to the role of executives Jay Puri and Raymond Teh in vetting Nvidia's Asia-based customers for potential chip smuggling links",
+   "title": "The House Foreign Affairs and China committees release a 183-page transcript of Nvidia general coun…",
+   "url": "https://www.cbsnews.com/news/tim-teter-nvidia-general-counsel-house-transcript-jensen-huang-china/",
+   "source": "Joe Walsh / CBS News",
+   "published_at": "2026-12-07T21:35:54Z",
+   "text": "The House Foreign Affairs and China committees release a 183-page transcript of Nvidia general counsel Tim Teter's closed-door interview last week",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-07T23:21:05Z",
    "text": "a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude. 1. abc (over number fields, uniform, optimal to first order, Szpiro, …) 2. effective Roth (subspace, …) 3. effective Mordell (Shafarevich, …) 4. Vojta…",
    "author_name": "levent",
-   "likes": 15937,
+   "likes": 16662,
    "story": "Anthropic's Levent Alpöge claims he and an unnamed colleague, using Claude, have proven the abc conjecture, effective Mordell, Vojta's conjecture, and more"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-07T05:42:52Z",
    "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
    "author_name": "Dario Amodei",
-   "likes": 6832,
+   "likes": 6852,
    "story": "An interview with OpenAI's Jakub Pachocki on enforcing a slowdown using “perplexity” scores, RSI progress, Anthropic sharing its perplexity scores, and more"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
    "source": "Hacker News",
    "published_at": "2026-12-07T17:00:54Z",
-   "text": "537 points and 298 comments on Hacker News.",
-   "points": 537,
+   "text": "547 points and 302 comments on Hacker News.",
+   "points": 547,
    "discussion": "https://news.ycombinator.com/item?id=50797510"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-07T14:31:24Z",
    "text": "Introducing Transcribe 2.0. The world’s best open speech recognition model, giving a new meaning to state-of-the-art. Now also available in Nano size. Released under Apache 2.0",
    "author_name": "Cohere",
-   "likes": 6575,
+   "likes": 6652,
    "story": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version"
   },
   {
@@ -79,11 +79,11 @@
    "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
-   "title": "The House Foreign Affairs and China committees release a 183-page transcript of Nvidia general coun…",
-   "url": "https://www.cbsnews.com/news/tim-teter-nvidia-general-counsel-house-transcript-jensen-huang-china/",
-   "source": "Joe Walsh / CBS News",
-   "published_at": "2026-12-07T21:35:54Z",
-   "text": "The House Foreign Affairs and China committees release a 183-page transcript of Nvidia general counsel Tim Teter's closed-door interview last week",
+   "title": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely r…",
+   "url": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html?unlocked_article_code=1.WFE.sg8U.T6zQNXsoLHwJ",
+   "source": "New York Times",
+   "published_at": "2026-12-07T23:51:14Z",
+   "text": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it in November, raising fears at the NSA. Recent discoveries by Anthropic and OpenAI in a common encryption standard on the internet has incited alarm within the Trump administration.",
    "via": "Techmeme"
   },
   {
@@ -93,7 +93,7 @@
    "published_at": "2026-12-07T14:06:59Z",
    "text": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
    "author_name": "Muse",
-   "likes": 6733,
+   "likes": 6788,
    "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months",
    "links": [
     "https://muse.ai"
@@ -104,16 +104,16 @@
    "url": "https://zhoujingyu.com/nedo/",
    "source": "Hacker News",
    "published_at": "2026-12-08T02:03:23Z",
-   "text": "95 points and 11 comments on Hacker News.",
-   "points": 95,
+   "text": "104 points and 12 comments on Hacker News.",
+   "points": 104,
    "discussion": "https://news.ycombinator.com/item?id=50803387"
   },
   {
-   "title": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that al…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-openai-microsoft-unite-to-make-ai-agents-more-useful",
-   "source": "Dina Bass / Bloomberg",
-   "published_at": "2026-12-07T17:01:33Z",
-   "text": "Nvidia, OpenAI, Microsoft, and Notion form a new consortium to expand support for standards that allow for data and context to be shared across different agents. Nvidia Corp., Microsoft Corp. and OpenAI are forming a new consortium focused on ensuring users can exchange data between various …",
+   "title": "Transcript: Tim Teter said Nvidia blocked several Super Micro deals over concerns about potential e…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-blocked-some-super-micro-deals-over-concerns-about-smuggled-chips",
+   "source": "Bloomberg",
+   "published_at": "2026-12-08T00:55:48Z",
+   "text": "Transcript: Tim Teter said Nvidia blocked several Super Micro deals over concerns about potential end users; Nvidia tracks who buys its chips via server makers",
    "via": "Techmeme"
   },
   {
@@ -121,8 +121,8 @@
    "url": "https://news.ycombinator.com/item?id=50796504",
    "source": "Hacker News",
    "published_at": "2026-12-07T15:39:06Z",
-   "text": "309 points and 279 comments on Hacker News.",
-   "points": 309,
+   "text": "321 points and 286 comments on Hacker News.",
+   "points": 321,
    "discussion": "https://news.ycombinator.com/item?id=50796504"
   },
   {
