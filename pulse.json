@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T02:06:34Z",
+ "generated_at": "2026-12-08T02:38:55Z",
  "items": [
   {
    "title": "The House Foreign Affairs and China committees release a 183-page transcript of Nvidia general coun…",
@@ -11,14 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is…",
-   "url": "https://x.com/DarioAmodei/status/2129813875638100084",
-   "source": "𝕏 @DarioAmodei",
-   "published_at": "2026-12-07T05:42:52Z",
-   "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
-   "author_name": "Dario Amodei",
-   "likes": 6565,
-   "story": "Dario Amodei says the US should only pause AI if China joins a verifiable global pause; a likelier slowdown pairs regulation in democracies with curbs on China"
+   "title": "a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily…",
+   "url": "https://x.com/__alpoge__/status/2130080183470411888",
+   "source": "𝕏 @__alpoge__",
+   "published_at": "2026-12-07T23:21:05Z",
+   "text": "a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude. 1. abc (over number fields, uniform, optimal to first order, Szpiro, …) 2. effective Roth (subspace, …) 3. effective Mordell (Shafarevich, …) 4. Vojta…",
+   "author_name": "levent",
+   "likes": 7546,
+   "story": "Anthropic's Levent Alpöge claims he and an unnamed colleague, using Claude, have proven the abc conjecture, effective Mordell, Vojta's conjecture, and more"
   },
   {
    "title": "Claude Code 2.1.339 released",
@@ -28,17 +28,14 @@
    "text": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry · Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy · Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off (anthropics/claude-code#113656) · Added Remote Control, /background and /fork to Code Mode"
   },
   {
-   "title": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
-   "url": "https://x.com/Muse/status/2129940740986098044",
-   "source": "𝕏 @Muse",
-   "published_at": "2026-12-07T14:06:59Z",
-   "text": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
-   "author_name": "Muse",
-   "likes": 6212,
-   "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months",
-   "links": [
-    "https://muse.ai"
-   ]
+   "title": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is…",
+   "url": "https://x.com/DarioAmodei/status/2129813875638100084",
+   "source": "𝕏 @DarioAmodei",
+   "published_at": "2026-12-07T05:42:52Z",
+   "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
+   "author_name": "Dario Amodei",
+   "likes": 6589,
+   "story": "Dario Amodei says the US should only pause AI if China joins a verifiable global pause; a likelier slowdown pairs regulation in democracies with curbs on China"
   },
   {
    "title": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox ac…",
@@ -53,9 +50,22 @@
    "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
    "source": "Hacker News",
    "published_at": "2026-12-07T17:00:54Z",
-   "text": "450 points and 262 comments on Hacker News.",
-   "points": 450,
+   "text": "455 points and 264 comments on Hacker News.",
+   "points": 455,
    "discussion": "https://news.ycombinator.com/item?id=50797510"
+  },
+  {
+   "title": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude knock up a…",
+   "url": "https://x.com/simonw/status/2130056958887780487",
+   "source": "𝕏 @simonw",
+   "published_at": "2026-12-07T21:48:48Z",
+   "text": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude knock up a UI that includes a live transcription mode, details here:",
+   "author_name": "Simon Willison",
+   "likes": 379,
+   "story": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version",
+   "links": [
+    "https://simonwillison.net/2026/Dec/7/transcribe-2/"
+   ]
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -63,13 +73,6 @@
    "source": "Anthropic",
    "published_at": "2026-12-06T13:34:20Z",
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
-  },
-  {
-   "title": "A web app for running live transcription through Cohere Transcribe 2",
-   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-07T21:46:56Z",
-   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
    "title": "Transcript: Tim Teter said Nvidia blocked several Super Micro deals over concerns about potential e…",
@@ -80,12 +83,25 @@
    "via": "Techmeme"
   },
   {
+   "title": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
+   "url": "https://x.com/Muse/status/2129940740986098044",
+   "source": "𝕏 @Muse",
+   "published_at": "2026-12-07T14:06:59Z",
+   "text": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
+   "author_name": "Muse",
+   "likes": 6259,
+   "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months",
+   "links": [
+    "https://muse.ai"
+   ]
+  },
+  {
    "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
    "url": "https://cohere.com/blog/transcribe-2",
    "source": "Hacker News",
    "published_at": "2026-12-07T19:49:54Z",
-   "text": "254 points and 89 comments on Hacker News.",
-   "points": 254,
+   "text": "260 points and 93 comments on Hacker News.",
+   "points": 260,
    "discussion": "https://news.ycombinator.com/item?id=50799662"
   },
   {
@@ -101,8 +117,8 @@
    "url": "https://news.ycombinator.com/item?id=50796504",
    "source": "Hacker News",
    "published_at": "2026-12-07T15:39:06Z",
-   "text": "180 points and 161 comments on Hacker News.",
-   "points": 180,
+   "text": "192 points and 177 comments on Hacker News.",
+   "points": 192,
    "discussion": "https://news.ycombinator.com/item?id=50796504"
   },
   {
@@ -113,21 +129,12 @@
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
-   "title": "MiniMax's AI safety head says MiniMax is limiting access to some capabilities of M4 and delaying it…",
-   "url": "https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head",
-   "source": "Minxiao Chang / South China…",
-   "published_at": "2026-12-07T19:16:19Z",
-   "text": "MiniMax's AI safety head says MiniMax is limiting access to some capabilities of M4 and delaying its weights release amid concerns about AI breaking encryption. MiniMax model was able to compromise several algorithms previously submitted to the US National Institute of Standards and Technology",
+   "title": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely r…",
+   "url": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html?unlocked_article_code=1.WFE.sg8U.T6zQNXsoLHwJ",
+   "source": "New York Times",
+   "published_at": "2026-12-07T23:51:14Z",
+   "text": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it in November, raising fears at the NSA. Recent discoveries by Anthropic and OpenAI in a common encryption standard on the internet has incited alarm within the Trump administration.",
    "via": "Techmeme"
-  },
-  {
-   "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
-   "url": "https://twitter.com/game00dev/status/2129709935953076495",
-   "source": "Hacker News",
-   "published_at": "2026-12-06T22:53:09Z",
-   "text": "579 points and 162 comments on Hacker News.",
-   "points": 579,
-   "discussion": "https://news.ycombinator.com/item?id=50788769"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
