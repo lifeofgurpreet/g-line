@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T12:20:54Z",
+ "generated_at": "2026-12-08T12:53:23Z",
  "items": [
   {
    "title": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjectur…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-08T07:45:51Z",
    "text": "Some new details from the NYT: it was ECC. You don't need quantum. (I took a lot of heat for saying this at the time) Anthropic found it in October, and OpenAI discovered something very similar in November. At that point the NSA asked both of them to stop working on research of…",
    "author_name": "Andrew Curran",
-   "likes": 722,
+   "likes": 800,
    "story": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it sometime in November, raising fears at the NSA"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-07T14:31:24Z",
    "text": "Introducing Transcribe 2.0. The world’s best open speech recognition model, giving a new meaning to state-of-the-art. Now also available in Nano size. Released under Apache 2.0",
    "author_name": "Cohere",
-   "likes": 6955,
+   "likes": 6996,
    "story": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version"
   },
   {
@@ -46,26 +46,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Jeveration: A frozen vision-language model –> 512 px image as one decision",
-   "url": "https://carol-lyh.github.io/Jeveration/",
+   "title": "They are vibecoding in the field",
+   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
    "source": "Hacker News",
-   "published_at": "2026-12-08T07:54:20Z",
-   "text": "73 points and 10 comments on Hacker News.",
-   "points": 73,
-   "discussion": "https://news.ycombinator.com/item?id=50805459"
-  },
-  {
-   "title": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
-   "url": "https://x.com/Muse/status/2129940740986098044",
-   "source": "𝕏 @Muse",
-   "published_at": "2026-12-07T14:06:59Z",
-   "text": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
-   "author_name": "Muse",
-   "likes": 7131,
-   "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months",
-   "links": [
-    "https://muse.ai"
-   ]
+   "published_at": "2026-12-07T17:00:54Z",
+   "text": "600 points and 323 comments on Hacker News.",
+   "points": 600,
+   "discussion": "https://news.ycombinator.com/item?id=50797510"
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -82,6 +69,23 @@
    "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
+   "title": "The US House Foreign Affairs and China committees release a 183-page transcript of Nvidia General C…",
+   "url": "https://www.cbsnews.com/news/tim-teter-nvidia-general-counsel-house-transcript-jensen-huang-china/",
+   "source": "Joe Walsh / CBS News",
+   "published_at": "2026-12-07T21:35:54Z",
+   "text": "The US House Foreign Affairs and China committees release a 183-page transcript of Nvidia General Counsel Tim Teter's closed-door interview last week",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Jeveration: A frozen vision-language model –> 512 px image as one decision",
+   "url": "https://carol-lyh.github.io/Jeveration/",
+   "source": "Hacker News",
+   "published_at": "2026-12-08T07:54:20Z",
+   "text": "75 points and 11 comments on Hacker News.",
+   "points": 75,
+   "discussion": "https://news.ycombinator.com/item?id=50805459"
+  },
+  {
    "title": "Sources: Chinese smugglers have turned to the UK, France, Germany, and Denmark to purchase Nvidia A…",
    "url": "https://www.ft.com/content/e743600e-c23c-4e10-960b-421d689f8fa0?accessToken=zwAAAaLruQAZk88o4wGGsw1DttO7B8A2Ebo5stPnQ2AOwjxOENOWC0IdaJ-PoNO8hCR4-otFxNOyd3riaJjPLwE.MEUCIQDxjaoTdMWBHXk8ZDtaHoOthQCmQCFMziN0eEN44fLPpAIgMImvCYfLZuMDYgWhoQ6PELynIA1APvCZgQ8Bsw5-E9E&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
    "source": "Financial Times",
@@ -90,13 +94,20 @@
    "via": "Techmeme"
   },
   {
-   "title": "They are vibecoding in the field",
-   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+   "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
+   "url": "https://news.ycombinator.com/item?id=50796504",
    "source": "Hacker News",
-   "published_at": "2026-12-07T17:00:54Z",
-   "text": "592 points and 318 comments on Hacker News.",
-   "points": 592,
-   "discussion": "https://news.ycombinator.com/item?id=50797510"
+   "published_at": "2026-12-07T15:39:06Z",
+   "text": "394 points and 360 comments on Hacker News.",
+   "points": 394,
+   "discussion": "https://news.ycombinator.com/item?id=50796504"
+  },
+  {
+   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "source": "Anthropic",
+   "published_at": "2026-12-05T19:47:04Z",
+   "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
    "title": "Transcript: Tim Teter said Nvidia blocked several Supermicro deals over concerns about potential en…",
@@ -105,22 +116,6 @@
    "published_at": "2026-12-08T00:55:48Z",
    "text": "Transcript: Tim Teter said Nvidia blocked several Supermicro deals over concerns about potential end users; Nvidia tracks who buys its chips via server makers",
    "via": "Techmeme"
-  },
-  {
-   "title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
-   "url": "https://zhoujingyu.com/nedo/",
-   "source": "Hacker News",
-   "published_at": "2026-12-08T02:03:23Z",
-   "text": "133 points and 17 comments on Hacker News.",
-   "points": 133,
-   "discussion": "https://news.ycombinator.com/item?id=50803387"
-  },
-  {
-   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-   "source": "Anthropic",
-   "published_at": "2026-12-05T19:47:04Z",
-   "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
    "title": "Suno says it agrees “with the spirit” of YouTube's move to demonetize AI tracks and plans a “human-…",
