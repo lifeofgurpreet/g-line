@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T11:16:02Z",
+ "generated_at": "2026-12-08T11:48:50Z",
  "items": [
   {
    "title": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjectur…",
@@ -11,14 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is…",
-   "url": "https://x.com/DarioAmodei/status/2129813875638100084",
-   "source": "𝕏 @DarioAmodei",
-   "published_at": "2026-12-07T05:42:52Z",
-   "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
-   "author_name": "Dario Amodei",
-   "likes": 6893,
-   "story": "An interview with OpenAI's Jakub Pachocki on enforcing a slowdown using “perplexity” scores, RSI progress, Anthropic sharing its perplexity scores, and more"
+   "title": "Introducing Transcribe 2.0. The world’s best open speech recognition model, giving a new meaning to…",
+   "url": "https://x.com/cohere/status/2129946885452615697",
+   "source": "𝕏 @cohere",
+   "published_at": "2026-12-07T14:31:24Z",
+   "text": "Introducing Transcribe 2.0. The world’s best open speech recognition model, giving a new meaning to state-of-the-art. Now also available in Nano size. Released under Apache 2.0",
+   "author_name": "Cohere",
+   "likes": 6908,
+   "story": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version"
   },
   {
    "title": "Claude Code 2.1.339 released",
@@ -28,14 +28,17 @@
    "text": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry · Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy · Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off (anthropics/claude-code#113656) · Added Remote Control, /background and /fork to Code Mode"
   },
   {
-   "title": "Introducing Transcribe 2.0. The world’s best open speech recognition model, giving a new meaning to…",
-   "url": "https://x.com/cohere/status/2129946885452615697",
-   "source": "𝕏 @cohere",
-   "published_at": "2026-12-07T14:31:24Z",
-   "text": "Introducing Transcribe 2.0. The world’s best open speech recognition model, giving a new meaning to state-of-the-art. Now also available in Nano size. Released under Apache 2.0",
-   "author_name": "Cohere",
-   "likes": 6877,
-   "story": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version"
+   "title": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
+   "url": "https://x.com/Muse/status/2129940740986098044",
+   "source": "𝕏 @Muse",
+   "published_at": "2026-12-07T14:06:59Z",
+   "text": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
+   "author_name": "Muse",
+   "likes": 7085,
+   "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months",
+   "links": [
+    "https://muse.ai"
+   ]
   },
   {
    "title": "Testimony: Tim Teter told Jensen Huang “right away” of Nvidia's October 2025 Megaspeed sales block,…",
@@ -50,22 +53,19 @@
    "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
    "source": "Hacker News",
    "published_at": "2026-12-07T17:00:54Z",
-   "text": "578 points and 316 comments on Hacker News.",
-   "points": 578,
+   "text": "586 points and 316 comments on Hacker News.",
+   "points": 586,
    "discussion": "https://news.ycombinator.com/item?id=50797510"
   },
   {
-   "title": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
-   "url": "https://x.com/Muse/status/2129940740986098044",
-   "source": "𝕏 @Muse",
-   "published_at": "2026-12-07T14:06:59Z",
-   "text": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
-   "author_name": "Muse",
-   "likes": 7051,
-   "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months",
-   "links": [
-    "https://muse.ai"
-   ]
+   "title": "The New York Times is suing SpaceXSI, claiming that millions of its articles were used without perm…",
+   "url": "https://x.com/AndrewCurran_/status/2130181398111690821",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-12-08T06:03:16Z",
+   "text": "The New York Times is suing SpaceXSI, claiming that millions of its articles were used without permission to train Grok, and is seeking billions of dollars in damages.",
+   "author_name": "Andrew Curran",
+   "likes": 307,
+   "story": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news articles to develop and deploy generative AI powering Grok"
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -82,6 +82,23 @@
    "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
+   "title": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely r…",
+   "url": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html?unlocked_article_code=1.WFE.sg8U.T6zQNXsoLHwJ",
+   "source": "New York Times",
+   "published_at": "2026-12-07T23:51:14Z",
+   "text": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it sometime in November, raising fears at the NSA. Recent discoveries by Anthropic and OpenAI in a common encryption standard on the internet has incited alarm within the Trump administration.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
+   "url": "https://zhoujingyu.com/nedo/",
+   "source": "Hacker News",
+   "published_at": "2026-12-08T02:03:23Z",
+   "text": "131 points and 16 comments on Hacker News.",
+   "points": 131,
+   "discussion": "https://news.ycombinator.com/item?id=50803387"
+  },
+  {
    "title": "Sources: Chinese smugglers have turned to the UK, France, Germany, and Denmark to purchase Nvidia A…",
    "url": "https://www.ft.com/content/e743600e-c23c-4e10-960b-421d689f8fa0?accessToken=zwAAAaLruQAZk88o4wGGsw1DttO7B8A2Ebo5stPnQ2AOwjxOENOWC0IdaJ-PoNO8hCR4-otFxNOyd3riaJjPLwE.MEUCIQDxjaoTdMWBHXk8ZDtaHoOthQCmQCFMziN0eEN44fLPpAIgMImvCYfLZuMDYgWhoQ6PELynIA1APvCZgQ8Bsw5-E9E&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
    "source": "Financial Times",
@@ -90,39 +107,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "The New York Times is suing SpaceXSI, claiming that millions of its articles were used without perm…",
-   "url": "https://x.com/AndrewCurran_/status/2130181398111690821",
-   "source": "𝕏 @AndrewCurran_",
-   "published_at": "2026-12-08T06:03:16Z",
-   "text": "The New York Times is suing SpaceXSI, claiming that millions of its articles were used without permission to train Grok, and is seeking billions of dollars in damages.",
-   "author_name": "Andrew Curran",
-   "likes": 288,
-   "story": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news articles to develop and deploy generative AI powering Grok"
-  },
-  {
-   "title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation",
-   "url": "https://zhoujingyu.com/nedo/",
-   "source": "Hacker News",
-   "published_at": "2026-12-08T02:03:23Z",
-   "text": "128 points and 14 comments on Hacker News.",
-   "points": 128,
-   "discussion": "https://news.ycombinator.com/item?id=50803387"
-  },
-  {
-   "title": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox ac…",
-   "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/",
-   "source": "Josh Boswell / CBS News",
-   "published_at": "2026-12-07T16:40:46Z",
-   "text": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox acquisition, including to “keep supplying” Nvidia GPUs to China. Nvidia made a “secret agreement” in 2020 with the Chinese government that helped state-controlled …",
-   "via": "Techmeme"
-  },
-  {
    "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
    "url": "https://news.ycombinator.com/item?id=50796504",
    "source": "Hacker News",
    "published_at": "2026-12-07T15:39:06Z",
-   "text": "379 points and 342 comments on Hacker News.",
-   "points": 379,
+   "text": "384 points and 348 comments on Hacker News.",
+   "points": 384,
    "discussion": "https://news.ycombinator.com/item?id=50796504"
   },
   {
@@ -131,6 +121,14 @@
    "source": "Anthropic",
    "published_at": "2026-12-05T19:47:04Z",
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+  },
+  {
+   "title": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox ac…",
+   "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/",
+   "source": "Josh Boswell / CBS News",
+   "published_at": "2026-12-07T16:40:46Z",
+   "text": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox acquisition, including to “keep supplying” Nvidia GPUs to China. Nvidia made a “secret agreement” in 2020 with the Chinese government that helped state-controlled …",
+   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
