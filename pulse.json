@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T01:06:51Z",
+ "generated_at": "2026-12-08T01:35:20Z",
  "items": [
   {
    "title": "Dario Amodei says the US should only pause AI if China joins a verifiable global pause; a likelier…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-07T14:06:59Z",
    "text": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
    "author_name": "Muse",
-   "likes": 6101,
+   "likes": 6142,
    "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months",
    "links": [
     "https://muse.ai"
@@ -43,8 +43,8 @@
    "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
    "source": "Hacker News",
    "published_at": "2026-12-07T17:00:54Z",
-   "text": "427 points and 258 comments on Hacker News.",
-   "points": 427,
+   "text": "440 points and 260 comments on Hacker News.",
+   "points": 440,
    "discussion": "https://news.ycombinator.com/item?id=50797510"
   },
   {
@@ -74,8 +74,8 @@
    "url": "https://cohere.com/blog/transcribe-2",
    "source": "Hacker News",
    "published_at": "2026-12-07T19:49:54Z",
-   "text": "232 points and 80 comments on Hacker News.",
-   "points": 232,
+   "text": "243 points and 82 comments on Hacker News.",
+   "points": 243,
    "discussion": "https://news.ycombinator.com/item?id=50799662"
   },
   {
@@ -91,8 +91,8 @@
    "url": "https://news.ycombinator.com/item?id=50796504",
    "source": "Hacker News",
    "published_at": "2026-12-07T15:39:06Z",
-   "text": "146 points and 140 comments on Hacker News.",
-   "points": 146,
+   "text": "162 points and 151 comments on Hacker News.",
+   "points": 162,
    "discussion": "https://news.ycombinator.com/item?id=50796504"
   },
   {
@@ -120,11 +120,11 @@
    "discussion": "https://news.ycombinator.com/item?id=50788769"
   },
   {
-   "title": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round…",
-   "url": "https://www.ft.com/content/5cc089ff-ccc6-4e43-ad3d-cf637b1c13a3",
-   "source": "Rafe Rosner-Uddin / Financi…",
-   "published_at": "2026-12-07T10:40:48Z",
-   "text": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round, at a $140B+ valuation; sources say Jeff Bezos invested $2B. Rocket company raises additional $10bn in push to challenge SpaceX's dominance of launch market",
+   "title": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely r…",
+   "url": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html?unlocked_article_code=1.WFE.sg8U.T6zQNXsoLHwJ",
+   "source": "New York Times",
+   "published_at": "2026-12-07T23:51:14Z",
+   "text": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it in November, raising fears at the NSA. Recent discoveries by Anthropic and OpenAI in a common encryption standard on the internet has incited alarm within the Trump administration.",
    "via": "Techmeme"
   }
  ],
