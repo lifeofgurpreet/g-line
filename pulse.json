@@ -1,35 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T01:35:20Z",
+ "generated_at": "2026-12-08T02:06:34Z",
  "items": [
-  {
-   "title": "Dario Amodei says the US should only pause AI if China joins a verifiable global pause; a likelier…",
-   "url": "https://x.com/darioamodei/status/2129780817027379486",
-   "source": "Dario Amodei / @darioamodei",
-   "published_at": "2026-12-07T05:41:12Z",
-   "text": "Dario Amodei says the US should only pause AI if China joins a verifiable global pause; a likelier slowdown pairs regulation in democracies with curbs on China. To reiterate my views across both pacing letters: Anthropic should not unilaterally pause, and the US AI industry should not unilaterally pause, but if there was a truly global, verifiable pause that included China, then yes, we should do it. I think the chances of that happenin...",
-   "via": "Techmeme"
-  },
-  {
-   "title": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
-   "url": "https://x.com/Muse/status/2129940740986098044",
-   "source": "𝕏 @Muse",
-   "published_at": "2026-12-07T14:06:59Z",
-   "text": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
-   "author_name": "Muse",
-   "likes": 6142,
-   "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months",
-   "links": [
-    "https://muse.ai"
-   ]
-  },
-  {
-   "title": "Claude Code 2.1.339 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
-   "source": "Claude Code releases",
-   "published_at": "2026-12-07T21:23:46Z",
-   "text": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry · Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy · Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off (anthropics/claude-code#113656) · Added Remote Control, /background and /fork to Code Mode"
-  },
   {
    "title": "The House Foreign Affairs and China committees release a 183-page transcript of Nvidia general coun…",
    "url": "https://www.cbsnews.com/news/tim-teter-nvidia-general-counsel-house-transcript-jensen-huang-china/",
@@ -39,12 +11,50 @@
    "via": "Techmeme"
   },
   {
+   "title": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is…",
+   "url": "https://x.com/DarioAmodei/status/2129813875638100084",
+   "source": "𝕏 @DarioAmodei",
+   "published_at": "2026-12-07T05:42:52Z",
+   "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
+   "author_name": "Dario Amodei",
+   "likes": 6565,
+   "story": "Dario Amodei says the US should only pause AI if China joins a verifiable global pause; a likelier slowdown pairs regulation in democracies with curbs on China"
+  },
+  {
+   "title": "Claude Code 2.1.339 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+   "source": "Claude Code releases",
+   "published_at": "2026-12-07T21:23:46Z",
+   "text": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry · Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy · Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off (anthropics/claude-code#113656) · Added Remote Control, /background and /fork to Code Mode"
+  },
+  {
+   "title": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
+   "url": "https://x.com/Muse/status/2129940740986098044",
+   "source": "𝕏 @Muse",
+   "published_at": "2026-12-07T14:06:59Z",
+   "text": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
+   "author_name": "Muse",
+   "likes": 6212,
+   "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months",
+   "links": [
+    "https://muse.ai"
+   ]
+  },
+  {
+   "title": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox ac…",
+   "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/",
+   "source": "Josh Boswell / CBS News",
+   "published_at": "2026-12-07T16:40:46Z",
+   "text": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox acquisition, including to “keep supplying” Nvidia GPUs to China. Nvidia made a “secret agreement” in 2020 with the Chinese government that helped state-controlled …",
+   "via": "Techmeme"
+  },
+  {
    "title": "They are vibecoding in the field",
    "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
    "source": "Hacker News",
    "published_at": "2026-12-07T17:00:54Z",
-   "text": "440 points and 260 comments on Hacker News.",
-   "points": 440,
+   "text": "450 points and 262 comments on Hacker News.",
+   "points": 450,
    "discussion": "https://news.ycombinator.com/item?id=50797510"
   },
   {
@@ -62,11 +72,11 @@
    "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
-   "title": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox ac…",
-   "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/",
-   "source": "Josh Boswell / CBS News",
-   "published_at": "2026-12-07T16:40:46Z",
-   "text": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox acquisition, including to “keep supplying” Nvidia GPUs to China. Nvidia made a “secret agreement” in 2020 with the Chinese government that helped state-controlled …",
+   "title": "Transcript: Tim Teter said Nvidia blocked several Super Micro deals over concerns about potential e…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-blocked-some-super-micro-deals-over-concerns-about-smuggled-chips",
+   "source": "Bloomberg",
+   "published_at": "2026-12-08T00:55:48Z",
+   "text": "Transcript: Tim Teter said Nvidia blocked several Super Micro deals over concerns about potential end users; Nvidia tracks who buys its chips via server makers. Nvidia Corp. blocked several sales deals with server-computer provider Super Micro Computer Inc. over concerns about the potential end users …",
    "via": "Techmeme"
   },
   {
@@ -74,8 +84,8 @@
    "url": "https://cohere.com/blog/transcribe-2",
    "source": "Hacker News",
    "published_at": "2026-12-07T19:49:54Z",
-   "text": "243 points and 82 comments on Hacker News.",
-   "points": 243,
+   "text": "254 points and 89 comments on Hacker News.",
+   "points": 254,
    "discussion": "https://news.ycombinator.com/item?id=50799662"
   },
   {
@@ -91,8 +101,8 @@
    "url": "https://news.ycombinator.com/item?id=50796504",
    "source": "Hacker News",
    "published_at": "2026-12-07T15:39:06Z",
-   "text": "162 points and 151 comments on Hacker News.",
-   "points": 162,
+   "text": "180 points and 161 comments on Hacker News.",
+   "points": 180,
    "discussion": "https://news.ycombinator.com/item?id=50796504"
   },
   {
@@ -115,17 +125,9 @@
    "url": "https://twitter.com/game00dev/status/2129709935953076495",
    "source": "Hacker News",
    "published_at": "2026-12-06T22:53:09Z",
-   "text": "577 points and 162 comments on Hacker News.",
-   "points": 577,
+   "text": "579 points and 162 comments on Hacker News.",
+   "points": 579,
    "discussion": "https://news.ycombinator.com/item?id=50788769"
-  },
-  {
-   "title": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely r…",
-   "url": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html?unlocked_article_code=1.WFE.sg8U.T6zQNXsoLHwJ",
-   "source": "New York Times",
-   "published_at": "2026-12-07T23:51:14Z",
-   "text": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it in November, raising fears at the NSA. Recent discoveries by Anthropic and OpenAI in a common encryption standard on the internet has incited alarm within the Trump administration.",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
