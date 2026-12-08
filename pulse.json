@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T15:37:45Z",
+ "generated_at": "2026-12-08T16:09:41Z",
  "items": [
   {
-   "title": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjectur…",
-   "url": "https://x.com/__alpoge__/status/2130080183470411888",
-   "source": "Levent / @__alpoge__",
-   "published_at": "2026-12-08T02:33:15Z",
-   "text": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjecture, effective Mordell and Roth, Vojta's conjecture, and more. a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude. 1. abc (over number fields, uniform, optimal to first order, Szpiro, ...) 2. effective Roth (subspace, ...) 3. effective Mordell (Shafarevich, ...) 4. Vojta (Bombieri-Lang, ...) 5...",
+   "title": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KY…",
+   "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+   "source": "Brad Smith / Microsoft",
+   "published_at": "2026-12-08T12:36:42Z",
+   "text": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KYC requirements, banning RSI with unlimited compute, and more. AI must remain under human control. Yet in 2026, AI systems have defied instructions, AI-enabled cyberattacks have penetrated …",
    "via": "Techmeme"
   },
   {
-   "title": "AI safety can’t wait. That’s why today we’re calling for action on five fronts to help address it:…",
-   "url": "https://x.com/satyanadella/status/2130308889682063790",
-   "source": "𝕏 @satyanadella",
-   "published_at": "2026-12-08T14:29:53Z",
-   "text": "AI safety can’t wait. That’s why today we’re calling for action on five fronts to help address it: • Place legal limits on the development and use of the most dangerous AI capabilities • Adopt safety regulation, including government evaluations, for advanced frontier models •…",
-   "author_name": "Satya Nadella",
-   "likes": 987,
-   "story": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt frontier AI releases, limits on “dangerous” capabilities like RSI, KYC, and more"
+   "title": "a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily…",
+   "url": "https://x.com/__alpoge__/status/2130080183470411888",
+   "source": "𝕏 @__alpoge__",
+   "published_at": "2026-12-07T23:21:05Z",
+   "text": "a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude. 1. abc (over number fields, uniform, optimal to first order, Szpiro, …) 2. effective Roth (subspace, …) 3. effective Mordell (Shafarevich, …) 4. Vojta…",
+   "author_name": "levent",
+   "likes": 23111,
+   "story": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjecture, effective Mordell and Roth, Vojta's conjecture, and more"
   },
   {
    "title": "Claude Code 2.1.339 released",
@@ -34,25 +34,25 @@
    "published_at": "2026-12-08T07:45:51Z",
    "text": "Some new details from the NYT: it was ECC. You don't need quantum. (I took a lot of heat for saying this at the time) Anthropic found it in October, and OpenAI discovered something very similar in November. At that point the NSA asked both of them to stop working on research of…",
    "author_name": "Andrew Curran",
-   "likes": 1171,
+   "likes": 1231,
    "story": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it sometime in November, raising fears at the NSA"
   },
   {
-   "title": "Transcript: Tim Teter said Nvidia blocked several Supermicro deals over concerns about potential en…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-blocked-some-super-micro-deals-over-concerns-about-smuggled-chips",
-   "source": "Bloomberg",
-   "published_at": "2026-12-08T00:55:48Z",
-   "text": "Transcript: Tim Teter said Nvidia blocked several Supermicro deals over concerns about potential end users; Nvidia tracks who buys its chips via server makers",
+   "title": "Testimony: Tim Teter told Jensen Huang “right away” of Nvidia's October 2025 Megaspeed sales block,…",
+   "url": "https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html",
+   "source": "Dan Mangan / CNBC",
+   "published_at": "2026-12-07T22:30:58Z",
+   "text": "Testimony: Tim Teter told Jensen Huang “right away” of Nvidia's October 2025 Megaspeed sales block, contradicting Huang, who said he learned “quite a bit later”",
    "via": "Techmeme"
   },
   {
-   "title": "Jeveration: A frozen vision-language model –> 512 px image as one decision",
-   "url": "https://carol-lyh.github.io/Jeveration/",
+   "title": "They are vibecoding in the field",
+   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
    "source": "Hacker News",
-   "published_at": "2026-12-08T07:54:20Z",
-   "text": "121 points and 17 comments on Hacker News.",
-   "points": 121,
-   "discussion": "https://news.ycombinator.com/item?id=50805459"
+   "published_at": "2026-12-07T17:00:54Z",
+   "text": "649 points and 342 comments on Hacker News.",
+   "points": 649,
+   "discussion": "https://news.ycombinator.com/item?id=50797510"
   },
   {
    "title": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude knock up a…",
@@ -61,7 +61,7 @@
    "published_at": "2026-12-07T21:48:48Z",
    "text": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude knock up a UI that includes a live transcription mode, details here:",
    "author_name": "Simon Willison",
-   "likes": 648,
+   "likes": 657,
    "story": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version",
    "links": [
     "https://simonwillison.net/2026/Dec/7/transcribe-2/"
@@ -83,13 +83,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "They are vibecoding in the field",
-   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+   "title": "Jeveration: A frozen vision-language model –> 512 px image as one decision",
+   "url": "https://carol-lyh.github.io/Jeveration/",
    "source": "Hacker News",
-   "published_at": "2026-12-07T17:00:54Z",
-   "text": "640 points and 339 comments on Hacker News.",
-   "points": 640,
-   "discussion": "https://news.ycombinator.com/item?id=50797510"
+   "published_at": "2026-12-08T07:54:20Z",
+   "text": "124 points and 18 comments on Hacker News.",
+   "points": 124,
+   "discussion": "https://news.ycombinator.com/item?id=50805459"
   },
   {
    "title": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news arti…",
@@ -104,8 +104,8 @@
    "url": "https://cohere.com/blog/transcribe-2",
    "source": "Hacker News",
    "published_at": "2026-12-07T19:49:54Z",
-   "text": "403 points and 115 comments on Hacker News.",
-   "points": 403,
+   "text": "408 points and 118 comments on Hacker News.",
+   "points": 408,
    "discussion": "https://news.ycombinator.com/item?id=50799662"
   },
   {
@@ -128,8 +128,8 @@
    "url": "https://news.ycombinator.com/item?id=50796504",
    "source": "Hacker News",
    "published_at": "2026-12-07T15:39:06Z",
-   "text": "441 points and 394 comments on Hacker News.",
-   "points": 441,
+   "text": "448 points and 400 comments on Hacker News.",
+   "points": 448,
    "discussion": "https://news.ycombinator.com/item?id=50796504"
   }
  ],
