@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T17:48:03Z",
+ "generated_at": "2026-12-08T18:19:45Z",
  "items": [
   {
    "title": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KY…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-08T17:02:42Z",
    "text": "Nano Banana 3 is here. 🍌 Our most precise image model yet is built for step-by-step editing - letting you isolate objects, split scenes into layers, and create transparent backgrounds.…",
    "author_name": "Google DeepMind",
-   "likes": 5452,
+   "likes": 9017,
    "story": "Google updates the Gemini app with a template gallery and the ability to reuse styles; Nano Banana 3 costs the same via its API as Nano Banana 2.1"
   },
   {
@@ -28,24 +28,24 @@
    "text": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry · Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy · Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off (anthropics/claude-code#113656) · Added Remote Control, /background and /fork to Code Mode"
   },
   {
-   "title": "Four weeks after the first Muse Ember, Meta's Muse Ember 1.1 scores 41 on the Artificial Analysis I…",
-   "url": "https://x.com/ArtificialAnlys/status/2130340799162560698",
-   "source": "𝕏 @ArtificialAnlys",
-   "published_at": "2026-12-08T16:36:40Z",
-   "text": "Four weeks after the first Muse Ember, Meta's Muse Ember 1.1 scores 41 on the Artificial Analysis Intelligence Index, up 5 points and about 1.75x cheaper per task Muse Ember 1.1 replaces Muse Ember as @AIatMeta's efficient-tier model, with input and output token prices 30% lower…",
-   "author_name": "Artificial Analysis",
-   "likes": 324,
-   "story": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $0.07/1M input and $0.35/1M output tokens, 30% below Ember 1.0"
+   "title": "Anthropic has updated their usage policy: 'Starting today, our Usage Policy will prohibit using Cla…",
+   "url": "https://x.com/AndrewCurran_/status/2130349842480402538",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-12-08T17:12:37Z",
+   "text": "Anthropic has updated their usage policy: 'Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on.'",
+   "author_name": "Andrew Curran",
+   "likes": 678,
+   "story": "Anthropic updates its Usage Policy to prohibit using Claude to develop methods to break widely used cryptography or solve the math problems behind its security"
   },
   {
-   "title": "Some new details from the NYT: it was ECC. You don't need quantum. (I took a lot of heat for saying…",
-   "url": "https://x.com/AndrewCurran_/status/2130207214120169839",
-   "source": "𝕏 @AndrewCurran_",
-   "published_at": "2026-12-08T07:45:51Z",
-   "text": "Some new details from the NYT: it was ECC. You don't need quantum. (I took a lot of heat for saying this at the time) Anthropic found it in October, and OpenAI discovered something very similar in November. At that point the NSA asked both of them to stop working on research of…",
-   "author_name": "Andrew Curran",
-   "likes": 1352,
-   "story": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it sometime in November, raising fears at the NSA"
+   "title": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at ag…",
+   "url": "https://x.com/alexandr_wang/status/2130332213539639763",
+   "source": "𝕏 @alexandr_wang",
+   "published_at": "2026-12-08T16:02:34Z",
+   "text": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at agents, coding and multimodal tasks, and it costs about half as much per task",
+   "author_name": "Alexandr Wang",
+   "likes": 2602,
+   "story": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $0.07/1M input and $0.35/1M output tokens, 30% below Ember 1.0"
   },
   {
    "title": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjectur…",
@@ -60,8 +60,8 @@
    "url": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
    "source": "Hacker News",
    "published_at": "2026-12-08T15:34:23Z",
-   "text": "84 points and 63 comments on Hacker News.",
-   "points": 84,
+   "text": "97 points and 70 comments on Hacker News.",
+   "points": 97,
    "discussion": "https://news.ycombinator.com/item?id=50809692"
   },
   {
@@ -71,7 +71,7 @@
    "published_at": "2026-12-07T21:48:48Z",
    "text": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude knock up a UI that includes a live transcription mode, details here:",
    "author_name": "Simon Willison",
-   "likes": 696,
+   "likes": 704,
    "story": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version",
    "links": [
     "https://simonwillison.net/2026/Dec/7/transcribe-2/"
@@ -85,28 +85,11 @@
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
   },
   {
-   "title": "Sources: Chinese smugglers have turned to the UK, France, Germany, and Denmark to purchase Nvidia A…",
-   "url": "https://www.ft.com/content/e743600e-c23c-4e10-960b-421d689f8fa0?accessToken=zwAAAaLruQAZk88o4wGGsw1DttO7B8A2Ebo5stPnQ2AOwjxOENOWC0IdaJ-PoNO8hCR4-otFxNOyd3riaJjPLwE.MEUCIQDxjaoTdMWBHXk8ZDtaHoOthQCmQCFMziN0eEN44fLPpAIgMImvCYfLZuMDYgWhoQ6PELynIA1APvCZgQ8Bsw5-E9E&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
-   "source": "Financial Times",
-   "published_at": "2026-12-08T06:15:58Z",
-   "text": "Sources: Chinese smugglers have turned to the UK, France, Germany, and Denmark to purchase Nvidia AI chips after a US crackdown on illegal trading via SE Asia. US crackdown on illegal trading through south-east Asia has left Beijing's technology sector racing to shore up AI computing power",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Jeveration: A frozen vision-language model –> 512 px image as one decision",
-   "url": "https://carol-lyh.github.io/Jeveration/",
-   "source": "Hacker News",
-   "published_at": "2026-12-08T07:54:20Z",
-   "text": "138 points and 21 comments on Hacker News.",
-   "points": 138,
-   "discussion": "https://news.ycombinator.com/item?id=50805459"
-  },
-  {
-   "title": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news arti…",
-   "url": "https://www.nytimes.com/2026/12/08/business/media/spacex-ai-new-york-times.html?unlocked_article_code=1.WVE.18y3.J0d3qjQR3Ayj&smid=url-share",
-   "source": "Karen Weise / New York Times",
-   "published_at": "2026-12-08T06:56:13Z",
-   "text": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news articles to develop and deploy generative AI powering Grok. The lawsuit is the latest legal challenge by The Times over the unauthorized use of its news articles to develop and deploy generative A.I.",
+   "title": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely r…",
+   "url": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html?unlocked_article_code=1.WFE.sg8U.T6zQNXsoLHwJ",
+   "source": "New York Times",
+   "published_at": "2026-12-07T23:51:14Z",
+   "text": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it sometime in November, raising fears at the NSA. Recent discoveries by Anthropic and OpenAI in a common encryption standard on the internet has incited alarm within the Trump administration.",
    "via": "Techmeme"
   },
   {
@@ -114,9 +97,17 @@
    "url": "https://twitter.com/game00dev/status/2129709935953076495",
    "source": "Hacker News",
    "published_at": "2026-12-06T22:53:09Z",
-   "text": "599 points and 165 comments on Hacker News.",
-   "points": 599,
+   "text": "600 points and 165 comments on Hacker News.",
+   "points": 600,
    "discussion": "https://news.ycombinator.com/item?id=50788769"
+  },
+  {
+   "title": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news arti…",
+   "url": "https://www.nytimes.com/2026/12/08/business/media/spacex-ai-new-york-times.html?unlocked_article_code=1.WVE.18y3.J0d3qjQR3Ayj&smid=url-share",
+   "source": "Karen Weise / New York Times",
+   "published_at": "2026-12-08T06:56:13Z",
+   "text": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news articles to develop and deploy generative AI that powers Grok. The lawsuit is the latest legal challenge by The Times over the unauthorized use of its news articles to develop and deploy generative A.I.",
+   "via": "Techmeme"
   },
   {
    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
@@ -126,11 +117,19 @@
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
-   "title": "Sources: Amazon is favored over Google and OpenAI to build the UK's largest data center, in Teessid…",
-   "url": "https://www.itv.com/news/2026-12-07/amazon-expected-to-build-uks-biggest-datacentre-on-old-redcar-steel-site",
-   "source": "Robert Peston / ITV News",
-   "published_at": "2026-12-08T14:30:51Z",
-   "text": "Sources: Amazon is favored over Google and OpenAI to build the UK's largest data center, in Teesside with 1.4GW by 2029, after Anthropic exited exclusive talks. Amazon is the favourite to build the UK's biggest data centre on the 220-acre site of the old Redcar steelworks in Teesside, in a competition against Google and OpenAI.",
+   "title": "Sources: Chinese smugglers have turned to the UK, France, Germany, and Denmark to purchase Nvidia A…",
+   "url": "https://www.ft.com/content/e743600e-c23c-4e10-960b-421d689f8fa0?accessToken=zwAAAaLruQAZk88o4wGGsw1DttO7B8A2Ebo5stPnQ2AOwjxOENOWC0IdaJ-PoNO8hCR4-otFxNOyd3riaJjPLwE.MEUCIQDxjaoTdMWBHXk8ZDtaHoOthQCmQCFMziN0eEN44fLPpAIgMImvCYfLZuMDYgWhoQ6PELynIA1APvCZgQ8Bsw5-E9E&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
+   "source": "Financial Times",
+   "published_at": "2026-12-08T06:15:58Z",
+   "text": "Sources: Chinese smugglers have turned to the UK, France, Germany, and Denmark to purchase Nvidia AI chips after a US crackdown on illegal trading via SE Asia. US crackdown on illegal trading through south-east Asia has left Beijing's technology sector racing to shore up AI computing power",
+   "via": "Techmeme"
+  },
+  {
+   "title": "The UK AISI says Kimi K3.1 Pro matches Claude Mythos 5 on three new cyber ranges, the first time an…",
+   "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+   "source": "AI Security Institute",
+   "published_at": "2026-12-08T17:15:59Z",
+   "text": "The UK AISI says Kimi K3.1 Pro matches Claude Mythos 5 on three new cyber ranges, the first time an open-weight model hit this level of offensive capability. Kimi K3.1 Pro matches the performance of Claude Mythos 5 on our new cyber ranges - the first open weight model to reach this capability level.",
    "via": "Techmeme"
   }
  ],
