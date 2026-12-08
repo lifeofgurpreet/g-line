@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T12:53:23Z",
+ "generated_at": "2026-12-08T13:26:52Z",
  "items": [
   {
    "title": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjectur…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-08T07:45:51Z",
    "text": "Some new details from the NYT: it was ECC. You don't need quantum. (I took a lot of heat for saying this at the time) Anthropic found it in October, and OpenAI discovered something very similar in November. At that point the NSA asked both of them to stop working on research of…",
    "author_name": "Andrew Curran",
-   "likes": 800,
+   "likes": 875,
    "story": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it sometime in November, raising fears at the NSA"
   },
   {
@@ -28,14 +28,17 @@
    "text": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry · Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy · Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off (anthropics/claude-code#113656) · Added Remote Control, /background and /fork to Code Mode"
   },
   {
-   "title": "Introducing Transcribe 2.0. The world’s best open speech recognition model, giving a new meaning to…",
-   "url": "https://x.com/cohere/status/2129946885452615697",
-   "source": "𝕏 @cohere",
-   "published_at": "2026-12-07T14:31:24Z",
-   "text": "Introducing Transcribe 2.0. The world’s best open speech recognition model, giving a new meaning to state-of-the-art. Now also available in Nano size. Released under Apache 2.0",
-   "author_name": "Cohere",
-   "likes": 6996,
-   "story": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version"
+   "title": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude knock up a…",
+   "url": "https://x.com/simonw/status/2130056958887780487",
+   "source": "𝕏 @simonw",
+   "published_at": "2026-12-07T21:48:48Z",
+   "text": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude knock up a UI that includes a live transcription mode, details here:",
+   "author_name": "Simon Willison",
+   "likes": 610,
+   "story": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version",
+   "links": [
+    "https://simonwillison.net/2026/Dec/7/transcribe-2/"
+   ]
   },
   {
    "title": "Testimony: Tim Teter told Jensen Huang “right away” of Nvidia's October 2025 Megaspeed sales block,…",
@@ -46,13 +49,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "They are vibecoding in the field",
-   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+   "title": "Local LLM Development is here?",
+   "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
    "source": "Hacker News",
-   "published_at": "2026-12-07T17:00:54Z",
-   "text": "600 points and 323 comments on Hacker News.",
-   "points": 600,
-   "discussion": "https://news.ycombinator.com/item?id=50797510"
+   "published_at": "2026-12-08T11:43:29Z",
+   "text": "66 points and 83 comments on Hacker News.",
+   "points": 66,
+   "discussion": "https://news.ycombinator.com/item?id=50806994"
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -60,13 +63,6 @@
    "source": "Anthropic",
    "published_at": "2026-12-06T13:34:20Z",
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
-  },
-  {
-   "title": "A web app for running live transcription through Cohere Transcribe 2",
-   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-07T21:46:56Z",
-   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
    "title": "The US House Foreign Affairs and China committees release a 183-page transcript of Nvidia General C…",
@@ -77,13 +73,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Jeveration: A frozen vision-language model –> 512 px image as one decision",
-   "url": "https://carol-lyh.github.io/Jeveration/",
+   "title": "They are vibecoding in the field",
+   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
    "source": "Hacker News",
-   "published_at": "2026-12-08T07:54:20Z",
-   "text": "75 points and 11 comments on Hacker News.",
-   "points": 75,
-   "discussion": "https://news.ycombinator.com/item?id=50805459"
+   "published_at": "2026-12-07T17:00:54Z",
+   "text": "606 points and 326 comments on Hacker News.",
+   "points": 606,
+   "discussion": "https://news.ycombinator.com/item?id=50797510"
   },
   {
    "title": "Sources: Chinese smugglers have turned to the UK, France, Germany, and Denmark to purchase Nvidia A…",
@@ -94,13 +90,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
-   "url": "https://news.ycombinator.com/item?id=50796504",
+   "title": "Jeveration: A frozen vision-language model –> 512 px image as one decision",
+   "url": "https://carol-lyh.github.io/Jeveration/",
    "source": "Hacker News",
-   "published_at": "2026-12-07T15:39:06Z",
-   "text": "394 points and 360 comments on Hacker News.",
-   "points": 394,
-   "discussion": "https://news.ycombinator.com/item?id=50796504"
+   "published_at": "2026-12-08T07:54:20Z",
+   "text": "85 points and 14 comments on Hacker News.",
+   "points": 85,
+   "discussion": "https://news.ycombinator.com/item?id=50805459"
   },
   {
    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
@@ -110,19 +106,28 @@
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
+   "title": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt frontier AI releases,…",
+   "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+   "source": "Brad Smith / Microsoft",
+   "published_at": "2026-12-08T12:36:42Z",
+   "text": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt frontier AI releases, limits on “dangerous” capabilities like RSI, KYC, and more. AI must remain under human control. Yet in 2026, AI systems have defied instructions, AI-enabled cyberattacks …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+   "url": "https://cohere.com/blog/transcribe-2",
+   "source": "Hacker News",
+   "published_at": "2026-12-07T19:49:54Z",
+   "text": "387 points and 111 comments on Hacker News.",
+   "points": 387,
+   "discussion": "https://news.ycombinator.com/item?id=50799662"
+  },
+  {
    "title": "Transcript: Tim Teter said Nvidia blocked several Supermicro deals over concerns about potential en…",
    "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-blocked-some-super-micro-deals-over-concerns-about-smuggled-chips",
    "source": "Bloomberg",
    "published_at": "2026-12-08T00:55:48Z",
    "text": "Transcript: Tim Teter said Nvidia blocked several Supermicro deals over concerns about potential end users; Nvidia tracks who buys its chips via server makers",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Suno says it agrees “with the spirit” of YouTube's move to demonetize AI tracks and plans a “human-…",
-   "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
-   "source": "Ivan Mehta / TechCrunch",
-   "published_at": "2026-12-08T03:32:26Z",
-   "text": "Suno says it agrees “with the spirit” of YouTube's move to demonetize AI tracks and plans a “human-authored” badge for songs with “verifiable” human creativity. As music-streaming platforms take a hard stance against AI-generated music …",
    "via": "Techmeme"
   }
  ],
