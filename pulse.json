@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T16:09:41Z",
+ "generated_at": "2026-12-08T16:41:50Z",
  "items": [
   {
    "title": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KY…",
@@ -11,14 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily…",
-   "url": "https://x.com/__alpoge__/status/2130080183470411888",
-   "source": "𝕏 @__alpoge__",
-   "published_at": "2026-12-07T23:21:05Z",
-   "text": "a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude. 1. abc (over number fields, uniform, optimal to first order, Szpiro, …) 2. effective Roth (subspace, …) 3. effective Mordell (Shafarevich, …) 4. Vojta…",
-   "author_name": "levent",
-   "likes": 23111,
-   "story": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjecture, effective Mordell and Roth, Vojta's conjecture, and more"
+   "title": "Muse Ember 1.1 is now available and is pushing the Pareto frontier. Free for the next week on the M…",
+   "url": "https://x.com/finkd/status/2130331586524819547",
+   "source": "𝕏 @finkd",
+   "published_at": "2026-12-08T16:00:04Z",
+   "text": "Muse Ember 1.1 is now available and is pushing the Pareto frontier. Free for the next week on the Meta Model API.",
+   "author_name": "Mark Zuckerberg",
+   "likes": 2190,
+   "story": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $0.07/1M input and $0.35/1M output tokens, 30% below Ember 1.0"
   },
   {
    "title": "Claude Code 2.1.339 released",
@@ -28,14 +28,14 @@
    "text": "Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry · Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy · Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off (anthropics/claude-code#113656) · Added Remote Control, /background and /fork to Code Mode"
   },
   {
-   "title": "Some new details from the NYT: it was ECC. You don't need quantum. (I took a lot of heat for saying…",
-   "url": "https://x.com/AndrewCurran_/status/2130207214120169839",
-   "source": "𝕏 @AndrewCurran_",
-   "published_at": "2026-12-08T07:45:51Z",
-   "text": "Some new details from the NYT: it was ECC. You don't need quantum. (I took a lot of heat for saying this at the time) Anthropic found it in October, and OpenAI discovered something very similar in November. At that point the NSA asked both of them to stop working on research of…",
-   "author_name": "Andrew Curran",
-   "likes": 1231,
-   "story": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it sometime in November, raising fears at the NSA"
+   "title": "a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily…",
+   "url": "https://x.com/__alpoge__/status/2130080183470411888",
+   "source": "𝕏 @__alpoge__",
+   "published_at": "2026-12-07T23:21:05Z",
+   "text": "a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude. 1. abc (over number fields, uniform, optimal to first order, Szpiro, …) 2. effective Roth (subspace, …) 3. effective Mordell (Shafarevich, …) 4. Vojta…",
+   "author_name": "levent",
+   "likes": 23435,
+   "story": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjecture, effective Mordell and Roth, Vojta's conjecture, and more"
   },
   {
    "title": "Testimony: Tim Teter told Jensen Huang “right away” of Nvidia's October 2025 Megaspeed sales block,…",
@@ -50,22 +50,19 @@
    "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
    "source": "Hacker News",
    "published_at": "2026-12-07T17:00:54Z",
-   "text": "649 points and 342 comments on Hacker News.",
-   "points": 649,
+   "text": "656 points and 347 comments on Hacker News.",
+   "points": 656,
    "discussion": "https://news.ycombinator.com/item?id=50797510"
   },
   {
-   "title": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude knock up a…",
-   "url": "https://x.com/simonw/status/2130056958887780487",
-   "source": "𝕏 @simonw",
-   "published_at": "2026-12-07T21:48:48Z",
-   "text": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude knock up a UI that includes a live transcription mode, details here:",
-   "author_name": "Simon Willison",
-   "likes": 657,
-   "story": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version",
-   "links": [
-    "https://simonwillison.net/2026/Dec/7/transcribe-2/"
-   ]
+   "title": "Some new details from the NYT: it was ECC. You don't need quantum. (I took a lot of heat for saying…",
+   "url": "https://x.com/AndrewCurran_/status/2130207214120169839",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-12-08T07:45:51Z",
+   "text": "Some new details from the NYT: it was ECC. You don't need quantum. (I took a lot of heat for saying this at the time) Anthropic found it in October, and OpenAI discovered something very similar in November. At that point the NSA asked both of them to stop working on research of…",
+   "author_name": "Andrew Curran",
+   "likes": 1269,
+   "story": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it sometime in November, raising fears at the NSA"
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -73,6 +70,13 @@
    "source": "Anthropic",
    "published_at": "2026-12-06T13:34:20Z",
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
+  },
+  {
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-07T21:46:56Z",
+   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
    "title": "Sources: Chinese smugglers have turned to the UK, France, Germany, and Denmark to purchase Nvidia A…",
@@ -87,26 +91,26 @@
    "url": "https://carol-lyh.github.io/Jeveration/",
    "source": "Hacker News",
    "published_at": "2026-12-08T07:54:20Z",
-   "text": "124 points and 18 comments on Hacker News.",
-   "points": 124,
+   "text": "129 points and 19 comments on Hacker News.",
+   "points": 129,
    "discussion": "https://news.ycombinator.com/item?id=50805459"
   },
   {
-   "title": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news arti…",
-   "url": "https://www.nytimes.com/2026/12/08/business/media/spacex-ai-new-york-times.html?unlocked_article_code=1.WVE.18y3.J0d3qjQR3Ayj&smid=url-share",
-   "source": "Karen Weise / New York Times",
-   "published_at": "2026-12-08T06:56:13Z",
-   "text": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news articles to develop and deploy generative AI powering Grok. The lawsuit is the latest legal challenge by The Times over the unauthorized use of its news articles to develop and deploy generative A.I.",
+   "title": "Unsealed indictment: the DOJ adds Chinese CEO Shuwei Shao to a prosecution alleging $2.5B in Nvidia…",
+   "url": "https://apnews.com/article/nvidia-megaspeed-justice-department-chips-china-67fe564c3127ff479cc61f6b170ee8e5",
+   "source": "Associated Press",
+   "published_at": "2026-12-08T16:40:58Z",
+   "text": "Unsealed indictment: the DOJ adds Chinese CEO Shuwei Shao to a prosecution alleging $2.5B in Nvidia-powered servers were diverted to China on Megaspeed's behalf. A Chinese electronics executive working on behalf of Megaspeed conspired with other businessmen to divert computer servers …",
    "via": "Techmeme"
   },
   {
-   "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
-   "url": "https://cohere.com/blog/transcribe-2",
+   "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
+   "url": "https://news.ycombinator.com/item?id=50796504",
    "source": "Hacker News",
-   "published_at": "2026-12-07T19:49:54Z",
-   "text": "408 points and 118 comments on Hacker News.",
-   "points": 408,
-   "discussion": "https://news.ycombinator.com/item?id=50799662"
+   "published_at": "2026-12-07T15:39:06Z",
+   "text": "455 points and 411 comments on Hacker News.",
+   "points": 455,
+   "discussion": "https://news.ycombinator.com/item?id=50796504"
   },
   {
    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
@@ -116,21 +120,12 @@
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
   },
   {
-   "title": "Sources: Amazon is favored over Google and OpenAI to build the UK's largest data center, in Teessid…",
-   "url": "https://www.itv.com/news/2026-12-07/amazon-expected-to-build-uks-biggest-datacentre-on-old-redcar-steel-site",
-   "source": "Robert Peston / ITV News",
-   "published_at": "2026-12-08T14:30:51Z",
-   "text": "Sources: Amazon is favored over Google and OpenAI to build the UK's largest data center, in Teesside with 1.4GW by 2029, after Anthropic exited exclusive talks. Amazon is the favourite to build the UK's biggest data centre on the 220-acre site of the old Redcar steelworks in Teesside, in a competition against Google and OpenAI.",
+   "title": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news arti…",
+   "url": "https://www.nytimes.com/2026/12/08/business/media/spacex-ai-new-york-times.html?unlocked_article_code=1.WVE.18y3.J0d3qjQR3Ayj&smid=url-share",
+   "source": "Karen Weise / New York Times",
+   "published_at": "2026-12-08T06:56:13Z",
+   "text": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news articles to develop and deploy generative AI powering Grok. The lawsuit is the latest legal challenge by The Times over the unauthorized use of its news articles to develop and deploy generative A.I.",
    "via": "Techmeme"
-  },
-  {
-   "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
-   "url": "https://news.ycombinator.com/item?id=50796504",
-   "source": "Hacker News",
-   "published_at": "2026-12-07T15:39:06Z",
-   "text": "448 points and 400 comments on Hacker News.",
-   "points": 448,
-   "discussion": "https://news.ycombinator.com/item?id=50796504"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
