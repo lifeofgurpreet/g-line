@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T18:19:45Z",
+ "generated_at": "2026-12-08T18:52:19Z",
  "items": [
   {
-   "title": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KY…",
-   "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
-   "source": "Brad Smith / Microsoft",
-   "published_at": "2026-12-08T12:36:42Z",
-   "text": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KYC requirements, banning RSI with unlimited compute, and more. AI must remain under human control. Yet in 2026, AI systems have defied instructions, AI-enabled cyberattacks have penetrated …",
+   "title": "Google updates the Gemini app with a template gallery and the ability to reuse styles; Nano Banana…",
+   "url": "https://www.zdnet.com/innovation/google-nano-banana-3-release/",
+   "source": "David Gewirtz / ZDNET",
+   "published_at": "2026-12-08T17:22:16Z",
+   "text": "Google updates the Gemini app with a template gallery and the ability to reuse styles; Nano Banana 3 costs the same via the Gemini API as Nano Banana 2.1. Nano Banana 3 is a full professional design tool now with a new trick. It can pull apart an image so you can edit it piece by piece.",
    "via": "Techmeme"
   },
   {
-   "title": "Nano Banana 3 is here. 🍌 Our most precise image model yet is built for step-by-step editing - letti…",
-   "url": "https://x.com/GoogleDeepMind/status/2130347348953845824",
-   "source": "𝕏 @GoogleDeepMind",
-   "published_at": "2026-12-08T17:02:42Z",
-   "text": "Nano Banana 3 is here. 🍌 Our most precise image model yet is built for step-by-step editing - letting you isolate objects, split scenes into layers, and create transparent backgrounds.…",
-   "author_name": "Google DeepMind",
-   "likes": 9017,
-   "story": "Google updates the Gemini app with a template gallery and the ability to reuse styles; Nano Banana 3 costs the same via its API as Nano Banana 2.1"
+   "title": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at ag…",
+   "url": "https://x.com/alexandr_wang/status/2130332213539639763",
+   "source": "𝕏 @alexandr_wang",
+   "published_at": "2026-12-08T16:02:34Z",
+   "text": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at agents, coding and multimodal tasks, and it costs about half as much per task",
+   "author_name": "Alexandr Wang",
+   "likes": 2808,
+   "story": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $0.07/1M input and $0.35/1M output tokens, 30% below Ember 1.0"
   },
   {
    "title": "Claude Code 2.1.339 released",
@@ -34,48 +34,45 @@
    "published_at": "2026-12-08T17:12:37Z",
    "text": "Anthropic has updated their usage policy: 'Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on.'",
    "author_name": "Andrew Curran",
-   "likes": 678,
+   "likes": 923,
    "story": "Anthropic updates its Usage Policy to prohibit using Claude to develop methods to break widely used cryptography or solve the math problems behind its security"
   },
   {
-   "title": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at ag…",
-   "url": "https://x.com/alexandr_wang/status/2130332213539639763",
-   "source": "𝕏 @alexandr_wang",
-   "published_at": "2026-12-08T16:02:34Z",
-   "text": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at agents, coding and multimodal tasks, and it costs about half as much per task",
-   "author_name": "Alexandr Wang",
-   "likes": 2602,
-   "story": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $0.07/1M input and $0.35/1M output tokens, 30% below Ember 1.0"
+   "title": "AI safety can’t wait. That’s why today we’re calling for action on five fronts to help address it:…",
+   "url": "https://x.com/satyanadella/status/2130308889682063790",
+   "source": "𝕏 @satyanadella",
+   "published_at": "2026-12-08T14:29:53Z",
+   "text": "AI safety can’t wait. That’s why today we’re calling for action on five fronts to help address it: • Place legal limits on the development and use of the most dangerous AI capabilities • Adopt safety regulation, including government evaluations, for advanced frontier models •…",
+   "author_name": "Satya Nadella",
+   "likes": 2104,
+   "story": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KYC requirements, banning RSI with unlimited compute, and more"
   },
   {
-   "title": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjectur…",
-   "url": "https://x.com/__alpoge__/status/2130080183470411888",
-   "source": "Levent / @__alpoge__",
-   "published_at": "2026-12-08T02:33:15Z",
-   "text": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjecture, effective Mordell and Roth, Vojta's conjecture, and more. a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude. 1. abc (over number fields, uniform, optimal to first order, Szpiro, ...) 2. effective Roth (subspace, ...) 3. effective Mordell (Shafarevich, ...) 4. Vojta (Bombieri-Lang, ...) 5...",
+   "title": "Unsealed indictment: the DOJ adds Chinese CEO Shuwei Shao to a prosecution alleging $2.5B in Nvidia…",
+   "url": "https://apnews.com/article/nvidia-megaspeed-justice-department-chips-china-67fe564c3127ff479cc61f6b170ee8e5",
+   "source": "Associated Press",
+   "published_at": "2026-12-08T16:40:58Z",
+   "text": "Unsealed indictment: the DOJ adds Chinese CEO Shuwei Shao to a prosecution alleging $2.5B in Nvidia-powered servers were diverted to China on Megaspeed's behalf. A Chinese electronics executive working on behalf of Megaspeed conspired with other businessmen to divert computer servers …",
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic makes first payment in record £1.1B settlement",
-   "url": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
+   "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
+   "url": "https://www.inkl.com/news/19-senators-at-jensen-huangs-nvidia-china-chips-hearing-linked-to-1-2m-in-anthropic-related-donations",
    "source": "Hacker News",
-   "published_at": "2026-12-08T15:34:23Z",
-   "text": "97 points and 70 comments on Hacker News.",
-   "points": 97,
-   "discussion": "https://news.ycombinator.com/item?id=50809692"
+   "published_at": "2026-12-08T18:09:27Z",
+   "text": "210 points and 56 comments on Hacker News.",
+   "points": 210,
+   "discussion": "https://news.ycombinator.com/item?id=50812001"
   },
   {
-   "title": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude knock up a…",
-   "url": "https://x.com/simonw/status/2130056958887780487",
-   "source": "𝕏 @simonw",
-   "published_at": "2026-12-07T21:48:48Z",
-   "text": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude knock up a UI that includes a live transcription mode, details here:",
-   "author_name": "Simon Willison",
-   "likes": 704,
-   "story": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version",
-   "links": [
-    "https://simonwillison.net/2026/Dec/7/transcribe-2/"
-   ]
+   "title": "Guys, this is the craziest mathematical development in the history of humanity. You need to read th…",
+   "url": "https://x.com/rishabhkio/status/2130102253901980115",
+   "source": "𝕏 @rishabhkio",
+   "published_at": "2026-12-08T00:48:47Z",
+   "text": "Guys, this is the craziest mathematical development in the history of humanity. You need to read this right now. for those without a mathematical background, here’s what Anthropic employees are claiming to have solved, with simple examples: 1. abc conjecture: take 5 + 27 = 32.…",
+   "author_name": "Rishabh Karnawat",
+   "likes": 6990,
+   "story": "Anthropic's Levent Alpöge claims he and an unnamed colleague used Claude to prove the abc conjecture, effective Mordell and Roth, Vojta's conjecture, and more"
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -83,6 +80,13 @@
    "source": "Anthropic",
    "published_at": "2026-12-06T13:34:20Z",
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
+  },
+  {
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-07T21:46:56Z",
+   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
    "title": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely r…",
@@ -93,21 +97,30 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
-   "url": "https://twitter.com/game00dev/status/2129709935953076495",
+   "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+   "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
    "source": "Hacker News",
-   "published_at": "2026-12-06T22:53:09Z",
-   "text": "600 points and 165 comments on Hacker News.",
-   "points": 600,
-   "discussion": "https://news.ycombinator.com/item?id=50788769"
+   "published_at": "2026-12-08T14:48:53Z",
+   "text": "360 points and 255 comments on Hacker News.",
+   "points": 360,
+   "discussion": "https://news.ycombinator.com/item?id=50809071"
   },
   {
-   "title": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news arti…",
-   "url": "https://www.nytimes.com/2026/12/08/business/media/spacex-ai-new-york-times.html?unlocked_article_code=1.WVE.18y3.J0d3qjQR3Ayj&smid=url-share",
-   "source": "Karen Weise / New York Times",
-   "published_at": "2026-12-08T06:56:13Z",
-   "text": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news articles to develop and deploy generative AI that powers Grok. The lawsuit is the latest legal challenge by The Times over the unauthorized use of its news articles to develop and deploy generative A.I.",
+   "title": "Canva launches Cora, an AI assistant that generates designs across its tools, saying it will cut Ca…",
+   "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
+   "source": "Ivan Mehta / TechCrunch",
+   "published_at": "2026-12-08T18:35:54Z",
+   "text": "Canva launches Cora, an AI assistant that generates designs across its tools, saying it will cut Canva's AI costs by 90%, after an April AI revamp drove them up. Canva today released a new AI assistant, called Cora, that works across the platform's features to create designs, which Canva says will sharply reduce its AI costs.",
    "via": "Techmeme"
+  },
+  {
+   "title": "State of AI 2026 by OpenRouter",
+   "url": "https://openrouter.ai/state-of-ai/2026",
+   "source": "Hacker News",
+   "published_at": "2026-12-08T17:00:16Z",
+   "text": "74 points and 26 comments on Hacker News.",
+   "points": 74,
+   "discussion": "https://news.ycombinator.com/item?id=50810899"
   },
   {
    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
@@ -115,22 +128,6 @@
    "source": "Anthropic",
    "published_at": "2026-12-05T19:47:04Z",
    "text": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
-  },
-  {
-   "title": "Sources: Chinese smugglers have turned to the UK, France, Germany, and Denmark to purchase Nvidia A…",
-   "url": "https://www.ft.com/content/e743600e-c23c-4e10-960b-421d689f8fa0?accessToken=zwAAAaLruQAZk88o4wGGsw1DttO7B8A2Ebo5stPnQ2AOwjxOENOWC0IdaJ-PoNO8hCR4-otFxNOyd3riaJjPLwE.MEUCIQDxjaoTdMWBHXk8ZDtaHoOthQCmQCFMziN0eEN44fLPpAIgMImvCYfLZuMDYgWhoQ6PELynIA1APvCZgQ8Bsw5-E9E&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
-   "source": "Financial Times",
-   "published_at": "2026-12-08T06:15:58Z",
-   "text": "Sources: Chinese smugglers have turned to the UK, France, Germany, and Denmark to purchase Nvidia AI chips after a US crackdown on illegal trading via SE Asia. US crackdown on illegal trading through south-east Asia has left Beijing's technology sector racing to shore up AI computing power",
-   "via": "Techmeme"
-  },
-  {
-   "title": "The UK AISI says Kimi K3.1 Pro matches Claude Mythos 5 on three new cyber ranges, the first time an…",
-   "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
-   "source": "AI Security Institute",
-   "published_at": "2026-12-08T17:15:59Z",
-   "text": "The UK AISI says Kimi K3.1 Pro matches Claude Mythos 5 on three new cyber ranges, the first time an open-weight model hit this level of offensive capability. Kimi K3.1 Pro matches the performance of Claude Mythos 5 on our new cyber ranges - the first open weight model to reach this capability level.",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
