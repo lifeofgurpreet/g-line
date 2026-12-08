@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T23:29:09Z",
+ "generated_at": "2026-12-08T00:01:17Z",
  "items": [
   {
    "title": "Dario Amodei says the US should only pause AI if China joins a verifiable global pause; a likelier…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-07T14:06:59Z",
    "text": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
    "author_name": "Muse",
-   "likes": 5856,
+   "likes": 5940,
    "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months",
    "links": [
     "https://muse.ai"
@@ -39,13 +39,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
-   "url": "https://cohere.com/blog/transcribe-2",
+   "title": "They are vibecoding in the field",
+   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
    "source": "Hacker News",
-   "published_at": "2026-12-07T19:49:54Z",
-   "text": "185 points and 66 comments on Hacker News.",
-   "points": 185,
-   "discussion": "https://news.ycombinator.com/item?id=50799662"
+   "published_at": "2026-12-07T17:00:54Z",
+   "text": "402 points and 248 comments on Hacker News.",
+   "points": 402,
+   "discussion": "https://news.ycombinator.com/item?id=50797510"
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -70,13 +70,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "They are vibecoding in the field",
-   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+   "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+   "url": "https://cohere.com/blog/transcribe-2",
    "source": "Hacker News",
-   "published_at": "2026-12-07T17:00:54Z",
-   "text": "380 points and 239 comments on Hacker News.",
-   "points": 380,
-   "discussion": "https://news.ycombinator.com/item?id=50797510"
+   "published_at": "2026-12-07T19:49:54Z",
+   "text": "203 points and 73 comments on Hacker News.",
+   "points": 203,
+   "discussion": "https://news.ycombinator.com/item?id=50799662"
   },
   {
    "title": "Blue Origin raised $10B+ from Amazon, Coatue, Accel, OpenAI, and Nvidia in its first external round…",
@@ -87,13 +87,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
-   "url": "https://twitter.com/game00dev/status/2129709935953076495",
+   "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
+   "url": "https://news.ycombinator.com/item?id=50796504",
    "source": "Hacker News",
-   "published_at": "2026-12-06T22:53:09Z",
-   "text": "571 points and 162 comments on Hacker News.",
-   "points": 571,
-   "discussion": "https://news.ycombinator.com/item?id=50788769"
+   "published_at": "2026-12-07T15:39:06Z",
+   "text": "117 points and 105 comments on Hacker News.",
+   "points": 117,
+   "discussion": "https://news.ycombinator.com/item?id=50796504"
   },
   {
    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
@@ -111,20 +111,20 @@
    "via": "Techmeme"
   },
   {
-   "title": "Ask HN: Is AI \"Skill\" Irrelevant?",
-   "url": "https://news.ycombinator.com/item?id=50796504",
+   "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
+   "url": "https://twitter.com/game00dev/status/2129709935953076495",
    "source": "Hacker News",
-   "published_at": "2026-12-07T15:39:06Z",
-   "text": "94 points and 89 comments on Hacker News.",
-   "points": 94,
-   "discussion": "https://news.ycombinator.com/item?id=50796504"
+   "published_at": "2026-12-06T22:53:09Z",
+   "text": "572 points and 162 comments on Hacker News.",
+   "points": 572,
+   "discussion": "https://news.ycombinator.com/item?id=50788769"
   },
   {
-   "title": "California lawmakers introduce the Assure Act, which would embed auditors inside AI companies and g…",
-   "url": "https://www.wsj.com/tech/ai/california-assure-act-ai-safety-law-3725ee23?st=51j4Vk&reflink=desktopwebshare_permalink",
-   "source": "Maxwell Zeff / Wall Street…",
-   "published_at": "2026-12-07T18:10:47Z",
-   "text": "California lawmakers introduce the Assure Act, which would embed auditors inside AI companies and give state officials emergency powers to halt model training. A bill aims to address growing public concerns over AI technology developed by OpenAI, Anthropic and other large developers",
+   "title": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely r…",
+   "url": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html?unlocked_article_code=1.WFE.sg8U.T6zQNXsoLHwJ",
+   "source": "New York Times",
+   "published_at": "2026-12-07T23:51:14Z",
+   "text": "Sources: Anthropic found a weakness in elliptic curve cryptography in October, and OpenAI largely replicated it in November, raising fears at the NSA. Recent discoveries by Anthropic and OpenAI in a common encryption standard on the internet has incited alarm within the Trump administration.",
    "via": "Techmeme"
   }
  ],
