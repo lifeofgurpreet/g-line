@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T02:38:55Z",
+ "generated_at": "2026-12-08T03:11:19Z",
  "items": [
   {
-   "title": "The House Foreign Affairs and China committees release a 183-page transcript of Nvidia general coun…",
-   "url": "https://www.cbsnews.com/news/tim-teter-nvidia-general-counsel-house-transcript-jensen-huang-china/",
-   "source": "Joe Walsh / CBS News",
-   "published_at": "2026-12-07T21:35:54Z",
-   "text": "The House Foreign Affairs and China committees release a 183-page transcript of Nvidia general counsel Tim Teter's closed-door interview last week. Two House committees have released a transcript of their hourslong interview with Nvidia general counsel Tim Teter, a key figure …",
+   "title": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox ac…",
+   "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/",
+   "source": "Josh Boswell / CBS News",
+   "published_at": "2026-12-07T16:40:46Z",
+   "text": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox acquisition, including to “keep supplying” Nvidia GPUs to China. Nvidia made a “secret agreement” in 2020 with the Chinese government that helped state-controlled …",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-07T23:21:05Z",
    "text": "a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude. 1. abc (over number fields, uniform, optimal to first order, Szpiro, …) 2. effective Roth (subspace, …) 3. effective Mordell (Shafarevich, …) 4. Vojta…",
    "author_name": "levent",
-   "likes": 7546,
+   "likes": 8814,
    "story": "Anthropic's Levent Alpöge claims he and an unnamed colleague, using Claude, have proven the abc conjecture, effective Mordell, Vojta's conjecture, and more"
   },
   {
@@ -34,15 +34,15 @@
    "published_at": "2026-12-07T05:42:52Z",
    "text": "I appreciate your efforts (and those of your colleagues) to put strong guardrails on AI, but it is worth stating that I strongly disagree with what you say here. Certainly it is not correct about what Anthropic will do in the future: we will support the five elements I outlined…",
    "author_name": "Dario Amodei",
-   "likes": 6589,
-   "story": "Dario Amodei says the US should only pause AI if China joins a verifiable global pause; a likelier slowdown pairs regulation in democracies with curbs on China"
+   "likes": 6627,
+   "story": "An interview with OpenAI's Jakub Pachocki on enforcing a slowdown using “perplexity” scores, RSI progress, Anthropic sharing its perplexity scores, and more"
   },
   {
-   "title": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox ac…",
-   "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/",
-   "source": "Josh Boswell / CBS News",
-   "published_at": "2026-12-07T16:40:46Z",
-   "text": "Chinese filings detail Nvidia's 2020 “secret agreement” with Beijing to secure Nvidia's Mellanox acquisition, including to “keep supplying” Nvidia GPUs to China. Nvidia made a “secret agreement” in 2020 with the Chinese government that helped state-controlled …",
+   "title": "The House Foreign Affairs and China committees release a 183-page transcript of Nvidia general coun…",
+   "url": "https://www.cbsnews.com/news/tim-teter-nvidia-general-counsel-house-transcript-jensen-huang-china/",
+   "source": "Joe Walsh / CBS News",
+   "published_at": "2026-12-07T21:35:54Z",
+   "text": "The House Foreign Affairs and China committees release a 183-page transcript of Nvidia general counsel Tim Teter's closed-door interview last week. Two House committees have released a transcript of their hourslong interview with Nvidia general counsel Tim Teter, a key figure …",
    "via": "Techmeme"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
    "source": "Hacker News",
    "published_at": "2026-12-07T17:00:54Z",
-   "text": "455 points and 264 comments on Hacker News.",
-   "points": 455,
+   "text": "463 points and 269 comments on Hacker News.",
+   "points": 463,
    "discussion": "https://news.ycombinator.com/item?id=50797510"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-07T21:48:48Z",
    "text": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude knock up a UI that includes a live transcription mode, details here:",
    "author_name": "Simon Willison",
-   "likes": 379,
+   "likes": 393,
    "story": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version",
    "links": [
     "https://simonwillison.net/2026/Dec/7/transcribe-2/"
@@ -89,7 +89,7 @@
    "published_at": "2026-12-07T14:06:59Z",
    "text": "27 countries, 1 new agent. Muse is now available in the EU 🇪🇺 h",
    "author_name": "Muse",
-   "likes": 6259,
+   "likes": 6302,
    "story": "Meta launches Muse in the EU across iOS, Android, and muse.ai for users aged over 18, and plans to expand availability to Meta's AI glasses in the coming months",
    "links": [
     "https://muse.ai"
@@ -100,8 +100,8 @@
    "url": "https://cohere.com/blog/transcribe-2",
    "source": "Hacker News",
    "published_at": "2026-12-07T19:49:54Z",
-   "text": "260 points and 93 comments on Hacker News.",
-   "points": 260,
+   "text": "271 points and 94 comments on Hacker News.",
+   "points": 271,
    "discussion": "https://news.ycombinator.com/item?id=50799662"
   },
   {
@@ -117,8 +117,8 @@
    "url": "https://news.ycombinator.com/item?id=50796504",
    "source": "Hacker News",
    "published_at": "2026-12-07T15:39:06Z",
-   "text": "192 points and 177 comments on Hacker News.",
-   "points": 192,
+   "text": "198 points and 191 comments on Hacker News.",
+   "points": 198,
    "discussion": "https://news.ycombinator.com/item?id=50796504"
   },
   {
