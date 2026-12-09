@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T03:38:41Z",
+ "generated_at": "2026-12-09T04:11:57Z",
  "items": [
   {
-   "title": "Unsealed indictment: DOJ charges Chinese exec Shuwei Shao with conspiring with a Super Micro co-fou…",
-   "url": "https://apnews.com/article/nvidia-megaspeed-justice-department-chips-china-67fe564c3127ff479cc61f6b170ee8e5",
-   "source": "Associated Press",
-   "published_at": "2026-12-08T16:40:58Z",
-   "text": "Unsealed indictment: DOJ charges Chinese exec Shuwei Shao with conspiring with a Super Micro co-founder to divert Nvidia-powered servers to China for Megaspeed. A Chinese electronics executive working on behalf of Megaspeed conspired with other businessmen to divert computer servers …",
+   "title": "Anthropic updates its Usage Policy to prohibit using Claude to develop methods to break widely used…",
+   "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+   "source": "Claude",
+   "published_at": "2026-12-08T18:19:31Z",
+   "text": "Anthropic updates its Usage Policy to prohibit using Claude to develop methods to break widely used cryptography or solve the math problems behind its security. We have expanded our cyber safeguards and are updating our Usage Policy to address the accelerating mathematical capabilities of advanced models.",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-08T17:02:42Z",
    "text": "Nano Banana 3 is here. 🍌 Our most precise image model yet is built for step-by-step editing - letting you isolate objects, split scenes into layers, and create transparent backgrounds.…",
    "author_name": "Google DeepMind",
-   "likes": 29415,
+   "likes": 29840,
    "story": "Google launches Nano Banana 3, offering precise object-level editing and enhanced typographic control, with the ability to generate up to four images at once"
   },
   {
@@ -34,15 +34,15 @@
    "published_at": "2026-12-08T21:07:54Z",
    "text": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human…",
    "author_name": "Dario Amodei",
-   "likes": 3833,
+   "likes": 3934,
    "story": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KYC requirements, banning RSI with unlimited compute, and more"
   },
   {
-   "title": "Anthropic updates its Usage Policy to prohibit using Claude to develop methods to break widely used…",
-   "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
-   "source": "Claude",
-   "published_at": "2026-12-08T18:19:31Z",
-   "text": "Anthropic updates its Usage Policy to prohibit using Claude to develop methods to break widely used cryptography or solve the math problems behind its security. We have expanded our cyber safeguards and are updating our Usage Policy to address the accelerating mathematical capabilities of advanced models.",
+   "title": "Unsealed indictment: DOJ charges Chinese exec Shuwei Shao with conspiring with a Super Micro co-fou…",
+   "url": "https://apnews.com/article/nvidia-megaspeed-justice-department-chips-china-67fe564c3127ff479cc61f6b170ee8e5",
+   "source": "Associated Press",
+   "published_at": "2026-12-08T16:40:58Z",
+   "text": "Unsealed indictment: DOJ charges Chinese exec Shuwei Shao with conspiring with a Super Micro co-founder to divert Nvidia-powered servers to China for Megaspeed. A Chinese electronics executive working on behalf of Megaspeed conspired with other businessmen to divert computer servers …",
    "via": "Techmeme"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
    "source": "Hacker News",
    "published_at": "2026-12-08T14:48:53Z",
-   "text": "719 points and 502 comments on Hacker News.",
-   "points": 719,
+   "text": "730 points and 509 comments on Hacker News.",
+   "points": 730,
    "discussion": "https://news.ycombinator.com/item?id=50809071"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-08T22:31:03Z",
    "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
    "author_name": "OpenAI",
-   "likes": 1958,
+   "likes": 2027,
    "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
   },
   {
@@ -72,11 +72,11 @@
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
   },
   {
-   "title": "A web app for running live transcription through Cohere Transcribe 2",
-   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
+   "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
    "source": "Simon Willison's weblog",
-   "published_at": "2026-12-07T21:46:56Z",
-   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
+   "published_at": "2026-12-09T04:01:29Z",
+   "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
    "title": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $…",
@@ -93,7 +93,7 @@
    "published_at": "2026-12-08T21:49:15Z",
    "text": "sparks of genuine self-awareness in these models",
    "author_name": "will depue",
-   "likes": 197,
+   "likes": 199,
    "story": "OpenAI says an internal model showed instances of “update-aware reasoning” during post-training, weighing how its actions in training might shape future models"
   },
   {
@@ -101,8 +101,8 @@
    "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
    "source": "Hacker News",
    "published_at": "2026-12-08T19:57:30Z",
-   "text": "246 points and 89 comments on Hacker News.",
-   "points": 246,
+   "text": "253 points and 91 comments on Hacker News.",
+   "points": 253,
    "discussion": "https://news.ycombinator.com/item?id=50813672"
   },
   {
@@ -118,17 +118,16 @@
    "url": "https://openrouter.ai/state-of-ai/2026",
    "source": "Hacker News",
    "published_at": "2026-12-08T17:00:16Z",
-   "text": "346 points and 123 comments on Hacker News.",
-   "points": 346,
+   "text": "357 points and 126 comments on Hacker News.",
+   "points": 357,
    "discussion": "https://news.ycombinator.com/item?id=50810899"
   },
   {
-   "title": "Canva launches Cora, an AI assistant that generates designs across its tools, saying it will cut Ca…",
-   "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
-   "source": "Ivan Mehta / TechCrunch",
-   "published_at": "2026-12-08T18:35:54Z",
-   "text": "Canva launches Cora, an AI assistant that generates designs across its tools, saying it will cut Canva's AI costs by 90%, after an April AI revamp drove them up. Canva today released a new AI assistant, called Cora, that works across the platform's features to create designs, which Canva says will sharply reduce its AI costs.",
-   "via": "Techmeme"
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-07T21:46:56Z",
+   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
