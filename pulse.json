@@ -1,42 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T16:39:51Z",
+ "generated_at": "2026-12-09T17:12:05Z",
  "items": [
-  {
-   "title": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five ho…",
-   "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
-   "source": "Anthropic",
-   "published_at": "2026-12-09T06:55:57Z",
-   "text": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives. Over the past three decades, astronomers have confirmed the discovery of more than 6,000 planets, but all of them are exoplanets, orbiting other stars.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discov…",
-   "url": "https://x.com/OpenAI/status/2130429982266843333",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-08T22:31:03Z",
-   "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
-   "author_name": "OpenAI",
-   "likes": 2768,
-   "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
-  },
-  {
-   "title": "Claude Code 2.1.340 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
-   "source": "Claude Code releases",
-   "published_at": "2026-12-08T22:05:51Z",
-   "text": "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization · Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials · Added warnings when a plugin that your organization set up can't be installed, and when claude -p can't save its transcript · Gateway: Added managed.require_loaded_settings, which refuses requests from people whose Claude Code hasn't loaded your organization's settings"
-  },
-  {
-   "title": "The CIA is sharing top-secret foreign intelligence and analysis with leading U.S. AI companies to h…",
-   "url": "https://x.com/AndrewCurran_/status/2130516002320593096",
-   "source": "𝕏 @AndrewCurran_",
-   "published_at": "2026-12-09T04:12:52Z",
-   "text": "The CIA is sharing top-secret foreign intelligence and analysis with leading U.S. AI companies to help them maintain their lead over China - confirmed to The Washington Post by one current U.S. official with direct knowledge and two former officials briefed on the policy.…",
-   "author_name": "Andrew Curran",
-   "likes": 1886,
-   "story": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI companies to help them maintain their lead over China"
-  },
   {
    "title": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equippe…",
    "url": "https://www.axios.com/2026/12/09/google-gemini-agent-openai-anthropic",
@@ -46,23 +11,58 @@
    "via": "Techmeme"
   },
   {
+   "title": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies i…",
+   "url": "https://x.com/AnthropicAI/status/2130380794904317956",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-12-08T19:15:36Z",
+   "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
+   "author_name": "Anthropic",
+   "likes": 25198,
+   "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
+  },
+  {
+   "title": "Claude Code 2.1.340 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+   "source": "Claude Code releases",
+   "published_at": "2026-12-08T22:05:51Z",
+   "text": "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization · Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials · Added warnings when a plugin that your organization set up can't be installed, and when claude -p can't save its transcript · Gateway: Added managed.require_loaded_settings, which refuses requests from people whose Claude Code hasn't loaded your organization's settings"
+  },
+  {
+   "title": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discov…",
+   "url": "https://x.com/OpenAI/status/2130429982266843333",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-08T22:31:03Z",
+   "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
+   "author_name": "OpenAI",
+   "likes": 2781,
+   "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
+  },
+  {
+   "title": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI comp…",
+   "url": "https://www.washingtonpost.com/national-security/2026/12/08/cia-is-sharing-secret-economic-intelligence-with-top-ai-companies-officials-say/?pwapi_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyZWFzb24iOiJnaWZ0IiwibmJmIjoxNzk2NzA2MDAwLCJpc3MiOiJzdWJzY3JpcHRpb25zIiwiZXhwIjoxNzk4MDg4Mzk5LCJpYXQiOjE3OTY3MDYwMDAsImp0aSI6IjI3YzMzNmZhLTcxMjYtNDA3My1iMTU4LWY3YTMzNDA5MjQ5NiIsInVybCI6Imh0dHBzOi8vd3d3Lndhc2hpbmd0b25wb3N0LmNvbS9uYXRpb25hbC1zZWN1cml0eS8yMDI2LzEyLzA4L2NpYS1pcy1zaGFyaW5nLXNlY3JldC1lY29ub21pYy1pbnRlbGxpZ2VuY2Utd2l0aC10b3AtYWktY29tcGFuaWVzLW9mZmljaWFscy1zYXkvIn0.H62EBMKKHCP9v9Zqt5kceNLpFT3ErsWsMW8av49CLe4&itid=gfta",
+   "source": "Warren P. Strobel / Washing…",
+   "published_at": "2026-12-09T00:36:12Z",
+   "text": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI companies to help them maintain their lead over China. The unusual policy shift aims to maintain the U.S. edge in technology critical to national security. — SummaryLoading...",
+   "via": "Techmeme"
+  },
+  {
    "title": "Why are we taking AI executives seriously?",
    "url": "https://news.ycombinator.com/item?id=50822944",
    "source": "Hacker News",
    "published_at": "2026-12-09T14:23:33Z",
-   "text": "331 points and 236 comments on Hacker News.",
-   "points": 331,
+   "text": "434 points and 343 comments on Hacker News.",
+   "points": 434,
    "discussion": "https://news.ycombinator.com/item?id=50822944"
   },
   {
-   "title": "Ladies and gentlemen, meet @Foil -- a new company I’ve been helping getting off the ground, co-foun…",
-   "url": "https://x.com/nikitabier/status/2130385992041599239",
-   "source": "𝕏 @nikitabier",
-   "published_at": "2026-12-08T19:36:15Z",
-   "text": "Ladies and gentlemen, meet @Foil -- a new company I’ve been helping getting off the ground, co-founded with @Alain At X, I was on the front lines of the Bot War. AI broke every assumption the old defenses relied on. They were built for a world where intelligence was scarce. That…",
-   "author_name": "Nikita Bier",
-   "likes": 6307,
-   "story": "Nikita Bier unveils Foil, a startup he co-founded to detect AI agents committing fraud, launching with an agent browser and an agent detection tool"
+   "title": "Anthropic has updated their usage policy: 'Starting today, our Usage Policy will prohibit using Cla…",
+   "url": "https://x.com/AndrewCurran_/status/2130349842480402538",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-12-08T17:12:37Z",
+   "text": "Anthropic has updated their usage policy: 'Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on.'",
+   "author_name": "Andrew Curran",
+   "likes": 3412,
+   "story": "Anthropic updates its Usage Policy to prohibit using Claude to develop methods to break widely used cryptography or solve the math problems behind its security"
   },
   {
    "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
@@ -80,47 +80,33 @@
    "via": "Techmeme"
   },
   {
-   "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
-   "url": "https://x.com/tszzl/status/2130459624122032470",
-   "source": "𝕏 @tszzl",
-   "published_at": "2026-12-09T00:28:51Z",
-   "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
-   "author_name": "roon",
-   "likes": 973,
-   "story": "AI capabilities in “unverifiable” fuzzy domains like social judgment are progressing rapidly, although hard-to-verify tasks may still bottleneck AI progress"
+   "title": "Ladies and gentlemen, meet @Foil -- a new company I’ve been helping getting off the ground, co-foun…",
+   "url": "https://x.com/nikitabier/status/2130385992041599239",
+   "source": "𝕏 @nikitabier",
+   "published_at": "2026-12-08T19:36:15Z",
+   "text": "Ladies and gentlemen, meet @Foil -- a new company I’ve been helping getting off the ground, co-founded with @Alain At X, I was on the front lines of the Bot War. AI broke every assumption the old defenses relied on. They were built for a world where intelligence was scarce. That…",
+   "author_name": "Nikita Bier",
+   "likes": 6347,
+   "story": "Nikita Bier unveils Foil, a startup he co-founded to detect AI agents committing fraud, launching with an agent browser and an agent detection tool"
   },
   {
    "title": "Theta. The first foundation model of neural networks",
    "url": "https://weightspacelabs.ai/theta/",
    "source": "Hacker News",
    "published_at": "2026-12-09T14:59:58Z",
-   "text": "135 points and 56 comments on Hacker News.",
-   "points": 135,
+   "text": "188 points and 84 comments on Hacker News.",
+   "points": 188,
    "discussion": "https://news.ycombinator.com/item?id=50823377"
   },
   {
-   "title": "Samsung agrees to acquire Wisconsin-based Modexus, a maker of data center cooling systems, for ~$14…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-08/samsung-to-buy-modexus-for-14-5-billion-in-data-center-push",
-   "source": "Bloomberg",
-   "published_at": "2026-12-08T23:56:42Z",
-   "text": "Samsung agrees to acquire Wisconsin-based Modexus, a maker of data center cooling systems, for ~$14.5B in cash, an 87% premium to Friday's close; MOD jumps 23%+. Samsung Electronics Co. has agreed to acquire cooling-systems maker Modexus Solutions Inc. for an equity value of about $14.5 billion …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
-   "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
-   "source": "Hacker News",
-   "published_at": "2026-12-08T14:48:53Z",
-   "text": "1001 points and 648 comments on Hacker News.",
-   "points": 1001,
-   "discussion": "https://news.ycombinator.com/item?id=50809071"
-  },
-  {
-   "title": "A web app for running live transcription through Cohere Transcribe 2",
-   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-07T21:46:56Z",
-   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
+   "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
+   "url": "https://x.com/tszzl/status/2130459624122032470",
+   "source": "𝕏 @tszzl",
+   "published_at": "2026-12-09T00:28:51Z",
+   "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
+   "author_name": "roon",
+   "likes": 985,
+   "story": "AI capabilities in “unverifiable” fuzzy domains like social judgment are progressing rapidly, although hard-to-verify tasks may still bottleneck AI progress"
   },
   {
    "title": "London-based Nscale terminates its $1.65B all-stock acquisition of Anyscale to manage a cash crunch…",
@@ -129,6 +115,22 @@
    "published_at": "2026-12-09T10:35:59Z",
    "text": "London-based Nscale terminates its $1.65B all-stock acquisition of Anyscale to manage a cash crunch; sources say backstop discussions with Nvidia have stalled. Nscale Plc is dropping a $1.65 billion deal for software startup Anyscale to help alleviate a cash crunch after the British data …",
    "via": "Techmeme"
+  },
+  {
+   "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+   "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+   "source": "Hacker News",
+   "published_at": "2026-12-08T14:48:53Z",
+   "text": "1012 points and 650 comments on Hacker News.",
+   "points": 1012,
+   "discussion": "https://news.ycombinator.com/item?id=50809071"
+  },
+  {
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-07T21:46:56Z",
+   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
