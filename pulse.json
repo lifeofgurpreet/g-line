@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T19:54:37Z",
+ "generated_at": "2026-12-09T20:25:50Z",
  "items": [
   {
    "title": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equippe…",
@@ -17,15 +17,15 @@
    "published_at": "2026-12-08T19:15:36Z",
    "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
    "author_name": "Anthropic",
-   "likes": 26204,
+   "likes": 26365,
    "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
   },
   {
-   "title": "Claude Code 2.1.340 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+   "title": "Claude Code 2.1.341 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
    "source": "Claude Code releases",
-   "published_at": "2026-12-08T22:05:51Z",
-   "text": "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization · Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials · Added warnings when a plugin that your organization set up can't be installed, and when claude -p can't save its transcript · Gateway: Added managed.require_loaded_settings, which refuses requests from people whose Claude Code hasn't loaded your organization's settings"
+   "published_at": "2026-12-09T20:25:55Z",
+   "text": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token · Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode · Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is off in VS Code · Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server's question sometimes…"
   },
   {
    "title": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discov…",
@@ -34,7 +34,7 @@
    "published_at": "2026-12-08T22:31:03Z",
    "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
    "author_name": "OpenAI",
-   "likes": 2832,
+   "likes": 2842,
    "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://weightspacelabs.ai/theta/",
    "source": "Hacker News",
    "published_at": "2026-12-09T14:59:58Z",
-   "text": "369 points and 134 comments on Hacker News.",
-   "points": 369,
+   "text": "384 points and 140 comments on Hacker News.",
+   "points": 384,
    "discussion": "https://news.ycombinator.com/item?id=50823377"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-09T04:12:52Z",
    "text": "The CIA is sharing top-secret foreign intelligence and analysis with leading U.S. AI companies to help them maintain their lead over China - confirmed to The Washington Post by one current U.S. official with direct knowledge and two former officials briefed on the policy.…",
    "author_name": "Andrew Curran",
-   "likes": 2018,
+   "likes": 2030,
    "story": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI companies to help them maintain their lead over China"
   },
   {
@@ -72,11 +72,11 @@
    "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
-   "title": "The House's annual defense bill includes three bills restricting exports of chips and chipmaking eq…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/new-export-controls-put-on-fast-track-after-jensen-huang-hearing",
-   "source": "Bloomberg",
-   "published_at": "2026-12-09T01:26:35Z",
-   "text": "The House's annual defense bill includes three bills restricting exports of chips and chipmaking equipment: AI Overwatch Act, Chip Security Act, and MATCH Act. Congress is on track to to pass new export controls in the coming days as lawmakers in both parties seek to block companies …",
+   "title": "Hercules, which lets businesses use AI to create applications for CRM, ERP, and supply chain manage…",
+   "url": "https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses/",
+   "source": "Jagmeet Singh / TechCrunch",
+   "published_at": "2026-12-09T17:51:03Z",
+   "text": "Hercules, which lets businesses use AI to create applications for CRM, ERP, and supply chain management systems, raised a $41M Series A led by General Catalyst. Years after selling his developer tools startup Fig to Amazon, Brendan Falk (pictured above, right) is pursuing what he sees …",
    "via": "Techmeme"
   },
   {
@@ -86,7 +86,7 @@
    "published_at": "2026-12-09T00:28:51Z",
    "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
    "author_name": "roon",
-   "likes": 1036,
+   "likes": 1048,
    "story": "AI's capabilities in “unverifiable” fuzzy domains like social judgment are improving rapidly, although hard-to-verify tasks may still bottleneck its progress"
   },
   {
@@ -94,8 +94,8 @@
    "url": "https://www.bbc.com/news/articles/cmg46px4gee7o",
    "source": "Hacker News",
    "published_at": "2026-12-09T17:06:21Z",
-   "text": "145 points and 134 comments on Hacker News.",
-   "points": 145,
+   "text": "157 points and 148 comments on Hacker News.",
+   "points": 157,
    "discussion": "https://news.ycombinator.com/item?id=50825328"
   },
   {
@@ -107,13 +107,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
-   "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+   "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+   "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
    "source": "Hacker News",
-   "published_at": "2026-12-08T14:48:53Z",
-   "text": "1048 points and 663 comments on Hacker News.",
-   "points": 1048,
-   "discussion": "https://news.ycombinator.com/item?id=50809071"
+   "published_at": "2026-12-09T18:24:12Z",
+   "text": "79 points and 27 comments on Hacker News.",
+   "points": 79,
+   "discussion": "https://news.ycombinator.com/item?id=50826435"
   },
   {
    "title": "A web app for running live transcription through Cohere Transcribe 2",
@@ -123,11 +123,11 @@
    "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
-   "title": "Hercules, which lets businesses use AI to create applications for CRM, ERP, and supply chain manage…",
-   "url": "https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses/",
-   "source": "Jagmeet Singh / TechCrunch",
-   "published_at": "2026-12-09T17:51:03Z",
-   "text": "Hercules, which lets businesses use AI to create applications for CRM, ERP, and supply chain management systems, raised a $41M Series A led by General Catalyst. Years after selling his developer tools startup Fig to Amazon, Brendan Falk (pictured above, right) is pursuing what he sees …",
+   "title": "The House's annual defense bill includes three bills restricting exports of chips and chipmaking eq…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-09/new-export-controls-put-on-fast-track-after-jensen-huang-hearing",
+   "source": "Bloomberg",
+   "published_at": "2026-12-09T01:26:35Z",
+   "text": "The House's annual defense bill includes three bills restricting exports of chips and chipmaking equipment: AI Overwatch Act, Chip Security Act, and MATCH Act. Congress is on track to to pass new export controls in the coming days as lawmakers in both parties seek to block companies …",
    "via": "Techmeme"
   }
  ],
