@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T06:54:55Z",
+ "generated_at": "2026-12-09T10:07:55Z",
  "items": [
   {
    "title": "Anthropic updates its Usage Policy to prohibit using Claude to develop methods to break widely used…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-08T17:02:42Z",
    "text": "Nano Banana 3 is here. 🍌 Our most precise image model yet is built for step-by-step editing - letting you isolate objects, split scenes into layers, and create transparent backgrounds.…",
    "author_name": "Google DeepMind",
-   "likes": 31791,
+   "likes": 33841,
    "story": "Google launches Nano Banana 3, offering precise object-level editing and enhanced typographic control, with the ability to generate up to four images at once"
   },
   {
@@ -28,21 +28,21 @@
    "text": "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization · Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials · Added warnings when a plugin that your organization set up can't be installed, and when claude -p can't save its transcript · Gateway: Added managed.require_loaded_settings, which refuses requests from people whose Claude Code hasn't loaded your organization's settings"
   },
   {
-   "title": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious e…",
-   "url": "https://x.com/DarioAmodei/status/2130409054237298715",
-   "source": "𝕏 @DarioAmodei",
-   "published_at": "2026-12-08T21:07:54Z",
-   "text": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human…",
-   "author_name": "Dario Amodei",
-   "likes": 4334,
-   "story": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KYC requirements, banning RSI with unlimited compute, and more"
+   "title": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies i…",
+   "url": "https://x.com/AnthropicAI/status/2130380794904317956",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-12-08T19:15:36Z",
+   "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
+   "author_name": "Anthropic",
+   "likes": 21175,
+   "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in just five hours after being prompted to analyze public telescope data"
   },
   {
-   "title": "Unsealed indictment: DOJ charges Chinese exec Shuwei Shao with conspiring with a Super Micro co-fou…",
+   "title": "Unsealed indictment: the DOJ charges Chinese exec Shuwei Shao with conspiring with a Supermicro co-…",
    "url": "https://apnews.com/article/nvidia-megaspeed-justice-department-chips-china-67fe564c3127ff479cc61f6b170ee8e5",
    "source": "Associated Press",
    "published_at": "2026-12-08T16:40:58Z",
-   "text": "Unsealed indictment: DOJ charges Chinese exec Shuwei Shao with conspiring with a Super Micro co-founder to divert Nvidia-powered servers to China for Megaspeed. A Chinese electronics executive working on behalf of Megaspeed conspired with other businessmen to divert computer servers …",
+   "text": "Unsealed indictment: the DOJ charges Chinese exec Shuwei Shao with conspiring with a Supermicro co-founder to divert Nvidia-based servers to China for Megaspeed. A Chinese electronics executive working on behalf of Megaspeed conspired with other businessmen to divert computer servers …",
    "via": "Techmeme"
   },
   {
@@ -50,19 +50,19 @@
    "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
    "source": "Hacker News",
    "published_at": "2026-12-08T14:48:53Z",
-   "text": "799 points and 546 comments on Hacker News.",
-   "points": 799,
+   "text": "880 points and 576 comments on Hacker News.",
+   "points": 880,
    "discussion": "https://news.ycombinator.com/item?id=50809071"
   },
   {
-   "title": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discov…",
-   "url": "https://x.com/OpenAI/status/2130429982266843333",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-08T22:31:03Z",
-   "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
-   "author_name": "OpenAI",
-   "likes": 2308,
-   "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
+   "title": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious e…",
+   "url": "https://x.com/DarioAmodei/status/2130409054237298715",
+   "source": "𝕏 @DarioAmodei",
+   "published_at": "2026-12-08T21:07:54Z",
+   "text": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human…",
+   "author_name": "Dario Amodei",
+   "likes": 4679,
+   "story": "Dario Amodei says Anthropic is “broadly happy to see” state AI safety bills unveiled this week and expects “movement on serious efforts in Congress” next month"
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -79,11 +79,11 @@
    "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
-   "title": "Samsung agrees to buy Modexus, a US maker of cooling systems for data centers, for ~$14.5B in cash,…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-08/samsung-to-buy-modexus-for-14-5-billion-in-data-center-push",
-   "source": "Bloomberg",
-   "published_at": "2026-12-08T23:56:42Z",
-   "text": "Samsung agrees to buy Modexus, a US maker of cooling systems for data centers, for ~$14.5B in cash, an 87% premium to Friday's close; MOD jumps 23%+ after hours. Subscribe",
+   "title": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug t…",
+   "url": "https://cyberscoop.com/microsoft-december-2026-patch-tuesday-1329-vulnerabilities/",
+   "source": "Greg Otto / CyberScoop",
+   "published_at": "2026-12-08T22:46:40Z",
+   "text": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models. Learn more. — Microsoft's December Patch Tuesday addresses 1,329 vulnerabilities across its product lines …",
    "via": "Techmeme"
   },
   {
@@ -93,17 +93,27 @@
    "published_at": "2026-12-08T16:02:34Z",
    "text": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at agents, coding and multimodal tasks, and it costs about half as much per task",
    "author_name": "Alexandr Wang",
-   "likes": 4096,
+   "likes": 4224,
    "story": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $0.07/1M input and $0.35/1M output tokens, 30% below Ember 1.0"
   },
   {
-   "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
-   "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+   "title": "State of AI, 2026",
+   "url": "https://openrouter.ai/state-of-ai/2026",
    "source": "Hacker News",
-   "published_at": "2026-12-08T19:57:30Z",
-   "text": "305 points and 116 comments on Hacker News.",
-   "points": 305,
-   "discussion": "https://news.ycombinator.com/item?id=50813672"
+   "published_at": "2026-12-08T17:00:16Z",
+   "text": "470 points and 160 comments on Hacker News.",
+   "points": 470,
+   "discussion": "https://news.ycombinator.com/item?id=50810899"
+  },
+  {
+   "title": "The CIA is sharing top-secret foreign intelligence and analysis with leading U.S. AI companies to h…",
+   "url": "https://x.com/AndrewCurran_/status/2130516002320593096",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-12-09T04:12:52Z",
+   "text": "The CIA is sharing top-secret foreign intelligence and analysis with leading U.S. AI companies to help them maintain their lead over China - confirmed to The Washington Post by one current U.S. official with direct knowledge and two former officials briefed on the policy.…",
+   "author_name": "Andrew Curran",
+   "likes": 1376,
+   "story": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI companies to help them maintain their lead over China"
   },
   {
    "title": "Ladies and gentlemen, meet @Foil -- a new company I’ve been helping getting off the ground, co-foun…",
@@ -112,7 +122,7 @@
    "published_at": "2026-12-08T19:36:15Z",
    "text": "Ladies and gentlemen, meet @Foil -- a new company I’ve been helping getting off the ground, co-founded with @Alain At X, I was on the front lines of the Bot War. AI broke every assumption the old defenses relied on. They were built for a world where intelligence was scarce. That…",
    "author_name": "Nikita Bier",
-   "likes": 5339,
+   "likes": 5728,
    "story": "Nikita Bier unveils Foil, a startup he co-founded to detect AI agents committing fraud, launching with an agent browser and an agent detection tool"
   },
   {
@@ -122,16 +132,8 @@
    "published_at": "2026-12-08T21:49:15Z",
    "text": "sparks of genuine self-awareness in these models",
    "author_name": "will depue",
-   "likes": 218,
+   "likes": 228,
    "story": "OpenAI says an internal model showed instances of “update-aware reasoning” during post-training, weighing how its actions in training might shape future models"
-  },
-  {
-   "title": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI comp…",
-   "url": "https://www.washingtonpost.com/national-security/2026/12/08/cia-is-sharing-secret-economic-intelligence-with-top-ai-companies-officials-say/?pwapi_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyZWFzb24iOiJnaWZ0IiwibmJmIjoxNzk2NzA2MDAwLCJpc3MiOiJzdWJzY3JpcHRpb25zIiwiZXhwIjoxNzk4MDg4Mzk5LCJpYXQiOjE3OTY3MDYwMDAsImp0aSI6IjI3YzMzNmZhLTcxMjYtNDA3My1iMTU4LWY3YTMzNDA5MjQ5NiIsInVybCI6Imh0dHBzOi8vd3d3Lndhc2hpbmd0b25wb3N0LmNvbS9uYXRpb25hbC1zZWN1cml0eS8yMDI2LzEyLzA4L2NpYS1pcy1zaGFyaW5nLXNlY3JldC1lY29ub21pYy1pbnRlbGxpZ2VuY2Utd2l0aC10b3AtYWktY29tcGFuaWVzLW9mZmljaWFscy1zYXkvIn0.H62EBMKKHCP9v9Zqt5kceNLpFT3ErsWsMW8av49CLe4&itid=gfta",
-   "source": "Warren P. Strobel / Washing…",
-   "published_at": "2026-12-09T00:36:12Z",
-   "text": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI companies to help them maintain their lead over China. The unusual policy shift aims to maintain the U.S. edge in technology critical to national security. — SummaryLoading...",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
