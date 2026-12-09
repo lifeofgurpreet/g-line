@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T17:43:58Z",
+ "generated_at": "2026-12-09T18:17:14Z",
  "items": [
   {
    "title": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equippe…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-08T19:15:36Z",
    "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
    "author_name": "Anthropic",
-   "likes": 25434,
+   "likes": 25658,
    "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
   },
   {
@@ -34,42 +34,8 @@
    "published_at": "2026-12-08T22:31:03Z",
    "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
    "author_name": "OpenAI",
-   "likes": 2795,
+   "likes": 2804,
    "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
-  },
-  {
-   "title": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI comp…",
-   "url": "https://www.washingtonpost.com/national-security/2026/12/08/cia-is-sharing-secret-economic-intelligence-with-top-ai-companies-officials-say/?pwapi_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyZWFzb24iOiJnaWZ0IiwibmJmIjoxNzk2NzA2MDAwLCJpc3MiOiJzdWJzY3JpcHRpb25zIiwiZXhwIjoxNzk4MDg4Mzk5LCJpYXQiOjE3OTY3MDYwMDAsImp0aSI6IjI3YzMzNmZhLTcxMjYtNDA3My1iMTU4LWY3YTMzNDA5MjQ5NiIsInVybCI6Imh0dHBzOi8vd3d3Lndhc2hpbmd0b25wb3N0LmNvbS9uYXRpb25hbC1zZWN1cml0eS8yMDI2LzEyLzA4L2NpYS1pcy1zaGFyaW5nLXNlY3JldC1lY29ub21pYy1pbnRlbGxpZ2VuY2Utd2l0aC10b3AtYWktY29tcGFuaWVzLW9mZmljaWFscy1zYXkvIn0.H62EBMKKHCP9v9Zqt5kceNLpFT3ErsWsMW8av49CLe4&itid=gfta",
-   "source": "Warren P. Strobel / Washing…",
-   "published_at": "2026-12-09T00:36:12Z",
-   "text": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI companies to help them maintain their lead over China. The unusual policy shift aims to maintain the U.S. edge in technology critical to national security. — SummaryLoading...",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Why are we taking AI executives seriously?",
-   "url": "https://news.ycombinator.com/item?id=50822944",
-   "source": "Hacker News",
-   "published_at": "2026-12-09T14:23:33Z",
-   "text": "554 points and 445 comments on Hacker News.",
-   "points": 554,
-   "discussion": "https://news.ycombinator.com/item?id=50822944"
-  },
-  {
-   "title": "Ladies and gentlemen, meet @Foil -- a new company I’ve been helping getting off the ground, co-foun…",
-   "url": "https://x.com/nikitabier/status/2130385992041599239",
-   "source": "𝕏 @nikitabier",
-   "published_at": "2026-12-08T19:36:15Z",
-   "text": "Ladies and gentlemen, meet @Foil -- a new company I’ve been helping getting off the ground, co-founded with @Alain At X, I was on the front lines of the Bot War. AI broke every assumption the old defenses relied on. They were built for a world where intelligence was scarce. That…",
-   "author_name": "Nikita Bier",
-   "likes": 6379,
-   "story": "Nikita Bier unveils Foil, a startup he co-founded to detect AI agents committing fraud, launching with an agent browser and an agent detection tool"
-  },
-  {
-   "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
-   "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-09T04:01:29Z",
-   "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
    "title": "Google Quantum AI signs its first commercial on-premises quantum deal with MIT to build, deploy, an…",
@@ -80,47 +46,30 @@
    "via": "Techmeme"
   },
   {
-   "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
-   "url": "https://x.com/tszzl/status/2130459624122032470",
-   "source": "𝕏 @tszzl",
-   "published_at": "2026-12-09T00:28:51Z",
-   "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
-   "author_name": "roon",
-   "likes": 1003,
-   "story": "AI capabilities in “unverifiable” fuzzy domains like social judgment are progressing rapidly, although hard-to-verify tasks may still bottleneck AI progress"
-  },
-  {
-   "title": "Theta. The first foundation model of neural networks",
-   "url": "https://weightspacelabs.ai/theta/",
+   "title": "Why are we taking AI executives seriously?",
+   "url": "https://news.ycombinator.com/item?id=50822944",
    "source": "Hacker News",
-   "published_at": "2026-12-09T14:59:58Z",
-   "text": "239 points and 101 comments on Hacker News.",
-   "points": 239,
-   "discussion": "https://news.ycombinator.com/item?id=50823377"
+   "published_at": "2026-12-09T14:23:33Z",
+   "text": "621 points and 524 comments on Hacker News.",
+   "points": 621,
+   "discussion": "https://news.ycombinator.com/item?id=50822944"
   },
   {
-   "title": "London-based Nscale terminates its $1.65B all-stock acquisition of Anyscale to manage a cash crunch…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-axes-1-65-billion-anyscale-deal-in-deepening-cash-crunch",
-   "source": "Bloomberg",
-   "published_at": "2026-12-09T10:35:59Z",
-   "text": "London-based Nscale terminates its $1.65B all-stock acquisition of Anyscale to manage a cash crunch; sources say backstop discussions with Nvidia have stalled. Nscale Plc is dropping a $1.65 billion deal for software startup Anyscale to help alleviate a cash crunch after the British data …",
-   "via": "Techmeme"
+   "title": "The CIA is sharing top-secret foreign intelligence and analysis with leading U.S. AI companies to h…",
+   "url": "https://x.com/AndrewCurran_/status/2130516002320593096",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-12-09T04:12:52Z",
+   "text": "The CIA is sharing top-secret foreign intelligence and analysis with leading U.S. AI companies to help them maintain their lead over China - confirmed to The Washington Post by one current U.S. official with direct knowledge and two former officials briefed on the policy.…",
+   "author_name": "Andrew Curran",
+   "likes": 1960,
+   "story": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI companies to help them maintain their lead over China"
   },
   {
-   "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
-   "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
-   "source": "Hacker News",
-   "published_at": "2026-12-08T14:48:53Z",
-   "text": "1024 points and 656 comments on Hacker News.",
-   "points": 1024,
-   "discussion": "https://news.ycombinator.com/item?id=50809071"
-  },
-  {
-   "title": "A web app for running live transcription through Cohere Transcribe 2",
-   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
+   "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
    "source": "Simon Willison's weblog",
-   "published_at": "2026-12-07T21:46:56Z",
-   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
+   "published_at": "2026-12-09T04:01:29Z",
+   "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
    "title": "A study finds a big surge in NOx emissions from turbines powering SpaceXSI's Colossus 2 data center…",
@@ -129,6 +78,59 @@
    "published_at": "2026-12-09T07:56:16Z",
    "text": "A study finds a big surge in NOx emissions from turbines powering SpaceXSI's Colossus 2 data center; SpaceXSI says it is transitioning to cleaner power sources. A fleet of natural gas turbines powering SpaceXSI's massive artificial intelligence data center in Memphis generated a plume …",
    "via": "Techmeme"
+  },
+  {
+   "title": "Ladies and gentlemen, meet @Foil -- a new company I’ve been helping getting off the ground, co-foun…",
+   "url": "https://x.com/nikitabier/status/2130385992041599239",
+   "source": "𝕏 @nikitabier",
+   "published_at": "2026-12-08T19:36:15Z",
+   "text": "Ladies and gentlemen, meet @Foil -- a new company I’ve been helping getting off the ground, co-founded with @Alain At X, I was on the front lines of the Bot War. AI broke every assumption the old defenses relied on. They were built for a world where intelligence was scarce. That…",
+   "author_name": "Nikita Bier",
+   "likes": 6413,
+   "story": "Nikita Bier unveils Foil, a startup he co-founded to detect AI agents committing fraud, launching with an agent browser and an agent detection tool"
+  },
+  {
+   "title": "Theta. The first foundation model of neural networks",
+   "url": "https://weightspacelabs.ai/theta/",
+   "source": "Hacker News",
+   "published_at": "2026-12-09T14:59:58Z",
+   "text": "271 points and 107 comments on Hacker News.",
+   "points": 271,
+   "discussion": "https://news.ycombinator.com/item?id=50823377"
+  },
+  {
+   "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
+   "url": "https://x.com/tszzl/status/2130459624122032470",
+   "source": "𝕏 @tszzl",
+   "published_at": "2026-12-09T00:28:51Z",
+   "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
+   "author_name": "roon",
+   "likes": 1015,
+   "story": "AI capabilities in “unverifiable” fuzzy domains like social judgment are progressing rapidly, although hard-to-verify tasks may still bottleneck AI progress"
+  },
+  {
+   "title": "Samsung agrees to acquire Wisconsin-based Modexus, a maker of data center cooling systems, for ~$14…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-08/samsung-to-buy-modexus-for-14-5-billion-in-data-center-push",
+   "source": "Bloomberg",
+   "published_at": "2026-12-08T23:56:42Z",
+   "text": "Samsung agrees to acquire Wisconsin-based Modexus, a maker of data center cooling systems, for ~$14.5B in cash, an 87% premium to Friday's close; MOD jumps 23%+. Samsung Electronics Co. has agreed to acquire cooling-systems maker Modexus Solutions Inc. for an equity value of about $14.5 billion …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+   "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+   "source": "Hacker News",
+   "published_at": "2026-12-08T14:48:53Z",
+   "text": "1033 points and 657 comments on Hacker News.",
+   "points": 1033,
+   "discussion": "https://news.ycombinator.com/item?id=50809071"
+  },
+  {
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-07T21:46:56Z",
+   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
