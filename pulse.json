@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T11:45:07Z",
+ "generated_at": "2026-12-09T12:18:17Z",
  "items": [
   {
    "title": "Anthropic updates its Usage Policy to prohibit using Claude to develop methods to break widely used…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-08T17:02:42Z",
    "text": "Nano Banana 3 is here. 🍌 Our most precise image model yet is built for step-by-step editing - letting you isolate objects, split scenes into layers, and create transparent backgrounds.…",
    "author_name": "Google DeepMind",
-   "likes": 34688,
+   "likes": 34961,
    "story": "Google launches Nano Banana 3, offering precise object-level editing and enhanced typographic control, with the ability to generate up to four images at once"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-08T19:15:36Z",
    "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
    "author_name": "Anthropic",
-   "likes": 22162,
+   "likes": 22516,
    "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in just five hours after being prompted to analyze public telescope data"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
    "source": "Hacker News",
    "published_at": "2026-12-08T14:48:53Z",
-   "text": "905 points and 590 comments on Hacker News.",
-   "points": 905,
+   "text": "912 points and 595 comments on Hacker News.",
+   "points": 912,
    "discussion": "https://news.ycombinator.com/item?id=50809071"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-08T21:07:54Z",
    "text": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human…",
    "author_name": "Dario Amodei",
-   "likes": 4830,
+   "likes": 4884,
    "story": "Dario Amodei says Anthropic is “broadly happy to see” state AI safety bills unveiled this week and expects “movement on serious efforts in Congress” next month"
   },
   {
@@ -93,17 +93,17 @@
    "published_at": "2026-12-08T16:02:34Z",
    "text": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at agents, coding and multimodal tasks, and it costs about half as much per task",
    "author_name": "Alexandr Wang",
-   "likes": 4298,
+   "likes": 4317,
    "story": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $0.07/1M input and $0.35/1M output tokens, 30% below Ember 1.0"
   },
   {
-   "title": "State of AI, 2026",
-   "url": "https://openrouter.ai/state-of-ai/2026",
+   "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+   "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
    "source": "Hacker News",
-   "published_at": "2026-12-08T17:00:16Z",
-   "text": "490 points and 167 comments on Hacker News.",
-   "points": 490,
-   "discussion": "https://news.ycombinator.com/item?id=50810899"
+   "published_at": "2026-12-08T19:57:30Z",
+   "text": "383 points and 150 comments on Hacker News.",
+   "points": 383,
+   "discussion": "https://news.ycombinator.com/item?id=50813672"
   },
   {
    "title": "The CIA is sharing top-secret foreign intelligence and analysis with leading U.S. AI companies to h…",
@@ -112,7 +112,7 @@
    "published_at": "2026-12-09T04:12:52Z",
    "text": "The CIA is sharing top-secret foreign intelligence and analysis with leading U.S. AI companies to help them maintain their lead over China - confirmed to The Washington Post by one current U.S. official with direct knowledge and two former officials briefed on the policy.…",
    "author_name": "Andrew Curran",
-   "likes": 1514,
+   "likes": 1583,
    "story": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI companies to help them maintain their lead over China"
   },
   {
@@ -122,7 +122,7 @@
    "published_at": "2026-12-09T00:28:51Z",
    "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
    "author_name": "roon",
-   "likes": 865,
+   "likes": 880,
    "story": "AI capabilities in “unverifiable” fuzzy domains like social judgment are progressing rapidly, although hard-to-verify tasks may still bottleneck AI progress"
   },
   {
@@ -132,7 +132,7 @@
    "published_at": "2026-12-08T21:49:15Z",
    "text": "sparks of genuine self-awareness in these models",
    "author_name": "will depue",
-   "likes": 236,
+   "likes": 239,
    "story": "OpenAI says an internal model showed instances of “update-aware reasoning” during post-training, weighing how its actions in training might shape future models"
   }
  ],
