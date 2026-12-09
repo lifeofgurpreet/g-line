@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T21:30:03Z",
+ "generated_at": "2026-12-09T22:02:40Z",
  "items": [
   {
    "title": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equippe…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-08T19:15:36Z",
    "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
    "author_name": "Anthropic",
-   "likes": 26606,
+   "likes": 26696,
    "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-08T22:31:03Z",
    "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
    "author_name": "OpenAI",
-   "likes": 2862,
+   "likes": 2877,
    "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://twitter.com/i/trending/2130681329087906197",
    "source": "Hacker News",
    "published_at": "2026-12-09T18:43:50Z",
-   "text": "173 points and 74 comments on Hacker News.",
-   "points": 173,
+   "text": "260 points and 116 comments on Hacker News.",
+   "points": 260,
    "discussion": "https://news.ycombinator.com/item?id=50826766"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-09T04:12:52Z",
    "text": "The CIA is sharing top-secret foreign intelligence and analysis with leading U.S. AI companies to help them maintain their lead over China - confirmed to The Washington Post by one current U.S. official with direct knowledge and two former officials briefed on the policy.…",
    "author_name": "Andrew Curran",
-   "likes": 2054,
+   "likes": 2065,
    "story": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI companies to help them maintain their lead over China"
   },
   {
@@ -80,40 +80,53 @@
    "via": "Techmeme"
   },
   {
-   "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
-   "url": "https://x.com/tszzl/status/2130459624122032470",
-   "source": "𝕏 @tszzl",
-   "published_at": "2026-12-09T00:28:51Z",
-   "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
-   "author_name": "roon",
-   "likes": 1056,
-   "story": "AI's capabilities in “unverifiable” fuzzy domains like social judgment are improving rapidly, although hard-to-verify tasks may still bottleneck its progress"
+   "title": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our…",
+   "url": "https://x.com/markgurman/status/2130675516290326955",
+   "source": "𝕏 @markgurman",
+   "published_at": "2026-12-09T14:46:43Z",
+   "text": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our review of the $100 device. It’s remarkable how quickly this space has blown up in only a few months.",
+   "author_name": "Mark Gurman",
+   "likes": 240,
+   "story": "Amazon Bee Eclipse review: the $100 AI notetaker offers good advice from everyday conversations but deletes audio for privacy, limiting its usefulness at work",
+   "links": [
+    "https://www.bloomberg.com/news/articles/2026-12-09/amazon-bee-eclipse-review-a-100-snap-on-ai-notetaker-versus-plaud"
+   ]
   },
   {
    "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
    "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
    "source": "Hacker News",
    "published_at": "2026-12-09T18:24:12Z",
-   "text": "168 points and 55 comments on Hacker News.",
-   "points": 168,
+   "text": "202 points and 68 comments on Hacker News.",
+   "points": 202,
    "discussion": "https://news.ycombinator.com/item?id=50826435"
   },
   {
-   "title": "The UK CMA opens a probe into whether Meta abused its dominance by blocking rival AI agents from Wh…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/meta-investigated-over-curbs-on-ai-rivals-whatsapp-access",
-   "source": "Upmanyu Trivedi / Bloomberg",
-   "published_at": "2026-12-09T19:16:09Z",
-   "text": "The UK CMA opens a probe into whether Meta abused its dominance by blocking rival AI agents from WhatsApp, and proposes an interim order restoring their access. Meta Platforms Inc. is being investigated for allegedly abusing of its dominant position by blocking rival artificial intelligence assistants and agents from using WhatsApp.",
+   "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
+   "url": "https://x.com/tszzl/status/2130459624122032470",
+   "source": "𝕏 @tszzl",
+   "published_at": "2026-12-09T00:28:51Z",
+   "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
+   "author_name": "roon",
+   "likes": 1061,
+   "story": "AI's capabilities in “unverifiable” fuzzy domains like social judgment are improving rapidly, although hard-to-verify tasks may still bottleneck its progress"
+  },
+  {
+   "title": "Sources: at a December 2 briefing, Anthropic said cracking ECC would cost hundreds of millions to b…",
+   "url": "https://www.nytimes.com/2026/12/09/us/anthropic-ai-encryption-internet-security.html?unlocked_article_code=1.WlE.U8Pv.dECK0Hid2bbL&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-09T20:51:03Z",
+   "text": "Sources: at a December 2 briefing, Anthropic said cracking ECC would cost hundreds of millions to billions and China was likely close to finding ECC weaknesses. Anthropic hosted a small group of technologists at its headquarters last week to share an alarming discovery that has upended digital security.",
    "via": "Techmeme"
   },
   {
-   "title": "Theta – A foundation model trained on neural network weights directly",
-   "url": "https://weightspacelabs.ai/theta/",
+   "title": "How much water and electricity does AI use?",
+   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
    "source": "Hacker News",
-   "published_at": "2026-12-09T14:59:58Z",
-   "text": "410 points and 148 comments on Hacker News.",
-   "points": 410,
-   "discussion": "https://news.ycombinator.com/item?id=50823377"
+   "published_at": "2026-12-09T21:02:22Z",
+   "text": "64 points and 56 comments on Hacker News.",
+   "points": 64,
+   "discussion": "https://news.ycombinator.com/item?id=50828791"
   },
   {
    "title": "A web app for running live transcription through Cohere Transcribe 2",
@@ -121,14 +134,6 @@
    "source": "Simon Willison's weblog",
    "published_at": "2026-12-07T21:46:56Z",
    "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
-  },
-  {
-   "title": "A study finds a big surge in NOx emissions from turbines powering SpaceXSI's Colossus 2 data center…",
-   "url": "https://www.nytimes.com/interactive/2026/12/08/climate/spacex-ai-data-center-memphis-pollution.html?unlocked_article_code=1.WlE.jehZ.1KLbJSf1uOX3&smid=nytcore-ios-share",
-   "source": "New York Times",
-   "published_at": "2026-12-09T07:56:16Z",
-   "text": "A study finds a big surge in NOx emissions from turbines powering SpaceXSI's Colossus 2 data center; SpaceXSI says it is transitioning to cleaner power sources. A fleet of natural gas turbines powering SpaceXSI's massive artificial intelligence data center in Memphis generated a plume …",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
