@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T13:22:51Z",
+ "generated_at": "2026-12-09T13:54:50Z",
  "items": [
   {
    "title": "Anthropic updates its Usage Policy to prohibit using Claude to develop methods to break widely used…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-08T17:02:42Z",
    "text": "Nano Banana 3 is here. 🍌 Our most precise image model yet is built for step-by-step editing - letting you isolate objects, split scenes into layers, and create transparent backgrounds.…",
    "author_name": "Google DeepMind",
-   "likes": 35429,
+   "likes": 35704,
    "story": "Google launches Nano Banana 3, offering precise object-level editing and enhanced typographic control, with the ability to generate up to four images at once"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-08T19:15:36Z",
    "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
    "author_name": "Anthropic",
-   "likes": 23160,
+   "likes": 23453,
    "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
    "source": "Hacker News",
    "published_at": "2026-12-08T14:48:53Z",
-   "text": "936 points and 599 comments on Hacker News.",
-   "points": 936,
+   "text": "950 points and 609 comments on Hacker News.",
+   "points": 950,
    "discussion": "https://news.ycombinator.com/item?id=50809071"
   },
   {
@@ -61,15 +61,8 @@
    "published_at": "2026-12-08T21:07:54Z",
    "text": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human…",
    "author_name": "Dario Amodei",
-   "likes": 4982,
+   "likes": 5056,
    "story": "Dario Amodei says Anthropic is “broadly happy to see” state AI safety bills unveiled this week and expects “movement on serious efforts in Congress” next month"
-  },
-  {
-   "title": "Anthropic announces closing of initial public offering",
-   "url": "https://www.anthropic.com/news/ipo-close",
-   "source": "Anthropic",
-   "published_at": "2026-12-06T13:34:20Z",
-   "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
   },
   {
    "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
@@ -77,43 +70,6 @@
    "source": "Simon Willison's weblog",
    "published_at": "2026-12-09T04:01:29Z",
    "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
-  },
-  {
-   "title": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug t…",
-   "url": "https://cyberscoop.com/microsoft-december-2026-patch-tuesday-1329-vulnerabilities/",
-   "source": "Greg Otto / CyberScoop",
-   "published_at": "2026-12-08T22:46:40Z",
-   "text": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models. Learn more. — Microsoft's December Patch Tuesday addresses 1,329 vulnerabilities across its product lines …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
-   "url": "https://x.com/tszzl/status/2130459624122032470",
-   "source": "𝕏 @tszzl",
-   "published_at": "2026-12-09T00:28:51Z",
-   "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
-   "author_name": "roon",
-   "likes": 917,
-   "story": "AI capabilities in “unverifiable” fuzzy domains like social judgment are progressing rapidly, although hard-to-verify tasks may still bottleneck AI progress"
-  },
-  {
-   "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
-   "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
-   "source": "Hacker News",
-   "published_at": "2026-12-08T19:57:30Z",
-   "text": "399 points and 159 comments on Hacker News.",
-   "points": 399,
-   "discussion": "https://news.ycombinator.com/item?id=50813672"
-  },
-  {
-   "title": "sparks of genuine self-awareness in these models",
-   "url": "https://x.com/willdepue/status/2130419463128531120",
-   "source": "𝕏 @willdepue",
-   "published_at": "2026-12-08T21:49:15Z",
-   "text": "sparks of genuine self-awareness in these models",
-   "author_name": "will depue",
-   "likes": 240,
-   "story": "OpenAI says an internal model showed instances of “update-aware reasoning” during post-training, weighing how its actions in training might shape future models"
   },
   {
    "title": "Unsealed indictment: the DOJ charges Chinese exec Shuwei Shao with conspiring with a Supermicro co-…",
@@ -124,12 +80,59 @@
    "via": "Techmeme"
   },
   {
+   "title": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discov…",
+   "url": "https://x.com/OpenAI/status/2130429982266843333",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-08T22:31:03Z",
+   "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
+   "author_name": "OpenAI",
+   "likes": 2680,
+   "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
+  },
+  {
+   "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+   "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+   "source": "Hacker News",
+   "published_at": "2026-12-08T19:57:30Z",
+   "text": "409 points and 163 comments on Hacker News.",
+   "points": 409,
+   "discussion": "https://news.ycombinator.com/item?id=50813672"
+  },
+  {
+   "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
+   "url": "https://x.com/tszzl/status/2130459624122032470",
+   "source": "𝕏 @tszzl",
+   "published_at": "2026-12-09T00:28:51Z",
+   "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
+   "author_name": "roon",
+   "likes": 927,
+   "story": "AI capabilities in “unverifiable” fuzzy domains like social judgment are progressing rapidly, although hard-to-verify tasks may still bottleneck AI progress"
+  },
+  {
+   "title": "sparks of genuine self-awareness in these models",
+   "url": "https://x.com/willdepue/status/2130419463128531120",
+   "source": "𝕏 @willdepue",
+   "published_at": "2026-12-08T21:49:15Z",
+   "text": "sparks of genuine self-awareness in these models",
+   "author_name": "will depue",
+   "likes": 241,
+   "story": "OpenAI says an internal model showed instances of “update-aware reasoning” during post-training, weighing how its actions in training might shape future models"
+  },
+  {
+   "title": "Samsung agrees to buy Modexus, a US maker of cooling systems for data centers, for ~$14.5B in cash,…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-08/samsung-to-buy-modexus-for-14-5-billion-in-data-center-push",
+   "source": "Bloomberg",
+   "published_at": "2026-12-08T23:56:42Z",
+   "text": "Samsung agrees to buy Modexus, a US maker of cooling systems for data centers, for ~$14.5B in cash, an 87% premium to Friday's close; MOD jumps 23%+ pre-market. Samsung Electronics Co. has agreed to acquire cooling-systems maker Modexus Solutions Inc. for an equity value of about $14.5 billion …",
+   "via": "Techmeme"
+  },
+  {
    "title": "State of AI, 2026",
    "url": "https://openrouter.ai/state-of-ai/2026",
    "source": "Hacker News",
    "published_at": "2026-12-08T17:00:16Z",
-   "text": "514 points and 172 comments on Hacker News.",
-   "points": 514,
+   "text": "519 points and 172 comments on Hacker News.",
+   "points": 519,
    "discussion": "https://news.ycombinator.com/item?id=50810899"
   }
  ],
