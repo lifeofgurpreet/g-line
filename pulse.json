@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T14:28:20Z",
+ "generated_at": "2026-12-09T15:01:23Z",
  "items": [
   {
    "title": "Anthropic updates its Usage Policy to prohibit using Claude to develop methods to break widely used…",
@@ -11,14 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "Nano Banana 3 is here. 🍌 Our most precise image model yet is built for step-by-step editing - letti…",
-   "url": "https://x.com/GoogleDeepMind/status/2130347348953845824",
-   "source": "𝕏 @GoogleDeepMind",
-   "published_at": "2026-12-08T17:02:42Z",
-   "text": "Nano Banana 3 is here. 🍌 Our most precise image model yet is built for step-by-step editing - letting you isolate objects, split scenes into layers, and create transparent backgrounds.…",
-   "author_name": "Google DeepMind",
-   "likes": 35927,
-   "story": "Google launches Nano Banana 3, offering precise object-level editing and enhanced typographic control, with the ability to generate up to four images at once"
+   "title": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies i…",
+   "url": "https://x.com/AnthropicAI/status/2130380794904317956",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-12-08T19:15:36Z",
+   "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
+   "author_name": "Anthropic",
+   "likes": 24092,
+   "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
   },
   {
    "title": "Claude Code 2.1.340 released",
@@ -28,48 +28,14 @@
    "text": "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization · Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials · Added warnings when a plugin that your organization set up can't be installed, and when claude -p can't save its transcript · Gateway: Added managed.require_loaded_settings, which refuses requests from people whose Claude Code hasn't loaded your organization's settings"
   },
   {
-   "title": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies i…",
-   "url": "https://x.com/AnthropicAI/status/2130380794904317956",
-   "source": "𝕏 @AnthropicAI",
-   "published_at": "2026-12-08T19:15:36Z",
-   "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
-   "author_name": "Anthropic",
-   "likes": 23766,
-   "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
-  },
-  {
-   "title": "Megaspeed says Chinese businessman Shuwei Shao, whom the DOJ accused of working with the company to…",
-   "url": "https://www.reuters.com/technology/megaspeed-says-chinese-businessman-shuwei-shao-has-never-been-an-employee-2026-12-09/",
-   "source": "Reuters",
-   "published_at": "2026-12-09T13:50:59Z",
-   "text": "Megaspeed says Chinese businessman Shuwei Shao, whom the DOJ accused of working with the company to divert Nvidia servers to China, has never been an employee. Megaspeed said on Wednesday it never authorized Chinese businessman Shuwei Shao, whom the US Justice Department has accused …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
-   "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
-   "source": "Hacker News",
-   "published_at": "2026-12-08T14:48:53Z",
-   "text": "964 points and 615 comments on Hacker News.",
-   "points": 964,
-   "discussion": "https://news.ycombinator.com/item?id=50809071"
-  },
-  {
-   "title": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious e…",
-   "url": "https://x.com/DarioAmodei/status/2130409054237298715",
-   "source": "𝕏 @DarioAmodei",
-   "published_at": "2026-12-08T21:07:54Z",
-   "text": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human…",
-   "author_name": "Dario Amodei",
-   "likes": 5112,
-   "story": "Dario Amodei says Anthropic is “broadly happy to see” state AI safety bills unveiled this week and expects “movement on serious efforts in Congress” next month"
-  },
-  {
-   "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
-   "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-09T04:01:29Z",
-   "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
+   "title": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discov…",
+   "url": "https://x.com/OpenAI/status/2130429982266843333",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-08T22:31:03Z",
+   "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
+   "author_name": "OpenAI",
+   "likes": 2710,
+   "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
   },
   {
    "title": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI comp…",
@@ -80,43 +46,30 @@
    "via": "Techmeme"
   },
   {
-   "title": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discov…",
-   "url": "https://x.com/OpenAI/status/2130429982266843333",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-08T22:31:03Z",
-   "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
-   "author_name": "OpenAI",
-   "likes": 2694,
-   "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
-  },
-  {
-   "title": "State of AI, 2026",
-   "url": "https://openrouter.ai/state-of-ai/2026",
+   "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+   "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
    "source": "Hacker News",
-   "published_at": "2026-12-08T17:00:16Z",
-   "text": "531 points and 178 comments on Hacker News.",
-   "points": 531,
-   "discussion": "https://news.ycombinator.com/item?id=50810899"
+   "published_at": "2026-12-08T14:48:53Z",
+   "text": "974 points and 620 comments on Hacker News.",
+   "points": 974,
+   "discussion": "https://news.ycombinator.com/item?id=50809071"
   },
   {
-   "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
-   "url": "https://x.com/tszzl/status/2130459624122032470",
-   "source": "𝕏 @tszzl",
-   "published_at": "2026-12-09T00:28:51Z",
-   "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
-   "author_name": "roon",
-   "likes": 941,
-   "story": "AI capabilities in “unverifiable” fuzzy domains like social judgment are progressing rapidly, although hard-to-verify tasks may still bottleneck AI progress"
+   "title": "Ladies and gentlemen, meet @Foil -- a new company I’ve been helping getting off the ground, co-foun…",
+   "url": "https://x.com/nikitabier/status/2130385992041599239",
+   "source": "𝕏 @nikitabier",
+   "published_at": "2026-12-08T19:36:15Z",
+   "text": "Ladies and gentlemen, meet @Foil -- a new company I’ve been helping getting off the ground, co-founded with @Alain At X, I was on the front lines of the Bot War. AI broke every assumption the old defenses relied on. They were built for a world where intelligence was scarce. That…",
+   "author_name": "Nikita Bier",
+   "likes": 6162,
+   "story": "Nikita Bier unveils Foil, a startup he co-founded to detect AI agents committing fraud, launching with an agent browser and an agent detection tool"
   },
   {
-   "title": "sparks of genuine self-awareness in these models",
-   "url": "https://x.com/willdepue/status/2130419463128531120",
-   "source": "𝕏 @willdepue",
-   "published_at": "2026-12-08T21:49:15Z",
-   "text": "sparks of genuine self-awareness in these models",
-   "author_name": "will depue",
-   "likes": 242,
-   "story": "OpenAI says an internal model showed instances of “update-aware reasoning” during post-training, weighing how its actions in training might shape future models"
+   "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
+   "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-09T04:01:29Z",
+   "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
    "title": "The House's annual defense bill includes three bills restricting exports of chips and chipmaking eq…",
@@ -127,13 +80,57 @@
    "via": "Techmeme"
   },
   {
+   "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
+   "url": "https://x.com/tszzl/status/2130459624122032470",
+   "source": "𝕏 @tszzl",
+   "published_at": "2026-12-09T00:28:51Z",
+   "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
+   "author_name": "roon",
+   "likes": 956,
+   "story": "AI capabilities in “unverifiable” fuzzy domains like social judgment are progressing rapidly, although hard-to-verify tasks may still bottleneck AI progress"
+  },
+  {
+   "title": "State of AI, 2026",
+   "url": "https://openrouter.ai/state-of-ai/2026",
+   "source": "Hacker News",
+   "published_at": "2026-12-08T17:00:16Z",
+   "text": "537 points and 180 comments on Hacker News.",
+   "points": 537,
+   "discussion": "https://news.ycombinator.com/item?id=50810899"
+  },
+  {
+   "title": "sparks of genuine self-awareness in these models",
+   "url": "https://x.com/willdepue/status/2130419463128531120",
+   "source": "𝕏 @willdepue",
+   "published_at": "2026-12-08T21:49:15Z",
+   "text": "sparks of genuine self-awareness in these models",
+   "author_name": "will depue",
+   "likes": 244,
+   "story": "OpenAI says an internal model showed instances of “update-aware reasoning” during post-training, weighing how its actions in training might shape future models"
+  },
+  {
+   "title": "Samsung agrees to acquire Wisconsin-based Modexus, a maker of data center cooling systems, for ~$14…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-08/samsung-to-buy-modexus-for-14-5-billion-in-data-center-push",
+   "source": "Bloomberg",
+   "published_at": "2026-12-08T23:56:42Z",
+   "text": "Samsung agrees to acquire Wisconsin-based Modexus, a maker of data center cooling systems, for ~$14.5B in cash, an 87% premium to Friday's close; MOD jumps 23%+. Samsung Electronics Co. has agreed to acquire cooling-systems maker Modexus Solutions Inc. for an equity value of about $14.5 billion …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
    "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
    "source": "Hacker News",
    "published_at": "2026-12-08T19:57:30Z",
-   "text": "415 points and 165 comments on Hacker News.",
-   "points": 415,
+   "text": "421 points and 168 comments on Hacker News.",
+   "points": 421,
    "discussion": "https://news.ycombinator.com/item?id=50813672"
+  },
+  {
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-07T21:46:56Z",
+   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
