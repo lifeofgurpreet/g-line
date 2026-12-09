@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T19:22:18Z",
+ "generated_at": "2026-12-09T19:54:37Z",
  "items": [
   {
    "title": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equippe…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-08T19:15:36Z",
    "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
    "author_name": "Anthropic",
-   "likes": 26030,
+   "likes": 26204,
    "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
   },
   {
@@ -34,15 +34,15 @@
    "published_at": "2026-12-08T22:31:03Z",
    "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
    "author_name": "OpenAI",
-   "likes": 2826,
+   "likes": 2832,
    "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
   },
   {
-   "title": "Google Quantum AI signs its first commercial on-premises quantum deal with MIT to build, deploy, an…",
+   "title": "Google Quantum AI signs its first commercial on-premises quantum computer deal, with MIT buying mul…",
    "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
    "source": "Hartmut Neven / Google",
    "published_at": "2026-12-09T12:03:03Z",
-   "text": "Google Quantum AI signs its first commercial on-premises quantum deal with MIT to build, deploy, and support a state-of-the-art system at MIT's Cambridge lab. MIT will site Google's first on-premises commercial quantum computer at the new Quantum Systems Laboratory, giving pioneering researchers access …",
+   "text": "Google Quantum AI signs its first commercial on-premises quantum computer deal, with MIT buying multiyear dedicated access; installation will begin in 2027. MIT will site Google's first on-premises commercial quantum computer at the new Quantum Systems Laboratory, giving pioneering researchers access …",
    "via": "Techmeme"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://weightspacelabs.ai/theta/",
    "source": "Hacker News",
    "published_at": "2026-12-09T14:59:58Z",
-   "text": "347 points and 127 comments on Hacker News.",
-   "points": 347,
+   "text": "369 points and 134 comments on Hacker News.",
+   "points": 369,
    "discussion": "https://news.ycombinator.com/item?id=50823377"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-09T04:12:52Z",
    "text": "The CIA is sharing top-secret foreign intelligence and analysis with leading U.S. AI companies to help them maintain their lead over China - confirmed to The Washington Post by one current U.S. official with direct knowledge and two former officials briefed on the policy.…",
    "author_name": "Andrew Curran",
-   "likes": 2003,
+   "likes": 2018,
    "story": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI companies to help them maintain their lead over China"
   },
   {
@@ -72,11 +72,11 @@
    "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
-   "title": "A study finds a big surge in NOx emissions from turbines powering SpaceXSI's Colossus 2 data center…",
-   "url": "https://www.nytimes.com/interactive/2026/12/08/climate/spacex-ai-data-center-memphis-pollution.html?unlocked_article_code=1.WlE.jehZ.1KLbJSf1uOX3&smid=nytcore-ios-share",
-   "source": "New York Times",
-   "published_at": "2026-12-09T07:56:16Z",
-   "text": "A study finds a big surge in NOx emissions from turbines powering SpaceXSI's Colossus 2 data center; SpaceXSI says it is transitioning to cleaner power sources. A fleet of natural gas turbines powering SpaceXSI's massive artificial intelligence data center in Memphis generated a plume …",
+   "title": "The House's annual defense bill includes three bills restricting exports of chips and chipmaking eq…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-09/new-export-controls-put-on-fast-track-after-jensen-huang-hearing",
+   "source": "Bloomberg",
+   "published_at": "2026-12-09T01:26:35Z",
+   "text": "The House's annual defense bill includes three bills restricting exports of chips and chipmaking equipment: AI Overwatch Act, Chip Security Act, and MATCH Act. Congress is on track to to pass new export controls in the coming days as lawmakers in both parties seek to block companies …",
    "via": "Techmeme"
   },
   {
@@ -86,7 +86,7 @@
    "published_at": "2026-12-09T00:28:51Z",
    "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
    "author_name": "roon",
-   "likes": 1029,
+   "likes": 1036,
    "story": "AI's capabilities in “unverifiable” fuzzy domains like social judgment are improving rapidly, although hard-to-verify tasks may still bottleneck its progress"
   },
   {
@@ -94,16 +94,16 @@
    "url": "https://www.bbc.com/news/articles/cmg46px4gee7o",
    "source": "Hacker News",
    "published_at": "2026-12-09T17:06:21Z",
-   "text": "131 points and 97 comments on Hacker News.",
-   "points": 131,
+   "text": "145 points and 134 comments on Hacker News.",
+   "points": 145,
    "discussion": "https://news.ycombinator.com/item?id=50825328"
   },
   {
-   "title": "Hercules, which lets businesses use AI to create applications for CRM, ERP, and supply chain manage…",
-   "url": "https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses/",
-   "source": "Jagmeet Singh / TechCrunch",
-   "published_at": "2026-12-09T17:51:03Z",
-   "text": "Hercules, which lets businesses use AI to create applications for CRM, ERP, and supply chain management systems, raised a $41M Series A led by General Catalyst. Years after selling his developer tools startup Fig to Amazon, Brendan Falk (pictured above, right) is pursuing what he sees …",
+   "title": "A study finds a big surge in NOx emissions from turbines powering SpaceXSI's Colossus 2 data center…",
+   "url": "https://www.nytimes.com/interactive/2026/12/08/climate/spacex-ai-data-center-memphis-pollution.html?unlocked_article_code=1.WlE.jehZ.1KLbJSf1uOX3&smid=nytcore-ios-share",
+   "source": "New York Times",
+   "published_at": "2026-12-09T07:56:16Z",
+   "text": "A study finds a big surge in NOx emissions from turbines powering SpaceXSI's Colossus 2 data center; SpaceXSI says it is transitioning to cleaner power sources. A fleet of natural gas turbines powering SpaceXSI's massive artificial intelligence data center in Memphis generated a plume …",
    "via": "Techmeme"
   },
   {
@@ -111,8 +111,8 @@
    "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
    "source": "Hacker News",
    "published_at": "2026-12-08T14:48:53Z",
-   "text": "1046 points and 662 comments on Hacker News.",
-   "points": 1046,
+   "text": "1048 points and 663 comments on Hacker News.",
+   "points": 1048,
    "discussion": "https://news.ycombinator.com/item?id=50809071"
   },
   {
@@ -123,11 +123,11 @@
    "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
-   "title": "Samsung agrees to acquire Wisconsin-based Modexus, a maker of data center cooling systems, for ~$14…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-08/samsung-to-buy-modexus-for-14-5-billion-in-data-center-push",
-   "source": "Bloomberg",
-   "published_at": "2026-12-08T23:56:42Z",
-   "text": "Samsung agrees to acquire Wisconsin-based Modexus, a maker of data center cooling systems, for ~$14.5B in cash, an 87% premium to Friday's close; MOD jumps 23%+. Samsung Electronics Co. has agreed to acquire cooling-systems maker Modexus Solutions Inc. for an equity value of about $14.5 billion …",
+   "title": "Hercules, which lets businesses use AI to create applications for CRM, ERP, and supply chain manage…",
+   "url": "https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses/",
+   "source": "Jagmeet Singh / TechCrunch",
+   "published_at": "2026-12-09T17:51:03Z",
+   "text": "Hercules, which lets businesses use AI to create applications for CRM, ERP, and supply chain management systems, raised a $41M Series A led by General Catalyst. Years after selling his developer tools startup Fig to Amazon, Brendan Falk (pictured above, right) is pursuing what he sees …",
    "via": "Techmeme"
   }
  ],
