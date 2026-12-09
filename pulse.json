@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T22:33:34Z",
+ "generated_at": "2026-12-09T23:05:42Z",
  "items": [
   {
-   "title": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equippe…",
-   "url": "https://www.axios.com/2026/12/09/google-gemini-agent-openai-anthropic",
-   "source": "Ina Fried / Axios",
-   "published_at": "2026-12-09T14:40:59Z",
-   "text": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks. Google's Gemini business agent is going global Wednesday, but not all of its intelligence will come from Google.",
+   "title": "10-Q: Nvidia discloses SEC, DOJ, Commerce, and multiple state probes into matters including Megaspe…",
+   "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html",
+   "source": "Kif Leswing / CNBC",
+   "published_at": "2026-12-09T22:28:42Z",
+   "text": "10-Q: Nvidia discloses SEC, DOJ, Commerce, and multiple state probes into matters including Megaspeed, export controls, Huang's affairs, and board decisions. Nvidia on Wednesday filed its highly-anticipated Form 10-Q report with the Securities and Exchange Commission, after saying last week that it would be delayed.",
    "via": "Techmeme"
   },
   {
-   "title": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies i…",
-   "url": "https://x.com/AnthropicAI/status/2130380794904317956",
-   "source": "𝕏 @AnthropicAI",
-   "published_at": "2026-12-08T19:15:36Z",
-   "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
-   "author_name": "Anthropic",
-   "likes": 26817,
-   "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
+   "title": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
+   "url": "https://x.com/sundarpichai/status/2130707563381694577",
+   "source": "𝕏 @sundarpichai",
+   "published_at": "2026-12-09T16:54:04Z",
+   "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
+   "author_name": "Sundar Pichai",
+   "likes": 2987,
+   "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
   },
   {
    "title": "Claude Code 2.1.341 released",
@@ -28,48 +28,14 @@
    "text": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token · Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode · Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is off in VS Code · Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server's question sometimes…"
   },
   {
-   "title": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discov…",
-   "url": "https://x.com/OpenAI/status/2130429982266843333",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-08T22:31:03Z",
-   "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
-   "author_name": "OpenAI",
-   "likes": 2886,
-   "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
-  },
-  {
-   "title": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the initial…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nvidia-files-latest-quarterly-report-before-final-sec-deadline",
-   "source": "Nicola M White / Bloomberg",
-   "published_at": "2026-12-09T22:04:08Z",
-   "text": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the initial one and citing “material weaknesses” in reporting safeguards. Nvidia Corp. filed its mandatory quarterly financial statement with the US Securities and Exchange Commission …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Anthropic CEO Approved Torrenting Pirated Books for AI Training",
-   "url": "https://twitter.com/i/trending/2130681329087906197",
-   "source": "Hacker News",
-   "published_at": "2026-12-09T18:43:50Z",
-   "text": "336 points and 162 comments on Hacker News.",
-   "points": 336,
-   "discussion": "https://news.ycombinator.com/item?id=50826766"
-  },
-  {
-   "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
-   "url": "https://x.com/tszzl/status/2130459624122032470",
-   "source": "𝕏 @tszzl",
-   "published_at": "2026-12-09T00:28:51Z",
-   "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
-   "author_name": "roon",
-   "likes": 1065,
-   "story": "AI's capabilities in “unverifiable” fuzzy domains like social judgment are improving rapidly, although hard-to-verify tasks may still bottleneck its progress"
-  },
-  {
-   "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
-   "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-09T04:01:29Z",
-   "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
+   "title": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies i…",
+   "url": "https://x.com/AnthropicAI/status/2130380794904317956",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-12-08T19:15:36Z",
+   "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
+   "author_name": "Anthropic",
+   "likes": 26920,
+   "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
   },
   {
    "title": "Google Quantum AI signs its first commercial on-premises quantum computer deal, with MIT buying mul…",
@@ -80,26 +46,30 @@
    "via": "Techmeme"
   },
   {
-   "title": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our…",
-   "url": "https://x.com/markgurman/status/2130675516290326955",
-   "source": "𝕏 @markgurman",
-   "published_at": "2026-12-09T14:46:43Z",
-   "text": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our review of the $100 device. It’s remarkable how quickly this space has blown up in only a few months.",
-   "author_name": "Mark Gurman",
-   "likes": 245,
-   "story": "Amazon Bee Eclipse review: the $100 AI notetaker offers good advice from everyday conversations but deletes audio for privacy, limiting its usefulness at work",
-   "links": [
-    "https://www.bloomberg.com/news/articles/2026-12-09/amazon-bee-eclipse-review-a-100-snap-on-ai-notetaker-versus-plaud"
-   ]
+   "title": "Anthropic CEO Approved Torrenting Pirated Books for AI Training",
+   "url": "https://twitter.com/i/trending/2130681329087906197",
+   "source": "Hacker News",
+   "published_at": "2026-12-09T18:43:50Z",
+   "text": "423 points and 198 comments on Hacker News.",
+   "points": 423,
+   "discussion": "https://news.ycombinator.com/item?id=50826766"
   },
   {
-   "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
-   "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
-   "source": "Hacker News",
-   "published_at": "2026-12-09T18:24:12Z",
-   "text": "221 points and 79 comments on Hacker News.",
-   "points": 221,
-   "discussion": "https://news.ycombinator.com/item?id=50826435"
+   "title": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discov…",
+   "url": "https://x.com/OpenAI/status/2130429982266843333",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-08T22:31:03Z",
+   "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
+   "author_name": "OpenAI",
+   "likes": 2888,
+   "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
+  },
+  {
+   "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
+   "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-09T04:01:29Z",
+   "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
    "title": "Hercules, which lets businesses vibe code business apps for CRM, ERP, and supply chain management s…",
@@ -110,12 +80,52 @@
    "via": "Techmeme"
   },
   {
+   "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
+   "url": "https://x.com/tszzl/status/2130459624122032470",
+   "source": "𝕏 @tszzl",
+   "published_at": "2026-12-09T00:28:51Z",
+   "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
+   "author_name": "roon",
+   "likes": 1071,
+   "story": "AI's capabilities in “unverifiable” fuzzy domains like social judgment are improving rapidly, although hard-to-verify tasks may still bottleneck its progress"
+  },
+  {
+   "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+   "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+   "source": "Hacker News",
+   "published_at": "2026-12-09T18:24:12Z",
+   "text": "239 points and 89 comments on Hacker News.",
+   "points": 239,
+   "discussion": "https://news.ycombinator.com/item?id=50826435"
+  },
+  {
+   "title": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our…",
+   "url": "https://x.com/markgurman/status/2130675516290326955",
+   "source": "𝕏 @markgurman",
+   "published_at": "2026-12-09T14:46:43Z",
+   "text": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our review of the $100 device. It’s remarkable how quickly this space has blown up in only a few months.",
+   "author_name": "Mark Gurman",
+   "likes": 247,
+   "story": "Amazon Bee Eclipse review: the $100 AI notetaker offers good advice from everyday conversations but deletes audio for privacy, limiting its usefulness at work",
+   "links": [
+    "https://www.bloomberg.com/news/articles/2026-12-09/amazon-bee-eclipse-review-a-100-snap-on-ai-notetaker-versus-plaud"
+   ]
+  },
+  {
+   "title": "Apple says ChatGPT was the most downloaded free iPhone app in the US for the second year in a row,…",
+   "url": "https://techcrunch.com/2026/12/09/chatgpt-is-once-again-apples-most-downloaded-free-iphone-app-in-the-us/",
+   "source": "Aisha Malik / TechCrunch",
+   "published_at": "2026-12-09T21:21:06Z",
+   "text": "Apple says ChatGPT was the most downloaded free iPhone app in the US for the second year in a row, followed by Gemini, TikTok, WhatsApp, Google, and Threads. Apple has released its annual list of the most downloaded apps and games of 2026 in the U.S., with OpenAI's ChatGPT taking the top spot among free iPhone apps.",
+   "via": "Techmeme"
+  },
+  {
    "title": "Theta – A foundation model trained on neural network weights directly",
    "url": "https://weightspacelabs.ai/theta/",
    "source": "Hacker News",
    "published_at": "2026-12-09T14:59:58Z",
-   "text": "438 points and 154 comments on Hacker News.",
-   "points": 438,
+   "text": "449 points and 155 comments on Hacker News.",
+   "points": 449,
    "discussion": "https://news.ycombinator.com/item?id=50823377"
   },
   {
@@ -124,14 +134,6 @@
    "source": "Simon Willison's weblog",
    "published_at": "2026-12-07T21:46:56Z",
    "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
-  },
-  {
-   "title": "The UK CMA opens a probe into whether Meta abused its dominance by blocking rival AI agents from Wh…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/meta-investigated-over-curbs-on-ai-rivals-whatsapp-access",
-   "source": "Upmanyu Trivedi / Bloomberg",
-   "published_at": "2026-12-09T19:16:09Z",
-   "text": "The UK CMA opens a probe into whether Meta abused its dominance by blocking rival AI agents from WhatsApp, and proposes an interim order restoring their access. Meta Platforms Inc. is being investigated for allegedly abusing of its dominant position by blocking rival artificial intelligence assistants and agents from using WhatsApp.",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
