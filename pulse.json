@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T23:40:47Z",
+ "generated_at": "2026-12-09T02:00:07Z",
  "items": [
   {
    "title": "Unsealed indictment: DOJ charges Chinese exec Shuwei Shao with conspiring with a Super Micro co-fou…",
@@ -17,8 +17,8 @@
    "published_at": "2026-12-08T17:02:42Z",
    "text": "Nano Banana 3 is here. 🍌 Our most precise image model yet is built for step-by-step editing - letting you isolate objects, split scenes into layers, and create transparent backgrounds.…",
    "author_name": "Google DeepMind",
-   "likes": 25006,
-   "story": "Google launches Nano Banana 3, offering precise object-level editing and enhanced typographic control, with the ability to generate up to four images at once"
+   "likes": 28067,
+   "story": "Google updates the Gemini app with a template gallery and the ability to reuse styles; Nano Banana 3 costs the same via the Gemini API as Nano Banana 2.1"
   },
   {
    "title": "Claude Code 2.1.340 released",
@@ -28,23 +28,13 @@
    "text": "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization · Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials · Added warnings when a plugin that your organization set up can't be installed, and when claude -p can't save its transcript · Gateway: Added managed.require_loaded_settings, which refuses requests from people whose Claude Code hasn't loaded your organization's settings"
   },
   {
-   "title": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discov…",
-   "url": "https://x.com/OpenAI/status/2130429982266843333",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-08T22:31:03Z",
-   "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
-   "author_name": "OpenAI",
-   "likes": 1209,
-   "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
-  },
-  {
    "title": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious e…",
    "url": "https://x.com/DarioAmodei/status/2130409054237298715",
    "source": "𝕏 @DarioAmodei",
    "published_at": "2026-12-08T21:07:54Z",
    "text": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human…",
    "author_name": "Dario Amodei",
-   "likes": 2665,
+   "likes": 3396,
    "story": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KYC requirements, banning RSI with unlimited compute, and more"
   },
   {
@@ -60,19 +50,19 @@
    "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
    "source": "Hacker News",
    "published_at": "2026-12-08T14:48:53Z",
-   "text": "595 points and 449 comments on Hacker News.",
-   "points": 595,
+   "text": "667 points and 477 comments on Hacker News.",
+   "points": 667,
    "discussion": "https://news.ycombinator.com/item?id=50809071"
   },
   {
-   "title": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at ag…",
-   "url": "https://x.com/alexandr_wang/status/2130332213539639763",
-   "source": "𝕏 @alexandr_wang",
-   "published_at": "2026-12-08T16:02:34Z",
-   "text": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at agents, coding and multimodal tasks, and it costs about half as much per task",
-   "author_name": "Alexandr Wang",
-   "likes": 3627,
-   "story": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $0.07/1M input and $0.35/1M output tokens, 30% below Ember 1.0"
+   "title": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discov…",
+   "url": "https://x.com/OpenAI/status/2130429982266843333",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-08T22:31:03Z",
+   "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
+   "author_name": "OpenAI",
+   "likes": 1745,
+   "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -82,21 +72,48 @@
    "text": "Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price."
   },
   {
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-07T21:46:56Z",
+   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
+  },
+  {
+   "title": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $…",
+   "url": "https://research.meta.ai/blog/muse-ember-1-1",
+   "source": "Meta AI Research",
+   "published_at": "2026-12-08T16:22:09Z",
+   "text": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $0.07/1M input and $0.35/1M output tokens, 30% below Ember 1.0. Before release, we evaluated Muse Ember 1.1 under our Meta Superintelligence Scaling Framework, the same framework we apply …",
+   "via": "Techmeme"
+  },
+  {
    "title": "sparks of genuine self-awareness in these models",
    "url": "https://x.com/willdepue/status/2130419463128531120",
    "source": "𝕏 @willdepue",
    "published_at": "2026-12-08T21:49:15Z",
    "text": "sparks of genuine self-awareness in these models",
    "author_name": "will depue",
-   "likes": 111,
+   "likes": 168,
    "story": "OpenAI says an internal model showed instances of “update-aware reasoning” during post-training, weighing how its actions in training might shape future models"
   },
   {
-   "title": "A web app for running live transcription through Cohere Transcribe 2",
-   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-07T21:46:56Z",
-   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
+   "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+   "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+   "source": "Hacker News",
+   "published_at": "2026-12-08T19:57:30Z",
+   "text": "204 points and 67 comments on Hacker News.",
+   "points": 204,
+   "discussion": "https://news.ycombinator.com/item?id=50813672"
+  },
+  {
+   "title": "The New York Times is suing SpaceXSI, claiming that millions of its articles were used without perm…",
+   "url": "https://x.com/AndrewCurran_/status/2130181398111690821",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-12-08T06:03:16Z",
+   "text": "The New York Times is suing SpaceXSI, claiming that millions of its articles were used without permission to train Grok, and is seeking billions of dollars in damages.",
+   "author_name": "Andrew Curran",
+   "likes": 541,
+   "story": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news articles to develop and deploy generative AI that powers Grok"
   },
   {
    "title": "Canva launches Cora, an AI assistant that generates designs across its tools, saying it will cut Ca…",
@@ -107,36 +124,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Apple has made progress on the robot's operating system, internally dubbed FlashPalazzo, and has ma…",
-   "url": "https://x.com/markgurman/status/2130402250111558051",
-   "source": "𝕏 @markgurman",
-   "published_at": "2026-12-08T20:40:52Z",
-   "text": "Apple has made progress on the robot's operating system, internally dubbed FlashPalazzo, and has made the arm's movements silent. The remaining challenges are AI-related: Apple is still finalizing which models to use on the device, code-named J595.",
-   "author_name": "Mark Gurman",
-   "likes": 132,
-   "story": "Sources: Apple is pushing to launch a HomeView version with a robotic arm that moves the screen before the end of 2027, with a preview as early as WWDC in June",
-   "links": [
-    "https://www.bloomberg.com/news/articles/2026-12-08/apple-eyes-2027-launch-for-ai-powered-homeview-with-a-robotic-arm-larger-screen?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njc2MDk2OSwiZXhwIjoxNzk3MzY1NzY5LCJhcnRpY2xlSWQiOiJUUE9aVkpLSkg2VkEwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.y1EmzNMCeqNcG60ZclH2853E_rLnOGilQdK_wIR_w5M"
-   ]
-  },
-  {
-   "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
-   "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+   "title": "State of AI, 2026",
+   "url": "https://openrouter.ai/state-of-ai/2026",
    "source": "Hacker News",
-   "published_at": "2026-12-08T19:57:30Z",
-   "text": "129 points and 31 comments on Hacker News.",
-   "points": 129,
-   "discussion": "https://news.ycombinator.com/item?id=50813672"
-  },
-  {
-   "title": "The New York Times is suing SpaceXSI, claiming that millions of its articles were used without perm…",
-   "url": "https://x.com/AndrewCurran_/status/2130181398111690821",
-   "source": "𝕏 @AndrewCurran_",
-   "published_at": "2026-12-08T06:03:16Z",
-   "text": "The New York Times is suing SpaceXSI, claiming that millions of its articles were used without permission to train Grok, and is seeking billions of dollars in damages.",
-   "author_name": "Andrew Curran",
-   "likes": 538,
-   "story": "The New York Times sues SpaceXSI, the AI unit of SpaceX, alleging unauthorized use of its news articles to develop and deploy generative AI that powers Grok"
+   "published_at": "2026-12-08T17:00:16Z",
+   "text": "312 points and 114 comments on Hacker News.",
+   "points": 312,
+   "discussion": "https://news.ycombinator.com/item?id=50810899"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
