@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T02:33:05Z",
+ "generated_at": "2026-12-09T03:05:19Z",
  "items": [
   {
    "title": "Unsealed indictment: DOJ charges Chinese exec Shuwei Shao with conspiring with a Super Micro co-fou…",
@@ -17,8 +17,8 @@
    "published_at": "2026-12-08T17:02:42Z",
    "text": "Nano Banana 3 is here. 🍌 Our most precise image model yet is built for step-by-step editing - letting you isolate objects, split scenes into layers, and create transparent backgrounds.…",
    "author_name": "Google DeepMind",
-   "likes": 28574,
-   "story": "Google updates the Gemini app with a template gallery and the ability to reuse styles; Nano Banana 3 costs the same via the Gemini API as Nano Banana 2.1"
+   "likes": 28994,
+   "story": "Google launches Nano Banana 3, offering precise object-level editing and enhanced typographic control, with the ability to generate up to four images at once"
   },
   {
    "title": "Claude Code 2.1.340 released",
@@ -28,27 +28,14 @@
    "text": "Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization · Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console; it's used instead of your own gcloud credentials · Added warnings when a plugin that your organization set up can't be installed, and when claude -p can't save its transcript · Gateway: Added managed.require_loaded_settings, which refuses requests from people whose Claude Code hasn't loaded your organization's settings"
   },
   {
-   "title": "This is an existential threat to humanity. The time for words has long passed and the time for acti…",
-   "url": "https://x.com/AbdulElSayed/status/2130448188314468517",
-   "source": "𝕏 @AbdulElSayed",
-   "published_at": "2026-12-08T23:43:24Z",
-   "text": "This is an existential threat to humanity. The time for words has long passed and the time for action is right now. Congress has to step up. We need to get AI Under Control. Read my plan here:",
-   "author_name": "Dr. Abdul El-Sayed",
-   "likes": 5695,
-   "story": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KYC requirements, banning RSI with unlimited compute, and more",
-   "links": [
-    "https://abdulforsenate.com/2026/10/ai-under-control/"
-   ]
-  },
-  {
-   "title": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discov…",
-   "url": "https://x.com/OpenAI/status/2130429982266843333",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-08T22:31:03Z",
-   "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
-   "author_name": "OpenAI",
-   "likes": 1823,
-   "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
+   "title": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious e…",
+   "url": "https://x.com/DarioAmodei/status/2130409054237298715",
+   "source": "𝕏 @DarioAmodei",
+   "published_at": "2026-12-08T21:07:54Z",
+   "text": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announced in California, including the ASSURE Act, the Keep Human…",
+   "author_name": "Dario Amodei",
+   "likes": 3694,
+   "story": "Microsoft urges Congress to pass AI laws in H1 2027: government power to halt AI model releases, KYC requirements, banning RSI with unlimited compute, and more"
   },
   {
    "title": "Anthropic updates its Usage Policy to prohibit using Claude to develop methods to break widely used…",
@@ -63,19 +50,19 @@
    "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
    "source": "Hacker News",
    "published_at": "2026-12-08T14:48:53Z",
-   "text": "684 points and 488 comments on Hacker News.",
-   "points": 684,
+   "text": "701 points and 497 comments on Hacker News.",
+   "points": 701,
    "discussion": "https://news.ycombinator.com/item?id=50809071"
   },
   {
-   "title": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at ag…",
-   "url": "https://x.com/alexandr_wang/status/2130332213539639763",
-   "source": "𝕏 @alexandr_wang",
-   "published_at": "2026-12-08T16:02:34Z",
-   "text": "1/ muse ember 1.1 is here 🔥 just a month after muse ember 1.0, our smallest model got smarter at agents, coding and multimodal tasks, and it costs about half as much per task",
-   "author_name": "Alexandr Wang",
-   "likes": 3864,
-   "story": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $0.07/1M input and $0.35/1M output tokens, 30% below Ember 1.0"
+   "title": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discov…",
+   "url": "https://x.com/OpenAI/status/2130429982266843333",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-08T22:31:03Z",
+   "text": "Microsoft just patched a serious vulnerability in .NET Framework on Windows that @SLCyberSec discovered using Codex and our Daybreak models, with OpenAI coordinating the response. Searchlight brought the finding to us to help determine how far it reached. One of the hardest…",
+   "author_name": "OpenAI",
+   "likes": 1894,
+   "story": "Microsoft's December Patch Tuesday fixes 1,329 flaws, including a critical .NET Framework RCE bug that Searchlight Cyber found using OpenAI's Daybreak models"
   },
   {
    "title": "Anthropic announces closing of initial public offering",
@@ -92,28 +79,38 @@
    "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
-   "title": "OpenAI says an internal model showed instances of “update-aware reasoning” during post-training, we…",
-   "url": "https://openai.com/safety-alignment/update-aware-reasoning/",
-   "source": "OpenAI",
-   "published_at": "2026-12-08T22:26:09Z",
-   "text": "OpenAI says an internal model showed instances of “update-aware reasoning” during post-training, weighing how its actions in training might shape future models. During reinforcement learning (RL) post-training of an internal OpenAI research model, we observed several examples of what Højmark and Newman (2026",
+   "title": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $…",
+   "url": "https://research.meta.ai/blog/muse-ember-1-1",
+   "source": "Meta AI Research",
+   "published_at": "2026-12-08T16:22:09Z",
+   "text": "Meta launches Muse Ember 1.1, saying it is smarter across agents, coding, and multimodal work, at $0.07/1M input and $0.35/1M output tokens, 30% below Ember 1.0. Before release, we evaluated Muse Ember 1.1 under our Meta Superintelligence Scaling Framework, the same framework we apply …",
    "via": "Techmeme"
+  },
+  {
+   "title": "sparks of genuine self-awareness in these models",
+   "url": "https://x.com/willdepue/status/2130419463128531120",
+   "source": "𝕏 @willdepue",
+   "published_at": "2026-12-08T21:49:15Z",
+   "text": "sparks of genuine self-awareness in these models",
+   "author_name": "will depue",
+   "likes": 188,
+   "story": "OpenAI says an internal model showed instances of “update-aware reasoning” during post-training, weighing how its actions in training might shape future models"
   },
   {
    "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
    "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
    "source": "Hacker News",
    "published_at": "2026-12-08T19:57:30Z",
-   "text": "217 points and 75 comments on Hacker News.",
-   "points": 217,
+   "text": "236 points and 78 comments on Hacker News.",
+   "points": 236,
    "discussion": "https://news.ycombinator.com/item?id=50813672"
   },
   {
-   "title": "Canva launches Cora, an AI assistant that generates designs across its tools, saying it will cut Ca…",
-   "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
-   "source": "Ivan Mehta / TechCrunch",
-   "published_at": "2026-12-08T18:35:54Z",
-   "text": "Canva launches Cora, an AI assistant that generates designs across its tools, saying it will cut Canva's AI costs by 90%, after an April AI revamp drove them up. Canva today released a new AI assistant, called Cora, that works across the platform's features to create designs, which Canva says will sharply reduce its AI costs.",
+   "title": "Samsung agrees to buy Modexus, a US maker of cooling systems for data centers, for ~$14.5B in cash,…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-08/samsung-to-buy-modexus-for-14-5-billion-in-data-center-push",
+   "source": "Bloomberg",
+   "published_at": "2026-12-08T23:56:42Z",
+   "text": "Samsung agrees to buy Modexus, a US maker of cooling systems for data centers, for ~$14.5B in cash, an 87% premium to Friday's close; MOD jumps 23%+ after hours. Samsung Electronics Co. has agreed to acquire cooling-systems maker Modexus Solutions Inc. for an equity value of about $14.5 billion …",
    "via": "Techmeme"
   },
   {
@@ -121,16 +118,16 @@
    "url": "https://openrouter.ai/state-of-ai/2026",
    "source": "Hacker News",
    "published_at": "2026-12-08T17:00:16Z",
-   "text": "328 points and 117 comments on Hacker News.",
-   "points": 328,
+   "text": "335 points and 122 comments on Hacker News.",
+   "points": 335,
    "discussion": "https://news.ycombinator.com/item?id=50810899"
   },
   {
-   "title": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI comp…",
-   "url": "https://www.washingtonpost.com/national-security/2026/12/08/cia-is-sharing-secret-economic-intelligence-with-top-ai-companies-officials-say/?pwapi_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyZWFzb24iOiJnaWZ0IiwibmJmIjoxNzk2NzA2MDAwLCJpc3MiOiJzdWJzY3JpcHRpb25zIiwiZXhwIjoxNzk4MDg4Mzk5LCJpYXQiOjE3OTY3MDYwMDAsImp0aSI6IjI3YzMzNmZhLTcxMjYtNDA3My1iMTU4LWY3YTMzNDA5MjQ5NiIsInVybCI6Imh0dHBzOi8vd3d3Lndhc2hpbmd0b25wb3N0LmNvbS9uYXRpb25hbC1zZWN1cml0eS8yMDI2LzEyLzA4L2NpYS1pcy1zaGFyaW5nLXNlY3JldC1lY29ub21pYy1pbnRlbGxpZ2VuY2Utd2l0aC10b3AtYWktY29tcGFuaWVzLW9mZmljaWFscy1zYXkvIn0.H62EBMKKHCP9v9Zqt5kceNLpFT3ErsWsMW8av49CLe4&itid=gfta",
-   "source": "Warren P. Strobel / Washing…",
-   "published_at": "2026-12-09T00:36:12Z",
-   "text": "Sources: the CIA is sharing some top-secret intelligence on China's AI work with leading US AI companies to help them maintain their lead over China. The unusual policy shift aims to maintain the U.S. edge in technology critical to national security. — SummaryLoading...",
+   "title": "Canva launches Cora, an AI assistant that generates designs across its tools, saying it will cut Ca…",
+   "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
+   "source": "Ivan Mehta / TechCrunch",
+   "published_at": "2026-12-08T18:35:54Z",
+   "text": "Canva launches Cora, an AI assistant that generates designs across its tools, saying it will cut Canva's AI costs by 90%, after an April AI revamp drove them up. Canva today released a new AI assistant, called Cora, that works across the platform's features to create designs, which Canva says will sharply reduce its AI costs.",
    "via": "Techmeme"
   }
  ],
