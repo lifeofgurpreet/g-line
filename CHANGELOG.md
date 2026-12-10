@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.33.6 (2026-12-11): return to idle after a receipt error
+
+A turn whose receipt could not be built still clears its working marker and
+returns to the idle heartbeat once the session settles.
+
 ## 0.33.5 (2026-12-11): fewer Pulse checks between headlines
 
 When every other headline is resting, Pulse holds the current one and skips

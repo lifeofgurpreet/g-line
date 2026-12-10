@@ -4534,7 +4534,12 @@ export const register: Register = (on, options) => {
     // for this promise, so the line is drawn with its receipt.
     const ready = receiptOf($, e)
     pending = ready
-    const r = await ready
+    const r = await ready.catch(error => {
+      fault('turn receipt', error)
+      return undefined
+    })
+    if (r) mended('turn receipt')
+    // Claude Code finished the turn even if we couldn't build its receipt.
     await update($, turnNow, () => null)
     askSince = undefined
     void rosterChanged($)
@@ -4542,7 +4547,7 @@ export const register: Register = (on, options) => {
     if (e.reason === 'error') $.clock.after(1, () => void limitStopped($))
     // The rest takes a moment (a local context count, the day's ledger), so it
     // runs after the turn's closing line is drawn, not before.
-    $.clock.after(1, () => void afterTurn($, r, e.isAborted))
+    if (r) $.clock.after(1, () => void afterTurn($, r, e.isAborted))
     void refreshGit($)
     void refreshAgents($)
     // An account manager may switch accounts between turns: read it again

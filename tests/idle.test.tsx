@@ -190,3 +190,25 @@ test('a settled idle session samples the store once a minute and wakes on a turn
   await clock.advance(30_000)
   expect(calls.snapshots - beforeTurn).toBe(2)
 })
+
+test('a failed receipt read still lets the finished turn return to the idle cadence', { timeoutMs: 30_000 }, async ($, on) => {
+  const { clock, calls, kept } = idleWorld(on, { snapshot: true })
+  let failReceiptRead = false
+  on('state.get', ($, e, next) => {
+    if (failReceiptRead && e.plugin === 'g-line' && e.key === 'receipts') return { deny: 'receipt history unavailable' } as never
+    return next(e)
+  })
+  on('turn.start', ($, e) => ({ turnId: e.turnId }))
+  on('turn.complete', ($, e) => ({ text: e.answer }))
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 'active-turn' })
+  expect(kept['s:session-1']).toMatchObject({ state: 'working' })
+
+  failReceiptRead = true
+  await $.turn.complete({ answer: 'done', durationMs: 1000, isAborted: false, turnId: 'active-turn', reason: 'answer' })
+  await clock.advance(120_000)
+  expect(kept['s:session-1']).toMatchObject({ state: 'idle' })
+  const beforeIdle = calls.snapshots
+  await clock.advance(60_000)
+  expect(calls.snapshots - beforeIdle).toBe(1)
+})
