@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T14:29:42Z",
+ "generated_at": "2026-12-10T15:02:34Z",
  "items": [
   {
-   "title": "A look at the history of the NSA and encryption after the agency's AI warnings; companies should lo…",
+   "title": "A look at the NSA's history with encryption after the agency's AI warnings; companies should look p…",
    "url": "https://soghoian.net/blog/internet-needs-new-locks/",
    "source": "Christopher Soghoian",
    "published_at": "2026-12-10T11:30:49Z",
-   "text": "A look at the history of the NSA and encryption after the agency's AI warnings; companies should look past NSA advice to the options cryptographers trust most. AI has just exposed cracks in the encryption that protects the internet, and companies and governments everywhere now have to replace it.",
+   "text": "A look at the NSA's history with encryption after the agency's AI warnings; companies should look past the NSA's advice to the options cryptographers trust most. AI has just exposed cracks in the encryption that protects the internet, and companies and governments everywhere now have to replace it.",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-09T21:01:40Z",
    "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
    "author_name": "OpenAI",
-   "likes": 23511,
+   "likes": 23744,
    "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-10T14:02:33Z",
    "text": "NEW Power On Podcast: Amazon's Panos Panay is promising a push into mobile devices that go in your pocket, built around a more agentic Alexa, starting in 2027. Amazon is working on \"a whole slew of new devices\" based on that idea, he tells me.",
    "author_name": "Mark Gurman",
-   "likes": 35,
+   "likes": 53,
    "story": "Amazon SVP Panos Panay says the company plans “a whole slew of new devices” over the coming years, including a push into mobile AI gadgets “for sure” in 2027",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-10/amazon-plans-slew-of-mobile-devices-for-alexa-agent-starting-in-2027?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjkxMTE3MywiZXhwIjoxNzk3NTE1OTczLCJhcnRpY2xlSWQiOiJUUFJJVDhOM04wQkwwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.VVfd_U4eHSYvfBCRJX6YfIIJRy33Ceoih8NbDKBtTWo"
@@ -47,7 +47,7 @@
    "published_at": "2026-12-09T18:55:57Z",
    "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
    "author_name": "Claude",
-   "likes": 22408,
+   "likes": 22597,
    "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
   },
   {
@@ -63,8 +63,8 @@
    "url": "https://github.com/QwenLM/Qwen-SVG",
    "source": "Hacker News",
    "published_at": "2026-12-10T12:50:21Z",
-   "text": "144 points and 29 comments on Hacker News.",
-   "points": 144,
+   "text": "184 points and 39 comments on Hacker News.",
+   "points": 184,
    "discussion": "https://news.ycombinator.com/item?id=50837516"
   },
   {
@@ -74,7 +74,7 @@
    "published_at": "2026-12-10T12:42:33Z",
    "text": "TIME’s new cover: Dario Amodei, the CEO of the world’s leading AI company Anthropic, is TIME’s 2026 Person of the Year. Interviews with more than 40 individuals paint a picture of a complex leader with a sense of history and morality; a CEO who places high-conviction bets on a…",
    "author_name": "TIME",
-   "likes": 5431,
+   "likes": 6651,
    "story": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”"
   },
   {
@@ -99,7 +99,7 @@
    "published_at": "2026-12-09T22:24:49Z",
    "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
    "author_name": "Anthropic",
-   "likes": 3613,
+   "likes": 3654,
    "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
    "links": [
     "https://alignment.anthropic.com/2026/pretraining-misalignment/"
@@ -110,8 +110,8 @@
    "url": "https://github.com/facebookresearch/universal-brain",
    "source": "Hacker News",
    "published_at": "2026-12-10T02:39:35Z",
-   "text": "279 points and 163 comments on Hacker News.",
-   "points": 279,
+   "text": "287 points and 170 comments on Hacker News.",
+   "points": 287,
    "discussion": "https://news.ycombinator.com/item?id=50832741"
   },
   {
@@ -121,7 +121,7 @@
    "published_at": "2026-12-09T21:29:39Z",
    "text": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked. I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times. I'm not sure where this all goes, but I'm…",
    "author_name": "Boris Cherny",
-   "likes": 1438,
+   "likes": 1451,
    "story": "Claude Code creator Boris Cherny reflects on AI coding's rise, how AI is similar to Gutenberg's printing press, and the coming era of “abundant intelligence”"
   },
   {
@@ -137,8 +137,8 @@
    "url": "https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/",
    "source": "Hacker News",
    "published_at": "2026-12-10T08:34:00Z",
-   "text": "98 points and 34 comments on Hacker News.",
-   "points": 98,
+   "text": "108 points and 37 comments on Hacker News.",
+   "points": 108,
    "discussion": "https://news.ycombinator.com/item?id=50835309"
   }
  ],
