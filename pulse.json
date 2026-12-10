@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T23:38:32Z",
+ "generated_at": "2026-12-10T00:10:22Z",
  "items": [
   {
-   "title": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the initial…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nvidia-files-latest-quarterly-report-before-final-sec-deadline",
-   "source": "Bloomberg",
-   "published_at": "2026-12-09T22:04:08Z",
-   "text": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the initial one and citing “material weaknesses” in reporting safeguards. Nvidia Corp. warned that the company is facing potentially “material” fines tied to Taiwan deliveries of chips …",
+   "title": "Nvidia 8-K: Jensen Huang's salary is cut to $1 through FY 2028 and four execs get $15M each in stoc…",
+   "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/",
+   "source": "Russell Brandom / TechCrunch",
+   "published_at": "2026-12-09T22:31:03Z",
+   "text": "Nvidia 8-K: Jensen Huang's salary is cut to $1 through FY 2028 and four execs get $15M each in stock; Colette Kress gets $20M more for her interim CEO stint. As the world waits for Nvidia's delayed earnings report, the company has slipped in a surprising change to its executive salary.",
    "via": "Techmeme"
   },
   {
-   "title": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
-   "url": "https://x.com/sundarpichai/status/2130707563381694577",
-   "source": "𝕏 @sundarpichai",
-   "published_at": "2026-12-09T16:54:04Z",
-   "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
-   "author_name": "Sundar Pichai",
-   "likes": 3051,
-   "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
+   "title": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-…",
+   "url": "https://x.com/KobeissiLetter/status/2130785187923390976",
+   "source": "𝕏 @KobeissiLetter",
+   "published_at": "2026-12-09T22:02:31Z",
+   "text": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-Q filing. Seconds later, Bloomberg published a headline stating \"Jensen Huang resigns as President and CEO on November 11, 2026.\" The headline was summarizing a section of the…",
+   "author_name": "The Kobeissi Letter",
+   "likes": 8458,
+   "story": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the initial one and citing “material weaknesses” in reporting safeguards"
   },
   {
    "title": "Claude Code 2.1.341 released",
@@ -28,14 +28,14 @@
    "text": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token · Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode · Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is off in VS Code · Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server's question sometimes…"
   },
   {
-   "title": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies i…",
-   "url": "https://x.com/AnthropicAI/status/2130380794904317956",
-   "source": "𝕏 @AnthropicAI",
-   "published_at": "2026-12-08T19:15:36Z",
-   "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
-   "author_name": "Anthropic",
-   "likes": 27011,
-   "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
+   "title": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
+   "url": "https://x.com/sundarpichai/status/2130707563381694577",
+   "source": "𝕏 @sundarpichai",
+   "published_at": "2026-12-09T16:54:04Z",
+   "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
+   "author_name": "Sundar Pichai",
+   "likes": 3104,
+   "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
   },
   {
    "title": "Google Quantum AI signs its first commercial on-premises quantum computer deal, with MIT buying mul…",
@@ -50,19 +50,19 @@
    "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
    "source": "Hacker News",
    "published_at": "2026-12-09T18:24:12Z",
-   "text": "257 points and 93 comments on Hacker News.",
-   "points": 257,
+   "text": "276 points and 98 comments on Hacker News.",
+   "points": 276,
    "discussion": "https://news.ycombinator.com/item?id=50826435"
   },
   {
-   "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
-   "url": "https://x.com/tszzl/status/2130459624122032470",
-   "source": "𝕏 @tszzl",
-   "published_at": "2026-12-09T00:28:51Z",
-   "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
-   "author_name": "roon",
-   "likes": 1075,
-   "story": "AI's capabilities in “unverifiable” fuzzy domains like social judgment are improving rapidly, although hard-to-verify tasks may still bottleneck its progress"
+   "title": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies i…",
+   "url": "https://x.com/AnthropicAI/status/2130380794904317956",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-12-08T19:15:36Z",
+   "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
+   "author_name": "Anthropic",
+   "likes": 27081,
+   "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
   },
   {
    "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
@@ -80,50 +80,36 @@
    "via": "Techmeme"
   },
   {
-   "title": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our…",
-   "url": "https://x.com/markgurman/status/2130675516290326955",
-   "source": "𝕏 @markgurman",
-   "published_at": "2026-12-09T14:46:43Z",
-   "text": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our review of the $100 device. It’s remarkable how quickly this space has blown up in only a few months.",
-   "author_name": "Mark Gurman",
-   "likes": 248,
-   "story": "Amazon Bee Eclipse review: the $100 AI notetaker offers good advice from everyday conversations but deletes audio for privacy, limiting its usefulness at work",
-   "links": [
-    "https://www.bloomberg.com/news/articles/2026-12-09/amazon-bee-eclipse-review-a-100-snap-on-ai-notetaker-versus-plaud"
-   ]
-  },
-  {
-   "title": "Theta – A foundation model trained on neural network weights directly",
-   "url": "https://weightspacelabs.ai/theta/",
-   "source": "Hacker News",
-   "published_at": "2026-12-09T14:59:58Z",
-   "text": "454 points and 155 comments on Hacker News.",
-   "points": 454,
-   "discussion": "https://news.ycombinator.com/item?id=50823377"
-  },
-  {
-   "title": "Apple says ChatGPT was the most downloaded free iPhone app in the US for the second year in a row,…",
-   "url": "https://techcrunch.com/2026/12/09/chatgpt-is-once-again-apples-most-downloaded-free-iphone-app-in-the-us/",
-   "source": "Aisha Malik / TechCrunch",
-   "published_at": "2026-12-09T21:21:06Z",
-   "text": "Apple says ChatGPT was the most downloaded free iPhone app in the US for the second year in a row, followed by Gemini, TikTok, WhatsApp, Google, and Threads. Apple has released its annual list of the most downloaded apps and games of 2026 in the U.S., with OpenAI's ChatGPT taking the top spot among free iPhone apps.",
-   "via": "Techmeme"
+   "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
+   "url": "https://x.com/tszzl/status/2130459624122032470",
+   "source": "𝕏 @tszzl",
+   "published_at": "2026-12-09T00:28:51Z",
+   "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
+   "author_name": "roon",
+   "likes": 1079,
+   "story": "AI's capabilities in “unverifiable” fuzzy domains like social judgment are improving rapidly, although hard-to-verify tasks may still bottleneck its progress"
   },
   {
    "title": "How much water and electricity does AI use?",
    "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
    "source": "Hacker News",
    "published_at": "2026-12-09T21:02:22Z",
-   "text": "99 points and 129 comments on Hacker News.",
-   "points": 99,
+   "text": "129 points and 163 comments on Hacker News.",
+   "points": 129,
    "discussion": "https://news.ycombinator.com/item?id=50828791"
   },
   {
-   "title": "A web app for running live transcription through Cohere Transcribe 2",
-   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-07T21:46:56Z",
-   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
+   "title": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our…",
+   "url": "https://x.com/markgurman/status/2130675516290326955",
+   "source": "𝕏 @markgurman",
+   "published_at": "2026-12-09T14:46:43Z",
+   "text": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our review of the $100 device. It’s remarkable how quickly this space has blown up in only a few months.",
+   "author_name": "Mark Gurman",
+   "likes": 251,
+   "story": "Amazon Bee Eclipse review: the $100 AI notetaker offers good advice from everyday conversations but deletes audio for privacy, limiting its usefulness at work",
+   "links": [
+    "https://www.bloomberg.com/news/articles/2026-12-09/amazon-bee-eclipse-review-a-100-snap-on-ai-notetaker-versus-plaud"
+   ]
   },
   {
    "title": "The UK CMA opens a probe into whether Meta abused its dominance by blocking rival AI agents from Wh…",
@@ -132,6 +118,22 @@
    "published_at": "2026-12-09T19:16:09Z",
    "text": "The UK CMA opens a probe into whether Meta abused its dominance by blocking rival AI agents from WhatsApp, and proposes an interim order restoring their access. Meta Platforms Inc. is being investigated for allegedly abusing of its dominant position by blocking rival artificial intelligence assistants and agents from using WhatsApp.",
    "via": "Techmeme"
+  },
+  {
+   "title": "Theta – A foundation model trained on neural network weights directly",
+   "url": "https://weightspacelabs.ai/theta/",
+   "source": "Hacker News",
+   "published_at": "2026-12-09T14:59:58Z",
+   "text": "463 points and 156 comments on Hacker News.",
+   "points": 463,
+   "discussion": "https://news.ycombinator.com/item?id=50823377"
+  },
+  {
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-07T21:46:56Z",
+   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
