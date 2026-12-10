@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T20:25:18Z",
+ "generated_at": "2026-12-10T20:56:42Z",
  "items": [
   {
-   "title": "US national security officials warn frontier AI labs are developing potentially dangerous models in…",
-   "url": "https://www.axios.com/2026/12/10/ai-nsa-safety-offices",
-   "source": "Axios",
-   "published_at": "2026-12-10T14:32:02Z",
-   "text": "US national security officials warn frontier AI labs are developing potentially dangerous models in loosely secured Bay Area offices; some call them “reckless”. - Require advanced AI training inside NSA-secured facilities. … - Short of nationalizing the technology …",
+   "title": "Jensen Huang tells Congress that Nvidia plans to retain ownership of systems supplied to regional c…",
+   "url": "https://www.ft.com/content/bf8e3cbe-e96a-4705-a0e2-2f7e47912252",
+   "source": "Michael Acton / Financial T…",
+   "published_at": "2026-12-10T19:05:47Z",
+   "text": "Jensen Huang tells Congress that Nvidia plans to retain ownership of systems supplied to regional clouds, rather than sell them, giving it visibility into users. CEO Jensen Huang to tell Congress the mooted change to its business model would have avoided the smuggling issues that have plagued the chip giant",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-10T18:17:35Z",
    "text": "Claude Duet is out of research preview. It's a proactive agent for work that checks connected tools like your email and calendar and picks up tasks without waiting to be asked. Available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist.",
    "author_name": "Claude",
-   "likes": 12532,
+   "likes": 13736,
    "story": "Anthropic's Claude Duet agent exits research preview and is now available with no waitlist in over 150 countries for Pro, Max, Ultra, and Team subscribers"
   },
   {
@@ -28,21 +28,34 @@
    "text": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token · Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode · Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is off in VS Code · Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server's question sometimes…"
   },
   {
+   "title": "Instinct, a buzzy personal AI assistant company that works inside of iMessage, is expanding to its…",
+   "url": "https://x.com/markgurman/status/2131120529893695897",
+   "source": "𝕏 @markgurman",
+   "published_at": "2026-12-10T20:15:03Z",
+   "text": "Instinct, a buzzy personal AI assistant company that works inside of iMessage, is expanding to its own standalone app for the first time — along with adding the capacity to support DoorDash, Fandango and operate inside RCS.",
+   "author_name": "Mark Gurman",
+   "likes": 64,
+   "story": "AI agent Instinct launches its own app and expands to Android; CEO says it will stay free as costs fall, and its deals could take up to 20%-30% per transaction",
+   "links": [
+    "https://www.bloomberg.com/news/articles/2026-12-10/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app?utm_medium=email&utm_source=author_alert&utm_term=261210&utm_campaign=author_19842959"
+   ]
+  },
+  {
    "title": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your question…",
    "url": "https://x.com/OpenAI/status/2130769873542205743",
    "source": "𝕏 @OpenAI",
    "published_at": "2026-12-09T21:01:40Z",
    "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
    "author_name": "OpenAI",
-   "likes": 25582,
+   "likes": 25665,
    "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
-   "title": "Jensen Huang tells Congress that Nvidia plans to retain ownership of systems supplied to regional c…",
-   "url": "https://www.ft.com/content/bf8e3cbe-e96a-4705-a0e2-2f7e47912252",
-   "source": "Michael Acton / Financial T…",
-   "published_at": "2026-12-10T19:05:47Z",
-   "text": "Jensen Huang tells Congress that Nvidia plans to retain ownership of systems supplied to regional clouds, rather than sell them, giving it visibility into users. CEO Jensen Huang to tell Congress the mooted change to its business model would have avoided the smuggling issues that have plagued the chip giant",
+   "title": "US national security officials warn frontier AI labs are developing potentially dangerous models in…",
+   "url": "https://www.axios.com/2026/12/10/ai-nsa-safety-offices",
+   "source": "Axios",
+   "published_at": "2026-12-10T14:32:02Z",
+   "text": "US national security officials warn frontier AI labs are developing potentially dangerous models in loosely secured Bay Area offices; some call them “reckless”. - Require advanced AI training inside NSA-secured facilities. … - Short of nationalizing the technology …",
    "via": "Techmeme"
   },
   {
@@ -50,8 +63,8 @@
    "url": "https://maccus.fr/en/deepseek-ipo-250-billion/",
    "source": "Hacker News",
    "published_at": "2026-12-10T19:11:45Z",
-   "text": "184 points and 101 comments on Hacker News.",
-   "points": 184,
+   "text": "236 points and 125 comments on Hacker News.",
+   "points": 236,
    "discussion": "https://news.ycombinator.com/item?id=50842707"
   },
   {
@@ -61,7 +74,7 @@
    "published_at": "2026-12-10T17:18:48Z",
    "text": "Today we are launching Gemini Transcribe 1 and Gemini Transcribe Live 1 🎤, our new frontier speech-to-text models! Gemini Transcribe supports up to 8 hours of audio per request, up to 1000 custom keywords, 8 speakers at a time, and more! Read more:",
    "author_name": "Logan Kilpatrick",
-   "likes": 2148,
+   "likes": 2251,
    "story": "Google launches Gemini Transcribe 1 and Transcribe Live 1, using a new naming system for Gemini Audio, with higher accuracy and support for ~1,000 custom terms",
    "links": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
@@ -89,20 +102,20 @@
    "published_at": "2026-12-09T22:24:49Z",
    "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
    "author_name": "Anthropic",
-   "likes": 4002,
+   "likes": 4020,
    "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
    "links": [
     "https://alignment.anthropic.com/2026/pretraining-misalignment/"
    ]
   },
   {
-   "title": "Two House bills target open-weight AI with KYC checks and weight-release bans",
-   "url": "https://twitter.com/superalesha/status/2130956967006908910",
+   "title": "Qwen-SVG",
+   "url": "https://github.com/QwenLM/Qwen-SVG",
    "source": "Hacker News",
-   "published_at": "2026-12-10T18:59:11Z",
-   "text": "102 points and 60 comments on Hacker News.",
-   "points": 102,
-   "discussion": "https://news.ycombinator.com/item?id=50842509"
+   "published_at": "2026-12-10T12:50:21Z",
+   "text": "543 points and 79 comments on Hacker News.",
+   "points": 543,
+   "discussion": "https://news.ycombinator.com/item?id=50837516"
   },
   {
    "title": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I coul…",
@@ -111,7 +124,7 @@
    "published_at": "2026-12-09T21:29:39Z",
    "text": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked. I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times. I'm not sure where this all goes, but I'm…",
    "author_name": "Boris Cherny",
-   "likes": 1558,
+   "likes": 1565,
    "story": "Claude Code creator Boris Cherny reflects on AI coding's rise, how AI is similar to Gutenberg's printing press, and the coming era of “abundant intelligence”"
   },
   {
@@ -121,21 +134,8 @@
    "published_at": "2026-12-09T22:37:49Z",
    "text": "You can now use Gemini 4 models in Hermes directly from your Google AI Ultra plan, in partnership with @Google! For the first 30 days you'll receive bonus usage separate from existing limits With our new Gmail connector, Hermes can also read, search, draft, and send emails",
    "author_name": "Nous Research",
-   "likes": 3467,
+   "likes": 3477,
    "story": "Google launches a 30-day pilot letting AI Ultra subscribers use Gemini 4 models in OpenClaw, OpenCode, Pi, and other coding agents, with a separate allowance"
-  },
-  {
-   "title": "NEW Power On Podcast: Amazon's Panos Panay is promising a push into mobile devices that go in your…",
-   "url": "https://x.com/markgurman/status/2131026789551976679",
-   "source": "𝕏 @markgurman",
-   "published_at": "2026-12-10T14:02:33Z",
-   "text": "NEW Power On Podcast: Amazon's Panos Panay is promising a push into mobile devices that go in your pocket, built around a more agentic Alexa, starting in 2027. Amazon is working on \"a whole slew of new devices\" based on that idea, he tells me.",
-   "author_name": "Mark Gurman",
-   "likes": 104,
-   "story": "Amazon SVP Panos Panay says the company plans “a whole slew of new devices” over the coming years, including a push into mobile AI gadgets “for sure” in 2027",
-   "links": [
-    "https://www.bloomberg.com/news/articles/2026-12-10/amazon-plans-slew-of-mobile-devices-for-alexa-agent-starting-in-2027?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjkxMTE3MywiZXhwIjoxNzk3NTE1OTczLCJhcnRpY2xlSWQiOiJUUFJJVDhOM04wQkwwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.VVfd_U4eHSYvfBCRJX6YfIIJRy33Ceoih8NbDKBtTWo"
-   ]
   },
   {
    "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set…",
