@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T02:47:43Z",
+ "generated_at": "2026-12-10T03:21:08Z",
  "items": [
   {
    "title": "Nvidia 8-K: Jensen Huang's salary is cut to $1 through FY 2028 and four execs get $15M each in stoc…",
@@ -11,14 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-…",
-   "url": "https://x.com/KobeissiLetter/status/2130785187923390976",
-   "source": "𝕏 @KobeissiLetter",
-   "published_at": "2026-12-09T22:02:31Z",
-   "text": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-Q filing. Seconds later, Bloomberg published a headline stating \"Jensen Huang resigns as President and CEO on November 11, 2026.\" The headline was summarizing a section of the…",
-   "author_name": "The Kobeissi Letter",
-   "likes": 11189,
-   "story": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the initial one and citing “material weaknesses” in reporting safeguards"
+   "title": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own ve…",
+   "url": "https://x.com/claudeai/status/2130738235211129256",
+   "source": "𝕏 @claudeai",
+   "published_at": "2026-12-09T18:55:57Z",
+   "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
+   "author_name": "Claude",
+   "likes": 16856,
+   "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
   },
   {
    "title": "Claude Code 2.1.341 released",
@@ -28,48 +28,14 @@
    "text": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token · Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode · Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is off in VS Code · Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server's question sometimes…"
   },
   {
-   "title": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies i…",
-   "url": "https://x.com/AnthropicAI/status/2130380794904317956",
-   "source": "𝕏 @AnthropicAI",
-   "published_at": "2026-12-08T19:15:36Z",
-   "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
-   "author_name": "Anthropic",
-   "likes": 27482,
-   "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
-  },
-  {
-   "title": "Sources: at a December 2 briefing, Anthropic said cracking ECC would cost hundreds of millions to b…",
-   "url": "https://www.nytimes.com/2026/12/09/us/anthropic-ai-encryption-internet-security.html?unlocked_article_code=1.WlE.U8Pv.dECK0Hid2bbL&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-09T20:51:03Z",
-   "text": "Sources: at a December 2 briefing, Anthropic said cracking ECC would cost hundreds of millions to billions and China was likely close to finding ECC weaknesses. Anthropic hosted a small group of technologists at its headquarters last week to share an alarming discovery that has upended digital security.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
-   "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
-   "source": "Hacker News",
-   "published_at": "2026-12-09T18:24:12Z",
-   "text": "340 points and 118 comments on Hacker News.",
-   "points": 340,
-   "discussion": "https://news.ycombinator.com/item?id=50826435"
-  },
-  {
-   "title": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
-   "url": "https://x.com/sundarpichai/status/2130707563381694577",
-   "source": "𝕏 @sundarpichai",
-   "published_at": "2026-12-09T16:54:04Z",
-   "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
-   "author_name": "Sundar Pichai",
-   "likes": 3395,
-   "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
-  },
-  {
-   "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
-   "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-09T04:01:29Z",
-   "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
+   "title": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-…",
+   "url": "https://x.com/KobeissiLetter/status/2130785187923390976",
+   "source": "𝕏 @KobeissiLetter",
+   "published_at": "2026-12-09T22:02:31Z",
+   "text": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-Q filing. Seconds later, Bloomberg published a headline stating \"Jensen Huang resigns as President and CEO on November 11, 2026.\" The headline was summarizing a section of the…",
+   "author_name": "The Kobeissi Letter",
+   "likes": 11565,
+   "story": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the initial one and citing “material weaknesses” in reporting safeguards"
   },
   {
    "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which will s…",
@@ -80,13 +46,47 @@
    "via": "Techmeme"
   },
   {
+   "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+   "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+   "source": "Hacker News",
+   "published_at": "2026-12-09T18:24:12Z",
+   "text": "353 points and 124 comments on Hacker News.",
+   "points": 353,
+   "discussion": "https://news.ycombinator.com/item?id=50826435"
+  },
+  {
+   "title": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
+   "url": "https://x.com/sundarpichai/status/2130707563381694577",
+   "source": "𝕏 @sundarpichai",
+   "published_at": "2026-12-09T16:54:04Z",
+   "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
+   "author_name": "Sundar Pichai",
+   "likes": 3447,
+   "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
+  },
+  {
+   "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
+   "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-09T04:01:29Z",
+   "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
+  },
+  {
+   "title": "Senator Josh Hawley introduces legislation imposing a one-year moratorium on data center constructi…",
+   "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/",
+   "source": "Amanda Silberling / TechCru…",
+   "published_at": "2026-12-10T02:46:19Z",
+   "text": "Senator Josh Hawley introduces legislation imposing a one-year moratorium on data center construction, the first one introduced by a Republican senator. Big-tech hawk Senator Josh Hawley (R-MO) has introduced the Moratorium on AI Data Centers Act on Wednesday, taking a stance that diverges from many of his Republican colleagues.",
+   "via": "Techmeme"
+  },
+  {
    "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
    "url": "https://x.com/tszzl/status/2130459624122032470",
    "source": "𝕏 @tszzl",
    "published_at": "2026-12-09T00:28:51Z",
    "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
    "author_name": "roon",
-   "likes": 1092,
+   "likes": 1096,
    "story": "AI's capabilities in “unverifiable” fuzzy domains like social judgment are improving rapidly, although hard-to-verify tasks may still bottleneck its progress"
   },
   {
@@ -94,8 +94,8 @@
    "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
    "source": "Hacker News",
    "published_at": "2026-12-09T21:02:22Z",
-   "text": "185 points and 233 comments on Hacker News.",
-   "points": 185,
+   "text": "198 points and 235 comments on Hacker News.",
+   "points": 198,
    "discussion": "https://news.ycombinator.com/item?id=50828791"
   },
   {
@@ -105,18 +105,18 @@
    "published_at": "2026-12-09T14:46:43Z",
    "text": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our review of the $100 device. It’s remarkable how quickly this space has blown up in only a few months.",
    "author_name": "Mark Gurman",
-   "likes": 265,
+   "likes": 266,
    "story": "Amazon Bee Eclipse review: the $100 AI notetaker offers good advice from everyday conversations but deletes audio for privacy, limiting its usefulness at work",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-09/amazon-bee-eclipse-review-a-100-snap-on-ai-notetaker-versus-plaud"
    ]
   },
   {
-   "title": "Broadcom reports Q4 revenue up 97% YoY to $35.4B, vs. $34.9B est., AI chip revenue up 245% to $22.3…",
-   "url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
-   "source": "Ari Levy / CNBC",
-   "published_at": "2026-12-09T21:46:04Z",
-   "text": "Broadcom reports Q4 revenue up 97% YoY to $35.4B, vs. $34.9B est., AI chip revenue up 245% to $22.3B, vs. $21.3B est., and forecasts Q1 revenue above estimates. Broadcom reported better-than-expected fiscal fourth-quarter results on Wednesday and issued a forecast for the current period that also topped estimates.",
+   "title": "Sources: at a December 2 briefing, Anthropic said cracking ECC would cost hundreds of millions to b…",
+   "url": "https://www.nytimes.com/2026/12/09/us/anthropic-ai-encryption-internet-security.html?unlocked_article_code=1.WlE.U8Pv.dECK0Hid2bbL&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-09T20:51:03Z",
+   "text": "Sources: at a December 2 briefing, Anthropic said cracking ECC would cost hundreds of millions to billions and China was likely close to finding ECC weaknesses. Anthropic hosted a small group of technologists at its headquarters last week to share an alarming discovery that has upended digital security.",
    "via": "Techmeme"
   },
   {
@@ -124,8 +124,8 @@
    "url": "https://weightspacelabs.ai/theta/",
    "source": "Hacker News",
    "published_at": "2026-12-09T14:59:58Z",
-   "text": "491 points and 167 comments on Hacker News.",
-   "points": 491,
+   "text": "501 points and 167 comments on Hacker News.",
+   "points": 501,
    "discussion": "https://news.ycombinator.com/item?id=50823377"
   },
   {
