@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T03:21:08Z",
+ "generated_at": "2026-12-10T03:53:40Z",
  "items": [
   {
    "title": "Nvidia 8-K: Jensen Huang's salary is cut to $1 through FY 2028 and four execs get $15M each in stoc…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-09T18:55:57Z",
    "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
    "author_name": "Claude",
-   "likes": 16856,
+   "likes": 17215,
    "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
   },
   {
@@ -34,15 +34,15 @@
    "published_at": "2026-12-09T22:02:31Z",
    "text": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-Q filing. Seconds later, Bloomberg published a headline stating \"Jensen Huang resigns as President and CEO on November 11, 2026.\" The headline was summarizing a section of the…",
    "author_name": "The Kobeissi Letter",
-   "likes": 11565,
+   "likes": 11864,
    "story": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the initial one and citing “material weaknesses” in reporting safeguards"
   },
   {
-   "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which will s…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njg2MDA0MSwiZXhwIjoxNzk3NDY0ODQxLCJhcnRpY2xlSWQiOiJUUFNWSTVLSkg2VjQwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.gkOTadlINLKjoqZyRf-t5yqLnFPWuyKI4wQqfvCIQQ8",
-   "source": "Brody Ford / Bloomberg",
-   "published_at": "2026-12-10T00:46:17Z",
-   "text": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which will support Anthropic, as it addresses project financing. Nscale Plc is pausing construction on a crucial data center project in West Virginia that will support Anthropic PBC …",
+   "title": "10-Q: Nvidia discloses SEC, DOJ, Commerce, and multiple state probes into matters including Megaspe…",
+   "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html",
+   "source": "Kif Leswing / CNBC",
+   "published_at": "2026-12-09T22:28:42Z",
+   "text": "10-Q: Nvidia discloses SEC, DOJ, Commerce, and multiple state probes into matters including Megaspeed, export controls, Huang's affairs, and board decisions. Nvidia filed its delayed 10-Q on Wednesday, and disclosed in the report that it's under investigation by the Securities and Exchange Commission …",
    "via": "Techmeme"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
    "source": "Hacker News",
    "published_at": "2026-12-09T18:24:12Z",
-   "text": "353 points and 124 comments on Hacker News.",
-   "points": 353,
+   "text": "361 points and 127 comments on Hacker News.",
+   "points": 361,
    "discussion": "https://news.ycombinator.com/item?id=50826435"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-09T16:54:04Z",
    "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
    "author_name": "Sundar Pichai",
-   "likes": 3447,
+   "likes": 3496,
    "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
   },
   {
@@ -72,12 +72,34 @@
    "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
-   "title": "Senator Josh Hawley introduces legislation imposing a one-year moratorium on data center constructi…",
-   "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/",
-   "source": "Amanda Silberling / TechCru…",
-   "published_at": "2026-12-10T02:46:19Z",
-   "text": "Senator Josh Hawley introduces legislation imposing a one-year moratorium on data center construction, the first one introduced by a Republican senator. Big-tech hawk Senator Josh Hawley (R-MO) has introduced the Moratorium on AI Data Centers Act on Wednesday, taking a stance that diverges from many of his Republican colleagues.",
+   "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which will s…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njg2MDA0MSwiZXhwIjoxNzk3NDY0ODQxLCJhcnRpY2xlSWQiOiJUUFNWSTVLSkg2VjQwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.gkOTadlINLKjoqZyRf-t5yqLnFPWuyKI4wQqfvCIQQ8",
+   "source": "Brody Ford / Bloomberg",
+   "published_at": "2026-12-10T00:46:17Z",
+   "text": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which will support Anthropic, as it addresses project financing. Nscale Plc is pausing construction on a crucial data center project in West Virginia that will support Anthropic PBC …",
    "via": "Techmeme"
+  },
+  {
+   "title": "Kodak is bringing back microfilm, the decades-old photographic technology used to preserve document…",
+   "url": "https://x.com/petapixel/status/2130657048605942232",
+   "source": "𝕏 @petapixel",
+   "published_at": "2026-12-09T13:33:20Z",
+   "text": "Kodak is bringing back microfilm, the decades-old photographic technology used to preserve documents and records. The company sees it as a reliable offline backup in an age of cyberattacks, AI, and growing concerns over digital data loss.",
+   "author_name": "PetaPixel",
+   "likes": 5169,
+   "story": "Kodak says it will revive its line of microfilm for records preservation, citing data loss due to cyberattacks as a key motivator for bringing back the tech",
+   "links": [
+    "https://petapixel.com/2026/12/09/kodak-to-manufacture-microfilm-once-more-amid-data-loss-and-cyberattack-threats/"
+   ]
+  },
+  {
+   "title": "How much water and electricity does AI use?",
+   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+   "source": "Hacker News",
+   "published_at": "2026-12-09T21:02:22Z",
+   "text": "209 points and 236 comments on Hacker News.",
+   "points": 209,
+   "discussion": "https://news.ycombinator.com/item?id=50828791"
   },
   {
    "title": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramat…",
@@ -86,17 +108,8 @@
    "published_at": "2026-12-09T00:28:51Z",
    "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
    "author_name": "roon",
-   "likes": 1096,
+   "likes": 1098,
    "story": "AI's capabilities in “unverifiable” fuzzy domains like social judgment are improving rapidly, although hard-to-verify tasks may still bottleneck its progress"
-  },
-  {
-   "title": "How much water and electricity does AI use?",
-   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
-   "source": "Hacker News",
-   "published_at": "2026-12-09T21:02:22Z",
-   "text": "198 points and 235 comments on Hacker News.",
-   "points": 198,
-   "discussion": "https://news.ycombinator.com/item?id=50828791"
   },
   {
    "title": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our…",
@@ -105,7 +118,7 @@
    "published_at": "2026-12-09T14:46:43Z",
    "text": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our review of the $100 device. It’s remarkable how quickly this space has blown up in only a few months.",
    "author_name": "Mark Gurman",
-   "likes": 266,
+   "likes": 268,
    "story": "Amazon Bee Eclipse review: the $100 AI notetaker offers good advice from everyday conversations but deletes audio for privacy, limiting its usefulness at work",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-09/amazon-bee-eclipse-review-a-100-snap-on-ai-notetaker-versus-plaud"
@@ -124,16 +137,9 @@
    "url": "https://weightspacelabs.ai/theta/",
    "source": "Hacker News",
    "published_at": "2026-12-09T14:59:58Z",
-   "text": "501 points and 167 comments on Hacker News.",
-   "points": 501,
+   "text": "504 points and 168 comments on Hacker News.",
+   "points": 504,
    "discussion": "https://news.ycombinator.com/item?id=50823377"
-  },
-  {
-   "title": "A web app for running live transcription through Cohere Transcribe 2",
-   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-07T21:46:56Z",
-   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
