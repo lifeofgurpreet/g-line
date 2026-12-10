@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T17:12:35Z",
+ "generated_at": "2026-12-10T17:44:18Z",
  "items": [
   {
    "title": "A look at the NSA's history with encryption after the agency's AI warnings; companies should look p…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-09T21:01:40Z",
    "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
    "author_name": "OpenAI",
-   "likes": 24693,
+   "likes": 24894,
    "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
@@ -28,21 +28,21 @@
    "text": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token · Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode · Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is off in VS Code · Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server's question sometimes…"
   },
   {
-   "title": "the guy that stole entire human knowledge got away with copyright violations is now writing laws fo…",
-   "url": "https://x.com/mervenoyann/status/2131010557478154487",
-   "source": "𝕏 @mervenoyann",
-   "published_at": "2026-12-10T12:58:03Z",
-   "text": "the guy that stole entire human knowledge got away with copyright violations is now writing laws for you to not have free access to open models, making you having to ask for his blessing to do matrix multiplication \"rules for me and not for thee\" pure evil",
-   "author_name": "merve",
-   "likes": 6038,
-   "story": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”"
+   "title": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own ve…",
+   "url": "https://x.com/claudeai/status/2130738235211129256",
+   "source": "𝕏 @claudeai",
+   "published_at": "2026-12-09T18:55:57Z",
+   "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
+   "author_name": "Claude",
+   "likes": 23452,
+   "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
   },
   {
-   "title": "8-K: Nvidia cuts Jensen Huang's salary to $1 through FY 2028, and four executives get $15M each in…",
-   "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/",
-   "source": "Russell Brandom / TechCrunch",
-   "published_at": "2026-12-09T22:31:03Z",
-   "text": "8-K: Nvidia cuts Jensen Huang's salary to $1 through FY 2028, and four executives get $15M each in stock; Colette Kress gets $20M more for her interim CEO stint",
+   "title": "10-Q: Nvidia says federal prosecutors in California “served Nvidia with a grand jury subpoena” rela…",
+   "url": "https://www.ft.com/content/041d7b36-cafd-47fc-a019-d8868226479c",
+   "source": "Financial Times",
+   "published_at": "2026-12-10T10:46:59Z",
+   "text": "10-Q: Nvidia says federal prosecutors in California “served Nvidia with a grand jury subpoena” related to “Megaspeed and related entities” in December 2025",
    "via": "Techmeme"
   },
   {
@@ -50,19 +50,19 @@
    "url": "https://github.com/QwenLM/Qwen-SVG",
    "source": "Hacker News",
    "published_at": "2026-12-10T12:50:21Z",
-   "text": "365 points and 59 comments on Hacker News.",
-   "points": 365,
+   "text": "398 points and 63 comments on Hacker News.",
+   "points": 398,
    "discussion": "https://news.ycombinator.com/item?id=50837516"
   },
   {
-   "title": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own ve…",
-   "url": "https://x.com/claudeai/status/2130738235211129256",
-   "source": "𝕏 @claudeai",
-   "published_at": "2026-12-09T18:55:57Z",
-   "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
-   "author_name": "Claude",
-   "likes": 23313,
-   "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
+   "title": "the guy that stole entire human knowledge got away with copyright violations is now writing laws fo…",
+   "url": "https://x.com/mervenoyann/status/2131010557478154487",
+   "source": "𝕏 @mervenoyann",
+   "published_at": "2026-12-10T12:58:03Z",
+   "text": "the guy that stole entire human knowledge got away with copyright violations is now writing laws for you to not have free access to open models, making you having to ask for his blessing to do matrix multiplication \"rules for me and not for thee\" pure evil",
+   "author_name": "merve",
+   "likes": 6923,
+   "story": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”"
   },
   {
    "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
@@ -86,7 +86,7 @@
    "published_at": "2026-12-09T22:33:37Z",
    "text": "You can now use your Google AI Ultra subscription in Hermes, Amp, Omp, Pi, fx, Open Code, and Open Claw :) This is a 30 day pilot so you can try Gemini Neon and so we can learn! Quota is a small monthly bucket for 3P harnesses. The most Neon for your buck is still Antigravity!",
    "author_name": "Logan Kilpatrick",
-   "likes": 11743,
+   "likes": 11805,
    "story": "Google launches a 30-day pilot letting AI Ultra subscribers use Gemini 4 models in OpenClaw, OpenCode, and other coding agents, with a separate allowance"
   },
   {
@@ -94,8 +94,8 @@
    "url": "https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/",
    "source": "Hacker News",
    "published_at": "2026-12-10T08:34:00Z",
-   "text": "147 points and 54 comments on Hacker News.",
-   "points": 147,
+   "text": "160 points and 57 comments on Hacker News.",
+   "points": 160,
    "discussion": "https://news.ycombinator.com/item?id=50835309"
   },
   {
@@ -105,7 +105,7 @@
    "published_at": "2026-12-09T22:24:49Z",
    "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
    "author_name": "Anthropic",
-   "likes": 3847,
+   "likes": 3875,
    "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
    "links": [
     "https://alignment.anthropic.com/2026/pretraining-misalignment/"
@@ -118,7 +118,7 @@
    "published_at": "2026-12-09T21:29:39Z",
    "text": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked. I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times. I'm not sure where this all goes, but I'm…",
    "author_name": "Boris Cherny",
-   "likes": 1503,
+   "likes": 1511,
    "story": "Claude Code creator Boris Cherny reflects on AI coding's rise, how AI is similar to Gutenberg's printing press, and the coming era of “abundant intelligence”"
   },
   {
@@ -128,7 +128,7 @@
    "published_at": "2026-12-10T14:02:33Z",
    "text": "NEW Power On Podcast: Amazon's Panos Panay is promising a push into mobile devices that go in your pocket, built around a more agentic Alexa, starting in 2027. Amazon is working on \"a whole slew of new devices\" based on that idea, he tells me.",
    "author_name": "Mark Gurman",
-   "likes": 81,
+   "likes": 90,
    "story": "Amazon SVP Panos Panay says the company plans “a whole slew of new devices” over the coming years, including a push into mobile AI gadgets “for sure” in 2027",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-10/amazon-plans-slew-of-mobile-devices-for-alexa-agent-starting-in-2027?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjkxMTE3MywiZXhwIjoxNzk3NTE1OTczLCJhcnRpY2xlSWQiOiJUUFJJVDhOM04wQkwwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.VVfd_U4eHSYvfBCRJX6YfIIJRy33Ceoih8NbDKBtTWo"
