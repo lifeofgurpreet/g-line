@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T04:26:15Z",
+ "generated_at": "2026-12-10T07:00:57Z",
  "items": [
   {
    "title": "Nvidia 8-K: Jensen Huang's salary is cut to $1 through FY 2028 and four execs get $15M each in stoc…",
@@ -11,14 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own ve…",
-   "url": "https://x.com/claudeai/status/2130738235211129256",
-   "source": "𝕏 @claudeai",
-   "published_at": "2026-12-09T18:55:57Z",
-   "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
-   "author_name": "Claude",
-   "likes": 17634,
-   "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
+   "title": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your question…",
+   "url": "https://x.com/OpenAI/status/2130769873542205743",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-09T21:01:40Z",
+   "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
+   "author_name": "OpenAI",
+   "likes": 19910,
+   "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
    "title": "Claude Code 2.1.341 released",
@@ -28,31 +28,31 @@
    "text": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token · Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode · Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is off in VS Code · Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server's question sometimes…"
   },
   {
-   "title": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-…",
-   "url": "https://x.com/KobeissiLetter/status/2130785187923390976",
-   "source": "𝕏 @KobeissiLetter",
-   "published_at": "2026-12-09T22:02:31Z",
-   "text": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-Q filing. Seconds later, Bloomberg published a headline stating \"Jensen Huang resigns as President and CEO on November 11, 2026.\" The headline was summarizing a section of the…",
-   "author_name": "The Kobeissi Letter",
-   "likes": 12132,
-   "story": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the initial one and citing “material weaknesses” in reporting safeguards"
+   "title": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own ve…",
+   "url": "https://x.com/claudeai/status/2130738235211129256",
+   "source": "𝕏 @claudeai",
+   "published_at": "2026-12-09T18:55:57Z",
+   "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
+   "author_name": "Claude",
+   "likes": 19140,
+   "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
   },
   {
-   "title": "10-Q: Nvidia discloses SEC, DOJ, Commerce, and multiple state probes into matters including Megaspe…",
-   "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html",
-   "source": "Kif Leswing / CNBC",
-   "published_at": "2026-12-09T22:28:42Z",
-   "text": "10-Q: Nvidia discloses SEC, DOJ, Commerce, and multiple state probes into matters including Megaspeed, export controls, Huang's affairs, and board decisions. Nvidia filed its delayed 10-Q on Wednesday, and disclosed in the report that it's under investigation by the Securities and Exchange Commission …",
+   "title": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the initial…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nvidia-files-latest-quarterly-report-before-final-sec-deadline",
+   "source": "Bloomberg",
+   "published_at": "2026-12-09T22:04:08Z",
+   "text": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the initial one and citing “material weaknesses” in reporting safeguards. Nvidia Corp. warned that the company is facing the prospect of “material” fines tied to a single unidentified customer …",
    "via": "Techmeme"
   },
   {
-   "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
-   "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+   "title": "US draft law that could restrict publication of open weights AI models [pdf]",
+   "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
    "source": "Hacker News",
-   "published_at": "2026-12-09T18:24:12Z",
-   "text": "368 points and 128 comments on Hacker News.",
-   "points": 368,
-   "discussion": "https://news.ycombinator.com/item?id=50826435"
+   "published_at": "2026-12-10T04:24:35Z",
+   "text": "197 points and 120 comments on Hacker News.",
+   "points": 197,
+   "discussion": "https://news.ycombinator.com/item?id=50833479"
   },
   {
    "title": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
@@ -61,7 +61,7 @@
    "published_at": "2026-12-09T16:54:04Z",
    "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
    "author_name": "Sundar Pichai",
-   "likes": 3540,
+   "likes": 3676,
    "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
   },
   {
@@ -72,11 +72,11 @@
    "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
-   "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which will s…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njg2MDA0MSwiZXhwIjoxNzk3NDY0ODQxLCJhcnRpY2xlSWQiOiJUUFNWSTVLSkg2VjQwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.gkOTadlINLKjoqZyRf-t5yqLnFPWuyKI4wQqfvCIQQ8",
-   "source": "Brody Ford / Bloomberg",
-   "published_at": "2026-12-10T00:46:17Z",
-   "text": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which will support Anthropic, as it addresses project financing. Nscale Plc is pausing construction on a crucial data center project in West Virginia that will support Anthropic PBC …",
+   "title": "10-Q: Nvidia discloses SEC, DOJ, Commerce, and multiple state probes into matters including Megaspe…",
+   "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html",
+   "source": "Kif Leswing / CNBC",
+   "published_at": "2026-12-09T22:28:42Z",
+   "text": "10-Q: Nvidia discloses SEC, DOJ, Commerce, and multiple state probes into matters including Megaspeed, export controls, Huang's affairs, and board decisions. Nvidia filed its delayed 10-Q on Wednesday, and disclosed in the report that it's under investigation by the Securities and Exchange Commission …",
    "via": "Techmeme"
   },
   {
@@ -86,20 +86,20 @@
    "published_at": "2026-12-09T13:33:20Z",
    "text": "Kodak is bringing back microfilm, the decades-old photographic technology used to preserve documents and records. The company sees it as a reliable offline backup in an age of cyberattacks, AI, and growing concerns over digital data loss.",
    "author_name": "PetaPixel",
-   "likes": 5350,
+   "likes": 5982,
    "story": "Kodak says it will revive its line of microfilm for records preservation, citing data loss due to cyberattacks as a key motivator for bringing back the tech",
    "links": [
     "https://petapixel.com/2026/12/09/kodak-to-manufacture-microfilm-once-more-amid-data-loss-and-cyberattack-threats/"
    ]
   },
   {
-   "title": "How much water and electricity does AI use?",
-   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+   "title": "Meta's Universal Brain Model: one encoder for five brain devices, 113k hours",
+   "url": "https://github.com/facebookresearch/universal-brain",
    "source": "Hacker News",
-   "published_at": "2026-12-09T21:02:22Z",
-   "text": "214 points and 238 comments on Hacker News.",
-   "points": 214,
-   "discussion": "https://news.ycombinator.com/item?id=50828791"
+   "published_at": "2026-12-10T02:39:35Z",
+   "text": "177 points and 96 comments on Hacker News.",
+   "points": 177,
+   "discussion": "https://news.ycombinator.com/item?id=50832741"
   },
   {
    "title": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our…",
@@ -108,28 +108,28 @@
    "published_at": "2026-12-09T14:46:43Z",
    "text": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our review of the $100 device. It’s remarkable how quickly this space has blown up in only a few months.",
    "author_name": "Mark Gurman",
-   "likes": 270,
+   "likes": 279,
    "story": "Amazon Bee Eclipse review: the $100 AI notetaker offers good advice from everyday conversations but deletes audio for privacy, limiting its usefulness at work",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-09/amazon-bee-eclipse-review-a-100-snap-on-ai-notetaker-versus-plaud"
    ]
   },
   {
-   "title": "Sources: at a December 2 briefing, Anthropic said cracking ECC would cost hundreds of millions to b…",
-   "url": "https://www.nytimes.com/2026/12/09/us/anthropic-ai-encryption-internet-security.html?unlocked_article_code=1.WlE.U8Pv.dECK0Hid2bbL&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-09T20:51:03Z",
-   "text": "Sources: at a December 2 briefing, Anthropic said cracking ECC would cost hundreds of millions to billions and China was likely close to finding ECC weaknesses. Anthropic hosted a small group of technologists at its headquarters last week to share an alarming discovery that has upended digital security.",
+   "title": "A US official says 17+ states' unemployment sites have been hit by AI-enabled attacks since Decembe…",
+   "url": "https://apnews.com/article/unemployment-systems-offline-cyberattacks-dcaa6e2515043c3442e8b0be5e305b6e",
+   "source": "Geoff Mulvihill / Associate…",
+   "published_at": "2026-12-10T03:03:10Z",
+   "text": "A US official says 17+ states' unemployment sites have been hit by AI-enabled attacks since December 4, with at least seven states taking their portals offline. Cyberattacks hit at least 17 states' unemployment systems over the last six days, causing at least seven to take their portals offline …",
    "via": "Techmeme"
   },
   {
-   "title": "Theta – A foundation model trained on neural network weights directly",
-   "url": "https://weightspacelabs.ai/theta/",
+   "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+   "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
    "source": "Hacker News",
-   "published_at": "2026-12-09T14:59:58Z",
-   "text": "510 points and 168 comments on Hacker News.",
-   "points": 510,
-   "discussion": "https://news.ycombinator.com/item?id=50823377"
+   "published_at": "2026-12-09T18:24:12Z",
+   "text": "408 points and 131 comments on Hacker News.",
+   "points": 408,
+   "discussion": "https://news.ycombinator.com/item?id=50826435"
   },
   {
    "title": "A web app for running live transcription through Cohere Transcribe 2",
