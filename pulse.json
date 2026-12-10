@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T08:39:42Z",
+ "generated_at": "2026-12-10T10:43:48Z",
  "items": [
   {
-   "title": "Nvidia 8-K: Jensen Huang's salary is cut to $1 through FY 2028 and four execs get $15M each in stoc…",
-   "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/",
-   "source": "Russell Brandom / TechCrunch",
-   "published_at": "2026-12-09T22:31:03Z",
-   "text": "Nvidia 8-K: Jensen Huang's salary is cut to $1 through FY 2028 and four execs get $15M each in stock; Colette Kress gets $20M more for her interim CEO stint. As the world waits for Nvidia's delayed earnings report, the company has slipped in a surprising change to its executive salary.",
+   "title": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the first de…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nvidia-files-latest-quarterly-report-before-final-sec-deadline",
+   "source": "Bloomberg",
+   "published_at": "2026-12-09T22:04:08Z",
+   "text": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the first deadline, and warns “material” fines are “reasonably possible”. Nvidia Corp. warned that the company is facing the prospect of “material” fines tied to a single unidentified customer …",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-09T21:01:40Z",
    "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
    "author_name": "OpenAI",
-   "likes": 21131,
+   "likes": 22122,
    "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
@@ -34,24 +34,24 @@
    "published_at": "2026-12-09T18:55:57Z",
    "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
    "author_name": "Claude",
-   "likes": 20062,
+   "likes": 21006,
    "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
   },
   {
-   "title": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the initial…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nvidia-files-latest-quarterly-report-before-final-sec-deadline",
-   "source": "Bloomberg",
-   "published_at": "2026-12-09T22:04:08Z",
-   "text": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the initial one and citing “material weaknesses” in reporting safeguards. Nvidia Corp. warned that the company is facing the prospect of “material” fines tied to a single unidentified customer …",
+   "title": "8-K: Nvidia cuts Jensen Huang's salary to $1 through FY 2028, and four executives get $15M each in…",
+   "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/",
+   "source": "Russell Brandom / TechCrunch",
+   "published_at": "2026-12-09T22:31:03Z",
+   "text": "8-K: Nvidia cuts Jensen Huang's salary to $1 through FY 2028, and four executives get $15M each in stock; Colette Kress gets $20M more for her interim CEO stint. As the world waits for Nvidia's delayed earnings report, the company has slipped in a surprising change to its executive salary.",
    "via": "Techmeme"
   },
   {
-   "title": "US draft law that could restrict publication of open weights AI models [pdf]",
+   "title": "A bill to provide for federal oversight of frontier AI [pdf]",
    "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
    "source": "Hacker News",
    "published_at": "2026-12-10T04:24:35Z",
-   "text": "301 points and 186 comments on Hacker News.",
-   "points": 301,
+   "text": "344 points and 241 comments on Hacker News.",
+   "points": 344,
    "discussion": "https://news.ycombinator.com/item?id=50833479"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-09T22:24:49Z",
    "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
    "author_name": "Anthropic",
-   "likes": 2999,
+   "likes": 3266,
    "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
    "links": [
     "https://alignment.anthropic.com/2026/pretraining-misalignment/"
@@ -75,11 +75,11 @@
    "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
-   "title": "10-Q: Nvidia discloses SEC, DOJ, Commerce, and multiple state probes into matters including Megaspe…",
+   "title": "10-Q: Nvidia discloses SEC, DOJ, Commerce, and multiple US state probes into matters including Mega…",
    "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html",
    "source": "Kif Leswing / CNBC",
    "published_at": "2026-12-09T22:28:42Z",
-   "text": "10-Q: Nvidia discloses SEC, DOJ, Commerce, and multiple state probes into matters including Megaspeed, export controls, Huang's affairs, and board decisions. Nvidia filed its delayed 10-Q on Wednesday, and disclosed in the report that it's under investigation by the Securities and Exchange Commission …",
+   "text": "10-Q: Nvidia discloses SEC, DOJ, Commerce, and multiple US state probes into matters including Megaspeed, export controls, Huang's affairs, and board decisions. Nvidia filed its delayed 10-Q on Wednesday, and disclosed in the report that it's under investigation by the Securities and Exchange Commission …",
    "via": "Techmeme"
   },
   {
@@ -89,7 +89,7 @@
    "published_at": "2026-12-09T16:54:04Z",
    "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
    "author_name": "Sundar Pichai",
-   "likes": 3749,
+   "likes": 3854,
    "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
   },
   {
@@ -97,8 +97,8 @@
    "url": "https://github.com/facebookresearch/universal-brain",
    "source": "Hacker News",
    "published_at": "2026-12-10T02:39:35Z",
-   "text": "198 points and 119 comments on Hacker News.",
-   "points": 198,
+   "text": "237 points and 131 comments on Hacker News.",
+   "points": 237,
    "discussion": "https://news.ycombinator.com/item?id=50832741"
   },
   {
@@ -108,18 +108,18 @@
    "published_at": "2026-12-09T13:33:20Z",
    "text": "Kodak is bringing back microfilm, the decades-old photographic technology used to preserve documents and records. The company sees it as a reliable offline backup in an age of cyberattacks, AI, and growing concerns over digital data loss.",
    "author_name": "PetaPixel",
-   "likes": 6249,
+   "likes": 6525,
    "story": "Kodak says it will revive its line of microfilm for records preservation, citing data loss due to cyberattacks as a key motivator for bringing back the tech",
    "links": [
     "https://petapixel.com/2026/12/09/kodak-to-manufacture-microfilm-once-more-amid-data-loss-and-cyberattack-threats/"
    ]
   },
   {
-   "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which will s…",
+   "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set…",
    "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njg2MDA0MSwiZXhwIjoxNzk3NDY0ODQxLCJhcnRpY2xlSWQiOiJUUFNWSTVLSkg2VjQwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.gkOTadlINLKjoqZyRf-t5yqLnFPWuyKI4wQqfvCIQQ8",
    "source": "Brody Ford / Bloomberg",
    "published_at": "2026-12-10T00:46:17Z",
-   "text": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which will support Anthropic, as it addresses project financing. Nscale Plc is pausing construction on a crucial data center project in West Virginia that will support Anthropic PBC …",
+   "text": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set to support Anthropic, as it addresses project financing. Nscale Plc is pausing construction on a crucial data center project in West Virginia that will support Anthropic PBC …",
    "via": "Techmeme"
   },
   {
@@ -127,8 +127,8 @@
    "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
    "source": "Hacker News",
    "published_at": "2026-12-09T18:24:12Z",
-   "text": "416 points and 139 comments on Hacker News.",
-   "points": 416,
+   "text": "423 points and 142 comments on Hacker News.",
+   "points": 423,
    "discussion": "https://news.ycombinator.com/item?id=50826435"
   },
   {
