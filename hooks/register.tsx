@@ -1995,14 +1995,15 @@ async function heartbeat($: EngineInterface): Promise<void> {
   await drainNudge($).catch(() => undefined)
   await queueTick($, store).catch(() => undefined)
   await keepWarm($, store).catch(() => undefined)
-  await heartbeatRoster($, store)
   await exportState($)
   // Once the terminal is settled, check the display and shared state once a minute.
   // Keep the regular beat while a command or a warm cache can need attention sooner.
   const watchWarmCache = quiet && config.guard.on && config.guard.keepWarm && !warmOff
     && payload(await read($, snap), await nowSeconds($), ttl, idle).prompt_cache?.warm === true
-  idleCadence = activity === activityGeneration && quiet && !hasAgents && !statusLineSet
+  const settled = activity === activityGeneration && quiet && !hasAgents && !statusLineSet
     && resumeLooks === 0 && !queued && !resumePlan && !holding && !forkInFlight && !watchWarmCache
+  await heartbeatRoster($, store, !settled)
+  idleCadence = settled && activity === activityGeneration
 }
 
 // ------------------------------------------------------------- the line
@@ -3855,9 +3856,12 @@ let rosterWritten: { key: string; entry: string; at: number } | undefined
  * it, and with it the whole store file every session on the machine shares.
  */
 const ROSTER_REFRESH_MS = 30_000
+// A session that still checks every 15 seconds can wait until about a minute
+// to rewrite an unchanged idle row. Keep the shorter threshold when checks slow down.
+const IDLE_ROSTER_REFRESH_ON_FAST_BEAT_MS = 50_000
 
 /** Writes this session's heartbeat and reads the others'. Machine-local: Claude Code's plugin store. */
-async function heartbeatRoster($: EngineInterface, store?: StoreSnapshot): Promise<void> {
+async function heartbeatRoster($: EngineInterface, store?: StoreSnapshot, fastBeat = false): Promise<void> {
   if (!config.roster || !sessionId) return
   try {
     const at = await nowMs($)
@@ -3875,7 +3879,8 @@ async function heartbeatRoster($: EngineInterface, store?: StoreSnapshot): Promi
       ...(config.accountCommand && s.account ? { account: s.account } : {}),
     }
     const words = JSON.stringify(entry)
-    if (rosterWritten?.key !== own || rosterWritten.entry !== words || at - rosterWritten.at >= ROSTER_REFRESH_MS) {
+    const refreshMs = fastBeat && state === 'idle' ? IDLE_ROSTER_REFRESH_ON_FAST_BEAT_MS : ROSTER_REFRESH_MS
+    if (rosterWritten?.key !== own || rosterWritten.entry !== words || at - rosterWritten.at >= refreshMs) {
       await $.store.set(own, { at, ...entry })
       rosterWritten = { key: own, entry: words, at }
     }

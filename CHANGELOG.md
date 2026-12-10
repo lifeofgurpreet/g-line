@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.33.7 (2026-12-11): fewer writes for idle roster entries
+
+Unchanged idle roster entries are refreshed about once a minute, including in
+sessions that still check every 15 seconds. State changes still publish as they
+happen.
+
 ## 0.33.6 (2026-12-11): return to idle after a receipt error
 
 A turn whose receipt could not be built still clears its working marker and

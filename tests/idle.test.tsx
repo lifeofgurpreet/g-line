@@ -104,6 +104,21 @@ test('0.33.2: with a status line command set, the live marker stays under a minu
   await start($)
   const idle = await over(clock, calls, 2 * 60_000)
   expect(idle.writes.filter(path => path === LIVE).length).toBe(8)
+  expect(idle.sets.filter(key => key === 's:session-1').length).toBe(2)
+})
+
+test('the roster stays fresh when an idle session switches to minute checks', { timeoutMs: 30_000 }, async ($, on) => {
+  const options = { statusLine: true }
+  const { clock, kept } = idleWorld(on, options)
+  await start($)
+  await clock.advance(75_000)
+  expect(kept['s:session-1']).toMatchObject({ at: NOW * 1000 + 75_000 })
+  options.statusLine = false
+  // The last fast check renews the row before the heartbeat moves to minute checks.
+  await clock.advance(30_000)
+  expect(kept['s:session-1']).toMatchObject({ at: NOW * 1000 + 105_000 })
+  await clock.advance(75_000)
+  expect(kept['s:session-1']).toMatchObject({ at: NOW * 1000 + 180_000 })
 })
 
 test('0.33.2: export_state writes when a figure changes, and an unchanged file again only after five minutes', { timeoutMs: 30_000 }, async ($, on) => {
