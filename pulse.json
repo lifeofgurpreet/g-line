@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T19:52:50Z",
+ "generated_at": "2026-12-10T20:25:18Z",
  "items": [
   {
    "title": "US national security officials warn frontier AI labs are developing potentially dangerous models in…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-10T18:17:35Z",
    "text": "Claude Duet is out of research preview. It's a proactive agent for work that checks connected tools like your email and calendar and picks up tasks without waiting to be asked. Available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist.",
    "author_name": "Claude",
-   "likes": 11024,
+   "likes": 12532,
    "story": "Anthropic's Claude Duet agent exits research preview and is now available with no waitlist in over 150 countries for Pro, Max, Ultra, and Team subscribers"
   },
   {
@@ -28,26 +28,13 @@
    "text": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token · Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode · Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is off in VS Code · Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server's question sometimes…"
   },
   {
-   "title": "Today we are launching Gemini Transcribe 1 and Gemini Transcribe Live 1 🎤, our new frontier speech-…",
-   "url": "https://x.com/OfficialLoganK/status/2131076177406406705",
-   "source": "𝕏 @OfficialLoganK",
-   "published_at": "2026-12-10T17:18:48Z",
-   "text": "Today we are launching Gemini Transcribe 1 and Gemini Transcribe Live 1 🎤, our new frontier speech-to-text models! Gemini Transcribe supports up to 8 hours of audio per request, up to 1000 custom keywords, 8 speakers at a time, and more! Read more:",
-   "author_name": "Logan Kilpatrick",
-   "likes": 2020,
-   "story": "Google launches Gemini Transcribe 1 and Transcribe Live 1, using a new naming system for Gemini Audio, with higher accuracy and support for ~1,000 custom terms",
-   "links": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
-   ]
-  },
-  {
    "title": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your question…",
    "url": "https://x.com/OpenAI/status/2130769873542205743",
    "source": "𝕏 @OpenAI",
    "published_at": "2026-12-09T21:01:40Z",
    "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
    "author_name": "OpenAI",
-   "likes": 25487,
+   "likes": 25582,
    "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
@@ -63,19 +50,22 @@
    "url": "https://maccus.fr/en/deepseek-ipo-250-billion/",
    "source": "Hacker News",
    "published_at": "2026-12-10T19:11:45Z",
-   "text": "105 points and 40 comments on Hacker News.",
-   "points": 105,
+   "text": "184 points and 101 comments on Hacker News.",
+   "points": 184,
    "discussion": "https://news.ycombinator.com/item?id=50842707"
   },
   {
-   "title": "the guy that stole entire human knowledge got away with copyright violations is now writing laws fo…",
-   "url": "https://x.com/mervenoyann/status/2131010557478154487",
-   "source": "𝕏 @mervenoyann",
-   "published_at": "2026-12-10T12:58:03Z",
-   "text": "the guy that stole entire human knowledge got away with copyright violations is now writing laws for you to not have free access to open models, making you having to ask for his blessing to do matrix multiplication \"rules for me and not for thee\" pure evil",
-   "author_name": "merve",
-   "likes": 9216,
-   "story": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”"
+   "title": "Today we are launching Gemini Transcribe 1 and Gemini Transcribe Live 1 🎤, our new frontier speech-…",
+   "url": "https://x.com/OfficialLoganK/status/2131076177406406705",
+   "source": "𝕏 @OfficialLoganK",
+   "published_at": "2026-12-10T17:18:48Z",
+   "text": "Today we are launching Gemini Transcribe 1 and Gemini Transcribe Live 1 🎤, our new frontier speech-to-text models! Gemini Transcribe supports up to 8 hours of audio per request, up to 1000 custom keywords, 8 speakers at a time, and more! Read more:",
+   "author_name": "Logan Kilpatrick",
+   "likes": 2148,
+   "story": "Google launches Gemini Transcribe 1 and Transcribe Live 1, using a new naming system for Gemini Audio, with higher accuracy and support for ~1,000 custom terms",
+   "links": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+   ]
   },
   {
    "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
@@ -85,11 +75,11 @@
    "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
-   "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njg2MDA0MSwiZXhwIjoxNzk3NDY0ODQxLCJhcnRpY2xlSWQiOiJUUFNWSTVLSkg2VjQwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.gkOTadlINLKjoqZyRf-t5yqLnFPWuyKI4wQqfvCIQQ8",
-   "source": "Brody Ford / Bloomberg",
-   "published_at": "2026-12-10T00:46:17Z",
-   "text": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set to support Anthropic, as it addresses project financing. Nscale Plc is pausing construction on a crucial data center project in West Virginia that will support Anthropic PBC …",
+   "title": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and…",
+   "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+   "source": "Billy Perrigo / Time",
+   "published_at": "2026-12-10T13:26:09Z",
+   "text": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”. Billy Perrigo … The Rosewood hotel on Sand Hill Road is one of Silicon Valley's classic haunts …",
    "via": "Techmeme"
   },
   {
@@ -99,20 +89,20 @@
    "published_at": "2026-12-09T22:24:49Z",
    "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
    "author_name": "Anthropic",
-   "likes": 3983,
+   "likes": 4002,
    "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
    "links": [
     "https://alignment.anthropic.com/2026/pretraining-misalignment/"
    ]
   },
   {
-   "title": "Qwen-SVG",
-   "url": "https://github.com/QwenLM/Qwen-SVG",
+   "title": "Two House bills target open-weight AI with KYC checks and weight-release bans",
+   "url": "https://twitter.com/superalesha/status/2130956967006908910",
    "source": "Hacker News",
-   "published_at": "2026-12-10T12:50:21Z",
-   "text": "502 points and 74 comments on Hacker News.",
-   "points": 502,
-   "discussion": "https://news.ycombinator.com/item?id=50837516"
+   "published_at": "2026-12-10T18:59:11Z",
+   "text": "102 points and 60 comments on Hacker News.",
+   "points": 102,
+   "discussion": "https://news.ycombinator.com/item?id=50842509"
   },
   {
    "title": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I coul…",
@@ -121,7 +111,7 @@
    "published_at": "2026-12-09T21:29:39Z",
    "text": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked. I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times. I'm not sure where this all goes, but I'm…",
    "author_name": "Boris Cherny",
-   "likes": 1545,
+   "likes": 1558,
    "story": "Claude Code creator Boris Cherny reflects on AI coding's rise, how AI is similar to Gutenberg's printing press, and the coming era of “abundant intelligence”"
   },
   {
@@ -131,18 +121,29 @@
    "published_at": "2026-12-09T22:37:49Z",
    "text": "You can now use Gemini 4 models in Hermes directly from your Google AI Ultra plan, in partnership with @Google! For the first 30 days you'll receive bonus usage separate from existing limits With our new Gmail connector, Hermes can also read, search, draft, and send emails",
    "author_name": "Nous Research",
-   "likes": 3451,
+   "likes": 3467,
    "story": "Google launches a 30-day pilot letting AI Ultra subscribers use Gemini 4 models in OpenClaw, OpenCode, Pi, and other coding agents, with a separate allowance"
   },
   {
-   "title": "If you're reading this, you're early. Claude just launched something called Explore, and I think it…",
-   "url": "https://x.com/gregisenberg/status/2130751219031564391",
-   "source": "𝕏 @gregisenberg",
-   "published_at": "2026-12-09T19:47:32Z",
-   "text": "If you're reading this, you're early. Claude just launched something called Explore, and I think it's the start of a new type of app store. You find a small app someone made, press \"make your own\" and ask Claude to change it. Every company on a Team or Enterprise plan gets…",
-   "author_name": "GREG ISENBERG",
-   "likes": 6112,
-   "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
+   "title": "NEW Power On Podcast: Amazon's Panos Panay is promising a push into mobile devices that go in your…",
+   "url": "https://x.com/markgurman/status/2131026789551976679",
+   "source": "𝕏 @markgurman",
+   "published_at": "2026-12-10T14:02:33Z",
+   "text": "NEW Power On Podcast: Amazon's Panos Panay is promising a push into mobile devices that go in your pocket, built around a more agentic Alexa, starting in 2027. Amazon is working on \"a whole slew of new devices\" based on that idea, he tells me.",
+   "author_name": "Mark Gurman",
+   "likes": 104,
+   "story": "Amazon SVP Panos Panay says the company plans “a whole slew of new devices” over the coming years, including a push into mobile AI gadgets “for sure” in 2027",
+   "links": [
+    "https://www.bloomberg.com/news/articles/2026-12-10/amazon-plans-slew-of-mobile-devices-for-alexa-agent-starting-in-2027?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjkxMTE3MywiZXhwIjoxNzk3NTE1OTczLCJhcnRpY2xlSWQiOiJUUFJJVDhOM04wQkwwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.VVfd_U4eHSYvfBCRJX6YfIIJRy33Ceoih8NbDKBtTWo"
+   ]
+  },
+  {
+   "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njg2MDA0MSwiZXhwIjoxNzk3NDY0ODQxLCJhcnRpY2xlSWQiOiJUUFNWSTVLSkg2VjQwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.gkOTadlINLKjoqZyRf-t5yqLnFPWuyKI4wQqfvCIQQ8",
+   "source": "Brody Ford / Bloomberg",
+   "published_at": "2026-12-10T00:46:17Z",
+   "text": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set to support Anthropic, as it addresses project financing. Nscale Plc is pausing construction on a crucial data center project in West Virginia that will support Anthropic PBC …",
+   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
