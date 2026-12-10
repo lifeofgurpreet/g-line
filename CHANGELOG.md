@@ -4,9 +4,9 @@
 
 Claude Code checks every file write, file read and settings read a mod makes, and an idle
 session made several on every 15-second beat, all day. Nothing you see changes, and neither
-does the guard. On a busy 18-core Linux machine, a fresh idle session fell from
 does the guard. On a busy 18-core Linux machine, two fresh idle sessions side by side used
 10.4% of a CPU on 0.33.1 and 6.5% on 0.33.2 (wakeups 238 and 132 a second; about 4% with g-line off).
+
 - **No live marker without a status line.** g-line wrote the timestamp under
   `~/.cache/glanceline/live/` on every beat. Only a `statusLine` command reads it, and with
   none set in Claude Code's settings it is no longer written. g-line checks the settings each
