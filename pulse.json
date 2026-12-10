@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T07:00:57Z",
+ "generated_at": "2026-12-10T07:33:35Z",
  "items": [
   {
    "title": "Nvidia 8-K: Jensen Huang's salary is cut to $1 through FY 2028 and four execs get $15M each in stoc…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-09T21:01:40Z",
    "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
    "author_name": "OpenAI",
-   "likes": 19910,
+   "likes": 20320,
    "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-09T18:55:57Z",
    "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
    "author_name": "Claude",
-   "likes": 19140,
+   "likes": 19462,
    "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
   },
   {
@@ -50,19 +50,22 @@
    "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
    "source": "Hacker News",
    "published_at": "2026-12-10T04:24:35Z",
-   "text": "197 points and 120 comments on Hacker News.",
-   "points": 197,
+   "text": "233 points and 149 comments on Hacker News.",
+   "points": 233,
    "discussion": "https://news.ycombinator.com/item?id=50833479"
   },
   {
-   "title": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
-   "url": "https://x.com/sundarpichai/status/2130707563381694577",
-   "source": "𝕏 @sundarpichai",
-   "published_at": "2026-12-09T16:54:04Z",
-   "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
-   "author_name": "Sundar Pichai",
-   "likes": 3676,
-   "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
+   "title": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data…",
+   "url": "https://x.com/AnthropicAI/status/2130790798488994004",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-12-09T22:24:49Z",
+   "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
+   "author_name": "Anthropic",
+   "likes": 2652,
+   "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
+   "links": [
+    "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+   ]
   },
   {
    "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
@@ -80,46 +83,43 @@
    "via": "Techmeme"
   },
   {
-   "title": "Kodak is bringing back microfilm, the decades-old photographic technology used to preserve document…",
-   "url": "https://x.com/petapixel/status/2130657048605942232",
-   "source": "𝕏 @petapixel",
-   "published_at": "2026-12-09T13:33:20Z",
-   "text": "Kodak is bringing back microfilm, the decades-old photographic technology used to preserve documents and records. The company sees it as a reliable offline backup in an age of cyberattacks, AI, and growing concerns over digital data loss.",
-   "author_name": "PetaPixel",
-   "likes": 5982,
-   "story": "Kodak says it will revive its line of microfilm for records preservation, citing data loss due to cyberattacks as a key motivator for bringing back the tech",
-   "links": [
-    "https://petapixel.com/2026/12/09/kodak-to-manufacture-microfilm-once-more-amid-data-loss-and-cyberattack-threats/"
-   ]
+   "title": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
+   "url": "https://x.com/sundarpichai/status/2130707563381694577",
+   "source": "𝕏 @sundarpichai",
+   "published_at": "2026-12-09T16:54:04Z",
+   "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
+   "author_name": "Sundar Pichai",
+   "likes": 3699,
+   "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
   },
   {
    "title": "Meta's Universal Brain Model: one encoder for five brain devices, 113k hours",
    "url": "https://github.com/facebookresearch/universal-brain",
    "source": "Hacker News",
    "published_at": "2026-12-10T02:39:35Z",
-   "text": "177 points and 96 comments on Hacker News.",
-   "points": 177,
+   "text": "185 points and 105 comments on Hacker News.",
+   "points": 185,
    "discussion": "https://news.ycombinator.com/item?id=50832741"
   },
   {
-   "title": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our…",
-   "url": "https://x.com/markgurman/status/2130675516290326955",
-   "source": "𝕏 @markgurman",
-   "published_at": "2026-12-09T14:46:43Z",
-   "text": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our review of the $100 device. It’s remarkable how quickly this space has blown up in only a few months.",
-   "author_name": "Mark Gurman",
-   "likes": 279,
-   "story": "Amazon Bee Eclipse review: the $100 AI notetaker offers good advice from everyday conversations but deletes audio for privacy, limiting its usefulness at work",
+   "title": "Kodak is bringing back microfilm, the decades-old photographic technology used to preserve document…",
+   "url": "https://x.com/petapixel/status/2130657048605942232",
+   "source": "𝕏 @petapixel",
+   "published_at": "2026-12-09T13:33:20Z",
+   "text": "Kodak is bringing back microfilm, the decades-old photographic technology used to preserve documents and records. The company sees it as a reliable offline backup in an age of cyberattacks, AI, and growing concerns over digital data loss.",
+   "author_name": "PetaPixel",
+   "likes": 6069,
+   "story": "Kodak says it will revive its line of microfilm for records preservation, citing data loss due to cyberattacks as a key motivator for bringing back the tech",
    "links": [
-    "https://www.bloomberg.com/news/articles/2026-12-09/amazon-bee-eclipse-review-a-100-snap-on-ai-notetaker-versus-plaud"
+    "https://petapixel.com/2026/12/09/kodak-to-manufacture-microfilm-once-more-amid-data-loss-and-cyberattack-threats/"
    ]
   },
   {
-   "title": "A US official says 17+ states' unemployment sites have been hit by AI-enabled attacks since Decembe…",
-   "url": "https://apnews.com/article/unemployment-systems-offline-cyberattacks-dcaa6e2515043c3442e8b0be5e305b6e",
-   "source": "Geoff Mulvihill / Associate…",
-   "published_at": "2026-12-10T03:03:10Z",
-   "text": "A US official says 17+ states' unemployment sites have been hit by AI-enabled attacks since December 4, with at least seven states taking their portals offline. Cyberattacks hit at least 17 states' unemployment systems over the last six days, causing at least seven to take their portals offline …",
+   "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which will s…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njg2MDA0MSwiZXhwIjoxNzk3NDY0ODQxLCJhcnRpY2xlSWQiOiJUUFNWSTVLSkg2VjQwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.gkOTadlINLKjoqZyRf-t5yqLnFPWuyKI4wQqfvCIQQ8",
+   "source": "Brody Ford / Bloomberg",
+   "published_at": "2026-12-10T00:46:17Z",
+   "text": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which will support Anthropic, as it addresses project financing. Nscale Plc is pausing construction on a crucial data center project in West Virginia that will support Anthropic PBC …",
    "via": "Techmeme"
   },
   {
@@ -127,8 +127,8 @@
    "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
    "source": "Hacker News",
    "published_at": "2026-12-09T18:24:12Z",
-   "text": "408 points and 131 comments on Hacker News.",
-   "points": 408,
+   "text": "411 points and 135 comments on Hacker News.",
+   "points": 411,
    "discussion": "https://news.ycombinator.com/item?id=50826435"
   },
   {
