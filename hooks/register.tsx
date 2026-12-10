@@ -221,8 +221,8 @@ const SETTINGS_KEY = 'settings'
 
 /**
  * What changes when config is read again: the files' times and the saved
- * choices (another session's pane writes them). Checked on the beat, so an
- * edit to ~/.config/g-line/config.json reaches running sessions within 15 s.
+ * choices (another session's pane writes them). Checked on the beat and when
+ * a settled session gets a prompt.
  */
 async function configStamp($: EngineInterface, store?: StoreSnapshot): Promise<string> {
   const parts: string[] = []
@@ -1933,7 +1933,7 @@ async function readModel($: EngineInterface): Promise<void> {
 
 async function heartbeat($: EngineInterface): Promise<void> {
   beats += 1
-  if (idleCadence && !queued && !accountDue && beats % IDLE_TICK_STRIDE !== 0) return
+  if (idleCadence && !queued && !resumePlan && !accountDue && beats % IDLE_TICK_STRIDE !== 0) return
   const activity = activityGeneration
   const store = await readStoreSnapshot($)
   await flushAudit($)
@@ -1993,7 +1993,7 @@ async function heartbeat($: EngineInterface): Promise<void> {
   const watchWarmCache = quiet && config.guard.on && config.guard.keepWarm && !warmOff
     && payload(await read($, snap), await nowSeconds($), ttl, idle).prompt_cache?.warm === true
   idleCadence = activity === activityGeneration && quiet && !hasAgents && !statusLineSet
-    && resumeLooks === 0 && !queued && !holding && !forkInFlight && !watchWarmCache
+    && resumeLooks === 0 && !queued && !resumePlan && !holding && !forkInFlight && !watchWarmCache
 }
 
 // ------------------------------------------------------------- the line

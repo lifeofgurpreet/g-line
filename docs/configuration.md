@@ -1,13 +1,15 @@
 # Configuration
 
 `/g-line settings` changes every on/off and layout choice without editing a file: press a
-setting's key and it flips at once, in this session and every other open one. `/config` lists
+setting's key and it flips at once in this session. Other open sessions pick it up on their
+next heartbeat. `/config` lists
 six: **Layout** (`2`, `1` or `receipts`), **One-line preset**, **Icons**, **Heads-up toasts**,
 **Native notifications** and **Turn receipt**.
 
 To set them for every session on a machine, or every machine you manage, write
 `~/.config/g-line/config.json` (or put it under `$XDG_CONFIG_HOME`). Running sessions read it
-again within 15 seconds of an edit. If the file stops being valid JSON (a trailing comma will do it), g-line keeps the last settings that read well, says so in a notice, and keeps them until you fix the file. `/g-line` lists what isn't working. Layers, lowest first: defaults, `config.json`, `/config`,
+again within 15 seconds while active or a minute while settled and idle. An idle session also
+checks for edits when you submit a prompt. If the file stops being valid JSON (a trailing comma will do it), g-line keeps the last settings that read well, says so in a notice, and keeps them until you fix the file. `/g-line` lists what isn't working. Layers, lowest first: defaults, `config.json`, `/config`,
 then choices made with `/g-line`.
 
 ```json

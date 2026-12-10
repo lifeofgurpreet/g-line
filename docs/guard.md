@@ -512,8 +512,9 @@ request), the rules can't act: `/g-line guard` says so, and a headless run logs 
 ## Changing the rules
 
 Every rule lives in `~/.config/g-line/config.json` under `guard`. Edit it and running sessions
-follow within 15 seconds. A mistake is named in a toast and that rule is left out, never
-half-applied.
+follow within 15 seconds while active or a minute while settled and idle. An idle session also
+checks for edits before applying guard rules to a new prompt. A mistake is named in a toast,
+and only rules that were read successfully apply.
 
 - `"on": false` in the `guard` block keeps the rules written but switched off, as
   `/g-line guard off` does.
