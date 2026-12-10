@@ -38,7 +38,7 @@ import { deck, nextRoom, nextRows } from './deck'
 import { dashboardHtml } from './dashboard'
 import { STATUS_DESCRIPTION, STATUS_SCHEMA, STATUS_TOOL, statusJson } from './glance'
 import {
-  PULSE_AFTER_MS, PULSE_BEATS, PULSE_EVERY_MS, PULSE_TTL_MS, PULSE_URL, ageOf, clean, countOf, itemNow, keptShown, linksDrawn, mergedShown,
+  PULSE_AFTER_MS, PULSE_BEATS, PULSE_EVERY_MS, PULSE_REST_MS, PULSE_TTL_MS, PULSE_URL, ageOf, clean, countOf, itemNow, keptShown, linksDrawn, mergedShown,
   muted, opensHere, pageOf, parseFeed, pickNext, pulseRow, safeUrl, tickerText, withShow, xLead,
 } from './pulse'
 import type { PulseFeed, PulseItem, Shown } from './pulse'
@@ -79,6 +79,7 @@ const COMMAND = 'g-line'
 const OLD_COMMAND = 'glanceline'
 const TICK_MS = 15_000
 const IDLE_TICK_STRIDE = 4
+const PULSE_REFRESH_MS = 5 * 60_000
 /**
  * A status line command steps aside while this session's file is under a
  * minute old. The path keeps the 0.4 name: other tools read it.
@@ -251,6 +252,7 @@ async function reloadConfig($: EngineInterface, store?: StoreSnapshot): Promise<
 
 /** Makes a change of settings take effect in this session, without a restart. */
 async function applied($: EngineInterface, before: Config, store?: StoreSnapshot): Promise<void> {
+  pulseWakeAt = 0
   // A rule an edit just made unreadable is left out from now on: said as it happens, as at the start.
   const unread = config.guard.errors.filter(error => !before.guard.errors.includes(error))
   if (unread.length && !(await read($, hidden))) tell($, `g-line guard left out what it couldn't read: ${unread.join('; ')}.`, 15_000)
@@ -613,6 +615,8 @@ function nearIdlePoint(now: number): boolean {
 }
 /** Pulse's 8-second beats so far; the row moves on every `PULSE_BEATS[speed]` of them. */
 let pulseBeats = 0
+/** Earliest time a resting headline could replace the one on the row. */
+let pulseWakeAt = 0
 /** Consecutive failures per agent, tool and target. */
 const streaks = new Map<string, number>()
 
@@ -2399,7 +2403,8 @@ async function readTerminal($: EngineInterface): Promise<void> {
  * when none of the feed's is showing: a fresh feed, a mute, Pulse turned on.
  */
 async function turnPulse($: EngineInterface, settle = false): Promise<void> {
-  if (!config.pulse || (await read($, hidden))) return
+  if (settle) pulseWakeAt = 0
+  if (!config.pulse || (pulseWakeAt > 0 && await nowMs($) < pulseWakeAt) || (await read($, hidden))) return
   if (config.lines === 0) {
     const live = await read($, turnNow)
     if (settle || !live || (await nowMs($)) - live.startAt < PULSE_AFTER_MS) return
@@ -2416,6 +2421,17 @@ async function turnPulse($: EngineInterface, settle = false): Promise<void> {
     if (held && (beats === 0 || pulseBeats % beats !== 0)) return
   }
   const at = await nowMs($)
+  // Other sessions can only increase these counts or extend a rest. If our
+  // counts already rule out a change, there is nothing to read from the store.
+  if (held && !pickNext(feed.items, shownCounts, current, at)) {
+    if (config.lines !== 0 && config.pulseSpeed === 'normal') {
+      const restEnds = feed.items.filter(item => item.url !== current)
+        .map(item => (shownCounts[item.url]?.at ?? -Infinity) + PULSE_REST_MS)
+        .filter(until => until > at)
+      pulseWakeAt = Math.min(at + PULSE_REFRESH_MS, ...restEnds)
+    }
+    return
+  }
   await loadShown($)
   const next = pickNext(feed.items, shownCounts, current, at) ?? (held ? undefined : itemNow(feed.items, shownCounts, current, at))
   if (!next) return
@@ -4240,7 +4256,7 @@ export const register: Register = (on, options) => {
     $.clock.every(TICK_MS, () => void heartbeat($))
     // Maintenance has its own clock, away from the foreground heartbeat.
     $.clock.every(15 * 60_000, () => void pruneLedger($))
-    $.clock.every(5 * 60_000, () => void refreshPulse($))
+    $.clock.every(PULSE_REFRESH_MS, () => void refreshPulse($))
     $.clock.every(TICK_MS, () => void refreshNotices($).catch(() => undefined))
     $.clock.every(PULSE_EVERY_MS, () => void turnPulse($))
     return next(e)

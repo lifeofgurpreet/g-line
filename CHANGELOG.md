@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.33.5 (2026-12-11): fewer Pulse checks between headlines
+
+When every other headline is resting, Pulse holds the current one and skips
+shared-store reads until another headline can show. Refreshing the feed can
+bring a new headline in sooner.
+
 ## 0.33.4 (2026-12-11): a quieter idle heartbeat
 
 Settled idle sessions refresh shared state once a minute. The 15-second heartbeat

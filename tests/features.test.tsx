@@ -1000,7 +1000,11 @@ test('where Claude Code draws no links (herdr), the headline is plain text, said
 
 test('after one pass through the feed the row holds still, and a headline comes back only after its 30-minute rest', { timeoutMs: 30_000 }, async ($, on) => {
   const kept: Record<string, unknown> = {}
+  let countReads = 0
   const w = world(on, {}, kept, { TERM_PROGRAM: 'ghostty' })
+  w.beforeStoreRead = async key => {
+    if (key === 'pulse_shown') countReads += 1
+  }
   w.config = { pulse: true }
   feedServer(on)
   await start($)
@@ -1019,15 +1023,18 @@ test('after one pass through the feed the row holds still, and a headline comes 
   }
   expect(new Set(seen).size).toBe(3)
   // Every headline shown: the third holds, minute after minute.
+  const beforeRest = countReads
   for (let i = 0; i < 10; i++) {
     await w.clock.advance(60_000)
     expect(await row()).toBe(seen[2])
   }
+  expect(countReads).toBe(beforeRest)
   // The counts are kept for every session on the machine.
   expect(Object.keys(kept.pulse_shown as object).length).toBe(3)
   // Past the rest, the one shown longest ago comes back.
   await w.clock.advance(19 * 60_000 + 50_000)
   expect(await row()).toBe(seen[0])
+  expect(countReads).toBeGreaterThan(beforeRest)
 })
 
 test('inside tmux 3.4, which passes links on, the headline is a link as Claude Code draws one', { timeoutMs: 30_000 }, async ($, on) => {
