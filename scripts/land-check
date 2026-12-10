@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Claude Code supplies the engine for these tests. Allow 300 seconds for the full suite.
+set -eu
+cd "$(dirname "$0")/.."
+claude plugin validate .
+exec claude plugin test .
