@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T18:48:42Z",
+ "generated_at": "2026-12-10T19:20:20Z",
  "items": [
   {
    "title": "US national security officials warn frontier AI labs are developing potentially dangerous models in…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-09T21:01:40Z",
    "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
    "author_name": "OpenAI",
-   "likes": 25230,
+   "likes": 25378,
    "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
@@ -34,38 +34,11 @@
    "published_at": "2026-12-10T17:18:48Z",
    "text": "Today we are launching Gemini Transcribe 1 and Gemini Transcribe Live 1 🎤, our new frontier speech-to-text models! Gemini Transcribe supports up to 8 hours of audio per request, up to 1000 custom keywords, 8 speakers at a time, and more! Read more:",
    "author_name": "Logan Kilpatrick",
-   "likes": 1601,
+   "likes": 1874,
    "story": "Google launches Gemini Transcribe 1 and Transcribe Live 1, using a new naming system for Gemini Audio, with higher accuracy and support for ~1,000 custom terms",
    "links": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
    ]
-  },
-  {
-   "title": "the guy that stole entire human knowledge got away with copyright violations is now writing laws fo…",
-   "url": "https://x.com/mervenoyann/status/2131010557478154487",
-   "source": "𝕏 @mervenoyann",
-   "published_at": "2026-12-10T12:58:03Z",
-   "text": "the guy that stole entire human knowledge got away with copyright violations is now writing laws for you to not have free access to open models, making you having to ask for his blessing to do matrix multiplication \"rules for me and not for thee\" pure evil",
-   "author_name": "merve",
-   "likes": 8210,
-   "story": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”"
-  },
-  {
-   "title": "10-Q: Nvidia says federal prosecutors in California “served Nvidia with a grand jury subpoena” rela…",
-   "url": "https://www.ft.com/content/041d7b36-cafd-47fc-a019-d8868226479c",
-   "source": "Financial Times",
-   "published_at": "2026-12-10T10:46:59Z",
-   "text": "10-Q: Nvidia says federal prosecutors in California “served Nvidia with a grand jury subpoena” related to “Megaspeed and related entities” in December 2025. Chip giant missed 10-Q filing deadline after flagging ‘material weaknesses’ following revelations of its CEO's affairs",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Qwen-SVG",
-   "url": "https://github.com/QwenLM/Qwen-SVG",
-   "source": "Hacker News",
-   "published_at": "2026-12-10T12:50:21Z",
-   "text": "449 points and 72 comments on Hacker News.",
-   "points": 449,
-   "discussion": "https://news.ycombinator.com/item?id=50837516"
   },
   {
    "title": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own ve…",
@@ -74,8 +47,35 @@
    "published_at": "2026-12-09T18:55:57Z",
    "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
    "author_name": "Claude",
-   "likes": 23737,
+   "likes": 23894,
    "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
+  },
+  {
+   "title": "Jensen Huang tells Congress that Nvidia plans to retain ownership of systems supplied to regional c…",
+   "url": "https://www.ft.com/content/bf8e3cbe-e96a-4705-a0e2-2f7e47912252",
+   "source": "Michael Acton / Financial T…",
+   "published_at": "2026-12-10T19:05:47Z",
+   "text": "Jensen Huang tells Congress that Nvidia plans to retain ownership of systems supplied to regional clouds, rather than sell them, giving it visibility into users. CEO Jensen Huang to tell Congress the mooted change to its business model would have avoided the smuggling issues that have plagued the chip giant",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Qwen-SVG",
+   "url": "https://github.com/QwenLM/Qwen-SVG",
+   "source": "Hacker News",
+   "published_at": "2026-12-10T12:50:21Z",
+   "text": "479 points and 72 comments on Hacker News.",
+   "points": 479,
+   "discussion": "https://news.ycombinator.com/item?id=50837516"
+  },
+  {
+   "title": "the guy that stole entire human knowledge got away with copyright violations is now writing laws fo…",
+   "url": "https://x.com/mervenoyann/status/2131010557478154487",
+   "source": "𝕏 @mervenoyann",
+   "published_at": "2026-12-10T12:58:03Z",
+   "text": "the guy that stole entire human knowledge got away with copyright violations is now writing laws for you to not have free access to open models, making you having to ask for his blessing to do matrix multiplication \"rules for me and not for thee\" pure evil",
+   "author_name": "merve",
+   "likes": 8735,
+   "story": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”"
   },
   {
    "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
@@ -99,20 +99,30 @@
    "published_at": "2026-12-09T22:24:49Z",
    "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
    "author_name": "Anthropic",
-   "likes": 3934,
+   "likes": 3960,
    "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
    "links": [
     "https://alignment.anthropic.com/2026/pretraining-misalignment/"
    ]
   },
   {
-   "title": "Does YC still accept non-AI startups since most of the hype is all about AI?",
-   "url": "https://news.ycombinator.com/item?id=50840177",
+   "title": "Like Sabine Hossenfelder, I Was Offered Money to Tell You AI Will Kill Us",
+   "url": "https://www.youtube.com/watch?v=claxN4oxDuY",
    "source": "Hacker News",
-   "published_at": "2026-12-10T16:14:23Z",
-   "text": "77 points and 63 comments on Hacker News.",
-   "points": 77,
-   "discussion": "https://news.ycombinator.com/item?id=50840177"
+   "published_at": "2026-12-10T18:03:56Z",
+   "text": "80 points and 33 comments on Hacker News.",
+   "points": 80,
+   "discussion": "https://news.ycombinator.com/item?id=50841671"
+  },
+  {
+   "title": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-…",
+   "url": "https://x.com/KobeissiLetter/status/2130785187923390976",
+   "source": "𝕏 @KobeissiLetter",
+   "published_at": "2026-12-09T22:02:31Z",
+   "text": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-Q filing. Seconds later, Bloomberg published a headline stating \"Jensen Huang resigns as President and CEO on November 11, 2026.\" The headline was summarizing a section of the…",
+   "author_name": "The Kobeissi Letter",
+   "likes": 15319,
+   "story": "10-Q: Nvidia faces three class-action lawsuits and five shareholder lawsuits filed in the last month over Jensen Huang, Megaspeed, and its public disclosures"
   },
   {
    "title": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I coul…",
@@ -121,7 +131,7 @@
    "published_at": "2026-12-09T21:29:39Z",
    "text": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked. I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times. I'm not sure where this all goes, but I'm…",
    "author_name": "Boris Cherny",
-   "likes": 1529,
+   "likes": 1541,
    "story": "Claude Code creator Boris Cherny reflects on AI coding's rise, how AI is similar to Gutenberg's printing press, and the coming era of “abundant intelligence”"
   },
   {
@@ -131,21 +141,8 @@
    "published_at": "2026-12-09T22:37:49Z",
    "text": "You can now use Gemini 4 models in Hermes directly from your Google AI Ultra plan, in partnership with @Google! For the first 30 days you'll receive bonus usage separate from existing limits With our new Gmail connector, Hermes can also read, search, draft, and send emails",
    "author_name": "Nous Research",
-   "likes": 3407,
+   "likes": 3435,
    "story": "Google launches a 30-day pilot letting AI Ultra subscribers use Gemini 4 models in OpenClaw, OpenCode, Pi, and other coding agents, with a separate allowance"
-  },
-  {
-   "title": "NEW Power On Podcast: Amazon's Panos Panay is promising a push into mobile devices that go in your…",
-   "url": "https://x.com/markgurman/status/2131026789551976679",
-   "source": "𝕏 @markgurman",
-   "published_at": "2026-12-10T14:02:33Z",
-   "text": "NEW Power On Podcast: Amazon's Panos Panay is promising a push into mobile devices that go in your pocket, built around a more agentic Alexa, starting in 2027. Amazon is working on \"a whole slew of new devices\" based on that idea, he tells me.",
-   "author_name": "Mark Gurman",
-   "likes": 98,
-   "story": "Amazon SVP Panos Panay says the company plans “a whole slew of new devices” over the coming years, including a push into mobile AI gadgets “for sure” in 2027",
-   "links": [
-    "https://www.bloomberg.com/news/articles/2026-12-10/amazon-plans-slew-of-mobile-devices-for-alexa-agent-starting-in-2027?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjkxMTE3MywiZXhwIjoxNzk3NTE1OTczLCJhcnRpY2xlSWQiOiJUUFJJVDhOM04wQkwwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.VVfd_U4eHSYvfBCRJX6YfIIJRy33Ceoih8NbDKBtTWo"
-   ]
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
