@@ -312,13 +312,35 @@ async function explicitTtl($: EngineInterface, config: Config): Promise<'5m' | '
  */
 type IdleCompaction = { minTokens: number; seen: boolean | undefined }
 
-async function idleCompactionOf($: EngineInterface): Promise<IdleCompaction | undefined> {
+/** Claude Code's merged settings as last read, and when (s); `null` when they could not be read. */
+let settingsRead: { value: Record<string, unknown> | null; at: number } | undefined
+/** How long a settings read stands (s). */
+const SETTINGS_READ_S = 60
+
+/**
+ * Claude Code's merged settings, read at most once a minute. Claude Code checks
+ * every settings read a mod makes, and keep-warm's look read them on every
+ * 15-second beat of every session holding a cache (until 0.33.2); a settings
+ * file edited mid-session now takes up to a minute to count here. `null` when
+ * they can't be read.
+ */
+async function settingsNow($: EngineInterface): Promise<Record<string, unknown> | null> {
+  const now = await nowSeconds($)
+  if (settingsRead && now - settingsRead.at < SETTINGS_READ_S) return settingsRead.value
+  let value: Record<string, unknown> | null
   try {
-    const settings = await $.settings.read()
-    if (settings.idleCompaction === false || settings.autoCompactEnabled === false) return undefined
+    value = { ...(await $.settings.read()) }
   } catch {
-    // settings unreadable: Claude Code's default, on
+    value = null
   }
+  settingsRead = { value, at: now }
+  return value
+}
+
+async function idleCompactionOf($: EngineInterface): Promise<IdleCompaction | undefined> {
+  // Unreadable settings: Claude Code's default, on.
+  const settings = await settingsNow($)
+  if (settings?.idleCompaction === false || settings?.autoCompactEnabled === false) return undefined
   if (truthy(await $.env.get('DISABLE_COMPACT')) || truthy(await $.env.get('DISABLE_AUTO_COMPACT'))) return undefined
   let seen: boolean | undefined
   try {
@@ -1476,13 +1498,30 @@ async function nudge($: EngineInterface): Promise<void> {
 }
 
 /**
+ * Whether Claude Code's settings name a `statusLine` command: only such a
+ * command reads the live marker. Read at the start and each minute.
+ * Unknown counts as named, so a command that might read the marker is never
+ * left drawing the same figures twice.
+ */
+let statusLineSet = true
+
+async function readStatusLine($: EngineInterface): Promise<void> {
+  const settings = await settingsNow($)
+  statusLineSet = settings === null || Boolean(settings.statusLine)
+}
+
+/**
  * Tells any status line command configured in this session (an older
  * glanceline, a team's own) that the mod draws these figures, so they never
  * show twice: such a command reads the file named after its session id and
  * steps aside while it is under a minute old. Nothing else is in it.
+ *
+ * Written only while a `statusLine` is configured (0.33.2). With none, nothing
+ * reads it, and every write of a mod's file is checked by Claude Code first:
+ * one 11-byte write every 15 s cost an idle session about 4% of a CPU.
  */
 async function markLive($: EngineInterface): Promise<void> {
-  if (!liveFile) return
+  if (!liveFile || !statusLineSet) return
   try {
     noteStarted('live marker file')
     await $.fs.write(liveFile, `${Math.floor(await nowSeconds($))}\n`)
@@ -1500,6 +1539,7 @@ async function setupLive($: EngineInterface): Promise<void> {
     if (!home) return
     liveFile = `${home}/${LIVE_DIR}/${id}`
     stateFile = config.exportState ? `${home}/${STATE_DIR}/${id}.json` : undefined
+    exported = undefined
     await markLive($)
     // Forget sessions that ended more than a day ago.
     noteStarted('old live and state files cleared')
@@ -1523,7 +1563,16 @@ function windowState(w: Window | undefined, seconds: number): Record<string, unk
     ...(w.observed_at !== undefined ? { observedAt: w.observed_at } : {}), ...(st.age !== undefined ? { ageSeconds: Math.round(st.age) } : {}) }
 }
 
-/** The figures as JSON for tmux, sketchybar and other bars, when `export_state` is on. */
+/** The state file last written: where, its figures (less the times that move on every beat) and when (s). */
+let exported: { path: string; figures: string; at: number } | undefined
+/** How long an unchanged state file stands before it is written again, so a bar still sees `updatedAt` move (s). */
+const EXPORT_REFRESH_S = 300
+
+/**
+ * The figures as JSON for tmux, sketchybar and other bars, when `export_state` is on.
+ * Written when a figure changes, and otherwise every five minutes (0.33.2): until
+ * then every 15-second beat rewrote the same figures with a new `updatedAt`.
+ */
 async function exportState($: EngineInterface): Promise<void> {
   if (!stateFile) return
   try {
@@ -1540,8 +1589,12 @@ async function exportState($: EngineInterface): Promise<void> {
       cache: p.prompt_cache ? { warm: p.prompt_cache.warm, expiresAt: p.prompt_cache.expires_at } : undefined,
       agents: active, cost: s.costUsd,
     }
+    const path = stateFile
+    const figures = JSON.stringify(body, (key, value) => (key === 'updatedAt' || key === 'ageSeconds' ? undefined : value))
+    if (exported?.path === path && exported.figures === figures && seconds - exported.at < EXPORT_REFRESH_S) return
     noteStarted('state file (export_state)')
-    await $.fs.write(stateFile, `${JSON.stringify(body)}\n`)
+    await $.fs.write(path, `${JSON.stringify(body)}\n`)
+    exported = { path, figures, at: seconds }
   } catch {
     // best effort
   }
@@ -1868,6 +1921,8 @@ async function heartbeat($: EngineInterface): Promise<void> {
   // And on the first beat of a load that hasn't asked yet, so a reload of the mod doesn't spend
   // five minutes on the process's zone.
   if (!zoneAsked || beats % 20 === 10) void readSystemZone($).catch(() => undefined)
+  // Whether a status line command is set, which decides the live marker: each minute, from the settings read.
+  if (beats % 4 === 2) await readStatusLine($)
   await watchCompaction($).catch(() => undefined)
   // Claude Code's context figure, every two minutes, and every beat around its idle-compaction point.
   if (beats % 8 === 0 || (nearIdlePoint(await nowSeconds($)) && !(await hooksSeen($)))) await watchIdle($).catch(() => undefined)
@@ -3717,6 +3772,15 @@ async function stateNow($: EngineInterface): Promise<RosterState> {
   return (await read($, turnNow)) ? 'working' : 'idle'
 }
 
+/** This session's roster entry as last written (less its time), and when (ms). */
+let rosterWritten: { key: string; entry: string; at: number } | undefined
+/**
+ * How long an unchanged roster entry stands before it is written again (ms): well inside
+ * `ROSTER_STALE_MS`, so the others never lose this session. Until 0.33.2 every beat rewrote
+ * it, and with it the whole store file every session on the machine shares.
+ */
+const ROSTER_REFRESH_MS = 30_000
+
 /** Writes this session's heartbeat and reads the others'. Machine-local: Claude Code's plugin store. */
 async function heartbeatRoster($: EngineInterface): Promise<void> {
   if (!config.roster || !sessionId) return
@@ -3727,13 +3791,19 @@ async function heartbeatRoster($: EngineInterface): Promise<void> {
     const s = await read($, snap)
     const p = payload(s, at / 1000, ttl, idle)
     const cache = p.prompt_cache
-    await $.store.set(`${ROSTER_PREFIX}${sessionId}`, {
-      at, state, since: rosterState.since,
+    const own = `${ROSTER_PREFIX}${sessionId}`
+    const entry = {
+      state, since: rosterState.since,
       ...(s.context?.percent !== undefined ? { ctx: s.context.percent } : {}),
       ...(cache?.warm && cache.expires_at ? { cacheUntil: cache.expires_at } : {}),
       ...modelWords(s),
       ...(config.accountCommand && s.account ? { account: s.account } : {}),
-    })
+    }
+    const words = JSON.stringify(entry)
+    if (rosterWritten?.key !== own || rosterWritten.entry !== words || at - rosterWritten.at >= ROSTER_REFRESH_MS) {
+      await $.store.set(own, { at, ...entry })
+      rosterWritten = { key: own, entry: words, at }
+    }
     const keys = (await $.store.keys()).filter(key => key.startsWith(ROSTER_PREFIX))
     // Each entry by itself: one that can't be read is left out, and the others still show.
     const entries = await Promise.all(keys.map(async key => ({ key, value: await $.store.get(key).catch(() => undefined) })))
@@ -3750,6 +3820,7 @@ async function rosterChanged($: EngineInterface): Promise<void> {
 }
 
 async function leaveRoster($: EngineInterface): Promise<void> {
+  rosterWritten = undefined
   if (sessionId) await $.store.delete(`${ROSTER_PREFIX}${sessionId}`).catch(() => undefined)
 }
 
@@ -4072,6 +4143,7 @@ export const register: Register = (on, options) => {
     stamp = await configStamp($)
     ttl = await explicitTtl($, config)
     idle = await idleCompactionOf($)
+    await readStatusLine($)
     if (config.claudeReads) await registerStatus($)
     for (const [name, description] of [
       [COMMAND, HELP],

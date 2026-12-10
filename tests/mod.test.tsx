@@ -33,7 +33,8 @@ function world(on: On, config?: unknown) {
     return { turnId: e.turnId, index: e.index, answer: '', toolUses: [], stopReason: 'end_turn',
       usage: { input_tokens: 1, output_tokens: 1, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, model: e.model } }
   })
-  on('settings.read', () => ({ value: {} }))
+  // A status line command is set, so the live marker is written (0.33.2: only then).
+  on('settings.read', () => ({ value: { statusLine: { type: 'command', command: 'my-status-line' } } }))
   on('process.run', () => ({ value: { exitCode: 0, stdout: '## main...origin/main\n M a.ts\n', stderr: '' } }) as never)
   on('session.start', ($, e) => ({ cwd: e.cwd }))
   on('command.register', () => ({ value: undefined }) as never)

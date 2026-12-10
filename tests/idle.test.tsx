@@ -1,0 +1,135 @@
+// What an idle session's beat asks Claude Code for, counted. Claude Code checks every file a
+// mod writes, stats or reads, and every settings read, before it answers (its managed security
+// plugin runs beneath every mod), so a beat that rewrote unchanged files cost every idle
+// session a share of a CPU: on a loaded 18-core box in December 2026, 15% of a CPU per idle
+// session, 85% of it g-line's. These tests hold the idle rate down; raise a ceiling only with
+// a measurement that says the new call is worth it on every idle session of every machine.
+import { expect, mock, test } from 'claude-code/testing'
+import type { Engine } from 'claude-code/testing'
+import type { On } from 'claude-code'
+
+const NOW = 1_760_000_000
+const LIVE = '/home/someone/.cache/glanceline/live/session-1'
+const STATE = '/home/someone/.cache/g-line/state/session-1.json'
+
+type Calls = { writes: string[]; stats: number; reads: number; sets: string[]; settings: number; runs: string[] }
+
+/** Claude Code beneath the mod, counting what the mod asks of it. Nothing changes unless the test changes it. */
+function idleWorld(on: On, opts: { statusLine?: boolean; config?: unknown } = {}) {
+  const clock = mock.clock(on, { now: NOW * 1000 })
+  mock.env(on, { HOME: '/home/someone' })
+  const kept: Record<string, unknown> = {}
+  const calls: Calls = { writes: [], stats: 0, reads: 0, sets: [], settings: 0, runs: [] }
+  on('store.get', ($, e) => ({ value: kept[e.key] }) as never)
+  on('store.set', ($, e) => {
+    calls.sets.push(e.key)
+    kept[e.key] = e.value
+    return { value: undefined } as never
+  })
+  on('store.delete', ($, e) => {
+    delete kept[(e as unknown as { key: string }).key]
+    return { value: undefined } as never
+  })
+  on('store.keys', () => ({ value: Object.keys(kept) }) as never)
+  on('session.usage', () => ({
+    value: { startedAt: (NOW - 3600) * 1000, context: { tokens: 40_000, window: 200_000, percent: 20 }, rateLimits: [], cost: { usd: 0 } },
+  }) as never)
+  on('session.id', () => ({ value: 'session-1' }))
+  on('session.model', () => ({ value: 'claude-opus-5-5' }))
+  on('session.measure', ($, e) => ({ changed: e.changed }))
+  on('settings.read', () => {
+    calls.settings += 1
+    return { value: opts.statusLine ? { statusLine: { type: 'command', command: 'my-status-line' } } : {} }
+  })
+  on('process.run', ($, e) => {
+    calls.runs.push(String(e.argv[0]))
+    return { value: { exitCode: 0, stdout: '## main\n', stderr: '' } } as never
+  })
+  on('session.start', ($, e) => ({ cwd: e.cwd }))
+  on('command.register', () => ({ value: undefined }) as never)
+  on('fs.stat', () => {
+    calls.stats += 1
+    return { value: { kind: 'file', size: 10, mtimeMs: 1, isLink: false } } as never
+  })
+  on('fs.read', ($, e) => {
+    calls.reads += 1
+    return (opts.config !== undefined && /\/g-line\/config\.json$/.test(e.path)
+      ? { value: JSON.stringify(opts.config) } : { deny: 'no such file' }) as never
+  })
+  on('fs.write', ($, e) => {
+    calls.writes.push(e.path)
+    return { value: undefined }
+  })
+  on('ui.toast', () => ({ value: undefined }))
+  on('ui.notify', () => ({ value: { isSent: false, reason: 'no-channel' } }) as never)
+  on('agent.list', () => ({ value: [] }) as never)
+  return { clock, calls, kept }
+}
+
+async function start($: Engine) {
+  await $.session.start({ cwd: '/work', surface: 'terminal', isInteractive: true })
+}
+
+/** What the mod asked for in the next `ms`, from a session left alone. */
+async function over(clock: ReturnType<typeof mock.clock>, calls: Calls, ms: number) {
+  const before = { writes: calls.writes.length, stats: calls.stats, reads: calls.reads, sets: calls.sets.length, settings: calls.settings, runs: calls.runs.length }
+  await clock.advance(ms)
+  return {
+    writes: calls.writes.slice(before.writes), stats: calls.stats - before.stats, reads: calls.reads - before.reads,
+    sets: calls.sets.slice(before.sets), settings: calls.settings - before.settings, runs: calls.runs.length - before.runs,
+  }
+}
+
+test('0.33.2: with no status line command set, nothing reads the live marker, and it is not written', { timeoutMs: 30_000 }, async ($, on) => {
+  const { clock, calls } = idleWorld(on)
+  await start($)
+  await clock.advance(2 * 60_000)
+  expect(calls.writes.filter(path => path === LIVE)).toEqual([])
+})
+
+test('0.33.2: with a status line command set, the live marker stays under a minute old, every beat as before', { timeoutMs: 30_000 }, async ($, on) => {
+  const { clock, calls } = idleWorld(on, { statusLine: true })
+  await start($)
+  const idle = await over(clock, calls, 2 * 60_000)
+  expect(idle.writes.filter(path => path === LIVE).length).toBe(8)
+})
+
+test('0.33.2: export_state writes when a figure changes, and an unchanged file again only after five minutes', { timeoutMs: 30_000 }, async ($, on) => {
+  const { clock, calls } = idleWorld(on, { config: { export_state: true } })
+  await start($)
+  await clock.advance(15_000)
+  const written = () => calls.writes.filter(path => path === STATE).length
+  expect(written()).toBe(1)
+  // Nothing moves for four minutes: the file stands.
+  await clock.advance(4 * 60_000)
+  expect(written()).toBe(1)
+  // A figure moves: written on the next beat.
+  await $.session.measure({ startedAt: (NOW - 3600) * 1000, context: { tokens: 90_000, window: 200_000, percent: 45 },
+    rateLimits: [], cost: { usd: 0 }, changed: ['context'] } as never)
+  await clock.advance(15_000)
+  expect(written()).toBe(2)
+  // Then still again, until five minutes have passed since that write.
+  await clock.advance(4 * 60_000 + 30_000)
+  expect(written()).toBe(2)
+  await clock.advance(45_000)
+  expect(written()).toBe(3)
+})
+
+test('0.33.2: ten idle minutes ask Claude Code for little: no rewrite of unchanged files, the roster each half a minute', { timeoutMs: 30_000 }, async ($, on) => {
+  // A common setup: the state file exported, the roster on, no status line command.
+  const { clock, calls } = idleWorld(on, { config: { export_state: true } })
+  await start($)
+  await clock.advance(60_000)
+  const idle = await over(clock, calls, 10 * 60_000)
+  // Until 0.33.2 each 15-second beat wrote the live marker and the state file: 80 writes. Now the
+  // unchanged state file, every five minutes.
+  expect(idle.writes.length).toBeLessThanOrEqual(2)
+  // The roster entry, unchanged, every 30 s (it goes stale for the others at 60 s): 40 before.
+  expect(idle.sets.filter(key => key.startsWith('s:')).length).toBeLessThanOrEqual(21)
+  expect(idle.sets.length).toBeLessThanOrEqual(22)
+  // The config check still stats its three files every beat, so a guard rule edited in takes hold
+  // on the next beat, idle or not (the 0.29 tests): 40 beats, 120 stats, and nothing else stats.
+  expect(idle.stats).toBeLessThanOrEqual(123)
+  // Claude Code's settings (is a status line command set?), at most once a minute.
+  expect(idle.settings).toBeLessThanOrEqual(11)
+})

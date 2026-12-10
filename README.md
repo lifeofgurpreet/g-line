@@ -248,9 +248,11 @@ can't be done.
 - **Changes:** nothing, unless you write `guard` rules: then a lower effort, a cheaper model for
   new subagents, a held prompt, or with `resume` one prompt after a limit's reset, each as your
   rule says and each shown.
-- **Writes:** a one-line timestamp at `~/.cache/glanceline/live/<session id>` so an older status
-  line command can step aside; with `export_state`, `~/.cache/g-line/state/<session id>.json` for
-  other bars; `~/.cache/g-line/hold/<session id>` only while keep-warm holds a cache;
+- **Writes:** a one-line timestamp at `~/.cache/glanceline/live/<session id>`, only while Claude
+  Code has a `statusLine` command, so an older one can step aside; with `export_state`,
+  `~/.cache/g-line/state/<session id>.json` for other bars (when a figure changes, and otherwise
+  every five minutes);
+  `~/.cache/g-line/hold/<session id>` only while keep-warm holds a cache;
   `~/.cache/g-line/resume/` and `~/.cache/g-line/compacted/`, the notes the hook commands above
   leave; and `~/.cache/g-line/dashboard.html` when you ask for the dashboard.
 

@@ -42,6 +42,8 @@ type World = {
   /** The home the system names for this user (`getpwuid`), where it differs from `$HOME`. */
   userHome?: string
   beforeStoreRead?: (key: string) => Promise<void>
+  /** How many times the mod read Claude Code's settings. */
+  settingsReads?: number
 }
 
 /** Where a lease's lock file lives in these worlds (`lease:resume:machine` → `resume_machine`). */
@@ -167,7 +169,10 @@ function world(on: On, stored: Record<string, unknown> = {}, kept?: Record<strin
   }) as never)
   on('session.id', () => ({ value: 'session-1' }))
   on('session.model', () => ({ value: w.model ?? 'claude-opus-5-5' }))
-  on('settings.read', () => ({ value: {} }))
+  on('settings.read', () => {
+    w.settingsReads = (w.settingsReads ?? 0) + 1
+    return { value: {} }
+  })
   on('process.run', ($, e) => (w.run?.(e.argv)
     ?? shell(w, e.argv)
     ?? (e.argv[0] === 'uname' ? { value: { exitCode: 0, stdout: 'Darwin\n', stderr: '' } } : undefined)
@@ -1537,6 +1542,34 @@ test('keep-warm re-reads an idle hour-long cache at about 45 minutes, says so, a
   expect(w.toasts.filter(t => t.includes('cache kept warm')).length).toBe(1)
   await w.clock.advance(120 * 60_000)
   expect(forks.length).toBe(2)
+})
+
+test('0.33.2: while keep-warm waits, it reads Claude Code\'s settings once a minute, not on every beat', { timeoutMs: 30_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { keep_warm: { after: '45m', max: 2, min_context: '50k' } } }
+  engineBelow(on)
+  hintBelow(on)
+  const forks: string[] = []
+  on('model.fork', ($, e) => {
+    forks.push(e.prompt)
+    return { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 100_000, cache_creation_input_tokens: 0 } } } as never
+  })
+  await start($)
+  await measure($, w, 40)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
+    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  await w.clock.advance(5 * 60_000)
+  const before = w.settingsReads ?? 0
+  // 80 beats: until 0.33.2 each read the settings (80); now one read stands a minute for keep-warm
+  // and the status line check alike (20).
+  await w.clock.advance(20 * 60_000)
+  expect((w.settingsReads ?? 0) - before).toBeLessThanOrEqual(21)
+  // Keep-warm itself is as it was: one re-read at about 45 minutes.
+  expect(forks.length).toBe(0)
+  await w.clock.advance(24 * 60_000)
+  expect(forks.length).toBe(1)
 })
 
 test('a cache keeps the lifetime it was written with: the 5-hour window filling later does not turn it cold', { timeoutMs: 30_000 }, async ($, on) => {
@@ -3033,7 +3066,8 @@ function movingWorld(on: On, ids: { now: string }, kept: Record<string, unknown>
   }) as never)
   on('session.id', () => ({ value: ids.now }))
   on('session.model', () => ({ value: w.model ?? 'claude-opus-5-5' }))
-  on('settings.read', () => ({ value: {} }))
+  // A status line command is set, so the live marker is written (0.33.2: only then).
+  on('settings.read', () => ({ value: { statusLine: { type: 'command', command: 'my-status-line' } } }))
   on('process.run', ($, e) => (w.run?.(e.argv)
     ?? shell(w, e.argv)
     ?? { value: { exitCode: 0, stdout: '## main\n', stderr: '' } }) as never)

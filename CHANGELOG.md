@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.33.2 (2026-12-10): an idle session costs less
+
+Claude Code checks every file write, file read and settings read a mod makes, and an idle
+session made several on every 15-second beat, all day. Nothing you see changes, and neither
+does the guard. On a busy 18-core Linux machine, a fresh idle session fell from
+21.6% to 6.4% of a CPU (4.0% with g-line off), and its wakeups from 382 to 105 a second.
+
+- **No live marker without a status line.** g-line wrote the timestamp under
+  `~/.cache/glanceline/live/` on every beat. Only a `statusLine` command reads it, and with
+  none set in Claude Code's settings it is no longer written. g-line checks the settings each
+  minute. When it can't read them, it writes the marker as before.
+- **The state file is written when a figure changes.** With `export_state` on, every beat
+  rewrote the same figures with a new `updatedAt`. Now the file is written on the next beat
+  after a figure changes. An unchanged file is still rewritten every five minutes, so a bar
+  can tell it is current.
+- **The roster entry, when unchanged, every 30 seconds.** Every beat rewrote the store file
+  that all sessions on the machine share. Others still see the session as live: an entry
+  only goes stale for them after 60 seconds.
+- **Claude Code's settings, read at most once a minute.** While a session held a cache,
+  keep-warm read them on every beat. If you edit a settings file mid-session, g-line now sees
+  the change within a minute. The guard's rules in `config.json`, and the account's
+  idle-compaction sighting that times keep-warm, are still read on every beat.
+
 ## 0.33.1 (2026-12-07): old and new sessions share one keep-warm limit
 
 - **A session still on 0.32 sees the re-reads a 0.33 session made.** 0.33 counts each
