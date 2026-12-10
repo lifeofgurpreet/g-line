@@ -9,13 +9,14 @@ test('the roster: fresh, well-formed heartbeats only, newest first; one ten minu
   const entries = [
     { key: 's:a', value: { at: NOW - 5000, state: 'working', since: NOW - 180_000, ctx: 41, model: 'Opus 5.5', effort: 'high' } },
     { key: 's:b', value: { at: NOW - 1000, state: 'waiting', since: NOW - 90_000 } },
+    { key: 's:quiet', value: { at: NOW - 75_000, state: 'idle' } },
     { key: 's:gone', value: { at: NOW - 120_000, state: 'idle' } },
     { key: 's:odd', value: { at: NOW, state: 'dancing' } },
     { key: 'd:2026-10-21:x', value: { at: NOW, state: 'idle' } },
     { key: 's:ancient', value: { at: NOW - 2 * 86_400_000, state: 'idle' } },
     { key: 's:ended', value: { at: NOW - 10 * 60_000, state: 'idle' } },
   ]
-  expect(rosterOf(entries, NOW).map(e => e.id)).toEqual(['b', 'a'])
+  expect(rosterOf(entries, NOW).map(e => e.id)).toEqual(['b', 'a', 'quiet'])
   expect(staleRosterKeys(entries, NOW)).toEqual(['s:ancient', 's:ended'])
 })
 

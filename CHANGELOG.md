@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.33.4 (2026-12-11): a quieter idle heartbeat
+
+Settled idle sessions refresh shared state once a minute. The 15-second heartbeat
+resumes as soon as a turn or background agent starts, and stays active for held
+prompts, keep-warm work and sessions that use a status line command. Roster entries
+stay visible between the slower heartbeats.
+
 ## 0.33.3 (2026-12-10): one store read per heartbeat
 
 The heartbeat reads one snapshot of g-line's shared store. Roster, shared usage

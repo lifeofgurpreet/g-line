@@ -118,30 +118,28 @@ test('0.33.2: export_state writes when a figure changes, and an unchanged file a
   // A figure moves: written on the next beat.
   await $.session.measure({ startedAt: (NOW - 3600) * 1000, context: { tokens: 90_000, window: 200_000, percent: 45 },
     rateLimits: [], cost: { usd: 0 }, changed: ['context'] } as never)
-  await clock.advance(15_000)
+  await clock.advance(45_000)
   expect(written()).toBe(2)
   // Then still again, until five minutes have passed since that write.
   await clock.advance(4 * 60_000 + 30_000)
   expect(written()).toBe(2)
-  await clock.advance(45_000)
+  await clock.advance(30_000)
   expect(written()).toBe(3)
 })
 
-test('0.33.2: ten idle minutes ask Claude Code for little: no rewrite of unchanged files, the roster each half a minute', { timeoutMs: 30_000 }, async ($, on) => {
+test('a settled idle session refreshes the roster each minute and unchanged state every five minutes', { timeoutMs: 30_000 }, async ($, on) => {
   // A common setup: the state file exported, the roster on, no status line command.
   const { clock, calls } = idleWorld(on, { config: { export_state: true } })
   await start($)
-  await clock.advance(60_000)
+  await clock.advance(120_000)
   const idle = await over(clock, calls, 10 * 60_000)
   // Until 0.33.2 each 15-second beat wrote the live marker and the state file: 80 writes. Now the
   // unchanged state file, every five minutes.
   expect(idle.writes.length).toBeLessThanOrEqual(2)
-  // The roster entry, unchanged, every 30 s (it goes stale for the others at 60 s): 40 before.
-  expect(idle.sets.filter(key => key.startsWith('s:')).length).toBeLessThanOrEqual(21)
-  expect(idle.sets.length).toBeLessThanOrEqual(22)
-  // The config check still stats its three files every beat, so a guard rule edited in takes hold
-  // on the next beat, idle or not (the 0.29 tests): 40 beats, 120 stats, and nothing else stats.
-  expect(idle.stats).toBeLessThanOrEqual(123)
+  expect(idle.sets.filter(key => key.startsWith('s:')).length).toBe(10)
+  expect(idle.sets.length).toBeLessThanOrEqual(11)
+  // Three config files checked on each of the ten idle beats.
+  expect(idle.stats).toBeLessThanOrEqual(33)
   // Claude Code's settings (is a status line command set?), at most once a minute.
   expect(idle.settings).toBeLessThanOrEqual(11)
 })
@@ -176,4 +174,19 @@ test('maintenance removes ended sessions outside the dashboard history and its t
   await start($)
   expect(kept['d:2025-09-23:ended']).toBeUndefined()
   expect(kept['d:2025-09-24:ended']).toEqual({ cost: 2 })
+})
+
+test('a settled idle session samples the store once a minute and wakes on a turn', { timeoutMs: 30_000 }, async ($, on) => {
+  const { clock, calls } = idleWorld(on, { snapshot: true })
+  on('turn.start', ($, e) => ({ turnId: e.turnId }))
+  await start($)
+  await clock.advance(120_000)
+  const beforeIdle = calls.snapshots
+  await clock.advance(60_000)
+  expect(calls.snapshots - beforeIdle).toBe(1)
+
+  await $.turn.start({ text: 'go', turnId: 'active-turn' })
+  const beforeTurn = calls.snapshots
+  await clock.advance(30_000)
+  expect(calls.snapshots - beforeTurn).toBe(2)
 })

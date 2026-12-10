@@ -78,6 +78,7 @@ const INSTALL = '/plugin install g-line --marketplace lifeofgurpreet/g-line'
 const COMMAND = 'g-line'
 const OLD_COMMAND = 'glanceline'
 const TICK_MS = 15_000
+const IDLE_TICK_STRIDE = 4
 /**
  * A status line command steps aside while this session's file is under a
  * minute old. The path keeps the 0.4 name: other tools read it.
@@ -561,6 +562,7 @@ let statusRegistered = false
 let ttl: '5m' | '1h' | undefined
 let idle: IdleCompaction | undefined
 let beats = 0
+let idleCadence = false
 let liveFile: string | undefined
 let stateFile: string | undefined
 let sessionId: string | undefined
@@ -1568,6 +1570,7 @@ async function setupLive($: EngineInterface): Promise<void> {
     const home = await $.env.get('HOME')
     const id = await $.session.id()
     if (!/^[A-Za-z0-9_-]{1,128}$/.test(id)) return
+    if (sessionId !== id) idleCadence = false
     sessionId = id
     if (!home) return
     liveFile = `${home}/${LIVE_DIR}/${id}`
@@ -1929,8 +1932,10 @@ async function readModel($: EngineInterface): Promise<void> {
 }
 
 async function heartbeat($: EngineInterface): Promise<void> {
-  const store = await readStoreSnapshot($)
   beats += 1
+  if (idleCadence && !queued && !accountDue && beats % IDLE_TICK_STRIDE !== 0) return
+  const activity = activityGeneration
+  const store = await readStoreSnapshot($)
   await flushAudit($)
   // Another conversation under this process that no event announced: its id says so.
   const id = await $.session.id().catch(() => undefined)
@@ -1960,9 +1965,9 @@ async function heartbeat($: EngineInterface): Promise<void> {
   // The machine's own zone, every five minutes: a laptop crosses zones with its sessions open.
   // And on the first beat of a load that hasn't asked yet, so a reload of the mod doesn't spend
   // five minutes on the process's zone.
-  if (!zoneAsked || beats % 20 === 10) void readSystemZone($).catch(() => undefined)
+  if (!zoneAsked || beats % 20 === (idleCadence ? 0 : 10)) void readSystemZone($).catch(() => undefined)
   // Whether a status line command is set, which decides the live marker: each minute, from the settings read.
-  if (beats % 4 === 2) await readStatusLine($)
+  if (beats % 4 === (idleCadence ? 0 : 2)) await readStatusLine($)
   await watchCompaction($).catch(() => undefined)
   // Claude Code's context figure, every two minutes, and every beat around its idle-compaction point.
   if (beats % 8 === 0 || (nearIdlePoint(await nowSeconds($)) && !(await hooksSeen($, store)))) await watchIdle($).catch(() => undefined)
@@ -1970,8 +1975,10 @@ async function heartbeat($: EngineInterface): Promise<void> {
   await step($, 'config reload', async () => {
     if ((await configStamp($, store)) !== stamp) await reloadConfig($, store)
   })
+  let hasAgents = true
   await step($, 'agents', async () => {
-    if ((await read($, agents)).some(row => isActive(row.status))) await refreshAgents($)
+    hasAgents = (await read($, agents)).some(row => isActive(row.status))
+    if (hasAgents) await refreshAgents($)
   })
   await refreshUsage($, store)
   await shareLimits($, store)
@@ -1981,6 +1988,12 @@ async function heartbeat($: EngineInterface): Promise<void> {
   await keepWarm($, store).catch(() => undefined)
   await heartbeatRoster($, store)
   await exportState($)
+  // Once the terminal is settled, check the display and shared state once a minute.
+  // Keep the regular beat while a command or a warm cache can need attention sooner.
+  const watchWarmCache = quiet && config.guard.on && config.guard.keepWarm && !warmOff
+    && payload(await read($, snap), await nowSeconds($), ttl, idle).prompt_cache?.warm === true
+  idleCadence = activity === activityGeneration && quiet && !hasAgents && !statusLineSet
+    && resumeLooks === 0 && !queued && !holding && !forkInFlight && !watchWarmCache
 }
 
 // ------------------------------------------------------------- the line
@@ -3816,8 +3829,8 @@ async function stateNow($: EngineInterface): Promise<RosterState> {
 /** This session's roster entry as last written (less its time), and when (ms). */
 let rosterWritten: { key: string; entry: string; at: number } | undefined
 /**
- * How long an unchanged roster entry stands before it is written again (ms): well inside
- * `ROSTER_STALE_MS`, so the others never lose this session. Until 0.33.2 every beat rewrote
+ * Minimum time before an unchanged roster entry is rewritten. A settled idle session
+ * rewrites it once a minute, still within `ROSTER_STALE_MS`. Until 0.33.2 every beat rewrote
  * it, and with it the whole store file every session on the machine shares.
  */
 const ROSTER_REFRESH_MS = 30_000
@@ -4273,6 +4286,7 @@ export const register: Register = (on, options) => {
     // record is the main loop's, so it's left alone (a subagent's would wipe
     // the guard's note and leave the session reading busy while idle).
     if (e.agentId !== undefined) return next(e)
+    idleCadence = false
     let costAt: number | undefined
     let contextAt: number | undefined
     let planAt: TurnLive['planAt']
@@ -4475,6 +4489,7 @@ export const register: Register = (on, options) => {
     const cheaper = config.guard.rules.length ? await guardAgentModel($, e) : undefined
     const result = await next(cheaper ? { ...e, model: cheaper } : e)
     if (result.agentId === undefined) return result
+    idleCadence = false
     if (cheaper) await update($, turnNow, live => (live ? { ...live, guardAgents: (live.guardAgents ?? 0) + 1 } : live))
     // What an agent type runs on when nothing names a model: the guard never moves it up.
     else if (!e.model && !e.fork && result.model && typeModels.get(e.subagentType) !== 'inherit') typeModels.set(e.subagentType, result.model)
@@ -4545,6 +4560,13 @@ export const register: Register = (on, options) => {
   // why and the way past, while one is in force. Only with rules the person wrote.
   on('prompt.submit', async ($, e, next) => {
     if (e.origin?.kind === 'composer' || e.origin?.kind === 'bridge') {
+      if (idleCadence) {
+        idleCadence = false
+        await step($, 'config reload', async () => {
+          const store = await readStoreSnapshot($)
+          if ((await configStamp($, store)) !== stamp) await reloadConfig($, store)
+        })
+      }
       await touch($)
       // You're back before the reset: the planned "continue" is yours to type now.
       if (resumePlan && !e.command && (await dropResume($))) {

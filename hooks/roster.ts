@@ -29,7 +29,7 @@ export type RosterEntry = {
 }
 
 /** A session that hasn't written for this long is gone (it ended, or its machine slept). */
-export const ROSTER_STALE_MS = 60_000
+export const ROSTER_STALE_MS = 90_000
 
 /** The store keys of the roster: `s:<session id>`. */
 export const ROSTER_PREFIX = 's:'
@@ -56,8 +56,8 @@ export function rosterOf(entries: readonly { key: string; value: unknown }[], no
 }
 
 /**
- * How long a roster entry nobody refreshes stays in the store. It shows for a minute
- * (`ROSTER_STALE_MS`); a live session rewrites its own every 30 s, so one ten minutes old is a
+ * How long a roster entry nobody refreshes stays in the store. It shows for 90 seconds
+ * (`ROSTER_STALE_MS`); a live session rewrites its own within a minute, so one ten minutes old is a
  * session that ended or a machine asleep, which writes again on its first beat awake. Until 0.33.3
  * entries stayed a day, and every idle session read every one of them every beat.
  */
