@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T11:15:56Z",
+ "generated_at": "2026-12-10T11:48:14Z",
  "items": [
   {
-   "title": "10-Q: Nvidia says federal prosecutors in California “served Nvidia with a grand jury subpoena” rela…",
-   "url": "https://www.ft.com/content/041d7b36-cafd-47fc-a019-d8868226479c",
-   "source": "Financial Times",
-   "published_at": "2026-12-10T10:46:59Z",
-   "text": "10-Q: Nvidia says federal prosecutors in California “served Nvidia with a grand jury subpoena” related to “Megaspeed and related entities” in December 2025. Chip giant missed 10-Q filing deadline after flagging ‘material weaknesses’ following revelations of its CEO's affairs",
+   "title": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the first de…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nvidia-files-latest-quarterly-report-before-final-sec-deadline",
+   "source": "Bloomberg",
+   "published_at": "2026-12-09T22:04:08Z",
+   "text": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the first deadline, and warns “material” fines are “reasonably possible”. Nvidia Corp. warned in a delayed regulatory filing that it's facing the prospect of “material” …",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-09T21:01:40Z",
    "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
    "author_name": "OpenAI",
-   "likes": 22359,
+   "likes": 22583,
    "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
@@ -34,15 +34,15 @@
    "published_at": "2026-12-09T18:55:57Z",
    "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
    "author_name": "Claude",
-   "likes": 21236,
+   "likes": 21465,
    "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
   },
   {
-   "title": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the first de…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nvidia-files-latest-quarterly-report-before-final-sec-deadline",
-   "source": "Bloomberg",
-   "published_at": "2026-12-09T22:04:08Z",
-   "text": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the first deadline, and warns “material” fines are “reasonably possible”. Nvidia Corp. warned that the company is facing the prospect of “material” fines tied to a single unidentified customer …",
+   "title": "10-Q: Nvidia says federal prosecutors in California “served Nvidia with a grand jury subpoena” rela…",
+   "url": "https://www.ft.com/content/041d7b36-cafd-47fc-a019-d8868226479c",
+   "source": "Financial Times",
+   "published_at": "2026-12-10T10:46:59Z",
+   "text": "10-Q: Nvidia says federal prosecutors in California “served Nvidia with a grand jury subpoena” related to “Megaspeed and related entities” in December 2025. Chip giant missed 10-Q filing deadline after flagging ‘material weaknesses’ following revelations of its CEO's affairs",
    "via": "Techmeme"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
    "source": "Hacker News",
    "published_at": "2026-12-10T04:24:35Z",
-   "text": "350 points and 249 comments on Hacker News.",
-   "points": 350,
+   "text": "356 points and 251 comments on Hacker News.",
+   "points": 356,
    "discussion": "https://news.ycombinator.com/item?id=50833479"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-09T22:24:49Z",
    "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
    "author_name": "Anthropic",
-   "likes": 3306,
+   "likes": 3352,
    "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
    "links": [
     "https://alignment.anthropic.com/2026/pretraining-misalignment/"
@@ -75,11 +75,11 @@
    "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
-   "title": "8-K: Nvidia cuts Jensen Huang's salary to $1 through FY 2028, and four executives get $15M each in…",
-   "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/",
-   "source": "Russell Brandom / TechCrunch",
-   "published_at": "2026-12-09T22:31:03Z",
-   "text": "8-K: Nvidia cuts Jensen Huang's salary to $1 through FY 2028, and four executives get $15M each in stock; Colette Kress gets $20M more for her interim CEO stint. As the world waits for Nvidia's delayed earnings report, the company has slipped in a surprising change to its executive salary.",
+   "title": "A look at the history of the NSA and encryption after the agency's AI warnings; companies should lo…",
+   "url": "https://soghoian.net/blog/internet-needs-new-locks/",
+   "source": "Christopher Soghoian",
+   "published_at": "2026-12-10T11:30:49Z",
+   "text": "A look at the history of the NSA and encryption after the agency's AI warnings; companies should look past NSA advice to the options cryptographers trust most. AI has just exposed cracks in the encryption that protects the internet, and companies and governments everywhere now have to replace it.",
    "via": "Techmeme"
   },
   {
@@ -89,7 +89,7 @@
    "published_at": "2026-12-09T16:54:04Z",
    "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
    "author_name": "Sundar Pichai",
-   "likes": 3888,
+   "likes": 3911,
    "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
   },
   {
@@ -97,8 +97,8 @@
    "url": "https://github.com/facebookresearch/universal-brain",
    "source": "Hacker News",
    "published_at": "2026-12-10T02:39:35Z",
-   "text": "240 points and 136 comments on Hacker News.",
-   "points": 240,
+   "text": "250 points and 144 comments on Hacker News.",
+   "points": 250,
    "discussion": "https://news.ycombinator.com/item?id=50832741"
   },
   {
@@ -108,28 +108,15 @@
    "published_at": "2026-12-09T21:29:39Z",
    "text": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked. I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times. I'm not sure where this all goes, but I'm…",
    "author_name": "Boris Cherny",
-   "likes": 1368,
+   "likes": 1378,
    "story": "Claude Code creator Boris Cherny reflects on AI coding's rise, how AI is similar to Gutenberg's printing press, and the coming era of “abundant intelligence”"
   },
   {
-   "title": "Kodak is bringing back microfilm, the decades-old photographic technology used to preserve document…",
-   "url": "https://x.com/petapixel/status/2130657048605942232",
-   "source": "𝕏 @petapixel",
-   "published_at": "2026-12-09T13:33:20Z",
-   "text": "Kodak is bringing back microfilm, the decades-old photographic technology used to preserve documents and records. The company sees it as a reliable offline backup in an age of cyberattacks, AI, and growing concerns over digital data loss.",
-   "author_name": "PetaPixel",
-   "likes": 6601,
-   "story": "Kodak says it will revive its line of microfilm for records preservation, citing data loss due to cyberattacks as a key motivator for bringing back the tech",
-   "links": [
-    "https://petapixel.com/2026/12/09/kodak-to-manufacture-microfilm-once-more-amid-data-loss-and-cyberattack-threats/"
-   ]
-  },
-  {
-   "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njg2MDA0MSwiZXhwIjoxNzk3NDY0ODQxLCJhcnRpY2xlSWQiOiJUUFNWSTVLSkg2VjQwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.gkOTadlINLKjoqZyRf-t5yqLnFPWuyKI4wQqfvCIQQ8",
-   "source": "Brody Ford / Bloomberg",
-   "published_at": "2026-12-10T00:46:17Z",
-   "text": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set to support Anthropic, as it addresses project financing. Nscale Plc is pausing construction on a crucial data center project in West Virginia that will support Anthropic PBC …",
+   "title": "8-K: Nvidia cuts Jensen Huang's salary to $1 through FY 2028, and four executives get $15M each in…",
+   "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/",
+   "source": "Russell Brandom / TechCrunch",
+   "published_at": "2026-12-09T22:31:03Z",
+   "text": "8-K: Nvidia cuts Jensen Huang's salary to $1 through FY 2028, and four executives get $15M each in stock; Colette Kress gets $20M more for her interim CEO stint. As the world waits for Nvidia's delayed earnings report, the company has slipped in a surprising change to its executive salary.",
    "via": "Techmeme"
   },
   {
@@ -137,9 +124,16 @@
    "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
    "source": "Hacker News",
    "published_at": "2026-12-09T18:24:12Z",
-   "text": "424 points and 142 comments on Hacker News.",
-   "points": 424,
+   "text": "425 points and 142 comments on Hacker News.",
+   "points": 425,
    "discussion": "https://news.ycombinator.com/item?id=50826435"
+  },
+  {
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-07T21:46:56Z",
+   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
