@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T13:24:18Z",
+ "generated_at": "2026-12-10T13:56:22Z",
  "items": [
   {
    "title": "A look at the history of the NSA and encryption after the agency's AI warnings; companies should lo…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-09T21:01:40Z",
    "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
    "author_name": "OpenAI",
-   "likes": 23111,
+   "likes": 23317,
    "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-09T18:55:57Z",
    "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
    "author_name": "Claude",
-   "likes": 22028,
+   "likes": 22206,
    "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
   },
   {
@@ -46,13 +46,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "A bill to provide for federal oversight of frontier AI [pdf]",
-   "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+   "title": "Qwen-SVG",
+   "url": "https://github.com/QwenLM/Qwen-SVG",
    "source": "Hacker News",
-   "published_at": "2026-12-10T04:24:35Z",
-   "text": "369 points and 267 comments on Hacker News.",
-   "points": 369,
-   "discussion": "https://news.ycombinator.com/item?id=50833479"
+   "published_at": "2026-12-10T12:50:21Z",
+   "text": "99 points and 20 comments on Hacker News.",
+   "points": 99,
+   "discussion": "https://news.ycombinator.com/item?id=50837516"
   },
   {
    "title": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data…",
@@ -61,7 +61,7 @@
    "published_at": "2026-12-09T22:24:49Z",
    "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
    "author_name": "Anthropic",
-   "likes": 3505,
+   "likes": 3558,
    "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
    "links": [
     "https://alignment.anthropic.com/2026/pretraining-misalignment/"
@@ -75,11 +75,11 @@
    "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
-   "title": "10-Q: Nvidia faces three class-action lawsuits and five shareholder lawsuits filed in the last mont…",
-   "url": "https://www.washingtonsun.com/influence/nvidia-jensen-huang-pay-securities-disclosure-report-federal-scrutiny",
-   "source": "Ayah Ali-Ahmad / The Washin…",
-   "published_at": "2026-12-10T03:21:42Z",
-   "text": "10-Q: Nvidia faces three class-action lawsuits and five shareholder lawsuits filed in the last month over Jensen Huang, Megaspeed, and its public disclosures. The company's delayed quarterly report also discloses a grand jury subpoena over Megaspeed and a review of its security clearance reporting.",
+   "title": "10-Q: Nvidia says federal prosecutors in California “served Nvidia with a grand jury subpoena” rela…",
+   "url": "https://www.ft.com/content/041d7b36-cafd-47fc-a019-d8868226479c",
+   "source": "Financial Times",
+   "published_at": "2026-12-10T10:46:59Z",
+   "text": "10-Q: Nvidia says federal prosecutors in California “served Nvidia with a grand jury subpoena” related to “Megaspeed and related entities” in December 2025",
    "via": "Techmeme"
   },
   {
@@ -89,7 +89,7 @@
    "published_at": "2026-12-09T21:29:39Z",
    "text": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked. I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times. I'm not sure where this all goes, but I'm…",
    "author_name": "Boris Cherny",
-   "likes": 1420,
+   "likes": 1428,
    "story": "Claude Code creator Boris Cherny reflects on AI coding's rise, how AI is similar to Gutenberg's printing press, and the coming era of “abundant intelligence”"
   },
   {
@@ -97,8 +97,8 @@
    "url": "https://github.com/facebookresearch/universal-brain",
    "source": "Hacker News",
    "published_at": "2026-12-10T02:39:35Z",
-   "text": "265 points and 154 comments on Hacker News.",
-   "points": 265,
+   "text": "273 points and 161 comments on Hacker News.",
+   "points": 273,
    "discussion": "https://news.ycombinator.com/item?id=50832741"
   },
   {
@@ -114,8 +114,8 @@
    "url": "https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/",
    "source": "Hacker News",
    "published_at": "2026-12-10T08:34:00Z",
-   "text": "79 points and 24 comments on Hacker News.",
-   "points": 79,
+   "text": "90 points and 30 comments on Hacker News.",
+   "points": 90,
    "discussion": "https://news.ycombinator.com/item?id=50835309"
   },
   {
@@ -126,11 +126,11 @@
    "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   },
   {
-   "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njg2MDA0MSwiZXhwIjoxNzk3NDY0ODQxLCJhcnRpY2xlSWQiOiJUUFNWSTVLSkg2VjQwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.gkOTadlINLKjoqZyRf-t5yqLnFPWuyKI4wQqfvCIQQ8",
-   "source": "Brody Ford / Bloomberg",
-   "published_at": "2026-12-10T00:46:17Z",
-   "text": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set to support Anthropic, as it addresses project financing. Nscale Plc is pausing construction on a crucial data center project in West Virginia that will support Anthropic PBC …",
+   "title": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and…",
+   "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+   "source": "Billy Perrigo / Time",
+   "published_at": "2026-12-10T13:26:09Z",
+   "text": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”. Billy Perrigo … The Rosewood hotel on Sand Hill Road is one of Silicon Valley's classic haunts …",
    "via": "Techmeme"
   }
  ],
