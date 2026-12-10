@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.33.3 (2026-12-10): one store read per heartbeat
+
+The heartbeat reads one snapshot of g-line's shared store. Roster, shared usage
+and settings lookups reuse it, so the number of sessions on the machine no longer
+multiplies the reads each idle session makes. Claude Code still handles writes.
+
+Maintenance removes stale roster entries and shared usage rows while keeping current
+usage windows. The spend ledger keeps the dashboard's full 14-day history and
+clears older session entries.
+
 ## 0.33.2 (2026-12-10): an idle session costs less
 
 Claude Code checks every file write, file read and settings read a mod makes, and an idle

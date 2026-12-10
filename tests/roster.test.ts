@@ -1,11 +1,11 @@
 import { expect, test } from 'claude-code/testing'
 
-import { bankedSegment, mergeLimits, parseBanked, parseUsage, othersSegment, rosterOf, rosterRow, sameLimits, staleRosterKeys } from '../hooks/roster'
+import { bankedSegment, mergeLimits, parseBanked, parseUsage, othersSegment, rosterOf, rosterRow, sameLimits, staleLimitsKeys, staleRosterKeys } from '../hooks/roster'
 import { parseGuard, resumeAt } from '../hooks/guard'
 
 const NOW = Date.parse('2026-10-21T06:00:00Z')
 
-test('the roster: fresh, well-formed heartbeats only, newest first; a day-old one is cleared', () => {
+test('the roster: fresh, well-formed heartbeats only, newest first; one ten minutes old is cleared', () => {
   const entries = [
     { key: 's:a', value: { at: NOW - 5000, state: 'working', since: NOW - 180_000, ctx: 41, model: 'Opus 5.5', effort: 'high' } },
     { key: 's:b', value: { at: NOW - 1000, state: 'waiting', since: NOW - 90_000 } },
@@ -13,9 +13,10 @@ test('the roster: fresh, well-formed heartbeats only, newest first; a day-old on
     { key: 's:odd', value: { at: NOW, state: 'dancing' } },
     { key: 'd:2026-10-21:x', value: { at: NOW, state: 'idle' } },
     { key: 's:ancient', value: { at: NOW - 2 * 86_400_000, state: 'idle' } },
+    { key: 's:ended', value: { at: NOW - 10 * 60_000, state: 'idle' } },
   ]
   expect(rosterOf(entries, NOW).map(e => e.id)).toEqual(['b', 'a'])
-  expect(staleRosterKeys(entries, NOW)).toEqual(['s:ancient'])
+  expect(staleRosterKeys(entries, NOW)).toEqual(['s:ancient', 's:ended'])
 })
 
 test('a heartbeat carries the effort its last turn ran at, when it has run one', () => {
@@ -198,4 +199,20 @@ test('0.33: a live anchored reading replaces an unanchored full window', () => {
 test('0.33: a reset within jitter tolerance cannot revive an expired anchor', () => {
   const next = { kind: 'five_hour', percentUsed: 5, resetsAt: 6030, at: 6000 }
   expect(mergeLimits([{ kind: 'five_hour', percentUsed: 98, resetsAt: 5999, at: 5900 }], [next], 6000)).toEqual([next])
+})
+
+test('0.33.3: shared usage rows a day old are cleared, except each account\'s newest', () => {
+  const P = 'g-line-limits:v2:'
+  const entries = [
+    { key: `${P}a@x.io:s1:w1`, value: { subject: 'a@x.io', at: NOW - 3 * 86_400_000, limits: [] } },
+    { key: `${P}a@x.io:s2:w2`, value: { subject: 'a@x.io', at: NOW - 2 * 86_400_000, limits: [] } },
+    { key: `${P}a@x.io:s3:w3`, value: { subject: 'a@x.io', at: NOW - 3_600_000, limits: [] } },
+    { key: `${P}b@x.io:s4:w4`, value: { subject: 'b@x.io', at: NOW - 5 * 86_400_000, limits: [] } },
+    { key: `${P}b@x.io:s5:w5`, value: 'garbled' },
+    { key: `${P}a@x.io:s6:w6`, value: { subject: 'a@x.io', at: NOW - 4 * 86_400_000,
+      limits: [{ kind: 'seven_day', percentUsed: 20, resetsAt: NOW / 1000 + 1 }] } },
+    { key: 's:a', value: { at: NOW - 9 * 86_400_000 } },
+  ]
+  // Keep a's current weekly window; b's only readable row stays, however old.
+  expect(staleLimitsKeys(entries, NOW)).toEqual([`${P}a@x.io:s1:w1`, `${P}a@x.io:s2:w2`, `${P}b@x.io:s5:w5`])
 })

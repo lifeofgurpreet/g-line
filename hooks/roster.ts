@@ -55,11 +55,19 @@ export function rosterOf(entries: readonly { key: string; value: unknown }[], no
   return out.sort((a, b) => b.at - a.at)
 }
 
-/** Keys of entries a day or more old: left behind by sessions that never said goodbye. */
+/**
+ * How long a roster entry nobody refreshes stays in the store. It shows for a minute
+ * (`ROSTER_STALE_MS`); a live session rewrites its own every 30 s, so one ten minutes old is a
+ * session that ended or a machine asleep, which writes again on its first beat awake. Until 0.33.3
+ * entries stayed a day, and every idle session read every one of them every beat.
+ */
+export const ROSTER_KEEP_MS = 10 * 60_000
+
+/** Keys of entries ten minutes or more old: left behind by sessions that never said goodbye. */
 export function staleRosterKeys(entries: readonly { key: string; value: unknown }[], nowMs: number): string[] {
   return entries.filter(({ key, value }) => key.startsWith(ROSTER_PREFIX)
     && !(value && typeof value === 'object' && typeof (value as { at?: unknown }).at === 'number'
-      && nowMs - (value as { at: number }).at < 86_400_000)).map(({ key }) => key)
+      && nowMs - (value as { at: number }).at < ROSTER_KEEP_MS)).map(({ key }) => key)
 }
 
 /** Line 2's `2 others · 1 waiting`: only when there are others; the waiting count is amber. */
@@ -136,6 +144,34 @@ export function rosterRow(e: RosterEntry, nowMs: number, mine: boolean): string 
 
 /** The store key under which sessions on this machine share one account's usage readings. */
 export const LIMITS_PREFIX = 'g-line-limits:v2:'
+
+/**
+ * Keys of shared usage rows a day or more old (or unreadable). A row can be older
+ * than a peer's and still hold the account's only current weekly observation.
+ * Keep current windows and each account's last row.
+ */
+export function staleLimitsKeys(entries: readonly { key: string; value: unknown }[], nowMs: number): string[] {
+  const atOf = (value: unknown) => {
+    const at = (value as { at?: unknown } | null)?.at
+    return typeof at === 'number' && Number.isFinite(at) ? at : undefined
+  }
+  const newest = new Map<string, { key: string; at: number }>()
+  for (const { key, value } of entries) {
+    const at = atOf(value)
+    if (!key.startsWith(LIMITS_PREFIX) || at === undefined) continue
+    const account = key.slice(LIMITS_PREFIX.length).split(':').slice(0, -2).join(':')
+    const subject = (value as { subject?: unknown }).subject
+    const identity = JSON.stringify([account, typeof subject === 'string' ? subject : null])
+    if ((newest.get(identity)?.at ?? -Infinity) < at) newest.set(identity, { key, at })
+  }
+  const kept = new Set([...newest.values()].map(n => n.key))
+  return entries.filter(({ key, value }) => {
+    if (!key.startsWith(LIMITS_PREFIX) || kept.has(key)) return false
+    if (mergeLimits([], (value as { limits?: unknown } | null)?.limits, nowMs / 1000).length) return false
+    const at = atOf(value)
+    return at === undefined || nowMs - at >= 86_400_000
+  }).map(({ key }) => key)
+}
 
 /**
  * `at`: when the reading was observed (epoch seconds); none when its source

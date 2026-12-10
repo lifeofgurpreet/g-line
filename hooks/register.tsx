@@ -17,12 +17,13 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { AgentRow, AuditLog, Outbox, Receipt, Snap, Totals, TurnLive } from '../types'
+import { parseStore, storeFile } from './store'
 import { EMPTY_AUDIT, auditRows, withAction, withCounts } from './audit'
 import { FRESH_SECONDS, SEP, alerts, clock, duration, layoutKeys, modelName, pct, segments, standing, str, toastMs, tokens, utcLabel, width, zoneNamed, zoneOffset } from './core'
 import type { Limit } from './roster'
 import { inForce, keepsLast, noticeRows, noticeSegment, readNotices, runFailure, toastFor, toastsDue } from './notices'
 import type { Notice, NoticeSeen, NoticesFailure } from './notices'
-import { LIMITS_PREFIX, ROSTER_PREFIX, bankedSegment, bankedWords, mergeLimits, parseBanked, sameLimits, parseUsage, othersSegment, rosterOf, rosterRow, staleRosterKeys } from './roster'
+import { LIMITS_PREFIX, ROSTER_PREFIX, bankedSegment, bankedWords, mergeLimits, parseBanked, sameLimits, parseUsage, othersSegment, rosterOf, rosterRow, staleLimitsKeys, staleRosterKeys } from './roster'
 import type { Banked } from './roster'
 import type { RosterEntry, RosterState } from './roster'
 import type { Offset, Options, Payload, Preset, Segment, Source, Tone, Window } from './core'
@@ -86,6 +87,38 @@ const STATE_DIR = '.cache/g-line/state'
 
 const COLORS: Record<Tone, string | undefined> = {
   ok: 'success', warn: 'warning', bad: 'error', accent: 'claude', dim: undefined,
+}
+
+// A snapshot belongs to one operation. Concurrent commands and turns keep their live reads.
+type StoreSnapshot = Map<string, unknown>
+let storePluginId: string | undefined
+let storePath: string | undefined
+
+async function readStoreSnapshot($: EngineInterface): Promise<StoreSnapshot | undefined> {
+  if (!storePath) return undefined
+  const text = await $.fs.read(storePath).catch(() => undefined)
+  return text === undefined ? undefined : parseStore(text)
+}
+
+async function storeRead($: EngineInterface, key: string, store?: StoreSnapshot): Promise<unknown> {
+  return store ? store.get(key) : $.store.get(key)
+}
+
+async function storeEntries($: EngineInterface, include: (key: string) => boolean, store?: StoreSnapshot): Promise<{ key: string; value: unknown }[]> {
+  if (store) {
+    const rows: { key: string; value: unknown }[] = []
+    for (const [key, value] of store) if (include(key)) rows.push({ key, value })
+    return rows
+  }
+  const keys = (await $.store.keys()).filter(include)
+  const rows = await Promise.all(keys.map(key => $.store.get(key).then(value => ({ key, value }), () => undefined)))
+  return rows.filter(row => row !== undefined)
+}
+
+async function deleteUnchanged($: EngineInterface, key: string, value: unknown): Promise<void> {
+  const current = await $.store.get(key, { isVersioned: true })
+  if (!current.version || JSON.stringify(current.value) !== JSON.stringify(value)) return
+  await $.store.delete(key, { ifVersion: current.version })
 }
 
 // ----------------------------------------------------------------- config
@@ -166,7 +199,7 @@ function configErrorText(errors: readonly ConfigError[]): string {
 }
 
 /** Defaults, then the plugin's own config.json, the user's files, /config, then choices made with /g-line: the most recent. */
-async function loadConfig($: EngineInterface, options: Record<string, unknown>): Promise<{ config: Config; layers: Layer[] }> {
+async function loadConfig($: EngineInterface, options: Record<string, unknown>, store?: StoreSnapshot): Promise<{ config: Config; layers: Layer[] }> {
   const found: Layer[] = []
   const errors: ConfigError[] = []
   for (const file of await configFiles($)) found.push({ name: file.name, raw: await readConfigFile($, file, errors) })
@@ -176,7 +209,7 @@ async function loadConfig($: EngineInterface, options: Record<string, unknown>):
   if (JSON.stringify(errors) !== before && !(await read($, hidden).catch(() => false))) tell($, configErrorText(errors), 15_000)
   found.push({ name: '/config', raw: chosenOf(options) })
   try {
-    found.push({ name: CHOSEN, raw: (await $.store.get(SETTINGS_KEY)) ?? {} })
+    found.push({ name: CHOSEN, raw: (await storeRead($, SETTINGS_KEY, store)) ?? {} })
   } catch {
     // no store: the files and /config decide
   }
@@ -190,7 +223,7 @@ const SETTINGS_KEY = 'settings'
  * choices (another session's pane writes them). Checked on the beat, so an
  * edit to ~/.config/g-line/config.json reaches running sessions within 15 s.
  */
-async function configStamp($: EngineInterface): Promise<string> {
+async function configStamp($: EngineInterface, store?: StoreSnapshot): Promise<string> {
   const parts: string[] = []
   for (const file of await configFiles($)) {
     try {
@@ -200,7 +233,7 @@ async function configStamp($: EngineInterface): Promise<string> {
     }
   }
   try {
-    parts.push(JSON.stringify((await $.store.get(SETTINGS_KEY)) ?? null))
+    parts.push(JSON.stringify((await storeRead($, SETTINGS_KEY, store)) ?? null))
   } catch {
     parts.push('-')
   }
@@ -208,15 +241,15 @@ async function configStamp($: EngineInterface): Promise<string> {
 }
 
 /** Reads every layer again and applies what changed. */
-async function reloadConfig($: EngineInterface): Promise<void> {
+async function reloadConfig($: EngineInterface, store?: StoreSnapshot): Promise<void> {
   const before = config
-  ;({ config, layers } = await loadConfig($, startOptions))
-  stamp = await configStamp($)
-  await applied($, before)
+  ;({ config, layers } = await loadConfig($, startOptions, store))
+  stamp = await configStamp($, store)
+  await applied($, before, store)
 }
 
 /** Makes a change of settings take effect in this session, without a restart. */
-async function applied($: EngineInterface, before: Config): Promise<void> {
+async function applied($: EngineInterface, before: Config, store?: StoreSnapshot): Promise<void> {
   // A rule an edit just made unreadable is left out from now on: said as it happens, as at the start.
   const unread = config.guard.errors.filter(error => !before.guard.errors.includes(error))
   if (unread.length && !(await read($, hidden))) tell($, `g-line guard left out what it couldn't read: ${unread.join('; ')}.`, 15_000)
@@ -224,7 +257,7 @@ async function applied($: EngineInterface, before: Config): Promise<void> {
   if (config.exportState !== before.exportState) await setupLive($)
   if (config.claudeReads && !statusRegistered) await registerStatus($)
   if (config.pulse && !before.pulse) {
-    await refreshPulse($, true)
+    await refreshPulse($, true, store)
     await readTerminal($)
   }
   await update($, tick, n => n + 1)
@@ -235,7 +268,7 @@ async function choose($: EngineInterface, patch: Record<string, unknown>): Promi
   const held = layers.find(layer => layer.name === CHOSEN)?.raw
   let saved = (held && typeof held === 'object' ? held : {}) as Record<string, unknown>
   try {
-    saved = ((await $.store.get(SETTINGS_KEY)) ?? {}) as Record<string, unknown>
+    saved = ((await storeRead($, SETTINGS_KEY)) ?? {}) as Record<string, unknown>
   } catch {
     // the choice holds for this session
   }
@@ -337,14 +370,14 @@ async function settingsNow($: EngineInterface): Promise<Record<string, unknown> 
   return value
 }
 
-async function idleCompactionOf($: EngineInterface): Promise<IdleCompaction | undefined> {
+async function idleCompactionOf($: EngineInterface, store?: StoreSnapshot): Promise<IdleCompaction | undefined> {
   // Unreadable settings: Claude Code's default, on.
   const settings = await settingsNow($)
   if (settings?.idleCompaction === false || settings?.autoCompactEnabled === false) return undefined
   if (truthy(await $.env.get('DISABLE_COMPACT')) || truthy(await $.env.get('DISABLE_AUTO_COMPACT'))) return undefined
   let seen: boolean | undefined
   try {
-    const stored = await $.store.get(idleSeenKey((await read($, snap)).account))
+    const stored = await storeRead($, idleSeenKey((await read($, snap)).account), store)
     const at = Number(stored)
     if (stored === 0) seen = false
     else if (at > 0 && (await nowMs($)) - at <= IDLE_SEEN_MS) seen = true
@@ -553,10 +586,10 @@ let hooksRun: boolean | undefined
 const HOOKS_SEEN = 'hooks-seen'
 const HOOKS_SEEN_MS = 14 * 86_400_000
 
-async function hooksSeen($: EngineInterface): Promise<boolean> {
+async function hooksSeen($: EngineInterface, store?: StoreSnapshot): Promise<boolean> {
   if (hooksRun === undefined) {
     try {
-      const at = Number(await $.store.get(HOOKS_SEEN))
+      const at = Number(await storeRead($, HOOKS_SEEN, store))
       hooksRun = at > 0 && (await nowMs($)) - at <= HOOKS_SEEN_MS
     } catch {
       hooksRun = false
@@ -773,7 +806,7 @@ function withShared(account: string | null | undefined, own: Snap['rateLimits'],
  * Output that isn't the JSON, or a failure, leaves the readings alone; a good
  * one merges like a shared reading, so it raises a figure and never lowers it.
  */
-async function refreshUsage($: EngineInterface): Promise<void> {
+async function refreshUsage($: EngineInterface, store?: StoreSnapshot): Promise<void> {
   const command = config.usageCommand
   if (!command || !config.accountCommand) return
   const now = await nowMs($)
@@ -789,7 +822,7 @@ async function refreshUsage($: EngineInterface): Promise<void> {
     const key = accountKey(account)
     const subject = started.accountSubject ?? accountIdentity(account).toLowerCase()
     // With `usage_shared`, a run another session on this account made in the last two minutes is this one's too.
-    const copy = config.usageShared ? await sharedUsage($, key, subject, command, now) : undefined
+    const copy = config.usageShared ? await sharedUsage($, key, subject, command, now, store) : undefined
     const stdout = copy ?? await runUsage($, command)
     if (stdout === undefined) return
     // The account changed while the command ran: its figures are for the one before.
@@ -841,9 +874,9 @@ const USAGE_SHARED = 'usage-run:v2:'
  * where it runs (its directory, its environment) mustn't stand in for another
  * session's. Sessions share a store only within one Claude Code config dir.
  */
-async function sharedUsage($: EngineInterface, key: string, subject: string, command: string[], now: number): Promise<string | undefined> {
+async function sharedUsage($: EngineInterface, key: string, subject: string, command: string[], now: number, store?: StoreSnapshot): Promise<string | undefined> {
   try {
-    const copy = (await $.store.get(`${USAGE_SHARED}${key}`)) as { subject?: unknown; at?: unknown; command?: unknown; line?: unknown } | undefined
+    const copy = (await storeRead($, `${USAGE_SHARED}${key}`, store)) as { subject?: unknown; at?: unknown; command?: unknown; line?: unknown } | undefined
     if (!copy || copy.subject !== subject || typeof copy.at !== 'number' || !Number.isFinite(copy.at) || typeof copy.line !== 'string' || copy.command !== command.join('\u0000')) return undefined
     if (now - copy.at >= 115_000 || copy.at > now + 5_000) return undefined
     noteStarted('your usage_command (another session\'s run, shared)')
@@ -947,17 +980,17 @@ async function noticesNow($: EngineInterface): Promise<Notice[]> {
 const limitsWriter = Math.random().toString(36).slice(2)
 let sharingLimits = false
 
-async function shareLimits($: EngineInterface): Promise<void> {
+async function shareLimits($: EngineInterface, store?: StoreSnapshot): Promise<void> {
   if (sharingLimits) return
   sharingLimits = true
   try {
-    await shareLimitsOnce($)
+    await shareLimitsOnce($, store)
   } finally {
     sharingLimits = false
   }
 }
 
-async function shareLimitsOnce($: EngineInterface): Promise<void> {
+async function shareLimitsOnce($: EngineInterface, store?: StoreSnapshot): Promise<void> {
   const s = await read($, snap)
   if (!config.accountCommand || !s.account || !sessionId) return
   try {
@@ -965,12 +998,12 @@ async function shareLimitsOnce($: EngineInterface): Promise<void> {
     const subject = s.accountSubject ?? accountIdentity(s.account).toLowerCase()
     const prefix = `${LIMITS_PREFIX}${key}:`
     const writer = `${prefix}${sessionId}:${limitsWriter}`
-    const keys = (await $.store.keys()).filter(k => k.startsWith(prefix)).sort()
+    const rows = (await storeEntries($, key => key.startsWith(prefix), store)).sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0)
     const now = (await nowMs($)) / 1000
     let stored: unknown
     let theirs: Limit[] = []
-    for (const slot of keys) {
-      const row = await $.store.get(slot) as { subject?: unknown; limits?: unknown } | undefined
+    for (const { key: slot, value } of rows) {
+      const row = value as { subject?: unknown; limits?: unknown } | undefined
       if (row?.subject !== subject) continue
       if (slot === writer) stored = row.limits
       else theirs = mergeLimits(theirs, relayed(row.limits), now)
@@ -1306,17 +1339,17 @@ async function refreshGit($: EngineInterface, force = false): Promise<void> {
  * time on a loaded box says nothing, so the last reading stays and the next
  * try comes a minute later.
  */
-async function refreshAccount($: EngineInterface): Promise<void> {
+async function refreshAccount($: EngineInterface, store?: StoreSnapshot): Promise<void> {
   // One reading at a time: the beat, a turn's start and its end may all ask in the same moment.
   if (accountRun) return accountRun
-  accountRun = readAccount($).finally(() => { accountRun = undefined })
+  accountRun = readAccount($, store).finally(() => { accountRun = undefined })
   return accountRun
 }
 
 /** The account reading in flight, if one is. */
 let accountRun: Promise<void> | undefined
 
-async function readAccount($: EngineInterface): Promise<void> {
+async function readAccount($: EngineInterface, store?: StoreSnapshot): Promise<void> {
   const command = config.accountCommand
   if (!command) return
   try {
@@ -1357,7 +1390,7 @@ async function readAccount($: EngineInterface): Promise<void> {
     if (cold((await read($, snap)).cache)) {
       await toast($, '◆ account changed · the next turn starts a new cache', 10_000)
     }
-    await sayUngrouped($, line)
+    await sayUngrouped($, line, store)
   } catch (error) {
     accountMissed = true
     await commandFailed($, 'account_command', error)
@@ -1384,11 +1417,11 @@ async function commandFailed($: EngineInterface, name: 'account_command' | 'usag
  * isn't held, or left unprotected, by rules the person thought were for
  * someone else.
  */
-async function sayUngrouped($: EngineInterface, line: string | undefined): Promise<void> {
+async function sayUngrouped($: EngineInterface, line: string | undefined, store?: StoreSnapshot): Promise<void> {
   if (!line || !config.guard.on || !config.guard.groups?.length) return
   if (groupOf(config.guard.groups, line)?.name !== 'other') return
   if (!config.guard.rules.some(rule => rule.groups?.includes('other'))) return
-  if (!(await firstAcrossSessions($, `ungrouped:${accountKey(line)}`))) return
+  if (!(await firstAcrossSessions($, `ungrouped:${accountKey(line)}`, store))) return
   if (await read($, hidden)) return
   tell($, `◆ guard · ${accountIdentity(line)} is in none of your groups: the rules for "other" apply to it · add it to a group in config.json to change that`, 12_000)
 }
@@ -1458,9 +1491,9 @@ async function once($: EngineInterface, id: string): Promise<boolean> {
 }
 
 /** True the first time any session asks about `key`; the store keeps it across sessions. */
-async function firstAcrossSessions($: EngineInterface, key: string): Promise<boolean> {
+async function firstAcrossSessions($: EngineInterface, key: string, store?: StoreSnapshot): Promise<boolean> {
   try {
-    if ((await $.store.get(key)) !== undefined) return false
+    if ((await storeRead($, key, store)) !== undefined) return false
     await $.store.set(key, Math.floor(await nowSeconds($)))
     return true
   } catch {
@@ -1468,7 +1501,7 @@ async function firstAcrossSessions($: EngineInterface, key: string): Promise<boo
   }
 }
 
-async function nudge($: EngineInterface): Promise<void> {
+async function nudge($: EngineInterface, store?: StoreSnapshot): Promise<void> {
   const seconds = await nowSeconds($)
   const s = await read($, snap)
   const p = payload(s, seconds, ttl, idle)
@@ -1482,7 +1515,7 @@ async function nudge($: EngineInterface): Promise<void> {
     // session in a hot window doesn't name the same command again. Its words
     // are the heads-up: nothing goes in the prompt box, where it would stay
     // long after the window had cooled.
-    const advice = config.coach && alert.id.startsWith('five_hour:') && (await firstAcrossSessions($, `coach:${alert.id}`))
+    const advice = config.coach && alert.id.startsWith('five_hour:') && (await firstAcrossSessions($, `coach:${alert.id}`, store))
       ? coach('five_hour', p.rate_limits?.five_hour, seconds, s.effort, zoneClock) : undefined
     await toast($, advice ? advice.text : alert.text, 15_000)
   }
@@ -1802,8 +1835,8 @@ function changeDay($: EngineInterface, at: number, change: (old: DayEntry) => Da
   const key = `d:${dayOf(at, offsetAt(at))}:${id}`
   const write = dayWrites.then(async () => {
     try {
-      await $.store.set(key, change(((await $.store.get(key)) ?? {}) as DayEntry))
-      await refreshLedger($, at)
+      await $.store.set(key, change(((await storeRead($, key)) ?? {}) as DayEntry))
+      await refreshLedger($, at, await readStoreSnapshot($))
     } catch {
       // the store is full or unwritable: the line and pane go on without it
     }
@@ -1829,11 +1862,9 @@ function addWarmToDay($: EngineInterface, cost: number | undefined, at: number, 
     : { ...old, cost: (old.cost ?? 0) + (cost ?? 0), warms: (old.warms ?? 0) + 1, warmCost: (old.warmCost ?? 0) + (cost ?? 0) }, id)
 }
 
-async function refreshLedger($: EngineInterface, at: number): Promise<void> {
+async function refreshLedger($: EngineInterface, at: number, store?: StoreSnapshot): Promise<void> {
   const today = dayOf(at, offsetAt(at))
-  const keys = (await $.store.keys()).filter(key => key.startsWith('d:'))
-  const recent = keys.filter(key => !staleKeys([key], today, 7).length)
-  const entries = await Promise.all(recent.map(async key => ({ key, value: await $.store.get(key) })))
+  const entries = await storeEntries($, key => key.startsWith('d:') && !staleKeys([key], today, 7).length, store)
   const l = ledger(entries, today)
   await update($, ledgerAtom, () => l)
   if (config.budget && l.today.cost >= config.budget && (await once($, `budget:${today}`))) {
@@ -1844,30 +1875,37 @@ async function refreshLedger($: EngineInterface, at: number): Promise<void> {
 async function pruneLedger($: EngineInterface): Promise<void> {
   try {
     const at = await nowMs($)
-    const keys = await $.store.keys()
-    for (const key of staleKeys(keys, dayOf(at, offsetAt(at)))) await $.store.delete(key)
-    // Idle-compaction sightings from before 0.20 may be a `/clear`: dropped (see idleSeenKey).
-    for (const key of keys.filter(k => k.startsWith('idle-compaction-seen'))) await $.store.delete(key)
-    // Leases were store entries until 0.30; they're lock files now (LEASE_DIR), and an old entry means nothing.
-    for (const key of keys.filter(k => k.startsWith('lease:'))) await $.store.delete(key)
-    // Keep-warm's hourly counts (`warm:<account>:<hour>`) matter for their hour only.
+    const store = await readStoreSnapshot($)
+    const keys = store ? [...store.keys()] : await $.store.keys()
+    // Keep the dashboard's 14 days, plus two dates for sessions sharing the store from different zones.
+    for (const key of staleKeys(keys, dayOf(at, offsetAt(at)), 15)) await $.store.delete(key)
+    // Old idle sightings and leases have moved to other keys or files.
+    for (const key of keys.filter(k => k.startsWith('idle-compaction-seen') || k.startsWith('lease:'))) await $.store.delete(key)
+    // Recheck old rows with the engine before deleting. A peer may have refreshed one since the snapshot.
+    const limitRows = await storeEntries($, key => key.startsWith(LIMITS_PREFIX), store)
+    const rosterRows = await storeEntries($, key => key.startsWith(ROSTER_PREFIX), store)
+    const expired = new Set([...staleLimitsKeys(limitRows, at), ...staleRosterKeys(rosterRows, at)])
+    for (const { key, value } of [...limitRows, ...rosterRows]) {
+      if (expired.has(key)) await deleteUnchanged($, key, value).catch(() => undefined)
+    }
+    // Keep-warm's hourly counts matter for their hour only.
     for (const key of keys.filter(k => k.startsWith('warm:'))) {
       const hour = Number(key.split(':').pop())
       if (!Number.isFinite(hour) || hour < Math.floor(at / 3_600_000) - 1) await $.store.delete(key)
     }
-    // `coach:five_hour:<resets at>` marks outlive their window by a day at most.
+    // Coach marks outlive their window by a day at most.
     for (const key of keys.filter(k => k.startsWith('coach:'))) {
       const resets = Number(key.split(':').pop())
       if (!Number.isFinite(resets) || resets * 1000 < at - 86_400_000) await $.store.delete(key)
     }
-    await refreshLedger($, at)
+    await refreshLedger($, at, store)
   } catch {
     // best effort
   }
 }
 
 /** Reads what the engine knows now: the session's id, model, usage, git and agents. */
-async function resync($: EngineInterface): Promise<void> {
+async function resync($: EngineInterface, store?: StoreSnapshot): Promise<void> {
   await setupLive($)
   try {
     const id = await $.session.model()
@@ -1875,7 +1913,8 @@ async function resync($: EngineInterface): Promise<void> {
   } catch {
     // the first request names the model
   }
-  await Promise.all([measure($).catch(() => undefined), refreshGit($), refreshAccount($), refreshAgents($), pruneLedger($),
+  await Promise.all([measure($).catch(() => undefined), refreshGit($), refreshAccount($, store), refreshAgents($),
+    store ? nowMs($).then(at => refreshLedger($, at, store)) : pruneLedger($),
     readSystemZone($).catch(() => undefined)])
 }
 
@@ -1890,6 +1929,7 @@ async function readModel($: EngineInterface): Promise<void> {
 }
 
 async function heartbeat($: EngineInterface): Promise<void> {
+  const store = await readStoreSnapshot($)
   beats += 1
   await flushAudit($)
   // Another conversation under this process that no event announced: its id says so.
@@ -1898,13 +1938,14 @@ async function heartbeat($: EngineInterface): Promise<void> {
     await leaveRoster($)
     await resetConversation($)
     resumeLooks = 8
-    await resync($)
+    await resync($, store)
   }
   await markLive($)
+  if (config.guard.rules.length) await pausedFor($, store)
   await update($, tick, () => beats)
   // The picker, `/config` and a fallback change the model without a command g-line sees.
   await readModel($)
-  await step($, 'heads-ups', () => nudge($))
+  await step($, 'heads-ups', () => nudge($, store))
   // The branch: every 30 seconds while the session works or just has, every two minutes once it has
   // sat idle five; a turn's own end reads it at once. 30 idle sessions ran 3,600 git processes an hour.
   const quiet = (await read($, turnNow)) === null && (realReq === undefined || (await nowSeconds($)) - realReq.at > 300)
@@ -1914,9 +1955,8 @@ async function heartbeat($: EngineInterface): Promise<void> {
   // else the beat does. One reading a beat at most.
   if (accountDue || beats % 40 === 0 || (accountMissed && beats % 4 === 0) || (beats % 8 === 0 && config.guard.rules.some(namesAccounts))) {
     accountDue = false
-    await refreshAccount($)
+    await refreshAccount($, store)
   }
-  if (beats % 20 === 0) void refreshPulse($)
   // The machine's own zone, every five minutes: a laptop crosses zones with its sessions open.
   // And on the first beat of a load that hasn't asked yet, so a reload of the mod doesn't spend
   // five minutes on the process's zone.
@@ -1925,22 +1965,21 @@ async function heartbeat($: EngineInterface): Promise<void> {
   if (beats % 4 === 2) await readStatusLine($)
   await watchCompaction($).catch(() => undefined)
   // Claude Code's context figure, every two minutes, and every beat around its idle-compaction point.
-  if (beats % 8 === 0 || (nearIdlePoint(await nowSeconds($)) && !(await hooksSeen($)))) await watchIdle($).catch(() => undefined)
+  if (beats % 8 === 0 || (nearIdlePoint(await nowSeconds($)) && !(await hooksSeen($, store)))) await watchIdle($).catch(() => undefined)
   if (resumeLooks > 0) await readResumed($)
   await step($, 'config reload', async () => {
-    if ((await configStamp($)) !== stamp) await reloadConfig($)
+    if ((await configStamp($, store)) !== stamp) await reloadConfig($, store)
   })
   await step($, 'agents', async () => {
     if ((await read($, agents)).some(row => isActive(row.status))) await refreshAgents($)
   })
-  await refreshUsage($)
-  void refreshNotices($).catch(() => undefined)
-  await shareLimits($)
-  await guardNow($).catch(() => undefined)
+  await refreshUsage($, store)
+  await shareLimits($, store)
+  await guardNow($, store).catch(() => undefined)
   await drainNudge($).catch(() => undefined)
-  await queueTick($).catch(() => undefined)
-  await keepWarm($).catch(() => undefined)
-  await heartbeatRoster($)
+  await queueTick($, store).catch(() => undefined)
+  await keepWarm($, store).catch(() => undefined)
+  await heartbeatRoster($, store)
   await exportState($)
 }
 
@@ -2204,18 +2243,18 @@ async function openPane($: EngineInterface, mode: 'details' | 'card' | 'settings
 // ------------------------------------------------------------------ pulse
 
 /** Fetches g-line's static headline feed when it is on and the copy is old, then puts a headline up if none shows. Never on the drawing path. */
-async function refreshPulse($: EngineInterface, force = false): Promise<void> {
-  await fetchPulse($, force)
+async function refreshPulse($: EngineInterface, force = false, store?: StoreSnapshot): Promise<void> {
+  await fetchPulse($, force, store)
   await turnPulse($, true).catch(() => undefined)
 }
 
-async function fetchPulse($: EngineInterface, force: boolean): Promise<void> {
+async function fetchPulse($: EngineInterface, force: boolean, store?: StoreSnapshot): Promise<void> {
   if (!config.pulse) return
   try {
     const at = await nowMs($)
     const held = await read($, pulseAtom)
     if (!force && held && at - held.fetchedAt < PULSE_TTL_MS) return
-    const stored = (await $.store.get('pulse')) as { fetchedAt?: number; raw?: string } | undefined
+    const stored = (await storeRead($, 'pulse', store)) as { fetchedAt?: number; raw?: string } | undefined
     if (!force && stored?.raw && stored.fetchedAt && at - stored.fetchedAt < PULSE_TTL_MS) {
       const feed = parseFeed(stored.raw, stored.fetchedAt)
       if (feed) await update($, pulseAtom, () => feed)
@@ -2262,7 +2301,7 @@ let shownCounts: Shown = {}
 
 async function loadShown($: EngineInterface): Promise<Shown> {
   try {
-    shownCounts = mergedShown(shownCounts, keptShown(await $.store.get(SHOWN_KEY), await nowMs($)))
+    shownCounts = mergedShown(shownCounts, keptShown(await storeRead($, SHOWN_KEY), await nowMs($)))
   } catch {
     // this session's own counts
   }
@@ -2425,7 +2464,7 @@ function isNew(item: PulseItem): boolean {
 
 async function openNews($: EngineInterface): Promise<Record<string, never>> {
   try {
-    seenBefore = Number((await $.store.get(NEWS_SEEN)) ?? 0) || 0
+    seenBefore = Number((await storeRead($, NEWS_SEEN)) ?? 0) || 0
     await $.store.set(NEWS_SEEN, await nowMs($))
   } catch {
     // every item reads as seen
@@ -2898,9 +2937,9 @@ async function releaseLease($: EngineInterface, key: string, token?: string): Pr
 }
 
 /** Seconds the guard stays paused; 0 when it isn't. */
-async function pausedFor($: EngineInterface): Promise<number> {
+async function pausedFor($: EngineInterface, store?: StoreSnapshot): Promise<number> {
   try {
-    const until = Number(await $.store.get(PAUSE_KEY)) || 0
+    const until = Number(await storeRead($, PAUSE_KEY, store)) || 0
     pausedUntil = until
   } catch {
     // this session's own pause
@@ -2934,12 +2973,12 @@ async function drainNudge($: EngineInterface): Promise<void> {
 }
 
 /** Whether the rules wait: a pause on this machine, or `off here` in this session. */
-async function heldBack($: EngineInterface): Promise<boolean> {
-  return offHere || (await pausedFor($)) > 0
+async function heldBack($: EngineInterface, store?: StoreSnapshot): Promise<boolean> {
+  return offHere || (await pausedFor($, store)) > 0
 }
 
 /** Looks at the rules again; a toast says what started or stopped. */
-async function guardNow($: EngineInterface): Promise<Verdict> {
+async function guardNow($: EngineInterface, store?: StoreSnapshot): Promise<Verdict> {
   const before = verdict
   const at = await nowMs($)
   if (simulation && simulation.until <= at) {
@@ -2956,7 +2995,7 @@ async function guardNow($: EngineInterface): Promise<Verdict> {
   }
   const change = changeText(before, verdict)
   if (change && !(await read($, hidden))) {
-    const paused = await pausedFor($)
+    const paused = await pausedFor($, store)
     const note = offHere ? ' · off in this session' : paused > 0 ? ` · paused ${duration(paused)} more` : simulation ? ' · simulated' : ''
     tell($, `${change}${note}`, 12_000)
   }
@@ -2973,7 +3012,7 @@ async function guardSegment($: EngineInterface): Promise<Segment | undefined> {
   const until = lift === undefined ? undefined
     : verdict.stop?.rule.off && lift - at > 20 * 3_600_000 ? dateWords(lift, offsetAt(lift)) : clock(Math.ceil(lift / 1000), at / 1000, zoneClock)
   if (offHere) return { key: 'guard', priority: 60, forms: ['guard off here', 'guard off'], tone: 'dim' }
-  const words = guardForms(verdict, await pausedFor($), until, queued !== undefined)
+  const words = guardForms(verdict, Math.max(0, (pausedUntil - at) / 1000), until, queued !== undefined)
   if (!words) return undefined
   if (simulation) words.forms = words.forms.map(form => `${form} (sim)`)
   const forms = effortWaits && verdict.effort && !verdict.stop ? words.forms.map(f => f.replace(`effort ${verdict.effort}`, `effort ${verdict.effort} when cache cold`)) : words.forms
@@ -3123,7 +3162,7 @@ async function guardAgentModel($: EngineInterface, e: { model?: string; parentMo
  * second time the kept cache turns out gone, keep-warm is off for the session.
  * A guard pause or `off here` leaves it running: it holds nothing back.
  */
-async function keepWarm($: EngineInterface): Promise<void> {
+async function keepWarm($: EngineInterface, store?: StoreSnapshot): Promise<void> {
   const now = await nowSeconds($)
   // A beat that came long after the last one: the machine slept, or the process stalled.
   // Measured before anything else returns, so a slow re-read in flight doesn't read as sleep.
@@ -3134,13 +3173,13 @@ async function keepWarm($: EngineInterface): Promise<void> {
   if (warming || bridging || compactingIdle || forkInFlight) return
   warming = true
   try {
-    await warmLook($, now)
+    await warmLook($, now, store)
   } finally {
     warming = false
   }
 }
 
-async function warmLook($: EngineInterface, now: number): Promise<void> {
+async function warmLook($: EngineInterface, now: number, store?: StoreSnapshot): Promise<void> {
   const s = await read($, snap)
   const c = s.cache
   if (!c?.cached) return
@@ -3160,7 +3199,7 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
   // A resumed conversation: until its first request, Claude Code has nothing to send again.
   if (c.restored) return look('resumed')
   // The account can change under a session; whether Claude Code compacts it while idle is the account's.
-  idle = await idleCompactionOf($)
+  idle = await idleCompactionOf($, store)
   const cacheTtlNow = cacheTtl(c, ttl, s.rateLimits, now)
   const native = nativeOf(c, cacheTtlNow, now)
   // A stretch whose hold put off Claude Code's one idle compaction owes the conversation a compaction of
@@ -3178,8 +3217,8 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
   let thisHour = 0
   let touched: unknown
   try {
-    thisHour = Number(await $.store.get(hour)) || 0
-    touched = await $.store.get(`touched:${key}`)
+    thisHour = Number(await storeRead($, hour, store)) || 0
+    touched = await storeRead($, `touched:${key}`, store)
   } catch {
     // this session's own view
   }
@@ -3193,7 +3232,7 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
   const fiveHourLeft = fiveHourLeftOf(s.rateLimits?.find(l => l.kind === 'five_hour'), now)
   // A pause, or `off here`: the person's prompts go through, so nothing is held as far as keep-warm goes.
   // Read as held, a paused seat's conversation was compacted at 45 minutes idle while its owner worked on.
-  const stop = (await heldBack($)) ? undefined : verdict.stop
+  const stop = (await heldBack($, store)) ? undefined : verdict.stop
   const facts: Parameters<typeof warmDue>[1] = {
     now, lastAt: c.lastAt, ttl: cacheTtlNow, prefix: c.prefix, compacted: c.compactedTo !== undefined,
     // Close to its auto-compact point a conversation compacts within a few turns whatever is done:
@@ -3242,7 +3281,7 @@ async function warmLook($: EngineInterface, now: number): Promise<void> {
     const activity = activityGeneration
     const quiet = !(await read($, agents)).some(row => isActive(row.status))
     const before = quiet ? (await $.session.usage().catch(() => undefined))?.cost?.usd : undefined
-    if (config.accountCommand) await refreshAccount($)
+    if (config.accountCommand) await refreshAccount($, store)
     const current = await read($, snap)
     if (activityGeneration !== activity || current.accountGeneration !== s.accountGeneration || current.cache?.lastAt !== c.lastAt || (await read($, turnNow)) ||
         (config.accountCommand && (accountMissed || !current.account || accountKey(current.account) !== key))) return
@@ -3408,19 +3447,19 @@ async function warmStrike($: EngineInterface, why: string): Promise<void> {
  * through and no turn runs. Before then, if the cache would lapse first and a
  * re-read can carry it to the lift, one re-read keeps it warm.
  */
-async function queueTick($: EngineInterface): Promise<void> {
+async function queueTick($: EngineInterface, store?: StoreSnapshot): Promise<void> {
   const q = queued
   // Claimed before the first wait: two beats that both saw the prompt sent it twice until 0.30.1.
   if (!q || bridging || warming || compactingIdle || forkInFlight) return
   bridging = true
   try {
-    await queueStep($, q)
+    await queueStep($, q, store)
   } finally {
     bridging = false
   }
 }
 
-async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Promise<void> {
+async function queueStep($: EngineInterface, q: NonNullable<typeof queued>, store?: StoreSnapshot): Promise<void> {
   if (!config.guard.on || !config.guard.queue) {
     queued = undefined
     await saveOutbox($, 'held', q.id)
@@ -3453,17 +3492,19 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
     await saveOutbox($, 'held', q.id)
     await update($, tick, n => n + 1)
   }
-  if (!v.stop || (await heldBack($))) {
+  if (!v.stop || (await heldBack($, store))) {
     // A plugin's prompt runs once the session is idle: sent only into an idle one, so it can't wait behind a turn
     // while the person types another or clears the conversation. Checked last, right before the send.
     if ((await read($, turnNow)) || queued !== q) return
     // Kept until Claude Code takes it: cleared before the send until 0.30, a refused send lost it. Marked
     // as sending first: a reload of the mod in between can't know whether it went, so it won't send it again.
     if (config.accountCommand) {
-      await refreshAccount($)
+      await refreshAccount($, store)
       const current = await read($, snap)
       if (accountMissed || !current.account || accountKey(current.account) !== q.key || current.accountGeneration !== q.generation) return
     }
+    // Another session can end the pause while this beat is checking the account.
+    if (v.stop && !(await heldBack($))) return
     const held = await $.state.get(OUTBOX_REF).catch(() => undefined)
     if (!held || held.value?.session !== sessionId || held.value?.held?.id !== q.id || held.value.sendingHeld || held.value.sendingResume || queued !== q || resumeSending) return
     const claimed = await $.state.set(OUTBOX_REF, { ...held.value, sendingHeld: true }, { ifVersion: held.version }).catch(() => undefined)
@@ -3500,7 +3541,7 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
   const k = config.guard.keepWarm ?? KEEP_WARM_DEFAULTS
   const key = accountKey(s.account)
   const hour = `warm:${key}:${Math.floor(at / 3_600_000)}`
-  const thisHour = Number(await $.store.get(hour).catch(() => 0)) || 0
+  const thisHour = Number(await storeRead($, hour, store).catch(() => 0)) || 0
   const facts = { now: at / 1000, expiresAt: expires, sendAt: lift !== undefined ? lift / 1000 : undefined, left: v.stop.left, bridges: q.bridges,
     prefix: c?.prefix ?? 0, thisHour, fiveHourLeft: fiveHourLeftOf(s.rateLimits?.find(l => l.kind === 'five_hour'), at / 1000),
     weekLeft: fiveHourLeftOf(s.rateLimits?.find(l => l.kind === 'seven_day'), at / 1000) }
@@ -3525,7 +3566,7 @@ async function queueStep($: EngineInterface, q: NonNullable<typeof queued>): Pro
     // Counted on the held prompt before it goes, and saved: a reload meanwhile mustn't promise one more.
     q.bridges += 1
     await saveOutbox($, 'held', q.id)
-    if (config.accountCommand) await refreshAccount($)
+    if (config.accountCommand) await refreshAccount($, store)
     const current = await read($, snap)
     if (queued !== q || activityGeneration !== activity || current.accountGeneration !== s.accountGeneration || current.cache?.lastAt !== c.lastAt || (await read($, turnNow)) ||
         (config.accountCommand && (accountMissed || !current.account || accountKey(current.account) !== key))) return
@@ -3782,7 +3823,7 @@ let rosterWritten: { key: string; entry: string; at: number } | undefined
 const ROSTER_REFRESH_MS = 30_000
 
 /** Writes this session's heartbeat and reads the others'. Machine-local: Claude Code's plugin store. */
-async function heartbeatRoster($: EngineInterface): Promise<void> {
+async function heartbeatRoster($: EngineInterface, store?: StoreSnapshot): Promise<void> {
   if (!config.roster || !sessionId) return
   try {
     const at = await nowMs($)
@@ -3804,10 +3845,7 @@ async function heartbeatRoster($: EngineInterface): Promise<void> {
       await $.store.set(own, { at, ...entry })
       rosterWritten = { key: own, entry: words, at }
     }
-    const keys = (await $.store.keys()).filter(key => key.startsWith(ROSTER_PREFIX))
-    // Each entry by itself: one that can't be read is left out, and the others still show.
-    const entries = await Promise.all(keys.map(async key => ({ key, value: await $.store.get(key).catch(() => undefined) })))
-    for (const key of staleRosterKeys(entries, at)) await $.store.delete(key).catch(() => undefined)
+    const entries = await storeEntries($, key => key.startsWith(ROSTER_PREFIX), store)
     others = rosterOf(entries, at).filter(entry => entry.id !== sessionId)
   } catch {
     // the store is busy or full: the line goes on without the others
@@ -3816,7 +3854,7 @@ async function heartbeatRoster($: EngineInterface): Promise<void> {
 
 /** A change of state is written at once, so other sessions see a wait as it starts. */
 async function rosterChanged($: EngineInterface): Promise<void> {
-  if (rosterState?.state !== (await stateNow($))) await heartbeatRoster($)
+  if (rosterState?.state !== (await stateNow($))) await heartbeatRoster($, await readStoreSnapshot($))
 }
 
 async function leaveRoster($: EngineInterface): Promise<void> {
@@ -4000,12 +4038,10 @@ async function openDashboard($: EngineInterface): Promise<void> {
     const seconds = at / 1000
     await Promise.all([pruneLedger($), refreshAccount($)])
     const s = await read($, snap)
-    const keys = await $.store.keys()
+    const store = await readStoreSnapshot($)
     const today = dayOf(at, offsetAt(at))
-    const ledgerKeys = keys.filter(key => key.startsWith('d:') && !staleKeys([key], today, 14).length)
-    const ledger = await Promise.all(ledgerKeys.map(async key => ({ key, value: await $.store.get(key) })))
-    const rosterKeys = keys.filter(key => key.startsWith(ROSTER_PREFIX))
-    const stored = rosterOf(await Promise.all(rosterKeys.map(async key => ({ key, value: await $.store.get(key) }))), at)
+    const ledger = await storeEntries($, key => key.startsWith('d:') && !staleKeys([key], today, 13).length, store)
+    const stored = rosterOf(await storeEntries($, key => key.startsWith(ROSTER_PREFIX), store), at)
       .filter(entry => entry.id !== sessionId)
     const state = await stateNow($)
     const mine: RosterEntry = { id: sessionId ?? 'this', at, state, since: rosterState?.state === state ? rosterState.since : at,
@@ -4084,7 +4120,7 @@ async function runCommand($: EngineInterface, e: { command: string; args: string
       const held = layers.find(layer => layer.name === CHOSEN)?.raw
       let saved = (held && typeof held === 'object' ? held : {}) as Record<string, unknown>
       try {
-        saved = ((await $.store.get(SETTINGS_KEY)) ?? {}) as Record<string, unknown>
+        saved = ((await storeRead($, SETTINGS_KEY)) ?? {}) as Record<string, unknown>
       } catch {
         // what this session holds
       }
@@ -4135,11 +4171,24 @@ async function runCommand($: EngineInterface, e: { command: string; args: string
 // -------------------------------------------------------------- register
 
 export const register: Register = (on, options) => {
+  // The engine supplies the exact load id on our own calls, for both marketplace and inline installs.
+  on('store.get', ($, e, next) => {
+    const id = next.origin?.pluginId
+    if (e.key === SETTINGS_KEY && id?.startsWith(`${$.plugin.name}@`)) {
+      storePluginId = id
+    }
+    return next(e)
+  })
+
   on('session.start', async ($, e, next) => {
     startOptions = options as Record<string, unknown>
     interactive = e.isInteractive !== false
     ;({ config, layers } = await loadConfig($, startOptions))
     configRead = true
+    const home = await $.env.get('HOME')
+    const configDir = (await $.env.get('CLAUDE_CONFIG_DIR')) || (home ? `${home}/.claude` : undefined)
+    storePath = configDir && storePluginId ? await storeFile(configDir, storePluginId).catch(() => undefined) : undefined
+    if (config.guard.rules.length) await pausedFor($)
     stamp = await configStamp($)
     ttl = await explicitTtl($, config)
     idle = await idleCompactionOf($)
@@ -4171,6 +4220,10 @@ export const register: Register = (on, options) => {
     await readResumed($)
     await restoreOutbox($)
     $.clock.every(TICK_MS, () => void heartbeat($))
+    // Maintenance has its own clock, away from the foreground heartbeat.
+    $.clock.every(15 * 60_000, () => void pruneLedger($))
+    $.clock.every(5 * 60_000, () => void refreshPulse($))
+    $.clock.every(TICK_MS, () => void refreshNotices($).catch(() => undefined))
     $.clock.every(PULSE_EVERY_MS, () => void turnPulse($))
     return next(e)
   })

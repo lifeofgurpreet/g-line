@@ -7,20 +7,25 @@
 import { expect, mock, test } from 'claude-code/testing'
 import type { Engine } from 'claude-code/testing'
 import type { On } from 'claude-code'
+import { accountIdentity, accountKey } from '../hooks/guard'
+import type { Snap } from '../types'
 
 const NOW = 1_760_000_000
 const LIVE = '/home/someone/.cache/glanceline/live/session-1'
 const STATE = '/home/someone/.cache/g-line/state/session-1.json'
 
-type Calls = { writes: string[]; stats: number; reads: number; sets: string[]; settings: number; runs: string[] }
+type Calls = { writes: string[]; stats: number; reads: number; sets: string[]; gets: string[]; keys: number; snapshots: number; settings: number; runs: string[] }
 
 /** Claude Code beneath the mod, counting what the mod asks of it. Nothing changes unless the test changes it. */
-function idleWorld(on: On, opts: { statusLine?: boolean; config?: unknown } = {}) {
+function idleWorld(on: On, opts: { statusLine?: boolean; config?: unknown; snapshot?: boolean } = {}) {
   const clock = mock.clock(on, { now: NOW * 1000 })
   mock.env(on, { HOME: '/home/someone' })
   const kept: Record<string, unknown> = {}
-  const calls: Calls = { writes: [], stats: 0, reads: 0, sets: [], settings: 0, runs: [] }
-  on('store.get', ($, e) => ({ value: kept[e.key] }) as never)
+  const calls: Calls = { writes: [], stats: 0, reads: 0, sets: [], gets: [], keys: 0, snapshots: 0, settings: 0, runs: [] }
+  on('store.get', ($, e) => {
+    calls.gets.push(e.key)
+    return { value: kept[e.key] } as never
+  })
   on('store.set', ($, e) => {
     calls.sets.push(e.key)
     kept[e.key] = e.value
@@ -30,7 +35,10 @@ function idleWorld(on: On, opts: { statusLine?: boolean; config?: unknown } = {}
     delete kept[(e as unknown as { key: string }).key]
     return { value: undefined } as never
   })
-  on('store.keys', () => ({ value: Object.keys(kept) }) as never)
+  on('store.keys', () => {
+    calls.keys += 1
+    return { value: Object.keys(kept) } as never
+  })
   on('session.usage', () => ({
     value: { startedAt: (NOW - 3600) * 1000, context: { tokens: 40_000, window: 200_000, percent: 20 }, rateLimits: [], cost: { usd: 0 } },
   }) as never)
@@ -53,6 +61,10 @@ function idleWorld(on: On, opts: { statusLine?: boolean; config?: unknown } = {}
   })
   on('fs.read', ($, e) => {
     calls.reads += 1
+    if (opts.snapshot && /\/plugins\/store\/g-line_[^/]+\.json$/.test(e.path)) {
+      calls.snapshots += 1
+      return { value: JSON.stringify(kept) } as never
+    }
     return (opts.config !== undefined && /\/g-line\/config\.json$/.test(e.path)
       ? { value: JSON.stringify(opts.config) } : { deny: 'no such file' }) as never
   })
@@ -132,4 +144,36 @@ test('0.33.2: ten idle minutes ask Claude Code for little: no rewrite of unchang
   expect(idle.stats).toBeLessThanOrEqual(123)
   // Claude Code's settings (is a status line command set?), at most once a minute.
   expect(idle.settings).toBeLessThanOrEqual(11)
+})
+
+test('one heartbeat reads a busy store once, then looks up its rows in memory', { timeoutMs: 30_000 }, async ($, on) => {
+  const { clock, calls, kept } = idleWorld(on, { snapshot: true, config: { account_command: ['acct'] } })
+  let limits: Snap['rateLimits']
+  on('state.set', ($, e, next) => {
+    if (e.plugin === 'g-line' && e.key === 'snap') limits = (e.value as Snap).rateLimits
+    return next(e)
+  })
+  for (let i = 0; i < 300; i++) {
+    kept[`s:peer-${i}`] = { at: NOW * 1000, state: 'idle', since: NOW * 1000 - 3_600_000 }
+    kept[`g-line-limits:v2:${accountKey('## main')}:peer-${i}:w${i}`] = {
+      subject: accountIdentity('## main').toLowerCase(), at: NOW * 1000,
+      limits: [{ kind: 'five_hour', percentUsed: 42, at: NOW, resetsAt: NOW + 3600, src: 'engine' }],
+    }
+  }
+  await start($)
+  const before = { gets: calls.gets.length, keys: calls.keys, snapshots: calls.snapshots }
+  await clock.advance(15_000)
+  expect(calls.snapshots - before.snapshots).toBe(1)
+  expect(calls.keys - before.keys).toBe(0)
+  expect(calls.gets.slice(before.gets)).toEqual([])
+  expect(limits?.[0]?.percentUsed).toBe(42)
+})
+
+test('maintenance removes ended sessions outside the dashboard history and its timezone margin', async ($, on) => {
+  const { kept } = idleWorld(on)
+  kept['d:2025-09-23:ended'] = { cost: 1 }
+  kept['d:2025-09-24:ended'] = { cost: 2 }
+  await start($)
+  expect(kept['d:2025-09-23:ended']).toBeUndefined()
+  expect(kept['d:2025-09-24:ended']).toEqual({ cost: 2 })
 })
