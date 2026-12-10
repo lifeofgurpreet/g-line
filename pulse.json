@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T08:06:52Z",
+ "generated_at": "2026-12-10T08:39:42Z",
  "items": [
   {
    "title": "Nvidia 8-K: Jensen Huang's salary is cut to $1 through FY 2028 and four execs get $15M each in stoc…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-09T21:01:40Z",
    "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
    "author_name": "OpenAI",
-   "likes": 20742,
+   "likes": 21131,
    "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-09T18:55:57Z",
    "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
    "author_name": "Claude",
-   "likes": 19791,
+   "likes": 20062,
    "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
    "source": "Hacker News",
    "published_at": "2026-12-10T04:24:35Z",
-   "text": "272 points and 172 comments on Hacker News.",
-   "points": 272,
+   "text": "301 points and 186 comments on Hacker News.",
+   "points": 301,
    "discussion": "https://news.ycombinator.com/item?id=50833479"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-09T22:24:49Z",
    "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
    "author_name": "Anthropic",
-   "likes": 2891,
+   "likes": 2999,
    "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
    "links": [
     "https://alignment.anthropic.com/2026/pretraining-misalignment/"
@@ -89,7 +89,7 @@
    "published_at": "2026-12-09T16:54:04Z",
    "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
    "author_name": "Sundar Pichai",
-   "likes": 3725,
+   "likes": 3749,
    "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
   },
   {
@@ -97,8 +97,8 @@
    "url": "https://github.com/facebookresearch/universal-brain",
    "source": "Hacker News",
    "published_at": "2026-12-10T02:39:35Z",
-   "text": "193 points and 112 comments on Hacker News.",
-   "points": 193,
+   "text": "198 points and 119 comments on Hacker News.",
+   "points": 198,
    "discussion": "https://news.ycombinator.com/item?id=50832741"
   },
   {
@@ -108,7 +108,7 @@
    "published_at": "2026-12-09T13:33:20Z",
    "text": "Kodak is bringing back microfilm, the decades-old photographic technology used to preserve documents and records. The company sees it as a reliable offline backup in an age of cyberattacks, AI, and growing concerns over digital data loss.",
    "author_name": "PetaPixel",
-   "likes": 6157,
+   "likes": 6249,
    "story": "Kodak says it will revive its line of microfilm for records preservation, citing data loss due to cyberattacks as a key motivator for bringing back the tech",
    "links": [
     "https://petapixel.com/2026/12/09/kodak-to-manufacture-microfilm-once-more-amid-data-loss-and-cyberattack-threats/"
@@ -127,7 +127,7 @@
    "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
    "source": "Hacker News",
    "published_at": "2026-12-09T18:24:12Z",
-   "text": "416 points and 136 comments on Hacker News.",
+   "text": "416 points and 139 comments on Hacker News.",
    "points": 416,
    "discussion": "https://news.ycombinator.com/item?id=50826435"
   },
