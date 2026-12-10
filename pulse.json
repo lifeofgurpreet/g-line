@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T13:56:22Z",
+ "generated_at": "2026-12-10T14:29:42Z",
  "items": [
   {
    "title": "A look at the history of the NSA and encryption after the agency's AI warnings; companies should lo…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-09T21:01:40Z",
    "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
    "author_name": "OpenAI",
-   "likes": 23317,
+   "likes": 23511,
    "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
@@ -28,21 +28,34 @@
    "text": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token · Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode · Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is off in VS Code · Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server's question sometimes…"
   },
   {
+   "title": "NEW Power On Podcast: Amazon's Panos Panay is promising a push into mobile devices that go in your…",
+   "url": "https://x.com/markgurman/status/2131026789551976679",
+   "source": "𝕏 @markgurman",
+   "published_at": "2026-12-10T14:02:33Z",
+   "text": "NEW Power On Podcast: Amazon's Panos Panay is promising a push into mobile devices that go in your pocket, built around a more agentic Alexa, starting in 2027. Amazon is working on \"a whole slew of new devices\" based on that idea, he tells me.",
+   "author_name": "Mark Gurman",
+   "likes": 35,
+   "story": "Amazon SVP Panos Panay says the company plans “a whole slew of new devices” over the coming years, including a push into mobile AI gadgets “for sure” in 2027",
+   "links": [
+    "https://www.bloomberg.com/news/articles/2026-12-10/amazon-plans-slew-of-mobile-devices-for-alexa-agent-starting-in-2027?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjkxMTE3MywiZXhwIjoxNzk3NTE1OTczLCJhcnRpY2xlSWQiOiJUUFJJVDhOM04wQkwwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.VVfd_U4eHSYvfBCRJX6YfIIJRy33Ceoih8NbDKBtTWo"
+   ]
+  },
+  {
    "title": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own ve…",
    "url": "https://x.com/claudeai/status/2130738235211129256",
    "source": "𝕏 @claudeai",
    "published_at": "2026-12-09T18:55:57Z",
    "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
    "author_name": "Claude",
-   "likes": 22206,
+   "likes": 22408,
    "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
   },
   {
-   "title": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the first de…",
+   "title": "Nvidia files its 10-Q before the SEC's final deadline, days after missing the first deadline, and w…",
    "url": "https://www.bloomberg.com/news/articles/2026-12-09/nvidia-files-latest-quarterly-report-before-final-sec-deadline",
    "source": "Bloomberg",
    "published_at": "2026-12-09T22:04:08Z",
-   "text": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the first deadline, and warns “material” fines are “reasonably possible”. Nvidia Corp. warned in a delayed regulatory filing that it's facing the prospect of “material” …",
+   "text": "Nvidia files its 10-Q before the SEC's final deadline, days after missing the first deadline, and warns “material” fines and penalties are “reasonably possible”. Nvidia Corp. warned in a delayed regulatory filing that it's facing the prospect of “material” …",
    "via": "Techmeme"
   },
   {
@@ -50,22 +63,19 @@
    "url": "https://github.com/QwenLM/Qwen-SVG",
    "source": "Hacker News",
    "published_at": "2026-12-10T12:50:21Z",
-   "text": "99 points and 20 comments on Hacker News.",
-   "points": 99,
+   "text": "144 points and 29 comments on Hacker News.",
+   "points": 144,
    "discussion": "https://news.ycombinator.com/item?id=50837516"
   },
   {
-   "title": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data…",
-   "url": "https://x.com/AnthropicAI/status/2130790798488994004",
-   "source": "𝕏 @AnthropicAI",
-   "published_at": "2026-12-09T22:24:49Z",
-   "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
-   "author_name": "Anthropic",
-   "likes": 3558,
-   "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
-   "links": [
-    "https://alignment.anthropic.com/2026/pretraining-misalignment/"
-   ]
+   "title": "TIME’s new cover: Dario Amodei, the CEO of the world’s leading AI company Anthropic, is TIME’s 2026…",
+   "url": "https://x.com/TIME/status/2131006656469475441",
+   "source": "𝕏 @TIME",
+   "published_at": "2026-12-10T12:42:33Z",
+   "text": "TIME’s new cover: Dario Amodei, the CEO of the world’s leading AI company Anthropic, is TIME’s 2026 Person of the Year. Interviews with more than 40 individuals paint a picture of a complex leader with a sense of history and morality; a CEO who places high-conviction bets on a…",
+   "author_name": "TIME",
+   "likes": 5431,
+   "story": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”"
   },
   {
    "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
@@ -83,23 +93,36 @@
    "via": "Techmeme"
   },
   {
-   "title": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I coul…",
-   "url": "https://x.com/bcherny/status/2130776914809979363",
-   "source": "𝕏 @bcherny",
-   "published_at": "2026-12-09T21:29:39Z",
-   "text": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked. I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times. I'm not sure where this all goes, but I'm…",
-   "author_name": "Boris Cherny",
-   "likes": 1428,
-   "story": "Claude Code creator Boris Cherny reflects on AI coding's rise, how AI is similar to Gutenberg's printing press, and the coming era of “abundant intelligence”"
+   "title": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data…",
+   "url": "https://x.com/AnthropicAI/status/2130790798488994004",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-12-09T22:24:49Z",
+   "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
+   "author_name": "Anthropic",
+   "likes": 3613,
+   "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
+   "links": [
+    "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+   ]
   },
   {
    "title": "Meta's Universal Brain Model: one encoder for five brain devices, 113k hours",
    "url": "https://github.com/facebookresearch/universal-brain",
    "source": "Hacker News",
    "published_at": "2026-12-10T02:39:35Z",
-   "text": "273 points and 161 comments on Hacker News.",
-   "points": 273,
+   "text": "279 points and 163 comments on Hacker News.",
+   "points": 279,
    "discussion": "https://news.ycombinator.com/item?id=50832741"
+  },
+  {
+   "title": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I coul…",
+   "url": "https://x.com/bcherny/status/2130776914809979363",
+   "source": "𝕏 @bcherny",
+   "published_at": "2026-12-09T21:29:39Z",
+   "text": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked. I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times. I'm not sure where this all goes, but I'm…",
+   "author_name": "Boris Cherny",
+   "likes": 1438,
+   "story": "Claude Code creator Boris Cherny reflects on AI coding's rise, how AI is similar to Gutenberg's printing press, and the coming era of “abundant intelligence”"
   },
   {
    "title": "8-K: Nvidia cuts Jensen Huang's salary to $1 through FY 2028, and four executives get $15M each in…",
@@ -114,24 +137,9 @@
    "url": "https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/",
    "source": "Hacker News",
    "published_at": "2026-12-10T08:34:00Z",
-   "text": "90 points and 30 comments on Hacker News.",
-   "points": 90,
+   "text": "98 points and 34 comments on Hacker News.",
+   "points": 98,
    "discussion": "https://news.ycombinator.com/item?id=50835309"
-  },
-  {
-   "title": "A web app for running live transcription through Cohere Transcribe 2",
-   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-07T21:46:56Z",
-   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
-  },
-  {
-   "title": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and…",
-   "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
-   "source": "Billy Perrigo / Time",
-   "published_at": "2026-12-10T13:26:09Z",
-   "text": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”. Billy Perrigo … The Rosewood hotel on Sand Hill Road is one of Silicon Valley's classic haunts …",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
