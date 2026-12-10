@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T12:20:24Z",
+ "generated_at": "2026-12-10T12:52:27Z",
  "items": [
   {
    "title": "A look at the history of the NSA and encryption after the agency's AI warnings; companies should lo…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-09T21:01:40Z",
    "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
    "author_name": "OpenAI",
-   "likes": 22764,
+   "likes": 22942,
    "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-09T18:55:57Z",
    "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
    "author_name": "Claude",
-   "likes": 21653,
+   "likes": 21837,
    "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
    "source": "Hacker News",
    "published_at": "2026-12-10T04:24:35Z",
-   "text": "357 points and 256 comments on Hacker News.",
-   "points": 357,
+   "text": "367 points and 261 comments on Hacker News.",
+   "points": 367,
    "discussion": "https://news.ycombinator.com/item?id=50833479"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-09T22:02:31Z",
    "text": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-Q filing. Seconds later, Bloomberg published a headline stating \"Jensen Huang resigns as President and CEO on November 11, 2026.\" The headline was summarizing a section of the…",
    "author_name": "The Kobeissi Letter",
-   "likes": 14556,
+   "likes": 14661,
    "story": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the first deadline, and warns “material” fines are “reasonably possible”"
   },
   {
@@ -86,7 +86,7 @@
    "published_at": "2026-12-09T22:24:49Z",
    "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
    "author_name": "Anthropic",
-   "likes": 3396,
+   "likes": 3456,
    "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
    "links": [
     "https://alignment.anthropic.com/2026/pretraining-misalignment/"
@@ -97,19 +97,9 @@
    "url": "https://github.com/facebookresearch/universal-brain",
    "source": "Hacker News",
    "published_at": "2026-12-10T02:39:35Z",
-   "text": "255 points and 149 comments on Hacker News.",
-   "points": 255,
+   "text": "265 points and 154 comments on Hacker News.",
+   "points": 265,
    "discussion": "https://news.ycombinator.com/item?id=50832741"
-  },
-  {
-   "title": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
-   "url": "https://x.com/sundarpichai/status/2130707563381694577",
-   "source": "𝕏 @sundarpichai",
-   "published_at": "2026-12-09T16:54:04Z",
-   "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
-   "author_name": "Sundar Pichai",
-   "likes": 3937,
-   "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
   },
   {
    "title": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I coul…",
@@ -118,25 +108,32 @@
    "published_at": "2026-12-09T21:29:39Z",
    "text": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked. I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times. I'm not sure where this all goes, but I'm…",
    "author_name": "Boris Cherny",
-   "likes": 1390,
+   "likes": 1406,
    "story": "Claude Code creator Boris Cherny reflects on AI coding's rise, how AI is similar to Gutenberg's printing press, and the coming era of “abundant intelligence”"
   },
   {
-   "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njg2MDA0MSwiZXhwIjoxNzk3NDY0ODQxLCJhcnRpY2xlSWQiOiJUUFNWSTVLSkg2VjQwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.gkOTadlINLKjoqZyRf-t5yqLnFPWuyKI4wQqfvCIQQ8",
-   "source": "Brody Ford / Bloomberg",
-   "published_at": "2026-12-10T00:46:17Z",
-   "text": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set to support Anthropic, as it addresses project financing. Nscale Plc is pausing construction on a crucial data center project in West Virginia that will support Anthropic PBC …",
+   "title": "A US official says 17+ states' unemployment sites have been hit by AI-enabled attacks since Decembe…",
+   "url": "https://apnews.com/article/unemployment-systems-offline-cyberattacks-dcaa6e2515043c3442e8b0be5e305b6e",
+   "source": "Geoff Mulvihill / Associate…",
+   "published_at": "2026-12-10T03:03:10Z",
+   "text": "A US official says 17+ states' unemployment sites have been hit by AI-enabled attacks since December 4, with at least seven states taking their portals offline. Cyberattacks hit at least 17 states' unemployment systems over the last six days, causing at least seven to take their portals offline …",
    "via": "Techmeme"
   },
   {
-   "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
-   "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+   "title": "Unbricking six Google WiFi pucks for $7, by rubberducking Claude past every wall",
+   "url": "https://ollyconn.com/2026/05/27/unbricking-six-google-wifi-pucks/",
    "source": "Hacker News",
-   "published_at": "2026-12-09T18:24:12Z",
-   "text": "426 points and 144 comments on Hacker News.",
-   "points": 426,
-   "discussion": "https://news.ycombinator.com/item?id=50826435"
+   "published_at": "2026-12-10T08:34:00Z",
+   "text": "70 points and 22 comments on Hacker News.",
+   "points": 70,
+   "discussion": "https://news.ycombinator.com/item?id=50835309"
+  },
+  {
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-07T21:46:56Z",
+   "text": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here ."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
