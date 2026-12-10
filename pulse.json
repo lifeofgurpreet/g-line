@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T21:29:54Z",
+ "generated_at": "2026-12-10T22:02:07Z",
  "items": [
   {
    "title": "Jensen Huang tells Congress that Nvidia plans to retain ownership of systems supplied to regional c…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-10T18:17:35Z",
    "text": "Claude Duet is out of research preview. It's a proactive agent for work that checks connected tools like your email and calendar and picks up tasks without waiting to be asked. Available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist.",
    "author_name": "Claude",
-   "likes": 14816,
+   "likes": 15778,
    "story": "Anthropic's Claude Duet agent exits research preview and is now available with no waitlist in over 150 countries for Pro, Max, Ultra, and Team subscribers"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-10T20:15:03Z",
    "text": "Instinct, a buzzy personal AI assistant company that works inside of iMessage, is expanding to its own standalone app for the first time — along with adding the capacity to support DoorDash, Fandango and operate inside RCS.",
    "author_name": "Mark Gurman",
-   "likes": 99,
+   "likes": 118,
    "story": "AI agent Instinct launches its own app and expands to Android; CEO says it will stay free as costs fall, and its deals could take up to 20%-30% per transaction",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-10/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app?utm_medium=email&utm_source=author_alert&utm_term=261210&utm_campaign=author_19842959"
@@ -47,7 +47,7 @@
    "published_at": "2026-12-09T21:01:40Z",
    "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
    "author_name": "OpenAI",
-   "likes": 25732,
+   "likes": 25790,
    "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
@@ -63,8 +63,8 @@
    "url": "https://maccus.fr/en/deepseek-ipo-250-billion/",
    "source": "Hacker News",
    "published_at": "2026-12-10T19:11:45Z",
-   "text": "265 points and 145 comments on Hacker News.",
-   "points": 265,
+   "text": "290 points and 167 comments on Hacker News.",
+   "points": 290,
    "discussion": "https://news.ycombinator.com/item?id=50842707"
   },
   {
@@ -74,7 +74,7 @@
    "published_at": "2026-12-10T17:18:48Z",
    "text": "Today we are launching Gemini Transcribe 1 and Gemini Transcribe Live 1 🎤, our new frontier speech-to-text models! Gemini Transcribe supports up to 8 hours of audio per request, up to 1000 custom keywords, 8 speakers at a time, and more! Read more:",
    "author_name": "Logan Kilpatrick",
-   "likes": 2334,
+   "likes": 2426,
    "story": "Google launches Gemini Transcribe 1 and Transcribe Live 1, using a new naming system for Gemini Audio, with higher accuracy and support for ~1,000 custom terms",
    "links": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
@@ -102,7 +102,7 @@
    "published_at": "2026-12-09T22:24:49Z",
    "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
    "author_name": "Anthropic",
-   "likes": 4028,
+   "likes": 4042,
    "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
    "links": [
     "https://alignment.anthropic.com/2026/pretraining-misalignment/"
@@ -113,8 +113,8 @@
    "url": "https://github.com/QwenLM/Qwen-SVG",
    "source": "Hacker News",
    "published_at": "2026-12-10T12:50:21Z",
-   "text": "559 points and 80 comments on Hacker News.",
-   "points": 559,
+   "text": "569 points and 82 comments on Hacker News.",
+   "points": 569,
    "discussion": "https://news.ycombinator.com/item?id=50837516"
   },
   {
@@ -124,7 +124,7 @@
    "published_at": "2026-12-09T21:29:39Z",
    "text": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked. I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times. I'm not sure where this all goes, but I'm…",
    "author_name": "Boris Cherny",
-   "likes": 1567,
+   "likes": 1571,
    "story": "Claude Code creator Boris Cherny reflects on AI coding's rise, how AI is similar to Gutenberg's printing press, and the coming era of “abundant intelligence”"
   },
   {
@@ -134,7 +134,7 @@
    "published_at": "2026-12-09T22:37:49Z",
    "text": "You can now use Gemini 4 models in Hermes directly from your Google AI Ultra plan, in partnership with @Google! For the first 30 days you'll receive bonus usage separate from existing limits With our new Gmail connector, Hermes can also read, search, draft, and send emails",
    "author_name": "Nous Research",
-   "likes": 3490,
+   "likes": 3503,
    "story": "Google launches a 30-day pilot letting AI Ultra subscribers use Gemini 4 models in OpenClaw, OpenCode, Pi, and other coding agents, with a separate allowance"
   },
   {
