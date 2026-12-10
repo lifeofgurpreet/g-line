@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T00:10:22Z",
+ "generated_at": "2026-12-10T02:47:43Z",
  "items": [
   {
    "title": "Nvidia 8-K: Jensen Huang's salary is cut to $1 through FY 2028 and four execs get $15M each in stoc…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-09T22:02:31Z",
    "text": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-Q filing. Seconds later, Bloomberg published a headline stating \"Jensen Huang resigns as President and CEO on November 11, 2026.\" The headline was summarizing a section of the…",
    "author_name": "The Kobeissi Letter",
-   "likes": 8458,
+   "likes": 11189,
    "story": "Nvidia files its 10-Q before the SEC's final deadline, days after saying it would miss the initial one and citing “material weaknesses” in reporting safeguards"
   },
   {
@@ -28,21 +28,21 @@
    "text": "Added customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token · Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode · Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is off in VS Code · Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server's question sometimes…"
   },
   {
-   "title": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
-   "url": "https://x.com/sundarpichai/status/2130707563381694577",
-   "source": "𝕏 @sundarpichai",
-   "published_at": "2026-12-09T16:54:04Z",
-   "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
-   "author_name": "Sundar Pichai",
-   "likes": 3104,
-   "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
+   "title": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies i…",
+   "url": "https://x.com/AnthropicAI/status/2130380794904317956",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-12-08T19:15:36Z",
+   "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
+   "author_name": "Anthropic",
+   "likes": 27482,
+   "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
   },
   {
-   "title": "Google Quantum AI signs its first commercial on-premises quantum computer deal, with MIT buying mul…",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
-   "source": "Hartmut Neven / Google",
-   "published_at": "2026-12-09T12:03:03Z",
-   "text": "Google Quantum AI signs its first commercial on-premises quantum computer deal, with MIT buying multiyear dedicated access; installation will begin in 2027. MIT will site Google's first on-premises commercial quantum computer at the new Quantum Systems Laboratory, giving pioneering researchers access …",
+   "title": "Sources: at a December 2 briefing, Anthropic said cracking ECC would cost hundreds of millions to b…",
+   "url": "https://www.nytimes.com/2026/12/09/us/anthropic-ai-encryption-internet-security.html?unlocked_article_code=1.WlE.U8Pv.dECK0Hid2bbL&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-09T20:51:03Z",
+   "text": "Sources: at a December 2 briefing, Anthropic said cracking ECC would cost hundreds of millions to billions and China was likely close to finding ECC weaknesses. Anthropic hosted a small group of technologists at its headquarters last week to share an alarming discovery that has upended digital security.",
    "via": "Techmeme"
   },
   {
@@ -50,19 +50,19 @@
    "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
    "source": "Hacker News",
    "published_at": "2026-12-09T18:24:12Z",
-   "text": "276 points and 98 comments on Hacker News.",
-   "points": 276,
+   "text": "340 points and 118 comments on Hacker News.",
+   "points": 340,
    "discussion": "https://news.ycombinator.com/item?id=50826435"
   },
   {
-   "title": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies i…",
-   "url": "https://x.com/AnthropicAI/status/2130380794904317956",
-   "source": "𝕏 @AnthropicAI",
-   "published_at": "2026-12-08T19:15:36Z",
-   "text": "Astronomers have found thousands of planets around other stars, but only a few dozen large bodies in our solar system beyond Neptune. Using Claude, Nolan Koblischke, a PhD student who studies galaxies, has found a new dwarf planet candidate hidden in public telescope data.",
-   "author_name": "Anthropic",
-   "likes": 27081,
-   "story": "A PhD student details how Claude Fable 5.2 identified a new dwarf planet candidate in under five hours after being prompted to analyze public telescope archives"
+   "title": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
+   "url": "https://x.com/sundarpichai/status/2130707563381694577",
+   "source": "𝕏 @sundarpichai",
+   "published_at": "2026-12-09T16:54:04Z",
+   "text": "Excited for the interest in Gemini agent for business - we start rolling it out globally today!",
+   "author_name": "Sundar Pichai",
+   "likes": 3395,
+   "story": "Google Cloud rolls out Gemini agent globally to Workspace and launches customizable, avatar-equipped AI coworker agents called minis to handle recurring tasks"
   },
   {
    "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
@@ -72,11 +72,11 @@
    "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
-   "title": "Hercules, which lets businesses vibe code business apps for CRM, ERP, and supply chain management s…",
-   "url": "https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses/",
-   "source": "Jagmeet Singh / TechCrunch",
-   "published_at": "2026-12-09T17:51:03Z",
-   "text": "Hercules, which lets businesses vibe code business apps for CRM, ERP, and supply chain management systems, raised a $41M Series A led by General Catalyst. Years after selling his developer tools startup Fig to Amazon, Brendan Falk (pictured above, right) is pursuing what he sees …",
+   "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which will s…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njg2MDA0MSwiZXhwIjoxNzk3NDY0ODQxLCJhcnRpY2xlSWQiOiJUUFNWSTVLSkg2VjQwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.gkOTadlINLKjoqZyRf-t5yqLnFPWuyKI4wQqfvCIQQ8",
+   "source": "Brody Ford / Bloomberg",
+   "published_at": "2026-12-10T00:46:17Z",
+   "text": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which will support Anthropic, as it addresses project financing. Nscale Plc is pausing construction on a crucial data center project in West Virginia that will support Anthropic PBC …",
    "via": "Techmeme"
   },
   {
@@ -86,7 +86,7 @@
    "published_at": "2026-12-09T00:28:51Z",
    "text": "yes, which is why somewhat verifiable domains like interpretability and alignment are in for dramatic progress",
    "author_name": "roon",
-   "likes": 1079,
+   "likes": 1092,
    "story": "AI's capabilities in “unverifiable” fuzzy domains like social judgment are improving rapidly, although hard-to-verify tasks may still bottleneck its progress"
   },
   {
@@ -94,8 +94,8 @@
    "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
    "source": "Hacker News",
    "published_at": "2026-12-09T21:02:22Z",
-   "text": "129 points and 163 comments on Hacker News.",
-   "points": 129,
+   "text": "185 points and 233 comments on Hacker News.",
+   "points": 185,
    "discussion": "https://news.ycombinator.com/item?id=50828791"
   },
   {
@@ -105,18 +105,18 @@
    "published_at": "2026-12-09T14:46:43Z",
    "text": "Amazon is now selling a magnetic AI note taker that attaches to the back of your phone. Here’s our review of the $100 device. It’s remarkable how quickly this space has blown up in only a few months.",
    "author_name": "Mark Gurman",
-   "likes": 251,
+   "likes": 265,
    "story": "Amazon Bee Eclipse review: the $100 AI notetaker offers good advice from everyday conversations but deletes audio for privacy, limiting its usefulness at work",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-09/amazon-bee-eclipse-review-a-100-snap-on-ai-notetaker-versus-plaud"
    ]
   },
   {
-   "title": "The UK CMA opens a probe into whether Meta abused its dominance by blocking rival AI agents from Wh…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/meta-investigated-over-curbs-on-ai-rivals-whatsapp-access",
-   "source": "Upmanyu Trivedi / Bloomberg",
-   "published_at": "2026-12-09T19:16:09Z",
-   "text": "The UK CMA opens a probe into whether Meta abused its dominance by blocking rival AI agents from WhatsApp, and proposes an interim order restoring their access. Meta Platforms Inc. is being investigated for allegedly abusing of its dominant position by blocking rival artificial intelligence assistants and agents from using WhatsApp.",
+   "title": "Broadcom reports Q4 revenue up 97% YoY to $35.4B, vs. $34.9B est., AI chip revenue up 245% to $22.3…",
+   "url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
+   "source": "Ari Levy / CNBC",
+   "published_at": "2026-12-09T21:46:04Z",
+   "text": "Broadcom reports Q4 revenue up 97% YoY to $35.4B, vs. $34.9B est., AI chip revenue up 245% to $22.3B, vs. $21.3B est., and forecasts Q1 revenue above estimates. Broadcom reported better-than-expected fiscal fourth-quarter results on Wednesday and issued a forecast for the current period that also topped estimates.",
    "via": "Techmeme"
   },
   {
@@ -124,8 +124,8 @@
    "url": "https://weightspacelabs.ai/theta/",
    "source": "Hacker News",
    "published_at": "2026-12-09T14:59:58Z",
-   "text": "463 points and 156 comments on Hacker News.",
-   "points": 463,
+   "text": "491 points and 167 comments on Hacker News.",
+   "points": 491,
    "discussion": "https://news.ycombinator.com/item?id=50823377"
   },
   {
