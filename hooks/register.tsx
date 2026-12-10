@@ -4173,9 +4173,9 @@ async function runCommand($: EngineInterface, e: { command: string; args: string
 export const register: Register = (on, options) => {
   // The engine supplies the exact load id on our own calls, for both marketplace and inline installs.
   on('store.get', ($, e, next) => {
-    const id = next.origin?.pluginId
-    if (e.key === SETTINGS_KEY && id?.startsWith(`${$.plugin.name}@`)) {
-      storePluginId = id
+    const origin = next.origin
+    if (e.key === SETTINGS_KEY && origin?.plugin === $.plugin.name && origin.pluginId) {
+      storePluginId = origin.pluginId
     }
     return next(e)
   })

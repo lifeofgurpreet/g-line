@@ -4,7 +4,8 @@ import { parseStore, storeFile } from '../hooks/store'
 test('the snapshot path belongs to this g-line load and config directory', async () => {
   expect(await storeFile('/cfg', 'g-line@skills-dir')).toBe('/cfg/plugins/store/g-line_skills-dir-bb243e3d8800.json')
   expect(await storeFile('/cfg', 'g-line@inline')).toBe('/cfg/plugins/store/g-line_inline-c879a8de8561.json')
-  expect(await storeFile('/cfg', 'another@skills-dir')).toBeUndefined()
+  expect(await storeFile('/cfg', 'land-warm@claude-plugin-test')).toBe('/cfg/plugins/store/land-warm_claude-plugin-test-64cff7679215.json')
+  expect(await storeFile('/cfg', '../../other@skills-dir')).toBeUndefined()
   expect(await storeFile('/cfg', 'g-line@../../other')).toBeUndefined()
 })
 

@@ -61,7 +61,7 @@ function idleWorld(on: On, opts: { statusLine?: boolean; config?: unknown; snaps
   })
   on('fs.read', ($, e) => {
     calls.reads += 1
-    if (opts.snapshot && /\/plugins\/store\/g-line_[^/]+\.json$/.test(e.path)) {
+    if (opts.snapshot && /^\/home\/someone\/\.claude\/plugins\/store\/[^/]+\.json$/.test(e.path)) {
       calls.snapshots += 1
       return { value: JSON.stringify(kept) } as never
     }

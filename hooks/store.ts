@@ -1,6 +1,6 @@
 /** Claude Code names the JSON store by the id of the plugin load, including its marketplace. */
 export async function storeFile(configDir: string, pluginId: string): Promise<string | undefined> {
-  if (!/^g-line@[\w.-]+$/.test(pluginId)) return undefined
+  if (!/^[\w.-]+@[\w.-]+$/.test(pluginId)) return undefined
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pluginId)))
   const suffix = Array.from(hash.slice(0, 6), byte => byte.toString(16).padStart(2, '0')).join('')
   return `${configDir}/plugins/store/${pluginId.replace('@', '_')}-${suffix}.json`
