@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T19:20:20Z",
+ "generated_at": "2026-12-10T19:52:50Z",
  "items": [
   {
    "title": "US national security officials warn frontier AI labs are developing potentially dangerous models in…",
@@ -11,14 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your question…",
-   "url": "https://x.com/OpenAI/status/2130769873542205743",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-09T21:01:40Z",
-   "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
-   "author_name": "OpenAI",
-   "likes": 25378,
-   "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
+   "title": "Claude Duet is out of research preview. It's a proactive agent for work that checks connected tools…",
+   "url": "https://x.com/claudeai/status/2131090969177334183",
+   "source": "𝕏 @claudeai",
+   "published_at": "2026-12-10T18:17:35Z",
+   "text": "Claude Duet is out of research preview. It's a proactive agent for work that checks connected tools like your email and calendar and picks up tasks without waiting to be asked. Available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist.",
+   "author_name": "Claude",
+   "likes": 11024,
+   "story": "Anthropic's Claude Duet agent exits research preview and is now available with no waitlist in over 150 countries for Pro, Max, Ultra, and Team subscribers"
   },
   {
    "title": "Claude Code 2.1.341 released",
@@ -34,21 +34,21 @@
    "published_at": "2026-12-10T17:18:48Z",
    "text": "Today we are launching Gemini Transcribe 1 and Gemini Transcribe Live 1 🎤, our new frontier speech-to-text models! Gemini Transcribe supports up to 8 hours of audio per request, up to 1000 custom keywords, 8 speakers at a time, and more! Read more:",
    "author_name": "Logan Kilpatrick",
-   "likes": 1874,
+   "likes": 2020,
    "story": "Google launches Gemini Transcribe 1 and Transcribe Live 1, using a new naming system for Gemini Audio, with higher accuracy and support for ~1,000 custom terms",
    "links": [
     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
    ]
   },
   {
-   "title": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own ve…",
-   "url": "https://x.com/claudeai/status/2130738235211129256",
-   "source": "𝕏 @claudeai",
-   "published_at": "2026-12-09T18:55:57Z",
-   "text": "Introducing Explore, a new page in Claude for finding artifacts people share and making your own version. Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one. In beta on web and desktop.",
-   "author_name": "Claude",
-   "likes": 23894,
-   "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
+   "title": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your question…",
+   "url": "https://x.com/OpenAI/status/2130769873542205743",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-09T21:01:40Z",
+   "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
+   "author_name": "OpenAI",
+   "likes": 25487,
+   "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
   },
   {
    "title": "Jensen Huang tells Congress that Nvidia plans to retain ownership of systems supplied to regional c…",
@@ -59,13 +59,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Qwen-SVG",
-   "url": "https://github.com/QwenLM/Qwen-SVG",
+   "title": "DeepSeek reportedly seeks a $250B valuation in a Shanghai IPO",
+   "url": "https://maccus.fr/en/deepseek-ipo-250-billion/",
    "source": "Hacker News",
-   "published_at": "2026-12-10T12:50:21Z",
-   "text": "479 points and 72 comments on Hacker News.",
-   "points": 479,
-   "discussion": "https://news.ycombinator.com/item?id=50837516"
+   "published_at": "2026-12-10T19:11:45Z",
+   "text": "105 points and 40 comments on Hacker News.",
+   "points": 105,
+   "discussion": "https://news.ycombinator.com/item?id=50842707"
   },
   {
    "title": "the guy that stole entire human knowledge got away with copyright violations is now writing laws fo…",
@@ -74,7 +74,7 @@
    "published_at": "2026-12-10T12:58:03Z",
    "text": "the guy that stole entire human knowledge got away with copyright violations is now writing laws for you to not have free access to open models, making you having to ask for his blessing to do matrix multiplication \"rules for me and not for thee\" pure evil",
    "author_name": "merve",
-   "likes": 8735,
+   "likes": 9216,
    "story": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”"
   },
   {
@@ -99,30 +99,20 @@
    "published_at": "2026-12-09T22:24:49Z",
    "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
    "author_name": "Anthropic",
-   "likes": 3960,
+   "likes": 3983,
    "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
    "links": [
     "https://alignment.anthropic.com/2026/pretraining-misalignment/"
    ]
   },
   {
-   "title": "Like Sabine Hossenfelder, I Was Offered Money to Tell You AI Will Kill Us",
-   "url": "https://www.youtube.com/watch?v=claxN4oxDuY",
+   "title": "Qwen-SVG",
+   "url": "https://github.com/QwenLM/Qwen-SVG",
    "source": "Hacker News",
-   "published_at": "2026-12-10T18:03:56Z",
-   "text": "80 points and 33 comments on Hacker News.",
-   "points": 80,
-   "discussion": "https://news.ycombinator.com/item?id=50841671"
-  },
-  {
-   "title": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-…",
-   "url": "https://x.com/KobeissiLetter/status/2130785187923390976",
-   "source": "𝕏 @KobeissiLetter",
-   "published_at": "2026-12-09T22:02:31Z",
-   "text": "You can't make this up: At 4:40 PM ET, Nvidia, $NVDA, published its widely anticipated, delayed 10-Q filing. Seconds later, Bloomberg published a headline stating \"Jensen Huang resigns as President and CEO on November 11, 2026.\" The headline was summarizing a section of the…",
-   "author_name": "The Kobeissi Letter",
-   "likes": 15319,
-   "story": "10-Q: Nvidia faces three class-action lawsuits and five shareholder lawsuits filed in the last month over Jensen Huang, Megaspeed, and its public disclosures"
+   "published_at": "2026-12-10T12:50:21Z",
+   "text": "502 points and 74 comments on Hacker News.",
+   "points": 502,
+   "discussion": "https://news.ycombinator.com/item?id=50837516"
   },
   {
    "title": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I coul…",
@@ -131,7 +121,7 @@
    "published_at": "2026-12-09T21:29:39Z",
    "text": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked. I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times. I'm not sure where this all goes, but I'm…",
    "author_name": "Boris Cherny",
-   "likes": 1541,
+   "likes": 1545,
    "story": "Claude Code creator Boris Cherny reflects on AI coding's rise, how AI is similar to Gutenberg's printing press, and the coming era of “abundant intelligence”"
   },
   {
@@ -141,8 +131,18 @@
    "published_at": "2026-12-09T22:37:49Z",
    "text": "You can now use Gemini 4 models in Hermes directly from your Google AI Ultra plan, in partnership with @Google! For the first 30 days you'll receive bonus usage separate from existing limits With our new Gmail connector, Hermes can also read, search, draft, and send emails",
    "author_name": "Nous Research",
-   "likes": 3435,
+   "likes": 3451,
    "story": "Google launches a 30-day pilot letting AI Ultra subscribers use Gemini 4 models in OpenClaw, OpenCode, Pi, and other coding agents, with a separate allowance"
+  },
+  {
+   "title": "If you're reading this, you're early. Claude just launched something called Explore, and I think it…",
+   "url": "https://x.com/gregisenberg/status/2130751219031564391",
+   "source": "𝕏 @gregisenberg",
+   "published_at": "2026-12-09T19:47:32Z",
+   "text": "If you're reading this, you're early. Claude just launched something called Explore, and I think it's the start of a new type of app store. You find a small app someone made, press \"make your own\" and ask Claude to change it. Every company on a Team or Enterprise plan gets…",
+   "author_name": "GREG ISENBERG",
+   "likes": 6112,
+   "story": "Anthropic launches Explore, a Claude page for finding and adapting shared artifacts, with a public page for all users and company pages for Team and Enterprise"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
