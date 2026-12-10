@@ -802,6 +802,8 @@ function withShared(account: string | null | undefined, own: Snap['rateLimits'],
   return out
 }
 
+const USAGE_REFRESH_MS = 120_000
+
 /**
  * Runs the person's `usage_command` about every two minutes, only with an
  * `account_command` and a known account: it can say what another machine spent.
@@ -812,7 +814,7 @@ async function refreshUsage($: EngineInterface, store?: StoreSnapshot): Promise<
   const command = config.usageCommand
   if (!command || !config.accountCommand) return
   const now = await nowMs($)
-  if (now - usageAt < 120_000) return
+  if (now - usageAt < USAGE_REFRESH_MS) return
   usageAt = now
   try {
     const started = await read($, snap)
@@ -1933,7 +1935,10 @@ async function readModel($: EngineInterface): Promise<void> {
 
 async function heartbeat($: EngineInterface): Promise<void> {
   beats += 1
-  if (idleCadence && !queued && !resumePlan && !accountDue && beats % IDLE_TICK_STRIDE !== 0) return
+  if (idleCadence && !queued && !resumePlan && !accountDue && beats % IDLE_TICK_STRIDE !== 0) {
+    // A usage command can be due between the minute beats, based on when it last ran.
+    if (!config.accountCommand || !config.usageCommand || await nowMs($) - usageAt < USAGE_REFRESH_MS) return
+  }
   const activity = activityGeneration
   const store = await readStoreSnapshot($)
   await flushAudit($)
