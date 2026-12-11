@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-11T00:12:56Z",
+ "generated_at": "2026-12-11T02:51:39Z",
  "items": [
   {
    "title": "Jensen Huang tells Congress that Nvidia plans to retain ownership of systems supplied to regional c…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-10T18:17:35Z",
    "text": "Claude Duet is out of research preview. It's a proactive agent for work that checks connected tools like your email and calendar and picks up tasks without waiting to be asked. Available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist.",
    "author_name": "Claude",
-   "likes": 18727,
+   "likes": 20725,
    "story": "Anthropic's Claude Duet agent exits research preview and is now available with no waitlist in over 150 countries for Pro, Max, Ultra, and Team subscribers"
   },
   {
@@ -28,14 +28,14 @@
    "text": "Added a way to resume workflows that failed or that you stopped: press p in /workflows. Agents that had finished don't run again · Added Shift-click to select text in fullscreen mode without dragging. Click the start, then Shift-click the end. Works in terminals that pass Shift-clicks to Claude Code · Added a notice for subscribers that fast mode draws from usage credits: at startup when it's on, and in /fast · Added automatic model switching for messages that safeguards flag as cryptanalysis: Fable 5.2 switches to Fable 5.1, and Opus 5.5 to Opus 5"
   },
   {
-   "title": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your question…",
-   "url": "https://x.com/OpenAI/status/2130769873542205743",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-09T21:01:40Z",
-   "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
-   "author_name": "OpenAI",
-   "likes": 25947,
-   "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
+   "title": "Introducing Gemini Transcribe 1 + Gemini Transcribe Live 1: two speech-to-text models built for rea…",
+   "url": "https://x.com/sundarpichai/status/2131077945620086944",
+   "source": "𝕏 @sundarpichai",
+   "published_at": "2026-12-10T17:25:50Z",
+   "text": "Introducing Gemini Transcribe 1 + Gemini Transcribe Live 1: two speech-to-text models built for real-time voice agents and long-form audio. Gemini Transcribe Live 1 ranks #1 on Voice Arena for streaming, staying accurate even with accented speech and background chatter. Gemini…",
+   "author_name": "Sundar Pichai",
+   "likes": 5695,
+   "story": "Google launches Gemini Transcribe 1 and Transcribe Live 1, using a new naming system for Gemini Audio, with higher accuracy and support for ~1,000 custom terms"
   },
   {
    "title": "US national security officials warn frontier AI labs are developing potentially dangerous models in…",
@@ -50,19 +50,26 @@
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
    "source": "Hacker News",
    "published_at": "2026-12-10T17:17:34Z",
-   "text": "391 points and 222 comments on Hacker News.",
-   "points": 391,
+   "text": "426 points and 244 comments on Hacker News.",
+   "points": 426,
    "discussion": "https://news.ycombinator.com/item?id=50841026"
   },
   {
-   "title": "the guy that stole entire human knowledge got away with copyright violations is now writing laws fo…",
-   "url": "https://x.com/mervenoyann/status/2131010557478154487",
-   "source": "𝕏 @mervenoyann",
-   "published_at": "2026-12-10T12:58:03Z",
-   "text": "the guy that stole entire human knowledge got away with copyright violations is now writing laws for you to not have free access to open models, making you having to ask for his blessing to do matrix multiplication \"rules for me and not for thee\" pure evil",
-   "author_name": "merve",
-   "likes": 11540,
-   "story": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”"
+   "title": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your question…",
+   "url": "https://x.com/OpenAI/status/2130769873542205743",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-09T21:01:40Z",
+   "text": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your questions. So we studied it—and we’ve published a full technical report on the energy, water, and greenhouse gas emissions used to answer a typical ChatGPT or Codex query:…",
+   "author_name": "OpenAI",
+   "likes": 26068,
+   "story": "An OpenAI analysis of 0.1% of ChatGPT queries finds that power users and complex coding requests substantially drive up average water and energy used in a query"
+  },
+  {
+   "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+   "url": "https://www.anthropic.com/news/risk-report-updates",
+   "source": "Anthropic",
+   "published_at": "2026-12-11T00:24:09Z",
+   "text": "We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development."
   },
   {
    "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
@@ -72,11 +79,11 @@
    "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
-   "title": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5Njg2MDA0MSwiZXhwIjoxNzk3NDY0ODQxLCJhcnRpY2xlSWQiOiJUUFNWSTVLSkg2VjQwMCIsImJjb25uZWN0SWQiOiJEQ0FGMjNFM0YyMkE0Qzk5OTM0RUMyRDEwNkM0ODc0NyJ9.gkOTadlINLKjoqZyRf-t5yqLnFPWuyKI4wQqfvCIQQ8",
-   "source": "Brody Ford / Bloomberg",
-   "published_at": "2026-12-10T00:46:17Z",
-   "text": "Nscale says it is pausing construction of its Monarch Compute Campus in West Virginia, which is set to support Anthropic, as it addresses project financing. Nscale Plc is pausing construction on a crucial data center project in West Virginia that will support Anthropic PBC …",
+   "title": "AI agent Instinct launches its own app and expands to Android; CEO says it will stay free as costs…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-10/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app",
+   "source": "Bloomberg",
+   "published_at": "2026-12-10T20:55:54Z",
+   "text": "AI agent Instinct launches its own app and expands to Android; CEO says it will stay free as costs fall, and its deals could take up to 20%-30% per transaction. Instinct, a buzzy personal AI assistant company that works inside of Apple Inc.'s iMessage, is expanding to its own standalone app …",
    "via": "Techmeme"
   },
   {
@@ -86,7 +93,7 @@
    "published_at": "2026-12-09T22:33:37Z",
    "text": "You can now use your Google AI Ultra subscription in Hermes, Amp, Omp, Pi, fx, Open Code, and Open Claw :) This is a 30 day pilot so you can try Gemini Neon and so we can learn! Quota is a small monthly bucket for 3P harnesses. The most Neon for your buck is still Antigravity!",
    "author_name": "Logan Kilpatrick",
-   "likes": 12356,
+   "likes": 12479,
    "story": "Google launches a 30-day pilot letting AI Ultra subscribers use Gemini 4 models in OpenClaw, OpenCode, Pi, and other coding agents, with a separate allowance"
   },
   {
@@ -94,9 +101,19 @@
    "url": "https://github.com/QwenLM/Qwen-SVG",
    "source": "Hacker News",
    "published_at": "2026-12-10T12:50:21Z",
-   "text": "624 points and 87 comments on Hacker News.",
-   "points": 624,
+   "text": "664 points and 91 comments on Hacker News.",
+   "points": 664,
    "discussion": "https://news.ycombinator.com/item?id=50837516"
+  },
+  {
+   "title": "the guy that stole entire human knowledge got away with copyright violations is now writing laws fo…",
+   "url": "https://x.com/mervenoyann/status/2131010557478154487",
+   "source": "𝕏 @mervenoyann",
+   "published_at": "2026-12-10T12:58:03Z",
+   "text": "the guy that stole entire human knowledge got away with copyright violations is now writing laws for you to not have free access to open models, making you having to ask for his blessing to do matrix multiplication \"rules for me and not for thee\" pure evil",
+   "author_name": "merve",
+   "likes": 12520,
+   "story": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”"
   },
   {
    "title": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data…",
@@ -105,7 +122,7 @@
    "published_at": "2026-12-09T22:24:49Z",
    "text": "In our new Alignment Science blog post, we present several lines of evidence that pretraining data can contribute to model misalignment. We recommend that AI developers filter high-risk data out of pretraining:",
    "author_name": "Anthropic",
-   "likes": 4101,
+   "likes": 4163,
    "story": "Anthropic finds that Claude models can learn some misaligned behaviors from their pretraining data and that standard post-training doesn't reliably remove them",
    "links": [
     "https://alignment.anthropic.com/2026/pretraining-misalignment/"
@@ -118,29 +135,8 @@
    "published_at": "2026-12-09T21:29:39Z",
    "text": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked. I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times. I'm not sure where this all goes, but I'm…",
    "author_name": "Boris Cherny",
-   "likes": 1580,
+   "likes": 1591,
    "story": "Claude Code creator Boris Cherny reflects on AI coding's rise, how AI is similar to Gutenberg's printing press, and the coming era of “abundant intelligence”"
-  },
-  {
-   "title": "Instinct, a buzzy personal AI assistant company that works inside of iMessage, is expanding to its…",
-   "url": "https://x.com/markgurman/status/2131120529893695897",
-   "source": "𝕏 @markgurman",
-   "published_at": "2026-12-10T20:15:03Z",
-   "text": "Instinct, a buzzy personal AI assistant company that works inside of iMessage, is expanding to its own standalone app for the first time — along with adding the capacity to support DoorDash, Fandango and operate inside RCS.",
-   "author_name": "Mark Gurman",
-   "likes": 178,
-   "story": "AI agent Instinct launches its own app and expands to Android; CEO says it will stay free as costs fall, and its deals could take up to 20%-30% per transaction",
-   "links": [
-    "https://www.bloomberg.com/news/articles/2026-12-10/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app?utm_medium=email&utm_source=author_alert&utm_term=261210&utm_campaign=author_19842959"
-   ]
-  },
-  {
-   "title": "Sources: DeepSeek is targeting a ~$250B valuation for its upcoming Shanghai IPO, aiming to file doc…",
-   "url": "https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/",
-   "source": "Reuters",
-   "published_at": "2026-12-10T09:58:28Z",
-   "text": "Sources: DeepSeek is targeting a ~$250B valuation for its upcoming Shanghai IPO, aiming to file documents by February 6, 2027, ahead of a debut around mid-2027. Chinese AI startup DeepSeek is seeking a valuation of around $250 billion in an initial public offering and aims to file documents …",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
