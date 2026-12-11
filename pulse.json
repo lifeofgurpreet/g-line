@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-11T04:29:31Z",
+ "generated_at": "2026-12-11T05:02:30Z",
  "items": [
   {
    "title": "Jensen Huang tells Congress that Nvidia plans to retain ownership of systems supplied to regional c…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-10T18:17:35Z",
    "text": "Claude Duet is out of research preview. It's a proactive agent for work that checks connected tools like your email and calendar and picks up tasks without waiting to be asked. Available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist.",
    "author_name": "Claude",
-   "likes": 21632,
+   "likes": 21876,
    "story": "Anthropic's Claude Duet agent exits research preview and is now available with no waitlist in over 150 countries for Pro, Max, Ultra, and Team subscribers"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-10T17:25:50Z",
    "text": "Introducing Gemini Transcribe 1 + Gemini Transcribe Live 1: two speech-to-text models built for real-time voice agents and long-form audio. Gemini Transcribe Live 1 ranks #1 on Voice Arena for streaming, staying accurate even with accented speech and background chatter. Gemini…",
    "author_name": "Sundar Pichai",
-   "likes": 5986,
+   "likes": 6060,
    "story": "Google launches Gemini Transcribe 1 and Transcribe Live 1, using a new naming system for Gemini Audio, with higher accuracy and support for ~1,000 custom terms"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
    "source": "Hacker News",
    "published_at": "2026-12-11T02:39:54Z",
-   "text": "150 points and 60 comments on Hacker News.",
-   "points": 150,
+   "text": "218 points and 96 comments on Hacker News.",
+   "points": 218,
    "discussion": "https://news.ycombinator.com/item?id=50847856"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-09T22:33:37Z",
    "text": "You can now use your Google AI Ultra subscription in Hermes, Amp, Omp, Pi, fx, Open Code, and Open Claw :) This is a 30 day pilot so you can try Gemini Neon and so we can learn! Quota is a small monthly bucket for 3P harnesses. The most Neon for your buck is still Antigravity!",
    "author_name": "Logan Kilpatrick",
-   "likes": 12551,
+   "likes": 12572,
    "story": "Google launches a 30-day pilot letting AI Ultra subscribers use Gemini 4 models in OpenClaw, OpenCode, Pi, and other coding agents, with a separate allowance"
   },
   {
@@ -93,7 +93,7 @@
    "published_at": "2026-12-10T12:58:03Z",
    "text": "the guy that stole entire human knowledge got away with copyright violations is now writing laws for you to not have free access to open models, making you having to ask for his blessing to do matrix multiplication \"rules for me and not for thee\" pure evil",
    "author_name": "merve",
-   "likes": 13372,
+   "likes": 13628,
    "story": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”"
   },
   {
@@ -101,9 +101,19 @@
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
    "source": "Hacker News",
    "published_at": "2026-12-10T17:17:34Z",
-   "text": "451 points and 254 comments on Hacker News.",
-   "points": 451,
+   "text": "459 points and 254 comments on Hacker News.",
+   "points": 459,
    "discussion": "https://news.ycombinator.com/item?id=50841026"
+  },
+  {
+   "title": "I have resigned from my position at Google, because the company broke its promise not to develop AI…",
+   "url": "https://x.com/JeffSchmeff/status/2131039387773440484",
+   "source": "𝕏 @JeffSchmeff",
+   "published_at": "2026-12-10T14:52:37Z",
+   "text": "I have resigned from my position at Google, because the company broke its promise not to develop AI for autonomous weapons and because I am alarmed about the reckless pace of AI development at Google and the other frontier labs.",
+   "author_name": "Jeff Klingner 🔸",
+   "likes": 5172,
+   "story": "Jeff Klingner, a Google engineer for 14 years, resigned from his role because he was “alarmed about the reckless pace of AI development” at the company"
   },
   {
    "title": "Instinct, a buzzy personal AI assistant company that works inside of iMessage, is expanding to its…",
@@ -112,7 +122,7 @@
    "published_at": "2026-12-10T20:15:03Z",
    "text": "Instinct, a buzzy personal AI assistant company that works inside of iMessage, is expanding to its own standalone app for the first time — along with adding the capacity to support DoorDash, Fandango and operate inside RCS.",
    "author_name": "Mark Gurman",
-   "likes": 214,
+   "likes": 219,
    "story": "AI agent Instinct launches its own app and expands to Android; CEO says it will stay free as costs fall, and its deals could take up to 20%-30% per transaction",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-10/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app?utm_medium=email&utm_source=author_alert&utm_term=261210&utm_campaign=author_19842959"
@@ -125,15 +135,6 @@
    "published_at": "2026-12-10T22:11:06Z",
    "text": "Rogo, which makes AI tools for investment banks, raised a $400M Series E at a $3.75B valuation, says annual recurring revenue grew ~6x since January to $100M+. Rogo, which offers AI-powered financial analysis tools for investment banks and other money managers, has raised a $400 million Series E …",
    "via": "Techmeme"
-  },
-  {
-   "title": "Qwen-SVG",
-   "url": "https://github.com/QwenLM/Qwen-SVG",
-   "source": "Hacker News",
-   "published_at": "2026-12-10T12:50:21Z",
-   "text": "684 points and 94 comments on Hacker News.",
-   "points": 684,
-   "discussion": "https://news.ycombinator.com/item?id=50837516"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
