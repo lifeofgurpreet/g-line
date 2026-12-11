@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-11T06:38:24Z",
+ "generated_at": "2026-12-11T07:10:43Z",
  "items": [
   {
    "title": "Jensen Huang tells Congress that Nvidia plans to retain ownership of systems supplied to regional c…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-10T18:17:35Z",
    "text": "Claude Duet is out of research preview. It's a proactive agent for work that checks connected tools like your email and calendar and picks up tasks without waiting to be asked. Available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist.",
    "author_name": "Claude",
-   "likes": 22582,
+   "likes": 22794,
    "story": "Anthropic's Claude Duet agent exits research preview and is now available with no waitlist in over 150 countries for Pro, Max, Ultra, and Team subscribers"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-10T17:25:50Z",
    "text": "Introducing Gemini Transcribe 1 + Gemini Transcribe Live 1: two speech-to-text models built for real-time voice agents and long-form audio. Gemini Transcribe Live 1 ranks #1 on Voice Arena for streaming, staying accurate even with accented speech and background chatter. Gemini…",
    "author_name": "Sundar Pichai",
-   "likes": 6269,
+   "likes": 6345,
    "story": "Google launches Gemini Transcribe 1 and Transcribe Live 1, using a new naming system for Gemini Audio, with higher accuracy and support for ~1,000 custom terms"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
    "source": "Hacker News",
    "published_at": "2026-12-11T02:39:54Z",
-   "text": "395 points and 190 comments on Hacker News.",
-   "points": 395,
+   "text": "444 points and 216 comments on Hacker News.",
+   "points": 444,
    "discussion": "https://news.ycombinator.com/item?id=50847856"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-09T22:33:37Z",
    "text": "You can now use your Google AI Ultra subscription in Hermes, Amp, Omp, Pi, fx, Open Code, and Open Claw :) This is a 30 day pilot so you can try Gemini Neon and so we can learn! Quota is a small monthly bucket for 3P harnesses. The most Neon for your buck is still Antigravity!",
    "author_name": "Logan Kilpatrick",
-   "likes": 12626,
+   "likes": 12641,
    "story": "Google launches a 30-day pilot letting AI Ultra subscribers use Gemini 4 models in OpenClaw, OpenCode, Pi, and other coding agents, with a separate allowance"
   },
   {
@@ -79,11 +79,11 @@
    "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
-   "title": "Rogo, which makes AI tools for investment banks, raised a $400M Series E at a $3.75B valuation, say…",
-   "url": "https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise/",
-   "source": "Julie Bort / TechCrunch",
-   "published_at": "2026-12-10T22:11:06Z",
-   "text": "Rogo, which makes AI tools for investment banks, raised a $400M Series E at a $3.75B valuation, says annual recurring revenue grew ~6x since January to $100M+. Rogo, which offers AI-powered financial analysis tools for investment banks and other money managers, has raised a $400 million Series E …",
+   "title": "Apple releases HomeView 27.3, adding support for third-party “conversational apps”, which include A…",
+   "url": "https://9to5mac.com/2026/12/10/homeview-adds-chatgpt-claude-gemini-more-with-new-update/",
+   "source": "Ryan Christoffel / 9to5Mac",
+   "published_at": "2026-12-10T20:35:49Z",
+   "text": "Apple releases HomeView 27.3, adding support for third-party “conversational apps”, which include AI chatbot apps like ChatGPT, Claude, and Gemini. HomeView 27.3 released today as a new software update, and it introduces third-party AI chatbots to the HomeView including apps for ChatGPT, Claude, Gemini, and more.",
    "via": "Techmeme"
   },
   {
@@ -93,7 +93,7 @@
    "published_at": "2026-12-10T12:58:03Z",
    "text": "the guy that stole entire human knowledge got away with copyright violations is now writing laws for you to not have free access to open models, making you having to ask for his blessing to do matrix multiplication \"rules for me and not for thee\" pure evil",
    "author_name": "merve",
-   "likes": 14337,
+   "likes": 14515,
    "story": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”"
   },
   {
@@ -101,9 +101,19 @@
    "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
    "source": "Hacker News",
    "published_at": "2026-12-11T05:00:21Z",
-   "text": "141 points and 23 comments on Hacker News.",
-   "points": 141,
+   "text": "192 points and 36 comments on Hacker News.",
+   "points": 192,
    "discussion": "https://news.ycombinator.com/item?id=50848787"
+  },
+  {
+   "title": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I coul…",
+   "url": "https://x.com/bcherny/status/2130776914809979363",
+   "source": "𝕏 @bcherny",
+   "published_at": "2026-12-09T21:29:39Z",
+   "text": "In 2024, I got Sonnet 3.5 to draw me a ham sandwich and a coffee. This is what came out, and I couldn't believe it worked. I wrote about that sandwich, my grandfather's punch cards, and where I think AI is headed for the New York Times. I'm not sure where this all goes, but I'm…",
+   "author_name": "Boris Cherny",
+   "likes": 1594,
+   "story": "Claude Code creator Boris Cherny reflects on AI coding's rise, how AI is similar to Gutenberg's printing press, and the coming era of “abundant intelligence”"
   },
   {
    "title": "Instinct, a buzzy personal AI assistant company that works inside of iMessage, is expanding to its…",
@@ -112,28 +122,19 @@
    "published_at": "2026-12-10T20:15:03Z",
    "text": "Instinct, a buzzy personal AI assistant company that works inside of iMessage, is expanding to its own standalone app for the first time — along with adding the capacity to support DoorDash, Fandango and operate inside RCS.",
    "author_name": "Mark Gurman",
-   "likes": 229,
+   "likes": 232,
    "story": "AI agent Instinct launches its own app and expands to Android; CEO says it will stay free as costs fall, and its deals could take up to 20%-30% per transaction",
    "links": [
     "https://www.bloomberg.com/news/articles/2026-12-10/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app?utm_medium=email&utm_source=author_alert&utm_term=261210&utm_campaign=author_19842959"
    ]
   },
   {
-   "title": "Apple releases HomeView 27.3, adding support for third-party “conversational apps”, which include A…",
-   "url": "https://9to5mac.com/2026/12/10/homeview-adds-chatgpt-claude-gemini-more-with-new-update/",
-   "source": "Ryan Christoffel / 9to5Mac",
-   "published_at": "2026-12-10T20:35:49Z",
-   "text": "Apple releases HomeView 27.3, adding support for third-party “conversational apps”, which include AI chatbot apps like ChatGPT, Claude, and Gemini. HomeView 27.3 released today as a new software update, and it introduces third-party AI chatbots to the HomeView including apps for ChatGPT, Claude, Gemini, and more.",
+   "title": "Rogo, which makes AI tools for investment banks, raised a $400M Series E at a $3.75B valuation, say…",
+   "url": "https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise/",
+   "source": "Julie Bort / TechCrunch",
+   "published_at": "2026-12-10T22:11:06Z",
+   "text": "Rogo, which makes AI tools for investment banks, raised a $400M Series E at a $3.75B valuation, says annual recurring revenue grew ~6x since January to $100M+. Rogo, which offers AI-powered financial analysis tools for investment banks and other money managers, has raised a $400 million Series E …",
    "via": "Techmeme"
-  },
-  {
-   "title": "Gemini Transcribe 1",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
-   "source": "Hacker News",
-   "published_at": "2026-12-10T17:17:34Z",
-   "text": "482 points and 259 comments on Hacker News.",
-   "points": 482,
-   "discussion": "https://news.ycombinator.com/item?id=50841026"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
