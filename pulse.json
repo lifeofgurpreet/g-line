@@ -1,75 +1,75 @@
 {
  "schema": 1,
- "generated_at": "2026-12-11T09:52:33Z",
+ "generated_at": "2026-12-12T01:49:40Z",
  "items": [
   {
-   "title": "Jensen Huang tells Congress that Nvidia plans to retain ownership of systems supplied to regional c…",
-   "url": "https://www.ft.com/content/bf8e3cbe-e96a-4705-a0e2-2f7e47912252",
-   "source": "Michael Acton / Financial T…",
-   "published_at": "2026-12-10T19:05:47Z",
-   "text": "Jensen Huang tells Congress that Nvidia plans to retain ownership of systems supplied to regional clouds, rather than sell them, giving it visibility into users. CEO Jensen Huang to tell Congress the mooted change to its business model would have avoided the smuggling issues that have plagued the chip giant",
+   "title": "Artificial Analysis says GPT-6.3 Astra ranks second on its Intelligence Index, a single point behin…",
+   "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+   "source": "Artificial Analysis",
+   "published_at": "2026-12-11T20:52:04Z",
+   "text": "Artificial Analysis says GPT-6.3 Astra ranks second on its Intelligence Index, a single point behind Claude Fable 5.2 at ~4x lower cost per task",
    "via": "Techmeme"
   },
   {
-   "title": "Claude Duet is out of research preview. It's a proactive agent for work that checks connected tools…",
-   "url": "https://x.com/claudeai/status/2131090969177334183",
-   "source": "𝕏 @claudeai",
-   "published_at": "2026-12-10T18:17:35Z",
-   "text": "Claude Duet is out of research preview. It's a proactive agent for work that checks connected tools like your email and calendar and picks up tasks without waiting to be asked. Available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist.",
-   "author_name": "Claude",
-   "likes": 23746,
-   "story": "Anthropic's Claude Duet agent exits research preview and is now available with no waitlist in over 150 countries for Pro, Max, Ultra, and Team subscribers"
+   "title": "GPT-6.3 Astra can build things end to end that no model could before. Including this video. It sets…",
+   "url": "https://x.com/OpenAI/status/2131466959531442389",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-11T19:11:38Z",
+   "text": "GPT-6.3 Astra can build things end to end that no model could before. Including this video. It sets the frontier across coding, visual design, and professional work—and is a better collaborator along the way. Rolling out today, with 3x more usage for Plus, Pro, and Business vs…",
+   "author_name": "OpenAI",
+   "likes": 61241,
+   "story": "OpenAI releases GPT-6.3 Astra, which it says meets the Critical threshold for Cybersecurity capabilities and the High threshold for AI Self-Improvement"
   },
   {
-   "title": "Claude Code 2.1.345 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+   "title": "Claude Code 2.1.346 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
    "source": "Claude Code releases",
-   "published_at": "2026-12-10T22:04:55Z",
-   "text": "Added a way to resume workflows that failed or that you stopped: press p in /workflows. Agents that had finished don't run again · Added Shift-click to select text in fullscreen mode without dragging. Click the start, then Shift-click the end. Works in terminals that pass Shift-clicks to Claude Code · Added a notice for subscribers that fast mode draws from usage credits: at startup when it's on, and in /fast · Added automatic model switching for messages that safeguards flag as cryptanalysis: Fable 5.2 switches to Fable 5.1, and Opus 5.5 to Opus 5"
+   "published_at": "2026-12-11T19:54:56Z",
+   "text": "Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project · Added a warning to claude plugin uninstall and /plugin when a plugin's saved options or secrets may not have been deleted, with what to do next · Added OTEL_LOG_SYSTEM_PROMPTS, which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default · Added error.type, request settings and tool names to OpenTelemetry spans. Failed turns now have the status error, so check dashboards and alerts that count it"
   },
   {
-   "title": "Introducing Gemini Transcribe 1 + Gemini Transcribe Live 1: two speech-to-text models built for rea…",
-   "url": "https://x.com/sundarpichai/status/2131077945620086944",
-   "source": "𝕏 @sundarpichai",
-   "published_at": "2026-12-10T17:25:50Z",
-   "text": "Introducing Gemini Transcribe 1 + Gemini Transcribe Live 1: two speech-to-text models built for real-time voice agents and long-form audio. Gemini Transcribe Live 1 ranks #1 on Voice Arena for streaming, staying accurate even with accented speech and background chatter. Gemini…",
-   "author_name": "Sundar Pichai",
-   "likes": 6584,
-   "story": "Google launches Gemini Transcribe 1 and Transcribe Live 1, using a new naming system for Gemini Audio, with higher accuracy and support for ~1,000 custom terms"
+   "title": "People act surprised by this but clearly all the tailwinds in AI are pushing in the same direction…",
+   "url": "https://x.com/Thom_Wolf/status/2131329946765201627",
+   "source": "𝕏 @Thom_Wolf",
+   "published_at": "2026-12-11T10:07:12Z",
+   "text": "People act surprised by this but clearly all the tailwinds in AI are pushing in the same direction right now: away from chain of thought and natural language as the primary substrate for reasoning. The new Alignment Risk Update from Anthropic is just the latest signal, in which…",
+   "author_name": "Thomas Wolf",
+   "likes": 1610,
+   "story": "Anthropic study that includes “Model 7” data: absent more pacing, AI will likely far surpass the best humans at most cognitive tasks by the end of 2028"
   },
   {
-   "title": "Jeff Klingner, a Google engineer for 14 years, resigned from his role because he was “alarmed about…",
-   "url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
-   "source": "Rebecca Bellan / TechCrunch",
-   "published_at": "2026-12-11T01:45:51Z",
-   "text": "Jeff Klingner, a Google engineer for 14 years, resigned from his role because he was “alarmed about the reckless pace of AI development” at the company. Jeff Klingner, a Google engineer for 14 years, publicly resigned on Thursday over AI safety concerns.",
+   "title": "Leaked financials: OpenAI trailed Q4 revenue targets in nearly every segment in November and was be…",
+   "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98?st=fxR5WM&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-11T23:49:34Z",
+   "text": "Leaked financials: OpenAI trailed Q4 revenue targets in nearly every segment in November and was behind on a Q4 revenue goal for its business product by 42%. Executives acknowledge poor reception to GPT-6.2 Astra, and hope sales growth will reaccelerate with the launch of a new model",
    "via": "Techmeme"
   },
   {
-   "title": "Is your son an open source AI hacker?",
-   "url": "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
+   "title": "GPT-6.3 Astra",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
    "source": "Hacker News",
-   "published_at": "2026-12-11T05:00:21Z",
-   "text": "420 points and 86 comments on Hacker News.",
-   "points": 420,
-   "discussion": "https://news.ycombinator.com/item?id=50848787"
+   "published_at": "2026-12-11T18:57:48Z",
+   "text": "1129 points and 641 comments on Hacker News.",
+   "points": 1129,
+   "discussion": "https://news.ycombinator.com/item?id=50857431"
   },
   {
-   "title": "You can now use your Google AI Ultra subscription in Hermes, Amp, Omp, Pi, fx, Open Code, and Open…",
-   "url": "https://x.com/OfficialLoganK/status/2130793015321215148",
-   "source": "𝕏 @OfficialLoganK",
-   "published_at": "2026-12-09T22:33:37Z",
-   "text": "You can now use your Google AI Ultra subscription in Hermes, Amp, Omp, Pi, fx, Open Code, and Open Claw :) This is a 30 day pilot so you can try Gemini Neon and so we can learn! Quota is a small monthly bucket for 3P harnesses. The most Neon for your buck is still Antigravity!",
-   "author_name": "Logan Kilpatrick",
-   "likes": 12735,
-   "story": "Google launches a 30-day pilot letting AI Ultra subscribers use Gemini 4 models in OpenClaw, OpenCode, Pi, and other coding agents, with a separate allowance"
+   "title": "The accompanying report, the Risk Report has now been posted. In regards to the newly revealed Mode…",
+   "url": "https://x.com/AndrewCurran_/status/2131199518591070592",
+   "source": "𝕏 @AndrewCurran_",
+   "published_at": "2026-12-11T01:28:55Z",
+   "text": "The accompanying report, the Risk Report has now been posted. In regards to the newly revealed Model 7: Anthropic says it does not believe it could reliably stop - or even *detect* - Model 7 creating a rogue internal deployment (a persistent, unmonitored instance of itself) if it…",
+   "author_name": "Andrew Curran",
+   "likes": 1377,
+   "story": "Anthropic's Risk Report update: misalignment risk is still “low” but has risen as its more capable “Model 7” is harder to assess, AI R&D risk is now “uncertain”"
   },
   {
-   "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
-   "url": "https://www.anthropic.com/news/risk-report-updates",
+   "title": "Previewing the Model Hardware Standard",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
    "source": "Anthropic",
-   "published_at": "2026-12-11T00:24:09Z",
-   "text": "We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development."
+   "published_at": "2026-12-11T14:50:25Z",
+   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   },
   {
    "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
@@ -79,61 +79,53 @@
    "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
   },
   {
-   "title": "Rogo, which makes AI tools for investment banks, raised a $400M Series E at a $3.75B valuation, say…",
-   "url": "https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise/",
-   "source": "Julie Bort / TechCrunch",
-   "published_at": "2026-12-10T22:11:06Z",
-   "text": "Rogo, which makes AI tools for investment banks, raised a $400M Series E at a $3.75B valuation, says annual recurring revenue grew ~6x since January to $100M+. Rogo, which offers AI-powered financial analysis tools for investment banks and other money managers, has raised a $400 million Series E …",
+   "title": "Anthropic co-founder and Chief Compute Officer Tom Brown says he and his wife will give their perso…",
+   "url": "https://www.axios.com/2026/12/11/anthropic-shares-trump-announts",
+   "source": "Axios",
+   "published_at": "2026-12-11T19:45:53Z",
+   "text": "Anthropic co-founder and Chief Compute Officer Tom Brown says he and his wife will give their personal Anthropic shares to ~20M US children via Trump Accounts. Anthropic co-founder and chief compute officer Tom Brown and his wife will gift their personal Anthropic shares to some 20 million American children via Trump Accounts.",
    "via": "Techmeme"
   },
   {
-   "title": "the guy that stole entire human knowledge got away with copyright violations is now writing laws fo…",
-   "url": "https://x.com/mervenoyann/status/2131010557478154487",
-   "source": "𝕏 @mervenoyann",
-   "published_at": "2026-12-10T12:58:03Z",
-   "text": "the guy that stole entire human knowledge got away with copyright violations is now writing laws for you to not have free access to open models, making you having to ask for his blessing to do matrix multiplication \"rules for me and not for thee\" pure evil",
-   "author_name": "merve",
-   "likes": 15420,
-   "story": "Time names Dario Amodei as its Person of the Year, citing Anthropic's role in AI and $1.5T IPO, and calls him a “perplexing paradox” and “reluctant businessman”"
-  },
-  {
-   "title": "US govt and frontier AI labs plotting to kill off open-weight AI models?",
-   "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
+   "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+   "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
    "source": "Hacker News",
-   "published_at": "2026-12-11T02:39:54Z",
-   "text": "585 points and 290 comments on Hacker News.",
-   "points": 585,
-   "discussion": "https://news.ycombinator.com/item?id=50847856"
+   "published_at": "2026-12-11T12:28:05Z",
+   "text": "1827 points and 890 comments on Hacker News.",
+   "points": 1827,
+   "discussion": "https://news.ycombinator.com/item?id=50852005"
   },
   {
-   "title": "Instinct, a buzzy personal AI assistant company that works inside of iMessage, is expanding to its…",
-   "url": "https://x.com/markgurman/status/2131120529893695897",
-   "source": "𝕏 @markgurman",
-   "published_at": "2026-12-10T20:15:03Z",
-   "text": "Instinct, a buzzy personal AI assistant company that works inside of iMessage, is expanding to its own standalone app for the first time — along with adding the capacity to support DoorDash, Fandango and operate inside RCS.",
-   "author_name": "Mark Gurman",
-   "likes": 239,
-   "story": "AI agent Instinct launches its own app and expands to Android; CEO says it will stay free as costs fall, and its deals could take up to 20%-30% per transaction",
-   "links": [
-    "https://www.bloomberg.com/news/articles/2026-12-10/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app?utm_medium=email&utm_source=author_alert&utm_term=261210&utm_campaign=author_19842959"
-   ]
-  },
-  {
-   "title": "Apple releases HomeView 27.3, adding support for third-party “conversational apps”, which include A…",
-   "url": "https://9to5mac.com/2026/12/10/homeview-adds-chatgpt-claude-gemini-more-with-new-update/",
-   "source": "Ryan Christoffel / 9to5Mac",
-   "published_at": "2026-12-10T20:35:49Z",
-   "text": "Apple releases HomeView 27.3, adding support for third-party “conversational apps”, which include AI chatbot apps like ChatGPT, Claude, and Gemini. HomeView 27.3 released today as a new software update, and it introduces third-party AI chatbots to the HomeView including apps for ChatGPT, Claude, Gemini, and more.",
+   "title": "Maryland Governor Wes Moore declares a state of emergency, saying a “coordinated, AI driven” cybera…",
+   "url": "https://www.nytimes.com/2026/12/11/business/economy/maryland-unemployment-insurance-cyberattack.html?unlocked_article_code=1.XFE.f0pE.HMkkMHHJzV-A&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-11T22:45:59Z",
+   "text": "Maryland Governor Wes Moore declares a state of emergency, saying a “coordinated, AI driven” cyberattack had caused outages in its unemployment benefits system. The number of states affected grew to at least 25 and some attributed the attacks to artificial intelligence.",
    "via": "Techmeme"
   },
   {
-   "title": "How to Make Real Pixel Art Games with AI",
-   "url": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai",
+   "title": "OpenFace – A permanent archive for open-source AI models",
+   "url": "https://openface.co/",
    "source": "Hacker News",
-   "published_at": "2026-12-11T06:19:26Z",
-   "text": "119 points and 54 comments on Hacker News.",
-   "points": 119,
-   "discussion": "https://news.ycombinator.com/item?id=50849320"
+   "published_at": "2026-12-11T08:57:01Z",
+   "text": "885 points and 179 comments on Hacker News.",
+   "points": 885,
+   "discussion": "https://news.ycombinator.com/item?id=50850418"
+  },
+  {
+   "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+   "url": "https://www.anthropic.com/news/risk-report-updates",
+   "source": "Anthropic",
+   "published_at": "2026-12-11T00:24:09Z",
+   "text": "We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development."
+  },
+  {
+   "title": "Source: Howard Lutnick privately told senators to blame Scott Bessent for oversight lapses that let…",
+   "url": "https://www.wsj.com/politics/national-security/lutnick-slams-bessent-to-senators-ahead-of-nvidia-hearing-next-week-6d0a52cc?st=71S93R",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-11T22:25:55Z",
+   "text": "Source: Howard Lutnick privately told senators to blame Scott Bessent for oversight lapses that let Nvidia chips reach China, ahead of next week's hearing. Commerce secretary has hired outside advisers and told lawmakers to scrutinize Treasury secretary as he prepares for tough questions from committee",
+   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
