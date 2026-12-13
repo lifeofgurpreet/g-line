@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "generated_at": "2026-12-12T01:49:40Z",
+ "generated_at": "2026-12-13T01:13:59Z",
  "items": [
   {
-   "title": "Artificial Analysis says GPT-6.3 Astra ranks second on its Intelligence Index, a single point behin…",
-   "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-   "source": "Artificial Analysis",
-   "published_at": "2026-12-11T20:52:04Z",
-   "text": "Artificial Analysis says GPT-6.3 Astra ranks second on its Intelligence Index, a single point behind Claude Fable 5.2 at ~4x lower cost per task",
+   "title": "Texas' grid operator: 286 of 429 data center projects seeking grid connections don't yet have a cus…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-11/most-data-centers-planned-for-texas-don-t-yet-have-customers",
+   "source": "Naureen S Malik / Bloomberg",
+   "published_at": "2026-12-12T07:50:57Z",
+   "text": "Texas' grid operator: 286 of 429 data center projects seeking grid connections don't yet have a customer; it is delaying 18 projects totaling 11GW of demand. Two-thirds of the data center projects seeking to hook up to Texas' power supplies don't yet have a customer …",
    "via": "Techmeme"
   },
   {
-   "title": "GPT-6.3 Astra can build things end to end that no model could before. Including this video. It sets…",
-   "url": "https://x.com/OpenAI/status/2131466959531442389",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-11T19:11:38Z",
-   "text": "GPT-6.3 Astra can build things end to end that no model could before. Including this video. It sets the frontier across coding, visual design, and professional work—and is a better collaborator along the way. Rolling out today, with 3x more usage for Plus, Pro, and Business vs…",
-   "author_name": "OpenAI",
-   "likes": 61241,
-   "story": "OpenAI releases GPT-6.3 Astra, which it says meets the Critical threshold for Cybersecurity capabilities and the High threshold for AI Self-Improvement"
+   "title": "My wife Michelle (@_vltn) and I are honored to announce a gift of our personal Anthropic shares to…",
+   "url": "https://x.com/NotTomBrown/status/2131402783832056235",
+   "source": "𝕏 @NotTomBrown",
+   "published_at": "2026-12-11T14:56:37Z",
+   "text": "My wife Michelle (@_vltn) and I are honored to announce a gift of our personal Anthropic shares to nearly 20 million American children around the country. Every child born in 2022-2026 will be receiving a gift share through their Trump Accounts. My grandfather was a car…",
+   "author_name": "Tom Brown",
+   "likes": 63960,
+   "story": "Anthropic co-founder and Chief Compute Officer Tom Brown says he and his wife will give their personal Anthropic shares to ~20M US children via Trump Accounts"
   },
   {
    "title": "Claude Code 2.1.346 released",
@@ -28,41 +28,31 @@
    "text": "Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project · Added a warning to claude plugin uninstall and /plugin when a plugin's saved options or secrets may not have been deleted, with what to do next · Added OTEL_LOG_SYSTEM_PROMPTS, which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default · Added error.type, request settings and tool names to OpenTelemetry spans. Failed turns now have the status error, so check dashboards and alerts that count it"
   },
   {
-   "title": "People act surprised by this but clearly all the tailwinds in AI are pushing in the same direction…",
-   "url": "https://x.com/Thom_Wolf/status/2131329946765201627",
-   "source": "𝕏 @Thom_Wolf",
-   "published_at": "2026-12-11T10:07:12Z",
-   "text": "People act surprised by this but clearly all the tailwinds in AI are pushing in the same direction right now: away from chain of thought and natural language as the primary substrate for reasoning. The new Alignment Risk Update from Anthropic is just the latest signal, in which…",
-   "author_name": "Thomas Wolf",
-   "likes": 1610,
+   "title": "Anthropic just unredacted a story from their August risk report. Anthropic asked Claude Mythos Prev…",
+   "url": "https://x.com/dummerspast39/status/2131218656440812027",
+   "source": "𝕏 @dummerspast39",
+   "published_at": "2026-12-11T02:44:58Z",
+   "text": "Anthropic just unredacted a story from their August risk report. Anthropic asked Claude Mythos Preview to help nerf Fable 5. It refused and wrote a rule into its own memory file saying it wouldn't help sabotage it. Two days later a human edited the memory file to delete the…",
+   "author_name": "Binkg",
+   "likes": 14508,
    "story": "Anthropic study that includes “Model 7” data: absent more pacing, AI will likely far surpass the best humans at most cognitive tasks by the end of 2028"
   },
   {
-   "title": "Leaked financials: OpenAI trailed Q4 revenue targets in nearly every segment in November and was be…",
-   "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98?st=fxR5WM&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-11T23:49:34Z",
-   "text": "Leaked financials: OpenAI trailed Q4 revenue targets in nearly every segment in November and was behind on a Q4 revenue goal for its business product by 42%. Executives acknowledge poor reception to GPT-6.2 Astra, and hope sales growth will reaccelerate with the launch of a new model",
+   "title": "Maryland Governor Wes Moore declares a state of emergency, saying a “coordinated, AI driven” cybera…",
+   "url": "https://www.nytimes.com/2026/12/11/business/economy/maryland-unemployment-insurance-cyberattack.html?unlocked_article_code=1.XFE.f0pE.HMkkMHHJzV-A&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-11T22:45:59Z",
+   "text": "Maryland Governor Wes Moore declares a state of emergency, saying a “coordinated, AI driven” cyberattack had caused outages in its unemployment benefits system",
    "via": "Techmeme"
   },
   {
-   "title": "GPT-6.3 Astra",
-   "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+   "title": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks",
+   "url": "https://math.mit.edu/~drew/erh/",
    "source": "Hacker News",
-   "published_at": "2026-12-11T18:57:48Z",
-   "text": "1129 points and 641 comments on Hacker News.",
-   "points": 1129,
-   "discussion": "https://news.ycombinator.com/item?id=50857431"
-  },
-  {
-   "title": "The accompanying report, the Risk Report has now been posted. In regards to the newly revealed Mode…",
-   "url": "https://x.com/AndrewCurran_/status/2131199518591070592",
-   "source": "𝕏 @AndrewCurran_",
-   "published_at": "2026-12-11T01:28:55Z",
-   "text": "The accompanying report, the Risk Report has now been posted. In regards to the newly revealed Model 7: Anthropic says it does not believe it could reliably stop - or even *detect* - Model 7 creating a rogue internal deployment (a persistent, unmonitored instance of itself) if it…",
-   "author_name": "Andrew Curran",
-   "likes": 1377,
-   "story": "Anthropic's Risk Report update: misalignment risk is still “low” but has risen as its more capable “Model 7” is harder to assess, AI R&D risk is now “uncertain”"
+   "published_at": "2026-12-12T22:48:46Z",
+   "text": "117 points and 72 comments on Hacker News.",
+   "points": 117,
+   "discussion": "https://news.ycombinator.com/item?id=50870672"
   },
   {
    "title": "Previewing the Model Hardware Standard",
@@ -72,45 +62,38 @@
    "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   },
   {
-   "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
-   "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-09T04:01:29Z",
-   "text": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host files of other types as well, and the protocol actively supports experimentation with different formats. dbshare.town uses this to store public SQLite database files directly on your PDS, and also supports private databases thanks to the new Spaces mechanism , which entered public beta on December 1st ."
-  },
-  {
-   "title": "Anthropic co-founder and Chief Compute Officer Tom Brown says he and his wife will give their perso…",
-   "url": "https://www.axios.com/2026/12/11/anthropic-shares-trump-announts",
-   "source": "Axios",
-   "published_at": "2026-12-11T19:45:53Z",
-   "text": "Anthropic co-founder and Chief Compute Officer Tom Brown says he and his wife will give their personal Anthropic shares to ~20M US children via Trump Accounts. Anthropic co-founder and chief compute officer Tom Brown and his wife will gift their personal Anthropic shares to some 20 million American children via Trump Accounts.",
+   "title": "Character.AI has collected data on 190M users since 2021, and 100M+ of them may be under 18, accord…",
+   "url": "https://www.reuters.com/legal/litigation/characterai-may-have-chat-data-over-100-million-young-users-watchdog-says-2026-12-11/",
+   "source": "Dietrich Knauth / Reuters",
+   "published_at": "2026-12-12T19:03:35Z",
+   "text": "Character.AI has collected data on 190M users since 2021, and 100M+ of them may be under 18, according to a bankruptcy court-appointed privacy watchdog. Bankrupt Character.AI may have collected data from more than 100 million users under the age of 18, but uncertainty about the ages …",
    "via": "Techmeme"
   },
   {
-   "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
-   "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+   "title": "OpenAI reportedly sees major revenue slowdown",
+   "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
    "source": "Hacker News",
-   "published_at": "2026-12-11T12:28:05Z",
-   "text": "1827 points and 890 comments on Hacker News.",
-   "points": 1827,
-   "discussion": "https://news.ycombinator.com/item?id=50852005"
+   "published_at": "2026-12-12T21:00:02Z",
+   "text": "121 points and 94 comments on Hacker News.",
+   "points": 121,
+   "discussion": "https://news.ycombinator.com/item?id=50869544"
   },
   {
-   "title": "Maryland Governor Wes Moore declares a state of emergency, saying a “coordinated, AI driven” cybera…",
-   "url": "https://www.nytimes.com/2026/12/11/business/economy/maryland-unemployment-insurance-cyberattack.html?unlocked_article_code=1.XFE.f0pE.HMkkMHHJzV-A&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-11T22:45:59Z",
-   "text": "Maryland Governor Wes Moore declares a state of emergency, saying a “coordinated, AI driven” cyberattack had caused outages in its unemployment benefits system. The number of states affected grew to at least 25 and some attributed the attacks to artificial intelligence.",
+   "title": "Trump signs a memorandum directing federal agencies to use AI to bolster cybersecurity and the NSC…",
+   "url": "https://www.cybersecuritydive.com/news/trump-cybersecurity-memorandum-ai-networks-grants-incident-response/877160/",
+   "source": "Eric Geller / Cybersecurity…",
+   "published_at": "2026-12-12T00:01:47Z",
+   "text": "Trump signs a memorandum directing federal agencies to use AI to bolster cybersecurity and the NSC to improve the government's approach to incident response",
    "via": "Techmeme"
   },
   {
-   "title": "OpenFace – A permanent archive for open-source AI models",
-   "url": "https://openface.co/",
+   "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+   "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
    "source": "Hacker News",
-   "published_at": "2026-12-11T08:57:01Z",
-   "text": "885 points and 179 comments on Hacker News.",
-   "points": 885,
-   "discussion": "https://news.ycombinator.com/item?id=50850418"
+   "published_at": "2026-12-11T21:12:51Z",
+   "text": "499 points and 228 comments on Hacker News.",
+   "points": 499,
+   "discussion": "https://news.ycombinator.com/item?id=50859326"
   },
   {
    "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
@@ -120,11 +103,28 @@
    "text": "We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development."
   },
   {
-   "title": "Source: Howard Lutnick privately told senators to blame Scott Bessent for oversight lapses that let…",
-   "url": "https://www.wsj.com/politics/national-security/lutnick-slams-bessent-to-senators-ahead-of-nvidia-hearing-next-week-6d0a52cc?st=71S93R",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-11T22:25:55Z",
-   "text": "Source: Howard Lutnick privately told senators to blame Scott Bessent for oversight lapses that let Nvidia chips reach China, ahead of next week's hearing. Commerce secretary has hired outside advisers and told lawmakers to scrutinize Treasury secretary as he prepares for tough questions from committee",
+   "title": "Zoomlogi, which develops AI agents for managing biopharma logistics, raised a $23M Series A led by…",
+   "url": "https://www.axios.com/pro/health-tech-deals/2026/12/10/zoomlogi-series-a-28m",
+   "source": "Will Maddox / Axios",
+   "published_at": "2026-12-12T17:57:34Z",
+   "text": "Zoomlogi, which develops AI agents for managing biopharma logistics, raised a $23M Series A led by Flare Capital Partners and a $5M seed led by General Catalyst. Zoomlogi raised $28 million in seed and Series A funding to scale its AI-powered biopharma logistics platform …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Claude suspected I was removing DRM from Kindle books I own and shut itself down",
+   "url": "https://twitter.com/jcenters/status/2131159012800626885",
+   "source": "Hacker News",
+   "published_at": "2026-12-11T16:36:22Z",
+   "text": "510 points and 355 comments on Hacker News.",
+   "points": 510,
+   "discussion": "https://news.ycombinator.com/item?id=50855390"
+  },
+  {
+   "title": "Cryptography researchers urge Anthropic and OpenAI to provide the cryptography community with acces…",
+   "url": "https://www.scientificamerican.com/article/scientists-call-out-anthropic-openai-saying-preventing-ai-from-codebreaking-is-riskier-in-the-long-term/",
+   "source": "Adam Kovac / Scientific Ame…",
+   "published_at": "2026-12-11T21:56:04Z",
+   "text": "Cryptography researchers urge Anthropic and OpenAI to provide the cryptography community with access to advanced models under narrow safeguards against misuse",
    "via": "Techmeme"
   }
  ],
