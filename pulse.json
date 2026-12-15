@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-15T10:28:01Z",
+ "generated_at": "2026-12-15T10:58:51Z",
  "items": [
   {
    "title": "OpenAI launches Skydive, a ChatGPT computer-use tool driven by voice or text that it says responds…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-14T17:52:31Z",
    "text": "Make your own Home Screen widgets with Claude. Describe what you want to see, like notes for your next meeting or a pickleball scoreboard, and Claude builds it. Widgets can pull from an app you connect and stay up to date. Now in beta on iOS and Android.",
    "author_name": "Claude",
-   "likes": 78752,
+   "likes": 79411,
    "story": "Anthropic says users can now ask Claude to build custom widgets for their iPhone, iPad, or Android home screens, available in beta on Pro, Max, and Ultra plans"
   },
   {
@@ -28,21 +28,21 @@
    "text": "Added /eval-builder (beta on paid Claude plans) to test /code-review on your past pull requests and see if a REVIEW.md change helps · Added a prompt to allow an action that auto mode blocked, shown when Claude stops without it. For a command in the terminal, press ctrl+x y to always allow it or ctrl+x o to allow it once · Added a prompt in VS Code and background sessions before a conversation continues on a different account or organization than it started on (rolling out) · Added a check on macOS, Linux and WSL that refuses to rm your home folder, the whole disk or a top-level system folder,…"
   },
   {
-   "title": "🚀 DeepSeek-V4.1-Flash-1214 is here! More autonomy. Less effort. Now live across Web, App & API, wit…",
-   "url": "https://x.com/deepseek_ai/status/2132452693746864478",
-   "source": "𝕏 @deepseek_ai",
-   "published_at": "2026-12-14T12:28:35Z",
-   "text": "🚀 DeepSeek-V4.1-Flash-1214 is here! More autonomy. Less effort. Now live across Web, App & API, with stronger agentic capabilities and faster task completion. API calls remain unchanged. V4.1-Flash-1214 systematically addresses key limitations of its predecessor and…",
-   "author_name": "DeepSeek",
-   "likes": 46629,
-   "story": "DeepSeek releases DeepSeek-V4.1-Flash-1214, an update that narrows the gap with top closed models in coding and shows steady progress on internal RSI tasks"
+   "title": "Really enjoy using the new Gemini agent in one continuous thread, we are rolling it out starting to…",
+   "url": "https://x.com/sundarpichai/status/2132549554658504884",
+   "source": "𝕏 @sundarpichai",
+   "published_at": "2026-12-14T18:53:29Z",
+   "text": "Really enjoy using the new Gemini agent in one continuous thread, we are rolling it out starting today and will be expanding to many countries soon!",
+   "author_name": "Sundar Pichai",
+   "likes": 4389,
+   "story": "Google announces the Gemini agent, a free and proactive assistant with a continuous conversation thread, available via Gemini apps, RCS, iMessage, and email"
   },
   {
-   "title": "Google announces the Gemini agent, a free and proactive assistant with a continuous conversation th…",
-   "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
-   "source": "Reece Rogers / Wired",
-   "published_at": "2026-12-14T17:10:41Z",
-   "text": "Google announces the Gemini agent, a free and proactive assistant with a continuous conversation thread, available via Gemini apps, RCS, iMessage, and email. Gemini Agent is free, lives in a continuous thread, and taps you on the shoulder before you ask—marking the end of the traditional chatbot era.",
+   "title": "Cloudflare, in its first agreement dedicating hardware to one customer, signs a seven-year, $8.6B+…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-14/cloudflare-signs-8-6-billion-computing-deal-with-major-ai-lab",
+   "source": "Elena Eisenstadt / Bloomberg",
+   "published_at": "2026-12-14T23:02:15Z",
+   "text": "Cloudflare, in its first agreement dedicating hardware to one customer, signs a seven-year, $8.6B+ deal with an unnamed US AI lab, including $7.9B for CPU infra. Cloudflare Inc. said it signed a seven-year deal worth more than $8.6 billion with a leading US-based AI company for computing infrastructure …",
    "via": "Techmeme"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
    "source": "Hacker News",
    "published_at": "2026-12-15T00:41:50Z",
-   "text": "624 points and 282 comments on Hacker News.",
-   "points": 624,
+   "text": "645 points and 289 comments on Hacker News.",
+   "points": 645,
    "discussion": "https://news.ycombinator.com/item?id=50899404"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-14T18:44:16Z",
    "text": "In the spring of 2025, I enrolled an AI agent in an online, accredited college. It worked for over a year and finally graduated with an associates degree. Wrote an essay about the entire experience and reflections I had along the way:",
    "author_name": "Riley Walz",
-   "likes": 7166,
+   "likes": 7201,
    "story": "Software engineer Riley Walz reflects on enrolling an AI agent at an accredited online college and earning an associate degree “without learning a single thing”",
    "links": [
     "https://www.nytimes.com/interactive/2026/12/14/opinion/ai-college-education.html?unlocked_article_code=1.X1E.kFaJ.fjq4FQa3ZPuX&smid=url-share"
@@ -75,11 +75,11 @@
    "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   },
   {
-   "title": "Cloudflare, in its first agreement dedicating hardware to one customer, signs a seven-year, $8.6B+…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-14/cloudflare-signs-8-6-billion-computing-deal-with-major-ai-lab",
-   "source": "Elena Eisenstadt / Bloomberg",
-   "published_at": "2026-12-14T23:02:15Z",
-   "text": "Cloudflare, in its first agreement dedicating hardware to one customer, signs a seven-year, $8.6B+ deal with an unnamed US AI lab, including $7.9B for CPU infra. Cloudflare Inc. said it signed a seven-year deal worth more than $8.6 billion with a leading US-based AI company for computing infrastructure …",
+   "title": "Sources: Nvidia signed a contract earlier in 2026 that gave Amazon 364 days to pay for chip deliver…",
+   "url": "https://www.ft.com/content/a825f06a-ebb9-42d8-9cae-433dc71b181d",
+   "source": "Financial Times",
+   "published_at": "2026-12-15T05:50:56Z",
+   "text": "Sources: Nvidia signed a contract earlier in 2026 that gave Amazon 364 days to pay for chip deliveries; Nvidia gave Meta 90 days, both well above standard terms. Nvidia has given Amazon up to a year to pay for tens of billions of dollars of its AI chips as it looks to shore up its market dominance …",
    "via": "Techmeme"
   },
   {
@@ -89,34 +89,17 @@
    "published_at": "2026-12-14T18:46:24Z",
    "text": "Predicted several times that Apple would end up delaying, rebuilding or killing the Apple Watch audio intelligence features -- but given they already went through class action lawsuits on delaying Siri AI for 2 years, seemed far-fetched. Now we'll see where this goes.",
    "author_name": "Mark Gurman",
-   "likes": 548,
+   "likes": 550,
    "story": "Apple delays the public release of Apple Watch's Siri Recap and Live Rewind to “refine them and address feedback”, following privacy concerns about the features"
   },
   {
-   "title": "Gemini Agent",
-   "url": "https://gemini.google/overview/agent/",
+   "title": "DeepSeek-v4.1-Flash-1214",
+   "url": "https://api-docs.deepseek.com/zh-cn/updates/",
    "source": "Hacker News",
-   "published_at": "2026-12-14T17:12:31Z",
-   "text": "539 points and 261 comments on Hacker News.",
-   "points": 539,
-   "discussion": "https://news.ycombinator.com/item?id=50893169"
-  },
-  {
-   "title": "Sources: Nvidia signed a contract earlier in 2026 that gave Amazon 364 days to pay for chip deliver…",
-   "url": "https://www.ft.com/content/a825f06a-ebb9-42d8-9cae-433dc71b181d",
-   "source": "Financial Times",
-   "published_at": "2026-12-15T05:50:56Z",
-   "text": "Sources: Nvidia signed a contract earlier in 2026 that gave Amazon 364 days to pay for chip deliveries; Nvidia gave Meta 90 days, both well above standard terms. Nvidia has given Amazon up to a year to pay for tens of billions of dollars of its AI chips as it looks to shore up its market dominance …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
-   "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
-   "source": "Hacker News",
-   "published_at": "2026-12-15T00:05:28Z",
-   "text": "106 points and 83 comments on Hacker News.",
-   "points": 106,
-   "discussion": "https://news.ycombinator.com/item?id=50899093"
+   "published_at": "2026-12-14T12:40:17Z",
+   "text": "2185 points and 914 comments on Hacker News.",
+   "points": 2185,
+   "discussion": "https://news.ycombinator.com/item?id=50889013"
   },
   {
    "title": "NYC-based NetBox Labs, which provides open-source software for managing data center networks, raise…",
@@ -127,12 +110,30 @@
    "via": "Techmeme"
   },
   {
-   "title": "The UK CMA imposes an interim order requiring Meta to keep rival AI agents on WhatsApp as it probes…",
-   "url": "https://www.reuters.com/technology/uks-competition-watchdog-orders-meta-allow-rival-ai-agents-operate-whatsapp-2026-12-14/",
+   "title": "Gemini Agent",
+   "url": "https://gemini.google/overview/agent/",
+   "source": "Hacker News",
+   "published_at": "2026-12-14T17:12:31Z",
+   "text": "544 points and 261 comments on Hacker News.",
+   "points": 544,
+   "discussion": "https://news.ycombinator.com/item?id=50893169"
+  },
+  {
+   "title": "Sources: Nvidia tells Chinese customers it is halting shipments of L20, RTX Pro 5000, RTX Pro 5500,…",
+   "url": "https://www.reuters.com/world/china/nvidia-halts-china-shipments-ai-chips-that-comply-with-us-export-rules-sources-2026-12-15/",
    "source": "Reuters",
-   "published_at": "2026-12-14T18:50:42Z",
-   "text": "The UK CMA imposes an interim order requiring Meta to keep rival AI agents on WhatsApp as it probes whether the company is favoring its own AI tools on the app. Britain's competition regulator said on Monday it had imposed an interim order requiring Meta (META.O) to allow rival AI agents …",
+   "published_at": "2026-12-15T06:15:46Z",
+   "text": "Sources: Nvidia tells Chinese customers it is halting shipments of L20, RTX Pro 5000, RTX Pro 5500, and RTX Pro 6000D, four chips compliant with US export rules. Nvidia has told Chinese customers it is suspending shipments of several AI chips that comply with US export controls …",
    "via": "Techmeme"
+  },
+  {
+   "title": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
+   "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+   "source": "Hacker News",
+   "published_at": "2026-12-15T00:05:28Z",
+   "text": "106 points and 84 comments on Hacker News.",
+   "points": 106,
+   "discussion": "https://news.ycombinator.com/item?id=50899093"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
