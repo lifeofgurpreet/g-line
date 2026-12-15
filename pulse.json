@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-15T09:26:41Z",
+ "generated_at": "2026-12-15T09:57:31Z",
  "items": [
   {
    "title": "OpenAI launches Skydive, a ChatGPT computer-use tool driven by voice or text that it says responds…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-14T17:52:31Z",
    "text": "Make your own Home Screen widgets with Claude. Describe what you want to see, like notes for your next meeting or a pickleball scoreboard, and Claude builds it. Widgets can pull from an app you connect and stay up to date. Now in beta on iOS and Android.",
    "author_name": "Claude",
-   "likes": 77303,
+   "likes": 78088,
    "story": "Anthropic says users can now ask Claude to build custom widgets for their iPhone, iPad, or Android home screens, available in beta on Pro, Max, and Ultra plans"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-14T12:28:35Z",
    "text": "🚀 DeepSeek-V4.1-Flash-1214 is here! More autonomy. Less effort. Now live across Web, App & API, with stronger agentic capabilities and faster task completion. API calls remain unchanged. V4.1-Flash-1214 systematically addresses key limitations of its predecessor and…",
    "author_name": "DeepSeek",
-   "likes": 46373,
+   "likes": 46508,
    "story": "DeepSeek releases DeepSeek-V4.1-Flash-1214, an update that narrows the gap with top closed models in coding and shows steady progress on internal RSI tasks"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
    "source": "Hacker News",
    "published_at": "2026-12-15T00:41:50Z",
-   "text": "587 points and 261 comments on Hacker News.",
-   "points": 587,
+   "text": "602 points and 270 comments on Hacker News.",
+   "points": 602,
    "discussion": "https://news.ycombinator.com/item?id=50899404"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-14T18:44:16Z",
    "text": "In the spring of 2025, I enrolled an AI agent in an online, accredited college. It worked for over a year and finally graduated with an associates degree. Wrote an essay about the entire experience and reflections I had along the way:",
    "author_name": "Riley Walz",
-   "likes": 7079,
+   "likes": 7122,
    "story": "Software engineer Riley Walz reflects on enrolling an AI agent at an accredited online college and earning an associate degree “without learning a single thing”",
    "links": [
     "https://www.nytimes.com/interactive/2026/12/14/opinion/ai-college-education.html?unlocked_article_code=1.X1E.kFaJ.fjq4FQa3ZPuX&smid=url-share"
@@ -75,11 +75,11 @@
    "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   },
   {
-   "title": "Sources: as Trump pushed for Huang's return, DNI Clayton connected Nvidia's counsel to Vance's nati…",
-   "url": "https://www.nytimes.com/2026/12/14/technology/jensen-huang-nvidia-trump-jay-clayton.html?unlocked_article_code=1.YFE.2vzQ.ofgAPUGHiAa4&smid=nytcore-ios-share",
-   "source": "New York Times",
-   "published_at": "2026-12-15T00:31:02Z",
-   "text": "Sources: as Trump pushed for Huang's return, DNI Clayton connected Nvidia's counsel to Vance's national security adviser, who said Huang was not a natsec threat. Jay Clayton, the director of national intelligence, and Cliff Sims, JD Vance's national security adviser …",
+   "title": "Cloudflare, in its first agreement dedicating hardware to one customer, signs a seven-year, $8.6B+…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-14/cloudflare-signs-8-6-billion-computing-deal-with-major-ai-lab",
+   "source": "Elena Eisenstadt / Bloomberg",
+   "published_at": "2026-12-14T23:02:15Z",
+   "text": "Cloudflare, in its first agreement dedicating hardware to one customer, signs a seven-year, $8.6B+ deal with an unnamed US AI lab, including $7.9B for CPU infra. Cloudflare Inc. said it signed a seven-year deal worth more than $8.6 billion with a leading US-based AI company for computing infrastructure …",
    "via": "Techmeme"
   },
   {
@@ -89,7 +89,7 @@
    "published_at": "2026-12-14T18:46:24Z",
    "text": "Predicted several times that Apple would end up delaying, rebuilding or killing the Apple Watch audio intelligence features -- but given they already went through class action lawsuits on delaying Siri AI for 2 years, seemed far-fetched. Now we'll see where this goes.",
    "author_name": "Mark Gurman",
-   "likes": 541,
+   "likes": 544,
    "story": "Apple delays the public release of Apple Watch's Siri Recap and Live Rewind to “refine them and address feedback”, following privacy concerns about the features"
   },
   {
@@ -97,26 +97,9 @@
    "url": "https://gemini.google/overview/agent/",
    "source": "Hacker News",
    "published_at": "2026-12-14T17:12:31Z",
-   "text": "527 points and 261 comments on Hacker News.",
-   "points": 527,
+   "text": "532 points and 261 comments on Hacker News.",
+   "points": 532,
    "discussion": "https://news.ycombinator.com/item?id=50893169"
-  },
-  {
-   "title": "Cloudflare, in its first agreement dedicating hardware to one customer, signs a seven-year, $8.6B+…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-14/cloudflare-signs-8-6-billion-computing-deal-with-major-ai-lab",
-   "source": "Elena Eisenstadt / Bloomberg",
-   "published_at": "2026-12-14T23:02:15Z",
-   "text": "Cloudflare, in its first agreement dedicating hardware to one customer, signs a seven-year, $8.6B+ deal with an unnamed US AI lab, including $7.9B for CPU infra. Cloudflare Inc. said it signed a seven-year deal worth more than $8.6 billion with a leading US-based AI company for computing infrastructure …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
-   "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
-   "source": "Hacker News",
-   "published_at": "2026-12-15T00:05:28Z",
-   "text": "105 points and 75 comments on Hacker News.",
-   "points": 105,
-   "discussion": "https://news.ycombinator.com/item?id=50899093"
   },
   {
    "title": "Sources: Nvidia signed a contract earlier in 2026 that gave Amazon 364 days to pay for chip deliver…",
@@ -127,11 +110,28 @@
    "via": "Techmeme"
   },
   {
+   "title": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
+   "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+   "source": "Hacker News",
+   "published_at": "2026-12-15T00:05:28Z",
+   "text": "105 points and 78 comments on Hacker News.",
+   "points": 105,
+   "discussion": "https://news.ycombinator.com/item?id=50899093"
+  },
+  {
    "title": "NYC-based NetBox Labs, which provides open-source software for managing data center networks, raise…",
    "url": "https://siliconangle.com/2026/12/14/network-visibility-startup-netbox-labs-nabs-85m-investment-backed-by-tech-giants/",
    "source": "Maria Deutscher / SiliconAN…",
    "published_at": "2026-12-15T05:55:44Z",
    "text": "NYC-based NetBox Labs, which provides open-source software for managing data center networks, raised an $85M Series C led by Lead Edge Capital. NetBox Labs Inc., a provider of open-source software for managing data center networks, today disclosed that it has raised $85 million in funding.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Unsealed court docs detail Meta's Project Vellum, an industrial-scale operation to buy physical boo…",
+   "url": "https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors",
+   "source": "Hassan Ali Kanu / Politico",
+   "published_at": "2026-12-14T12:15:42Z",
+   "text": "Unsealed court docs detail Meta's Project Vellum, an industrial-scale operation to buy physical books, cut off their spines, and scan the text to train its AI",
    "via": "Techmeme"
   }
  ],
