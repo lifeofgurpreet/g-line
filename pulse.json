@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-15T09:57:31Z",
+ "generated_at": "2026-12-15T10:28:01Z",
  "items": [
   {
    "title": "OpenAI launches Skydive, a ChatGPT computer-use tool driven by voice or text that it says responds…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-14T17:52:31Z",
    "text": "Make your own Home Screen widgets with Claude. Describe what you want to see, like notes for your next meeting or a pickleball scoreboard, and Claude builds it. Widgets can pull from an app you connect and stay up to date. Now in beta on iOS and Android.",
    "author_name": "Claude",
-   "likes": 78088,
+   "likes": 78752,
    "story": "Anthropic says users can now ask Claude to build custom widgets for their iPhone, iPad, or Android home screens, available in beta on Pro, Max, and Ultra plans"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-14T12:28:35Z",
    "text": "🚀 DeepSeek-V4.1-Flash-1214 is here! More autonomy. Less effort. Now live across Web, App & API, with stronger agentic capabilities and faster task completion. API calls remain unchanged. V4.1-Flash-1214 systematically addresses key limitations of its predecessor and…",
    "author_name": "DeepSeek",
-   "likes": 46508,
+   "likes": 46629,
    "story": "DeepSeek releases DeepSeek-V4.1-Flash-1214, an update that narrows the gap with top closed models in coding and shows steady progress on internal RSI tasks"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
    "source": "Hacker News",
    "published_at": "2026-12-15T00:41:50Z",
-   "text": "602 points and 270 comments on Hacker News.",
-   "points": 602,
+   "text": "624 points and 282 comments on Hacker News.",
+   "points": 624,
    "discussion": "https://news.ycombinator.com/item?id=50899404"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-14T18:44:16Z",
    "text": "In the spring of 2025, I enrolled an AI agent in an online, accredited college. It worked for over a year and finally graduated with an associates degree. Wrote an essay about the entire experience and reflections I had along the way:",
    "author_name": "Riley Walz",
-   "likes": 7122,
+   "likes": 7166,
    "story": "Software engineer Riley Walz reflects on enrolling an AI agent at an accredited online college and earning an associate degree “without learning a single thing”",
    "links": [
     "https://www.nytimes.com/interactive/2026/12/14/opinion/ai-college-education.html?unlocked_article_code=1.X1E.kFaJ.fjq4FQa3ZPuX&smid=url-share"
@@ -89,7 +89,7 @@
    "published_at": "2026-12-14T18:46:24Z",
    "text": "Predicted several times that Apple would end up delaying, rebuilding or killing the Apple Watch audio intelligence features -- but given they already went through class action lawsuits on delaying Siri AI for 2 years, seemed far-fetched. Now we'll see where this goes.",
    "author_name": "Mark Gurman",
-   "likes": 544,
+   "likes": 548,
    "story": "Apple delays the public release of Apple Watch's Siri Recap and Live Rewind to “refine them and address feedback”, following privacy concerns about the features"
   },
   {
@@ -97,8 +97,8 @@
    "url": "https://gemini.google/overview/agent/",
    "source": "Hacker News",
    "published_at": "2026-12-14T17:12:31Z",
-   "text": "532 points and 261 comments on Hacker News.",
-   "points": 532,
+   "text": "539 points and 261 comments on Hacker News.",
+   "points": 539,
    "discussion": "https://news.ycombinator.com/item?id=50893169"
   },
   {
@@ -114,8 +114,8 @@
    "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
    "source": "Hacker News",
    "published_at": "2026-12-15T00:05:28Z",
-   "text": "105 points and 78 comments on Hacker News.",
-   "points": 105,
+   "text": "106 points and 83 comments on Hacker News.",
+   "points": 106,
    "discussion": "https://news.ycombinator.com/item?id=50899093"
   },
   {
@@ -127,11 +127,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Unsealed court docs detail Meta's Project Vellum, an industrial-scale operation to buy physical boo…",
-   "url": "https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors",
-   "source": "Hassan Ali Kanu / Politico",
-   "published_at": "2026-12-14T12:15:42Z",
-   "text": "Unsealed court docs detail Meta's Project Vellum, an industrial-scale operation to buy physical books, cut off their spines, and scan the text to train its AI",
+   "title": "The UK CMA imposes an interim order requiring Meta to keep rival AI agents on WhatsApp as it probes…",
+   "url": "https://www.reuters.com/technology/uks-competition-watchdog-orders-meta-allow-rival-ai-agents-operate-whatsapp-2026-12-14/",
+   "source": "Reuters",
+   "published_at": "2026-12-14T18:50:42Z",
+   "text": "The UK CMA imposes an interim order requiring Meta to keep rival AI agents on WhatsApp as it probes whether the company is favoring its own AI tools on the app. Britain's competition regulator said on Monday it had imposed an interim order requiring Meta (META.O) to allow rival AI agents …",
    "via": "Techmeme"
   }
  ],
