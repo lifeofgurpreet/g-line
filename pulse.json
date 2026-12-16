@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T15:57:32Z",
+ "generated_at": "2026-12-16T16:30:19Z",
  "items": [
   {
    "title": "Sources: NY AG Letitia James is investigating what Nvidia's board and executives knew about Jensen…",
@@ -11,14 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
-   "url": "https://x.com/JeffDean/status/2133181605690683397",
-   "source": "𝕏 @JeffDean",
-   "published_at": "2026-12-16T12:45:02Z",
-   "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
-   "author_name": "Jeff Dean",
-   "likes": 4019,
-   "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
+   "title": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for…",
+   "url": "https://x.com/sundarpichai/status/2133230996388827377",
+   "source": "𝕏 @sundarpichai",
+   "published_at": "2026-12-16T16:01:17Z",
+   "text": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the hardest security tasks. It excels across seven core cyber defense capabilities: vulnerability discovery, exploitation, penetration testing, patching, reverse engineering…",
+   "author_name": "Sundar Pichai",
+   "likes": 3504,
+   "story": "Google unveils Gemini Titanium, its new frontier cybersecurity model, available to approved partners through Fairwind Beacon, a new tier of its Fairwind Program"
   },
   {
    "title": "Claude Code 2.1.348 released",
@@ -28,14 +28,14 @@
    "text": "Added attachments to the input of UserPromptSubmit hooks: the images and documents sent with the prompt, with a file path for each image · Added keys to select text and open links in fullscreen mode: Shift+Left at an empty prompt shows a cursor to select from, and Ctrl+] opens the link under it · Added CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP: with it set, claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting · Added a warning on stderr when claude -p continues although a managed hook couldn't run, timed out or returned invalid JSON (on Windows, only with te…"
   },
   {
-   "title": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there…",
-   "url": "https://x.com/firastopher/status/2133090892437180915",
-   "source": "𝕏 @firastopher",
-   "published_at": "2026-12-16T06:44:34Z",
-   "text": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there hasnt been a single use case for any ai that isn't related to violating our privacy and autonomy. You're selling your future all because you don't want to write your own emails.",
-   "author_name": "Firastopher 🇵🇸",
-   "likes": 22754,
-   "story": "GPT-6.3 Astra guessed a phone password from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon hit 1/5 and Opus 5.5 refused the task"
+   "title": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
+   "url": "https://x.com/JeffDean/status/2133181605690683397",
+   "source": "𝕏 @JeffDean",
+   "published_at": "2026-12-16T12:45:02Z",
+   "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
+   "author_name": "Jeff Dean",
+   "likes": 4397,
+   "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
   },
   {
    "title": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ult…",
@@ -46,30 +46,30 @@
    "via": "Techmeme"
   },
   {
-   "title": "AI attack tools are making margin calls on tech debt",
-   "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+   "title": "Gemini Titanium",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
    "source": "Hacker News",
-   "published_at": "2026-12-16T03:26:39Z",
-   "text": "378 points and 235 comments on Hacker News.",
-   "points": 378,
-   "discussion": "https://news.ycombinator.com/item?id=50914441"
+   "published_at": "2026-12-16T16:03:28Z",
+   "text": "85 points and 24 comments on Hacker News.",
+   "points": 85,
+   "discussion": "https://news.ycombinator.com/item?id=50921547"
   },
   {
-   "title": "“If I had this when my body started to decline, I would not have had all the mental anguish and sel…",
-   "url": "https://x.com/OpenAI/status/2132580140375040288",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-14T20:55:01Z",
-   "text": "“If I had this when my body started to decline, I would not have had all the mental anguish and self-deprecation that I had. But I’m so grateful that at 35, I now have something I lost forever.” @TheSteveWay to @DannyKurtzman of @The_Good_Bad_X when he tried Skydive in ChatGPT…",
-   "author_name": "OpenAI",
-   "likes": 19339,
-   "story": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help an even larger group struggling to do things on their computers"
+   "title": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there…",
+   "url": "https://x.com/firastopher/status/2133090892437180915",
+   "source": "𝕏 @firastopher",
+   "published_at": "2026-12-16T06:44:34Z",
+   "text": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there hasnt been a single use case for any ai that isn't related to violating our privacy and autonomy. You're selling your future all because you don't want to write your own emails.",
+   "author_name": "Firastopher 🇵🇸",
+   "likes": 27390,
+   "story": "GPT-6.3 Astra guessed a phone password from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon hit 1/5 and Opus 5.5 refused the task"
   },
   {
-   "title": "Previewing the Model Hardware Standard",
-   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+   "title": "Disrupting a deceptive recruitment operation",
+   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
    "source": "Anthropic",
-   "published_at": "2026-12-16T15:53:18Z",
-   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
+   "published_at": "2026-12-16T16:27:09Z",
+   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
    "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
@@ -87,40 +87,33 @@
    "via": "Techmeme"
   },
   {
+   "title": "“If I had this when my body started to decline, I would not have had all the mental anguish and sel…",
+   "url": "https://x.com/OpenAI/status/2132580140375040288",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-14T20:55:01Z",
+   "text": "“If I had this when my body started to decline, I would not have had all the mental anguish and self-deprecation that I had. But I’m so grateful that at 35, I now have something I lost forever.” @TheSteveWay to @DannyKurtzman of @The_Good_Bad_X when he tried Skydive in ChatGPT…",
+   "author_name": "OpenAI",
+   "likes": 19380,
+   "story": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help an even larger group struggling to do things on their computers"
+  },
+  {
+   "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
+   "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+   "source": "Hacker News",
+   "published_at": "2026-12-16T15:54:59Z",
+   "text": "70 points and 10 comments on Hacker News.",
+   "points": 70,
+   "discussion": "https://news.ycombinator.com/item?id=50921426"
+  },
+  {
    "title": "New from the Anthropic Economic Index: how has AI changed work so far? In the US, AI seems to be ra…",
    "url": "https://x.com/AnthropicAI/status/2132984863087059173",
    "source": "𝕏 @AnthropicAI",
    "published_at": "2026-12-15T23:43:14Z",
    "text": "New from the Anthropic Economic Index: how has AI changed work so far? In the US, AI seems to be raising productivity. Workers in industries exposed to AI (such as software or banking) have become 20% more productive since 2022. By contrast, other, less-exposed industries have…",
    "author_name": "Anthropic",
-   "likes": 2423,
+   "likes": 2469,
    "story": "Study: AI has added an estimated 0.3-1 percentage points to annual US labor productivity growth since 2025, but has not visibly affected unemployment or wages"
-  },
-  {
-   "title": "Gemini Decision 2",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-   "source": "Hacker News",
-   "published_at": "2026-12-15T22:07:20Z",
-   "text": "540 points and 157 comments on Hacker News.",
-   "points": 540,
-   "discussion": "https://news.ycombinator.com/item?id=50911482"
-  },
-  {
-   "title": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live tar…",
-   "url": "https://openai.com/index/dynamic-weird-machine-programming",
-   "source": "Dave Aitel / OpenAI",
-   "published_at": "2026-12-16T02:55:53Z",
-   "text": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial. When we started building Aardvark nearly two years ago, we learned that finding bugs was often much easier than validating them.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Go Contributions in the LLM Era",
-   "url": "https://go.dev/blog/llm-era",
-   "source": "Hacker News",
-   "published_at": "2026-12-15T14:53:47Z",
-   "text": "493 points and 180 comments on Hacker News.",
-   "points": 493,
-   "discussion": "https://news.ycombinator.com/item?id=50905666"
   },
   {
    "title": "Enterprise AI adoption is driving silent hiring freezes, unfilled roles, and attrition, not mass la…",
@@ -129,6 +122,15 @@
    "published_at": "2026-12-16T14:51:01Z",
    "text": "Enterprise AI adoption is driving silent hiring freezes, unfilled roles, and attrition, not mass layoffs; nearly 2M Americans have been unemployed for 6+ months. Big employers are quietly leaving roles unfilled and canceling open positions — Artificial intelligence is causing tens …",
    "via": "Techmeme"
+  },
+  {
+   "title": "Opensky – The best open-source alternative to OpenAI Skydive",
+   "url": "https://github.com/saadkamal/opensky",
+   "source": "Hacker News",
+   "published_at": "2026-12-16T15:19:06Z",
+   "text": "83 points and 28 comments on Hacker News.",
+   "points": 83,
+   "discussion": "https://news.ycombinator.com/item?id=50920909"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
