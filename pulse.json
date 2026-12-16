@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T17:02:20Z",
+ "generated_at": "2026-12-16T17:35:36Z",
  "items": [
   {
    "title": "Google unveils Gemini Titanium, its new frontier cybersecurity model, available to approved partner…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-16T12:45:02Z",
    "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
    "author_name": "Jeff Dean",
-   "likes": 4787,
+   "likes": 5170,
    "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-16T06:44:34Z",
    "text": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there hasnt been a single use case for any ai that isn't related to violating our privacy and autonomy. You're selling your future all because you don't want to write your own emails.",
    "author_name": "Firastopher 🇵🇸",
-   "likes": 31529,
+   "likes": 35352,
    "story": "GPT-6.3 Astra guessed a phone password from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon hit 1/5 and Opus 5.5 refused the task"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
    "source": "Hacker News",
    "published_at": "2026-12-16T15:54:59Z",
-   "text": "146 points and 39 comments on Hacker News.",
-   "points": 146,
+   "text": "205 points and 55 comments on Hacker News.",
+   "points": 205,
    "discussion": "https://news.ycombinator.com/item?id=50921426"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-14T20:55:01Z",
    "text": "“If I had this when my body started to decline, I would not have had all the mental anguish and self-deprecation that I had. But I’m so grateful that at 35, I now have something I lost forever.” @TheSteveWay to @DannyKurtzman of @The_Good_Bad_X when he tried Skydive in ChatGPT…",
    "author_name": "OpenAI",
-   "likes": 19434,
+   "likes": 19475,
    "story": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help an even larger group struggling to do things on their computers"
   },
   {
@@ -87,23 +87,33 @@
    "via": "Techmeme"
   },
   {
+   "title": "New from the Anthropic Economic Index: how has AI changed work so far? In the US, AI seems to be ra…",
+   "url": "https://x.com/AnthropicAI/status/2132984863087059173",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-12-15T23:43:14Z",
+   "text": "New from the Anthropic Economic Index: how has AI changed work so far? In the US, AI seems to be raising productivity. Workers in industries exposed to AI (such as software or banking) have become 20% more productive since 2022. By contrast, other, less-exposed industries have…",
+   "author_name": "Anthropic",
+   "likes": 2534,
+   "story": "Study: AI has added an estimated 0.3-1 percentage points to annual US labor productivity growth since 2025, but has not visibly affected unemployment or wages"
+  },
+  {
+   "title": "Allstate has been attacked almost continuously by AI tools",
+   "url": "https://www.allstate.com/serviceupdate",
+   "source": "Hacker News",
+   "published_at": "2026-12-16T16:22:03Z",
+   "text": "105 points and 46 comments on Hacker News.",
+   "points": 105,
+   "discussion": "https://news.ycombinator.com/item?id=50921788"
+  },
+  {
    "title": "BREAKING: Nobel Prize winner David Baker just apologized after AI flagged his Nature paper for what…",
    "url": "https://x.com/ChatGPTGoneWild/status/2132979013404569605",
    "source": "𝕏 @ChatGPTGoneWild",
    "published_at": "2026-12-15T23:20:00Z",
    "text": "BREAKING: Nobel Prize winner David Baker just apologized after AI flagged his Nature paper for what appears to be computer-generated random numbers passed off as real data, per Blacklight Science. His lab is now remeasuring.",
    "author_name": "ChatGPT",
-   "likes": 19983,
+   "likes": 20548,
    "story": "Blacklight Science used AI to analyze 1M+ scientific papers, finding 500 with possible errors or fraud; Nobel laureate David Baker is investigating his work"
-  },
-  {
-   "title": "Opensky – Open-source alternative to OpenAI Skydive",
-   "url": "https://github.com/saadkamal/opensky",
-   "source": "Hacker News",
-   "published_at": "2026-12-16T15:19:06Z",
-   "text": "114 points and 37 comments on Hacker News.",
-   "points": 114,
-   "discussion": "https://news.ycombinator.com/item?id=50920909"
   },
   {
    "title": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ult…",
@@ -114,20 +124,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "AI attack tools are making margin calls on tech debt",
-   "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+   "title": "Opensky – Open-source alternative to OpenAI Skydive",
+   "url": "https://github.com/saadkamal/opensky",
    "source": "Hacker News",
-   "published_at": "2026-12-16T03:26:39Z",
-   "text": "404 points and 247 comments on Hacker News.",
-   "points": 404,
-   "discussion": "https://news.ycombinator.com/item?id=50914441"
-  },
-  {
-   "title": "Previewing the Model Hardware Standard",
-   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
-   "source": "Anthropic",
-   "published_at": "2026-12-16T15:59:16Z",
-   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
+   "published_at": "2026-12-16T15:19:06Z",
+   "text": "152 points and 47 comments on Hacker News.",
+   "points": 152,
+   "discussion": "https://news.ycombinator.com/item?id=50920909"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
