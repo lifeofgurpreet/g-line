@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T13:13:20Z",
+ "generated_at": "2026-12-16T13:46:21Z",
  "items": [
   {
-   "title": "UK PM Andy Burnham is using the UK's newly assumed G20 presidency to establish global “trusted AI”…",
-   "url": "https://www.ft.com/content/ffb0c5e9-2dfe-4133-81ca-129d35a39e66",
-   "source": "Lucy Fisher / Financial Tim…",
-   "published_at": "2026-12-16T11:02:30Z",
-   "text": "UK PM Andy Burnham is using the UK's newly assumed G20 presidency to establish global “trusted AI” guardrails, targeting a deal at the November 2027 summit. Prime minister faces struggle to draw up global plans as the US and China debate need for stronger regulation of artificial intelligence",
+   "title": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help a muc…",
+   "url": "https://www.platformer.news/openais-skydive-feels-like-the-future/",
+   "source": "Casey Newton / Platformer",
+   "published_at": "2026-12-16T06:40:54Z",
+   "text": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help a much larger group struggling with everyday computing tasks. On Friday afternoon, Ari Weinstein gave a product demonstration that blew my mind. — Weinstein, who works on computer use …",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-16T12:45:02Z",
    "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
    "author_name": "Jeff Dean",
-   "likes": 536,
+   "likes": 1532,
    "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
   },
   {
@@ -34,15 +34,15 @@
    "published_at": "2026-12-16T00:24:48Z",
    "text": "GPT-6.3 Astra can guess your phone password from a video. In 4 out of 5 videos taken with the phone screen completely obscured, 6.3 Astra guessed the correct password within its first 10 tries.",
    "author_name": "Intelligence (DesignArena)",
-   "likes": 24615,
+   "likes": 25459,
    "story": "GPT-6.3 Astra guessed a phone password from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon hit 1/5 and Opus 5.5 refused the task"
   },
   {
-   "title": "Blacklight Science used AI to analyze 1M+ scientific papers, finding 500 with possible errors or fr…",
-   "url": "https://www.nytimes.com/2026/12/15/science/ai-science-fraud-errors.html?unlocked_article_code=1.YFE.yfSU.QsJzirWKiiPc",
-   "source": "New York Times",
-   "published_at": "2026-12-16T12:15:55Z",
-   "text": "Blacklight Science used AI to analyze 1M+ scientific papers, finding 500 with possible errors or fraud; Nobel laureate David Baker is investigating his work. Researchers once feared A.I. would enable greater deception in research. Now it is helping to ferret out inaccuracies …",
+   "title": "UK PM Andy Burnham is using the UK's newly assumed G20 presidency to establish global “trusted AI”…",
+   "url": "https://www.ft.com/content/ffb0c5e9-2dfe-4133-81ca-129d35a39e66",
+   "source": "Lucy Fisher / Financial Tim…",
+   "published_at": "2026-12-16T11:02:30Z",
+   "text": "UK PM Andy Burnham is using the UK's newly assumed G20 presidency to establish global “trusted AI” guardrails, targeting a deal at the November 2027 summit. Prime minister faces struggle to draw up global plans as the US and China debate need for stronger regulation of artificial intelligence",
    "via": "Techmeme"
   },
   {
@@ -50,19 +50,19 @@
    "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
    "source": "Hacker News",
    "published_at": "2026-12-16T11:02:32Z",
-   "text": "323 points and 180 comments on Hacker News.",
-   "points": 323,
+   "text": "389 points and 222 comments on Hacker News.",
+   "points": 389,
    "discussion": "https://news.ycombinator.com/item?id=50917761"
   },
   {
-   "title": "“If I had this when my body started to decline, I would not have had all the mental anguish and sel…",
-   "url": "https://x.com/OpenAI/status/2132580140375040288",
+   "title": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting t…",
+   "url": "https://x.com/OpenAI/status/2132963443158511930",
    "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-14T20:55:01Z",
-   "text": "“If I had this when my body started to decline, I would not have had all the mental anguish and self-deprecation that I had. But I’m so grateful that at 35, I now have something I lost forever.” @TheSteveWay to @DannyKurtzman of @The_Good_Bad_X when he tried Skydive in ChatGPT…",
+   "published_at": "2026-12-15T22:18:08Z",
+   "text": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions. We describe a new exploitation technique called dynamic weird machine programming, where a model…",
    "author_name": "OpenAI",
-   "likes": 19054,
-   "story": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help a much larger group struggling with everyday computing tasks"
+   "likes": 3924,
+   "story": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial"
   },
   {
    "title": "Policy principles for embedding independent evaluators in frontier AI companies",
@@ -79,11 +79,11 @@
    "text": "It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling. I'll share some of my own experiments and dig into how it achieved these results. 2D animated AI mega-slop Matthew Berman shared his result for the prompt \"Make the most AI-slop video you possibly can\". I couldn't resist trying that exact prompt myself. I ran it using the ChatGPT iOS app, in a fresh \"Work\" session using GPT-6.3 Astra Ultra."
   },
   {
-   "title": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ult…",
-   "url": "https://www.nytimes.com/2026/12/16/technology/ai-lawsuit-states-new-mexico.html?unlocked_article_code=1.YVE.h_oJ.3KVLEMxCn8M8&smid=url-share",
-   "source": "Cecilia Kang / New York Tim…",
-   "published_at": "2026-12-16T12:30:54Z",
-   "text": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ultrahazardous activity”, seeking to halt new advanced AI models. A group of states led by New Mexico urged a federal court to force OpenAI, Anthropic and others to more safely develop technology …",
+   "title": "Blacklight Science used AI to analyze 1M+ scientific papers, finding 500 with possible errors or fr…",
+   "url": "https://www.nytimes.com/2026/12/15/science/ai-science-fraud-errors.html?unlocked_article_code=1.YFE.yfSU.QsJzirWKiiPc",
+   "source": "New York Times",
+   "published_at": "2026-12-16T12:15:55Z",
+   "text": "Blacklight Science used AI to analyze 1M+ scientific papers, finding 500 with possible errors or fraud; Nobel laureate David Baker is investigating his work. Researchers once feared A.I. would enable greater deception in research. Now it is helping to ferret out inaccuracies …",
    "via": "Techmeme"
   },
   {
@@ -93,7 +93,7 @@
    "published_at": "2026-12-15T18:01:11Z",
    "text": "Lyria 4 is our newest music model for creators and artists. It maps out a song using your own recordings, so you can rework sections, genres, or stems without starting over.",
    "author_name": "Google DeepMind",
-   "likes": 4264,
+   "likes": 4293,
    "story": "Google debuts Lyria 4, a music generation model that maps a timestamped song outline before rendering 48kHz audio and lets users edit one section or instrument"
   },
   {
@@ -101,8 +101,8 @@
    "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
    "source": "Hacker News",
    "published_at": "2026-12-16T03:26:39Z",
-   "text": "295 points and 201 comments on Hacker News.",
-   "points": 295,
+   "text": "308 points and 205 comments on Hacker News.",
+   "points": 308,
    "discussion": "https://news.ycombinator.com/item?id=50914441"
   },
   {
@@ -112,15 +112,15 @@
    "published_at": "2026-12-15T23:43:14Z",
    "text": "New from the Anthropic Economic Index: how has AI changed work so far? In the US, AI seems to be raising productivity. Workers in industries exposed to AI (such as software or banking) have become 20% more productive since 2022. By contrast, other, less-exposed industries have…",
    "author_name": "Anthropic",
-   "likes": 2224,
+   "likes": 2261,
    "story": "Study: AI has added an estimated 0.3-1 percentage points to annual US labor productivity growth since 2025, but has not visibly affected unemployment or pay"
   },
   {
-   "title": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterp…",
-   "url": "https://openai.com/signals/enterprise-data/",
-   "source": "OpenAI",
-   "published_at": "2026-12-16T11:20:58Z",
-   "text": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterprise output tokens in November, up from 38% in May 2026. What frontier firms tell us about how enterprise AI will evolve in 2027. … Introduction — AI usage is rapidly growing across enterprises …",
+   "title": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ult…",
+   "url": "https://www.nytimes.com/2026/12/16/technology/ai-lawsuit-states-new-mexico.html?unlocked_article_code=1.YVE.h_oJ.3KVLEMxCn8M8&smid=url-share",
+   "source": "Cecilia Kang / New York Tim…",
+   "published_at": "2026-12-16T12:30:54Z",
+   "text": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ultrahazardous activity”, seeking to halt new advanced AI models. A group of states led by New Mexico urged a federal court to force OpenAI, Anthropic and others to more safely develop technology …",
    "via": "Techmeme"
   },
   {
@@ -128,8 +128,8 @@
    "url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444",
    "source": "Hacker News",
    "published_at": "2026-12-16T09:15:56Z",
-   "text": "73 points and 27 comments on Hacker News.",
-   "points": 73,
+   "text": "83 points and 30 comments on Hacker News.",
+   "points": 83,
    "discussion": "https://news.ycombinator.com/item?id=50916885"
   }
  ],
