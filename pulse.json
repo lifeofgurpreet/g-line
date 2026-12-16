@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T19:43:27Z",
+ "generated_at": "2026-12-16T20:16:24Z",
  "items": [
   {
    "title": "Google unveils Gemini Titanium, its new frontier cybersecurity model, available to approved partner…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-16T12:45:02Z",
    "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
    "author_name": "Jeff Dean",
-   "likes": 6501,
+   "likes": 6725,
    "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-16T06:44:34Z",
    "text": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there hasnt been a single use case for any ai that isn't related to violating our privacy and autonomy. You're selling your future all because you don't want to write your own emails.",
    "author_name": "Firastopher 🇵🇸",
-   "likes": 46511,
+   "likes": 49038,
    "story": "GPT-6.3 Astra guessed a phone's four-digit PIN from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon got 1/5 and Opus 5.5 refused"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://www.allstate.com/serviceupdate",
    "source": "Hacker News",
    "published_at": "2026-12-16T16:22:03Z",
-   "text": "290 points and 207 comments on Hacker News.",
-   "points": 290,
+   "text": "306 points and 219 comments on Hacker News.",
+   "points": 306,
    "discussion": "https://news.ycombinator.com/item?id=50921788"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-16T15:08:51Z",
    "text": "Introducing π₁: an action-native multi-modal model that follows complex prompts with dexterity and precision! π₁ completes tasks that are longer and much more complex, while reasoning at multiple levels. Watch it cook a dish, unload groceries, and make wire harnesses!",
    "author_name": "Physical Intelligence",
-   "likes": 5457,
+   "likes": 6034,
    "story": "Physical Intelligence introduces π1, a robot foundation model pre-trained with robotic actions as a first-class modality alongside images, videos, and language"
   },
   {
@@ -93,7 +93,7 @@
    "published_at": "2026-12-15T22:18:08Z",
    "text": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions. We describe a new exploitation technique called dynamic weird machine programming, where a model…",
    "author_name": "OpenAI",
-   "likes": 4411,
+   "likes": 4435,
    "story": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial"
   },
   {
@@ -101,16 +101,16 @@
    "url": "https://github.com/saadkamal/opensky",
    "source": "Hacker News",
    "published_at": "2026-12-16T15:19:06Z",
-   "text": "269 points and 77 comments on Hacker News.",
-   "points": 269,
+   "text": "297 points and 84 comments on Hacker News.",
+   "points": 297,
    "discussion": "https://news.ycombinator.com/item?id=50920909"
   },
   {
-   "title": "California law enforcement recovers $200M of stolen Nvidia chips from two tractor-trailers, describ…",
-   "url": "https://www.nytimes.com/2026/12/16/us/california-nvidia-stolen-chips.html?unlocked_article_code=1.YVE.fVdn.C18O4ua-NDQM&smid=url-share",
-   "source": "Yan Zhuang / New York Times",
-   "published_at": "2026-12-16T12:55:57Z",
-   "text": "California law enforcement recovers $200M of stolen Nvidia chips from two tractor-trailers, describing the heist as sophisticated, and arrests two suspects. The chips were stored in two tractor-trailers, the police said, describing the heist as the work of a sophisticated criminal syndicate.",
+   "title": "Adobe adds a toggle to turn off all generative AI features in Photoshop and Lightroom on web and de…",
+   "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+   "source": "Ivan Mehta / TechCrunch",
+   "published_at": "2026-12-16T14:31:03Z",
+   "text": "Adobe adds a toggle to turn off all generative AI features in Photoshop and Lightroom on web and desktop, after an NYT warning to freelance photographers. Adobe said today that it is rolling out a new setting in Creative Cloud apps like Lightroom and Photoshop to turn off all generative AI features.",
    "via": "Techmeme"
   },
   {
@@ -121,11 +121,11 @@
    "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   },
   {
-   "title": "Adobe adds a toggle to turn off all generative AI features in Photoshop and Lightroom on web and de…",
-   "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
-   "source": "Ivan Mehta / TechCrunch",
-   "published_at": "2026-12-16T14:31:03Z",
-   "text": "Adobe adds a toggle to turn off all generative AI features in Photoshop and Lightroom on web and desktop, after an NYT warning to freelance photographers. Adobe said today that it is rolling out a new setting in Creative Cloud apps like Lightroom and Photoshop to turn off all generative AI features.",
+   "title": "California law enforcement recovers $200M of stolen Nvidia chips from two tractor-trailers, blaming…",
+   "url": "https://www.nytimes.com/2026/12/16/us/california-nvidia-stolen-chips.html?unlocked_article_code=1.YVE.fVdn.C18O4ua-NDQM&smid=url-share",
+   "source": "Yan Zhuang / New York Times",
+   "published_at": "2026-12-16T12:55:57Z",
+   "text": "California law enforcement recovers $200M of stolen Nvidia chips from two tractor-trailers, blaming a “sophisticated criminal syndicate”, and arrests two men. The chips were stored in two tractor-trailers, the police said, describing the heist as the work of a sophisticated criminal syndicate.",
    "via": "Techmeme"
   }
  ],
