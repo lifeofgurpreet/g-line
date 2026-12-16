@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T19:11:38Z",
+ "generated_at": "2026-12-16T19:43:27Z",
  "items": [
   {
    "title": "Google unveils Gemini Titanium, its new frontier cybersecurity model, available to approved partner…",
@@ -17,15 +17,15 @@
    "published_at": "2026-12-16T12:45:02Z",
    "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
    "author_name": "Jeff Dean",
-   "likes": 6203,
+   "likes": 6501,
    "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
   },
   {
-   "title": "Claude Code 2.1.349 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+   "title": "Claude Code 2.1.350 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.350",
    "source": "Claude Code releases",
-   "published_at": "2026-12-16T18:15:07Z",
-   "text": "Added subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra). See and share feedback at · Added Claude Platform, a built-in plugin that searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions; turn it off in /plugin · Added a sign-in prompt when an MCP server or a claude.ai connector asks for authentication during a tool call · Added CLAUDE_CODE_WEB_SEARCH_MODEL to choose the model that runs web searches and summarizes the results"
+   "published_at": "2026-12-16T19:45:09Z",
+   "text": "Bug fixes and reliability improvements"
   },
   {
    "title": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there…",
@@ -34,7 +34,7 @@
    "published_at": "2026-12-16T06:44:34Z",
    "text": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there hasnt been a single use case for any ai that isn't related to violating our privacy and autonomy. You're selling your future all because you don't want to write your own emails.",
    "author_name": "Firastopher 🇵🇸",
-   "likes": 43956,
+   "likes": 46511,
    "story": "GPT-6.3 Astra guessed a phone's four-digit PIN from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon got 1/5 and Opus 5.5 refused"
   },
   {
@@ -50,19 +50,19 @@
    "url": "https://www.allstate.com/serviceupdate",
    "source": "Hacker News",
    "published_at": "2026-12-16T16:22:03Z",
-   "text": "259 points and 172 comments on Hacker News.",
-   "points": 259,
+   "text": "290 points and 207 comments on Hacker News.",
+   "points": 290,
    "discussion": "https://news.ycombinator.com/item?id=50921788"
   },
   {
-   "title": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting t…",
-   "url": "https://x.com/OpenAI/status/2132963443158511930",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-15T22:18:08Z",
-   "text": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions. We describe a new exploitation technique called dynamic weird machine programming, where a model…",
-   "author_name": "OpenAI",
-   "likes": 4381,
-   "story": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial"
+   "title": "Introducing π₁: an action-native multi-modal model that follows complex prompts with dexterity and…",
+   "url": "https://x.com/physical_int/status/2133217799464165405",
+   "source": "𝕏 @physical_int",
+   "published_at": "2026-12-16T15:08:51Z",
+   "text": "Introducing π₁: an action-native multi-modal model that follows complex prompts with dexterity and precision! π₁ completes tasks that are longer and much more complex, while reasoning at multiple levels. Watch it cook a dish, unload groceries, and make wire harnesses!",
+   "author_name": "Physical Intelligence",
+   "likes": 5457,
+   "story": "Physical Intelligence introduces π1, a robot foundation model pre-trained with robotic actions as a first-class modality alongside images, videos, and language"
   },
   {
    "title": "Disrupting a deceptive recruitment operation",
@@ -87,12 +87,22 @@
    "via": "Techmeme"
   },
   {
+   "title": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting t…",
+   "url": "https://x.com/OpenAI/status/2132963443158511930",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-15T22:18:08Z",
+   "text": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions. We describe a new exploitation technique called dynamic weird machine programming, where a model…",
+   "author_name": "OpenAI",
+   "likes": 4411,
+   "story": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial"
+  },
+  {
    "title": "Opensky – Open-source alternative to OpenAI Skydive",
    "url": "https://github.com/saadkamal/opensky",
    "source": "Hacker News",
    "published_at": "2026-12-16T15:19:06Z",
-   "text": "251 points and 74 comments on Hacker News.",
-   "points": 251,
+   "text": "269 points and 77 comments on Hacker News.",
+   "points": 269,
    "discussion": "https://news.ycombinator.com/item?id=50920909"
   },
   {
@@ -116,14 +126,6 @@
    "source": "Ivan Mehta / TechCrunch",
    "published_at": "2026-12-16T14:31:03Z",
    "text": "Adobe adds a toggle to turn off all generative AI features in Photoshop and Lightroom on web and desktop, after an NYT warning to freelance photographers. Adobe said today that it is rolling out a new setting in Creative Cloud apps like Lightroom and Photoshop to turn off all generative AI features.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Speaker-designee Hakeem Jeffries releases an “AI Bill of Rights”, laying out 10 pillars that detail…",
-   "url": "https://www.cnbc.com/2026/12/16/ai-bill-of-rights-hakeem-jeffries.html",
-   "source": "Justin Papp / CNBC",
-   "published_at": "2026-12-16T17:46:01Z",
-   "text": "Speaker-designee Hakeem Jeffries releases an “AI Bill of Rights”, laying out 10 pillars that detail Democrats' plan to regulate the tech in the next Congress. Choose CNBC as your preferred source on Google and never miss a moment from the most trusted name in business news.",
    "via": "Techmeme"
   }
  ],
