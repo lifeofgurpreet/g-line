@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T20:16:24Z",
+ "generated_at": "2026-12-16T20:49:43Z",
  "items": [
   {
    "title": "Google unveils Gemini Titanium, its new frontier cybersecurity model, available to approved partner…",
@@ -11,14 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
-   "url": "https://x.com/JeffDean/status/2133181605690683397",
-   "source": "𝕏 @JeffDean",
-   "published_at": "2026-12-16T12:45:02Z",
-   "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
-   "author_name": "Jeff Dean",
-   "likes": 6725,
-   "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
+   "title": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to sp…",
+   "url": "https://x.com/OfficialLoganK/status/2133291819282886742",
+   "source": "𝕏 @OfficialLoganK",
+   "published_at": "2026-12-16T20:02:59Z",
+   "text": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to speech models, including a brand new full Duplex model that can see, listen, and talk at the same time! Gemini Live 1 supports 70 languages, 2000 voices, and is production ready!",
+   "author_name": "Logan Kilpatrick",
+   "likes": 1445,
+   "story": "Google launches Gemini Live Duplex 1, its first full-duplex model that can see, listen, and talk at once, and Gemini Live 1, an upgrade from Gemini 4 Live"
   },
   {
    "title": "Claude Code 2.1.350 released",
@@ -28,14 +28,14 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there…",
-   "url": "https://x.com/firastopher/status/2133090892437180915",
-   "source": "𝕏 @firastopher",
-   "published_at": "2026-12-16T06:44:34Z",
-   "text": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there hasnt been a single use case for any ai that isn't related to violating our privacy and autonomy. You're selling your future all because you don't want to write your own emails.",
-   "author_name": "Firastopher 🇵🇸",
-   "likes": 49038,
-   "story": "GPT-6.3 Astra guessed a phone's four-digit PIN from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon got 1/5 and Opus 5.5 refused"
+   "title": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
+   "url": "https://x.com/JeffDean/status/2133181605690683397",
+   "source": "𝕏 @JeffDean",
+   "published_at": "2026-12-16T12:45:02Z",
+   "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
+   "author_name": "Jeff Dean",
+   "likes": 6892,
+   "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
   },
   {
    "title": "The FTC says Google agreed to pay $1B and let parents and schools use Search without AI Mode, marki…",
@@ -50,19 +50,19 @@
    "url": "https://www.allstate.com/serviceupdate",
    "source": "Hacker News",
    "published_at": "2026-12-16T16:22:03Z",
-   "text": "306 points and 219 comments on Hacker News.",
-   "points": 306,
+   "text": "320 points and 245 comments on Hacker News.",
+   "points": 320,
    "discussion": "https://news.ycombinator.com/item?id=50921788"
   },
   {
-   "title": "Introducing π₁: an action-native multi-modal model that follows complex prompts with dexterity and…",
-   "url": "https://x.com/physical_int/status/2133217799464165405",
-   "source": "𝕏 @physical_int",
-   "published_at": "2026-12-16T15:08:51Z",
-   "text": "Introducing π₁: an action-native multi-modal model that follows complex prompts with dexterity and precision! π₁ completes tasks that are longer and much more complex, while reasoning at multiple levels. Watch it cook a dish, unload groceries, and make wire harnesses!",
-   "author_name": "Physical Intelligence",
-   "likes": 6034,
-   "story": "Physical Intelligence introduces π1, a robot foundation model pre-trained with robotic actions as a first-class modality alongside images, videos, and language"
+   "title": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there…",
+   "url": "https://x.com/firastopher/status/2133090892437180915",
+   "source": "𝕏 @firastopher",
+   "published_at": "2026-12-16T06:44:34Z",
+   "text": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there hasnt been a single use case for any ai that isn't related to violating our privacy and autonomy. You're selling your future all because you don't want to write your own emails.",
+   "author_name": "Firastopher 🇵🇸",
+   "likes": 50794,
+   "story": "GPT-6.3 Astra guessed a phone's four-digit PIN from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon got 1/5 and Opus 5.5 refused"
   },
   {
    "title": "Disrupting a deceptive recruitment operation",
@@ -79,33 +79,6 @@
    "text": "It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling. I'll share some of my own experiments and dig into how it achieved these results. 2D animated AI mega-slop Matthew Berman shared his result for the prompt \"Make the most AI-slop video you possibly can\". I couldn't resist trying that exact prompt myself. I ran it using the ChatGPT iOS app, in a fresh \"Work\" session using GPT-6.3 Astra Ultra."
   },
   {
-   "title": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ult…",
-   "url": "https://www.nytimes.com/2026/12/16/technology/ai-lawsuit-states-new-mexico.html?unlocked_article_code=1.YVE.h_oJ.3KVLEMxCn8M8&smid=url-share",
-   "source": "Cecilia Kang / New York Tim…",
-   "published_at": "2026-12-16T12:30:54Z",
-   "text": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ultrahazardous activity”, seeking to halt new advanced AI models. A group of states led by New Mexico urged a federal court to force OpenAI, Anthropic and others to more safely develop technology …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting t…",
-   "url": "https://x.com/OpenAI/status/2132963443158511930",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-15T22:18:08Z",
-   "text": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions. We describe a new exploitation technique called dynamic weird machine programming, where a model…",
-   "author_name": "OpenAI",
-   "likes": 4435,
-   "story": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial"
-  },
-  {
-   "title": "Opensky – Open-source alternative to OpenAI Skydive",
-   "url": "https://github.com/saadkamal/opensky",
-   "source": "Hacker News",
-   "published_at": "2026-12-16T15:19:06Z",
-   "text": "297 points and 84 comments on Hacker News.",
-   "points": 297,
-   "discussion": "https://news.ycombinator.com/item?id=50920909"
-  },
-  {
    "title": "Adobe adds a toggle to turn off all generative AI features in Photoshop and Lightroom on web and de…",
    "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
    "source": "Ivan Mehta / TechCrunch",
@@ -114,19 +87,48 @@
    "via": "Techmeme"
   },
   {
+   "title": "Introducing π₁: an action-native multi-modal model that follows complex prompts with dexterity and…",
+   "url": "https://x.com/physical_int/status/2133217799464165405",
+   "source": "𝕏 @physical_int",
+   "published_at": "2026-12-16T15:08:51Z",
+   "text": "Introducing π₁: an action-native multi-modal model that follows complex prompts with dexterity and precision! π₁ completes tasks that are longer and much more complex, while reasoning at multiple levels. Watch it cook a dish, unload groceries, and make wire harnesses!",
+   "author_name": "Physical Intelligence",
+   "likes": 6454,
+   "story": "Source: AI robotics startup Physical Intelligence raised $1.5B led by Avenir and Lux Capital at a $20.6B valuation, up from $11.5B earlier this year"
+  },
+  {
+   "title": "Opensky – Open-source alternative to OpenAI Skydive",
+   "url": "https://github.com/saadkamal/opensky",
+   "source": "Hacker News",
+   "published_at": "2026-12-16T15:19:06Z",
+   "text": "308 points and 88 comments on Hacker News.",
+   "points": 308,
+   "discussion": "https://news.ycombinator.com/item?id=50920909"
+  },
+  {
+   "title": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting t…",
+   "url": "https://x.com/OpenAI/status/2132963443158511930",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-15T22:18:08Z",
+   "text": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions. We describe a new exploitation technique called dynamic weird machine programming, where a model…",
+   "author_name": "OpenAI",
+   "likes": 4455,
+   "story": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial"
+  },
+  {
+   "title": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ult…",
+   "url": "https://www.nytimes.com/2026/12/16/technology/ai-lawsuit-states-new-mexico.html?unlocked_article_code=1.YVE.h_oJ.3KVLEMxCn8M8&smid=url-share",
+   "source": "Cecilia Kang / New York Tim…",
+   "published_at": "2026-12-16T12:30:54Z",
+   "text": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ultrahazardous activity”, seeking to halt new advanced AI models. A group of states led by New Mexico urged a federal court to force OpenAI, Anthropic and others to more safely develop technology …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Previewing the Model Hardware Standard",
    "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
    "source": "Anthropic",
    "published_at": "2026-12-16T15:59:16Z",
    "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
-  },
-  {
-   "title": "California law enforcement recovers $200M of stolen Nvidia chips from two tractor-trailers, blaming…",
-   "url": "https://www.nytimes.com/2026/12/16/us/california-nvidia-stolen-chips.html?unlocked_article_code=1.YVE.fVdn.C18O4ua-NDQM&smid=url-share",
-   "source": "Yan Zhuang / New York Times",
-   "published_at": "2026-12-16T12:55:57Z",
-   "text": "California law enforcement recovers $200M of stolen Nvidia chips from two tractor-trailers, blaming a “sophisticated criminal syndicate”, and arrests two men. The chips were stored in two tractor-trailers, the police said, describing the heist as the work of a sophisticated criminal syndicate.",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
