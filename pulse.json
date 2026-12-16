@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T11:33:58Z",
+ "generated_at": "2026-12-16T12:06:47Z",
  "items": [
   {
-   "title": "GPT-6.3 Astra guessed a phone password from a video with the screen obscured within 10 tries on 4/5…",
-   "url": "https://x.com/intelligence_ai/status/2132995321836052915",
-   "source": "@intelligence_ai",
-   "published_at": "2026-12-16T11:30:52Z",
-   "text": "GPT-6.3 Astra guessed a phone password from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon hit 1/5 and Opus 5.5 refused the task. GPT-6.3 Astra can guess your phone password from a video. In 4 out of 5 videos taken with the phone screen completely obscured, 6.3 Astra guessed the correct password within its first 10 tries.",
+   "title": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help a muc…",
+   "url": "https://www.platformer.news/openais-skydive-feels-like-the-future/",
+   "source": "Casey Newton / Platformer",
+   "published_at": "2026-12-16T06:40:54Z",
+   "text": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help a much larger group struggling with everyday computing tasks. On Friday afternoon, Ari Weinstein gave a product demonstration that blew my mind. — Weinstein, who works on computer use …",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-15T20:19:30Z",
    "text": "Anthropic, OpenAI, and Meta have disrupted activity tied to an effort to deceptively recruit foreign nationals to support Russia’s war against Ukraine. Together, we’re sharing how the operation used each of our services:",
    "author_name": "Anthropic",
-   "likes": 13753,
+   "likes": 13999,
    "story": "Anthropic, OpenAI, and Meta jointly detail a Russian recruitment drive that used AI tools to trick young men in Africa and elsewhere into fighting in Ukraine",
    "links": [
     "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
@@ -37,15 +37,15 @@
    "published_at": "2026-12-15T21:48:31Z",
    "text": "Introducing Gemini Decision 2, our new SOTA decision model, with native image, audio, video, PDF, and text support. Gemini Decision 2 costs $0.10 per 1M input tokens and $0 for output tokens, with a free tier to get started! All with e2e latency of 120-170 ms + a 256K context…",
    "author_name": "Logan Kilpatrick",
-   "likes": 9932,
+   "likes": 9988,
    "story": "Google debuts Lyria 4, a music generation model that maps a timestamped song outline before rendering 48kHz audio and lets users edit one section or instrument"
   },
   {
-   "title": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help a muc…",
-   "url": "https://www.platformer.news/openais-skydive-feels-like-the-future/",
-   "source": "Casey Newton / Platformer",
-   "published_at": "2026-12-16T06:40:54Z",
-   "text": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help a much larger group struggling with everyday computing tasks. On Friday afternoon, Ari Weinstein gave a product demonstration that blew my mind. — Weinstein, who works on computer use …",
+   "title": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterp…",
+   "url": "https://openai.com/signals/enterprise-data/",
+   "source": "OpenAI",
+   "published_at": "2026-12-16T11:20:58Z",
+   "text": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterprise output tokens in November, up from 38% in May 2026. What frontier firms tell us about how enterprise AI will evolve in 2027. … Introduction — AI usage is rapidly growing across enterprises …",
    "via": "Techmeme"
   },
   {
@@ -53,19 +53,19 @@
    "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
    "source": "Hacker News",
    "published_at": "2026-12-16T11:02:32Z",
-   "text": "62 points and 21 comments on Hacker News.",
-   "points": 62,
+   "text": "150 points and 86 comments on Hacker News.",
+   "points": 150,
    "discussion": "https://news.ycombinator.com/item?id=50917761"
   },
   {
-   "title": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting t…",
-   "url": "https://x.com/OpenAI/status/2132963443158511930",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-15T22:18:08Z",
-   "text": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions. We describe a new exploitation technique called dynamic weird machine programming, where a model…",
-   "author_name": "OpenAI",
-   "likes": 3669,
-   "story": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial"
+   "title": "GPT-6.3 Astra can guess your phone password from a video. In 4 out of 5 videos taken with the phone…",
+   "url": "https://x.com/Intelligence_ai/status/2132995321836052915",
+   "source": "𝕏 @Intelligence_ai",
+   "published_at": "2026-12-16T00:24:48Z",
+   "text": "GPT-6.3 Astra can guess your phone password from a video. In 4 out of 5 videos taken with the phone screen completely obscured, 6.3 Astra guessed the correct password within its first 10 tries.",
+   "author_name": "Intelligence (DesignArena)",
+   "likes": 22925,
+   "story": "GPT-6.3 Astra guessed a phone password from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon hit 1/5 and Opus 5.5 refused the task"
   },
   {
    "title": "Policy principles for embedding independent evaluators in frontier AI companies",
@@ -82,12 +82,31 @@
    "text": "It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling. I'll share some of my own experiments and dig into how it achieved these results. 2D animated AI mega-slop Matthew Berman shared his result for the prompt \"Make the most AI-slop video you possibly can\". I couldn't resist trying that exact prompt myself. I ran it using the ChatGPT iOS app, in a fresh \"Work\" session using GPT-6.3 Astra Ultra."
   },
   {
-   "title": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterp…",
-   "url": "https://openai.com/signals/enterprise-data/",
-   "source": "OpenAI",
-   "published_at": "2026-12-16T11:20:58Z",
-   "text": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterprise output tokens in November, up from 38% in May 2026. What frontier firms tell us about how enterprise AI will evolve in 2027. … Introduction — AI usage is rapidly growing across enterprises …",
+   "title": "UK PM Andy Burnham is using the UK's newly assumed G20 presidency to establish global “trusted AI”…",
+   "url": "https://www.ft.com/content/ffb0c5e9-2dfe-4133-81ca-129d35a39e66",
+   "source": "Lucy Fisher / Financial Tim…",
+   "published_at": "2026-12-16T11:02:30Z",
+   "text": "UK PM Andy Burnham is using the UK's newly assumed G20 presidency to establish global “trusted AI” guardrails, targeting a deal at the November 2027 summit. Prime minister faces struggle to draw up global plans as the US and China debate need for stronger regulation of artificial intelligence",
    "via": "Techmeme"
+  },
+  {
+   "title": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting t…",
+   "url": "https://x.com/OpenAI/status/2132963443158511930",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-15T22:18:08Z",
+   "text": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions. We describe a new exploitation technique called dynamic weird machine programming, where a model…",
+   "author_name": "OpenAI",
+   "likes": 3721,
+   "story": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial"
+  },
+  {
+   "title": "We call upon Congress to protect open source and open-weight A.I.",
+   "url": "https://openintelligence.foundation/protect-open-models/",
+   "source": "Hacker News",
+   "published_at": "2026-12-16T00:36:57Z",
+   "text": "874 points and 299 comments on Hacker News.",
+   "points": 874,
+   "discussion": "https://news.ycombinator.com/item?id=50913048"
   },
   {
    "title": "isn't Copilot forced upon you in Windows",
@@ -96,17 +115,8 @@
    "published_at": "2026-12-15T23:16:01Z",
    "text": "isn't Copilot forced upon you in Windows",
    "author_name": "Ed Zitron",
-   "likes": 9543,
+   "likes": 9768,
    "story": "Sources: a Microsoft exec told staff that Copilot now has 80M+ weekly commercial users across paid and free tiers, more than double the figure from a year ago"
-  },
-  {
-   "title": "We call upon Congress to protect open source and open-weight A.I.",
-   "url": "https://openintelligence.foundation/protect-open-models/",
-   "source": "Hacker News",
-   "published_at": "2026-12-16T00:36:57Z",
-   "text": "851 points and 292 comments on Hacker News.",
-   "points": 851,
-   "discussion": "https://news.ycombinator.com/item?id=50913048"
   },
   {
    "title": "Introducing NVIDIA Nemotron 3.5 Decision, an open 8B model for the decisions inside your agents. Ro…",
@@ -115,7 +125,7 @@
    "published_at": "2026-12-15T16:03:36Z",
    "text": "Introducing NVIDIA Nemotron 3.5 Decision, an open 8B model for the decisions inside your agents. Route requests, check actions and prioritize tickets. Get probabilities for your supplied options in one pass. 1/6 🧵",
    "author_name": "NVIDIA AI",
-   "likes": 1345,
+   "likes": 1350,
    "story": "Nvidia releases Nemotron 3.5 Decision, an open ~8.5B-parameter decision model with a 128K-token context window and fast and accurate modes"
   },
   {
@@ -125,16 +135,8 @@
    "published_at": "2026-12-15T15:30:25Z",
    "text": "This is how open models will be shut out of the market — not through a direct ban but through liability that no developer can accept.",
    "author_name": "David Sacks",
-   "likes": 7537,
+   "likes": 7601,
    "story": "The draft US SAFE AI Act would make developers liable for foreseeable harm from frontier models and let CAISI block open-weight releases over safety issues"
-  },
-  {
-   "title": "The Trump administration is asking Congress to provide $50B in AI-related DOD funding; Emil Michael…",
-   "url": "https://www.washingtonpost.com/national-security/2026/12/15/boost-ai-capacity-pentagon-requests-50-billion-computing-power/",
-   "source": "Washington Post",
-   "published_at": "2026-12-16T03:21:25Z",
-   "text": "The Trump administration is asking Congress to provide $50B in AI-related DOD funding; Emil Michael says it is a “fraction” of AI spending in the private sector. The figure illustrates the significant costs of the war-fighting and intelligence community's AI transformation.",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
