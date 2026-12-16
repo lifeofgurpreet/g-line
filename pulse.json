@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T12:40:26Z",
+ "generated_at": "2026-12-16T13:13:20Z",
  "items": [
   {
    "title": "UK PM Andy Burnham is using the UK's newly assumed G20 presidency to establish global “trusted AI”…",
@@ -11,17 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic, OpenAI, and Meta have disrupted activity tied to an effort to deceptively recruit foreig…",
-   "url": "https://x.com/AnthropicAI/status/2132933588140392879",
-   "source": "𝕏 @AnthropicAI",
-   "published_at": "2026-12-15T20:19:30Z",
-   "text": "Anthropic, OpenAI, and Meta have disrupted activity tied to an effort to deceptively recruit foreign nationals to support Russia’s war against Ukraine. Together, we’re sharing how the operation used each of our services:",
-   "author_name": "Anthropic",
-   "likes": 14232,
-   "story": "Anthropic, OpenAI, and Meta jointly detail a Russian recruitment drive that used AI tools to trick young men in Africa and elsewhere into fighting in Ukraine",
-   "links": [
-    "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
-   ]
+   "title": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
+   "url": "https://x.com/JeffDean/status/2133181605690683397",
+   "source": "𝕏 @JeffDean",
+   "published_at": "2026-12-16T12:45:02Z",
+   "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
+   "author_name": "Jeff Dean",
+   "likes": 536,
+   "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
   },
   {
    "title": "Claude Code 2.1.348 released",
@@ -37,7 +34,7 @@
    "published_at": "2026-12-16T00:24:48Z",
    "text": "GPT-6.3 Astra can guess your phone password from a video. In 4 out of 5 videos taken with the phone screen completely obscured, 6.3 Astra guessed the correct password within its first 10 tries.",
    "author_name": "Intelligence (DesignArena)",
-   "likes": 23766,
+   "likes": 24615,
    "story": "GPT-6.3 Astra guessed a phone password from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon hit 1/5 and Opus 5.5 refused the task"
   },
   {
@@ -53,8 +50,8 @@
    "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
    "source": "Hacker News",
    "published_at": "2026-12-16T11:02:32Z",
-   "text": "230 points and 131 comments on Hacker News.",
-   "points": 230,
+   "text": "323 points and 180 comments on Hacker News.",
+   "points": 323,
    "discussion": "https://news.ycombinator.com/item?id=50917761"
   },
   {
@@ -64,7 +61,7 @@
    "published_at": "2026-12-14T20:55:01Z",
    "text": "“If I had this when my body started to decline, I would not have had all the mental anguish and self-deprecation that I had. But I’m so grateful that at 35, I now have something I lost forever.” @TheSteveWay to @DannyKurtzman of @The_Good_Bad_X when he tried Skydive in ChatGPT…",
    "author_name": "OpenAI",
-   "likes": 18983,
+   "likes": 19054,
    "story": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help a much larger group struggling with everyday computing tasks"
   },
   {
@@ -82,11 +79,11 @@
    "text": "It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling. I'll share some of my own experiments and dig into how it achieved these results. 2D animated AI mega-slop Matthew Berman shared his result for the prompt \"Make the most AI-slop video you possibly can\". I couldn't resist trying that exact prompt myself. I ran it using the ChatGPT iOS app, in a fresh \"Work\" session using GPT-6.3 Astra Ultra."
   },
   {
-   "title": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterp…",
-   "url": "https://openai.com/signals/enterprise-data/",
-   "source": "OpenAI",
-   "published_at": "2026-12-16T11:20:58Z",
-   "text": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterprise output tokens in November, up from 38% in May 2026. What frontier firms tell us about how enterprise AI will evolve in 2027. … Introduction — AI usage is rapidly growing across enterprises …",
+   "title": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ult…",
+   "url": "https://www.nytimes.com/2026/12/16/technology/ai-lawsuit-states-new-mexico.html?unlocked_article_code=1.YVE.h_oJ.3KVLEMxCn8M8&smid=url-share",
+   "source": "Cecilia Kang / New York Tim…",
+   "published_at": "2026-12-16T12:30:54Z",
+   "text": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ultrahazardous activity”, seeking to halt new advanced AI models. A group of states led by New Mexico urged a federal court to force OpenAI, Anthropic and others to more safely develop technology …",
    "via": "Techmeme"
   },
   {
@@ -96,45 +93,44 @@
    "published_at": "2026-12-15T18:01:11Z",
    "text": "Lyria 4 is our newest music model for creators and artists. It maps out a song using your own recordings, so you can rework sections, genres, or stems without starting over.",
    "author_name": "Google DeepMind",
-   "likes": 4237,
+   "likes": 4264,
    "story": "Google debuts Lyria 4, a music generation model that maps a timestamped song outline before rendering 48kHz audio and lets users edit one section or instrument"
   },
   {
-   "title": "We call upon Congress to protect open source and open-weight A.I.",
-   "url": "https://openintelligence.foundation/protect-open-models/",
+   "title": "AI attack tools are making margin calls on tech debt",
+   "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
    "source": "Hacker News",
-   "published_at": "2026-12-16T00:36:57Z",
-   "text": "896 points and 307 comments on Hacker News.",
-   "points": 896,
-   "discussion": "https://news.ycombinator.com/item?id=50913048"
+   "published_at": "2026-12-16T03:26:39Z",
+   "text": "295 points and 201 comments on Hacker News.",
+   "points": 295,
+   "discussion": "https://news.ycombinator.com/item?id=50914441"
   },
   {
-   "title": "isn't Copilot forced upon you in Windows",
-   "url": "https://x.com/edzitron/status/2132978013209838035",
-   "source": "𝕏 @edzitron",
-   "published_at": "2026-12-15T23:16:01Z",
-   "text": "isn't Copilot forced upon you in Windows",
-   "author_name": "Ed Zitron",
-   "likes": 9987,
-   "story": "Sources: a Microsoft exec told staff that Copilot now has 80M+ weekly commercial users across paid and free tiers, more than double the figure from a year ago"
+   "title": "New from the Anthropic Economic Index: how has AI changed work so far? In the US, AI seems to be ra…",
+   "url": "https://x.com/AnthropicAI/status/2132984863087059173",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-12-15T23:43:14Z",
+   "text": "New from the Anthropic Economic Index: how has AI changed work so far? In the US, AI seems to be raising productivity. Workers in industries exposed to AI (such as software or banking) have become 20% more productive since 2022. By contrast, other, less-exposed industries have…",
+   "author_name": "Anthropic",
+   "likes": 2224,
+   "story": "Study: AI has added an estimated 0.3-1 percentage points to annual US labor productivity growth since 2025, but has not visibly affected unemployment or pay"
   },
   {
-   "title": "This is how open models will be shut out of the market — not through a direct ban but through liabi…",
-   "url": "https://x.com/DavidSacks/status/2132860840206639163",
-   "source": "𝕏 @DavidSacks",
-   "published_at": "2026-12-15T15:30:25Z",
-   "text": "This is how open models will be shut out of the market — not through a direct ban but through liability that no developer can accept.",
-   "author_name": "David Sacks",
-   "likes": 7655,
-   "story": "The draft US SAFE AI Act would make developers liable for foreseeable harm from frontier models and let CAISI block open-weight releases over safety issues"
-  },
-  {
-   "title": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ult…",
-   "url": "https://www.nytimes.com/2026/12/16/technology/ai-lawsuit-states-new-mexico.html?unlocked_article_code=1.YVE.h_oJ.3KVLEMxCn8M8&smid=url-share",
-   "source": "Cecilia Kang / New York Tim…",
-   "published_at": "2026-12-16T12:30:54Z",
-   "text": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ultrahazardous activity”, seeking to halt new advanced AI models. A group of states led by New Mexico urged a federal court to force OpenAI, Anthropic and others to more safely develop technology …",
+   "title": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterp…",
+   "url": "https://openai.com/signals/enterprise-data/",
+   "source": "OpenAI",
+   "published_at": "2026-12-16T11:20:58Z",
+   "text": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterprise output tokens in November, up from 38% in May 2026. What frontier firms tell us about how enterprise AI will evolve in 2027. … Introduction — AI usage is rapidly growing across enterprises …",
    "via": "Techmeme"
+  },
+  {
+   "title": "New DeepSeek Flash gains 12 points on the Artificial Analysis Coding Agent Index",
+   "url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444",
+   "source": "Hacker News",
+   "published_at": "2026-12-16T09:15:56Z",
+   "text": "73 points and 27 comments on Hacker News.",
+   "points": 73,
+   "discussion": "https://news.ycombinator.com/item?id=50916885"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
