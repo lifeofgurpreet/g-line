@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T13:46:21Z",
+ "generated_at": "2026-12-16T14:18:47Z",
  "items": [
   {
    "title": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help a muc…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-16T12:45:02Z",
    "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
    "author_name": "Jeff Dean",
-   "likes": 1532,
+   "likes": 2370,
    "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-16T00:24:48Z",
    "text": "GPT-6.3 Astra can guess your phone password from a video. In 4 out of 5 videos taken with the phone screen completely obscured, 6.3 Astra guessed the correct password within its first 10 tries.",
    "author_name": "Intelligence (DesignArena)",
-   "likes": 25459,
+   "likes": 26290,
    "story": "GPT-6.3 Astra guessed a phone password from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon hit 1/5 and Opus 5.5 refused the task"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
    "source": "Hacker News",
    "published_at": "2026-12-16T11:02:32Z",
-   "text": "389 points and 222 comments on Hacker News.",
-   "points": 389,
+   "text": "483 points and 260 comments on Hacker News.",
+   "points": 483,
    "discussion": "https://news.ycombinator.com/item?id=50917761"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-15T22:18:08Z",
    "text": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions. We describe a new exploitation technique called dynamic weird machine programming, where a model…",
    "author_name": "OpenAI",
-   "likes": 3924,
+   "likes": 3980,
    "story": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial"
   },
   {
@@ -87,33 +87,23 @@
    "via": "Techmeme"
   },
   {
-   "title": "Lyria 4 is our newest music model for creators and artists. It maps out a song using your own recor…",
-   "url": "https://x.com/GoogleDeepMind/status/2132898781733761348",
-   "source": "𝕏 @GoogleDeepMind",
-   "published_at": "2026-12-15T18:01:11Z",
-   "text": "Lyria 4 is our newest music model for creators and artists. It maps out a song using your own recordings, so you can rework sections, genres, or stems without starting over.",
-   "author_name": "Google DeepMind",
-   "likes": 4293,
-   "story": "Google debuts Lyria 4, a music generation model that maps a timestamped song outline before rendering 48kHz audio and lets users edit one section or instrument"
-  },
-  {
-   "title": "AI attack tools are making margin calls on tech debt",
-   "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-   "source": "Hacker News",
-   "published_at": "2026-12-16T03:26:39Z",
-   "text": "308 points and 205 comments on Hacker News.",
-   "points": 308,
-   "discussion": "https://news.ycombinator.com/item?id=50914441"
-  },
-  {
    "title": "New from the Anthropic Economic Index: how has AI changed work so far? In the US, AI seems to be ra…",
    "url": "https://x.com/AnthropicAI/status/2132984863087059173",
    "source": "𝕏 @AnthropicAI",
    "published_at": "2026-12-15T23:43:14Z",
    "text": "New from the Anthropic Economic Index: how has AI changed work so far? In the US, AI seems to be raising productivity. Workers in industries exposed to AI (such as software or banking) have become 20% more productive since 2022. By contrast, other, less-exposed industries have…",
    "author_name": "Anthropic",
-   "likes": 2261,
+   "likes": 2303,
    "story": "Study: AI has added an estimated 0.3-1 percentage points to annual US labor productivity growth since 2025, but has not visibly affected unemployment or pay"
+  },
+  {
+   "title": "AI attack tools are making margin calls on tech debt",
+   "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+   "source": "Hacker News",
+   "published_at": "2026-12-16T03:26:39Z",
+   "text": "326 points and 211 comments on Hacker News.",
+   "points": 326,
+   "discussion": "https://news.ycombinator.com/item?id=50914441"
   },
   {
    "title": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ult…",
@@ -124,13 +114,20 @@
    "via": "Techmeme"
   },
   {
-   "title": "New DeepSeek Flash gains 12 points on the Artificial Analysis Coding Agent Index",
-   "url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444",
+   "title": "Gemini Decision 2",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
    "source": "Hacker News",
-   "published_at": "2026-12-16T09:15:56Z",
-   "text": "83 points and 30 comments on Hacker News.",
-   "points": 83,
-   "discussion": "https://news.ycombinator.com/item?id=50916885"
+   "published_at": "2026-12-15T22:07:20Z",
+   "text": "499 points and 148 comments on Hacker News.",
+   "points": 499,
+   "discussion": "https://news.ycombinator.com/item?id=50911482"
+  },
+  {
+   "title": "Previewing the Model Hardware Standard",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+   "source": "Anthropic",
+   "published_at": "2026-12-15T22:40:33Z",
+   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
