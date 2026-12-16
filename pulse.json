@@ -1,45 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T09:22:01Z",
+ "generated_at": "2026-12-16T09:55:12Z",
  "items": [
-  {
-   "title": "Google debuts Lyria 4, a music generation model that maps a timestamped song outline before renderi…",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
-   "source": "Google",
-   "published_at": "2026-12-15T18:20:57Z",
-   "text": "Google debuts Lyria 4, a music generation model that maps a timestamped song outline before rendering 48kHz audio and lets users edit one section or instrument. Deep musical understanding, exceptional editing, and studio-grade sound — built to collaborate with musicians from first spark to finished track.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Anthropic, OpenAI, and Meta have disrupted activity tied to an effort to deceptively recruit foreig…",
-   "url": "https://x.com/AnthropicAI/status/2132933588140392879",
-   "source": "𝕏 @AnthropicAI",
-   "published_at": "2026-12-15T20:19:30Z",
-   "text": "Anthropic, OpenAI, and Meta have disrupted activity tied to an effort to deceptively recruit foreign nationals to support Russia’s war against Ukraine. Together, we’re sharing how the operation used each of our services:",
-   "author_name": "Anthropic",
-   "likes": 12687,
-   "story": "Anthropic, OpenAI, and Meta jointly detail a Russian recruitment drive that used AI tools to trick young men in Africa and elsewhere into fighting in Ukraine",
-   "links": [
-    "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
-   ]
-  },
-  {
-   "title": "Claude Code 2.1.348 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
-   "source": "Claude Code releases",
-   "published_at": "2026-12-15T20:07:02Z",
-   "text": "Added attachments to the input of UserPromptSubmit hooks: the images and documents sent with the prompt, with a file path for each image · Added keys to select text and open links in fullscreen mode: Shift+Left at an empty prompt shows a cursor to select from, and Ctrl+] opens the link under it · Added CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP: with it set, claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting · Added a warning on stderr when claude -p continues although a managed hook couldn't run, timed out or returned invalid JSON (on Windows, only with te…"
-  },
-  {
-   "title": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting t…",
-   "url": "https://x.com/OpenAI/status/2132963443158511930",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-15T22:18:08Z",
-   "text": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions. We describe a new exploitation technique called dynamic weird machine programming, where a model…",
-   "author_name": "OpenAI",
-   "likes": 3438,
-   "story": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial"
-  },
   {
    "title": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help a muc…",
    "url": "https://www.platformer.news/openais-skydive-feels-like-the-future/",
@@ -49,23 +11,61 @@
    "via": "Techmeme"
   },
   {
+   "title": "Introducing Gemini Decision 2, our new SOTA decision model, with native image, audio, video, PDF, a…",
+   "url": "https://x.com/OfficialLoganK/status/2132955991616741488",
+   "source": "𝕏 @OfficialLoganK",
+   "published_at": "2026-12-15T21:48:31Z",
+   "text": "Introducing Gemini Decision 2, our new SOTA decision model, with native image, audio, video, PDF, and text support. Gemini Decision 2 costs $0.10 per 1M input tokens and $0 for output tokens, with a free tier to get started! All with e2e latency of 120-170 ms + a 256K context…",
+   "author_name": "Logan Kilpatrick",
+   "likes": 9713,
+   "story": "Google debuts Lyria 4, a music generation model that maps a timestamped song outline before rendering 48kHz audio and lets users edit one section or instrument"
+  },
+  {
+   "title": "Claude Code 2.1.348 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+   "source": "Claude Code releases",
+   "published_at": "2026-12-15T20:07:02Z",
+   "text": "Added attachments to the input of UserPromptSubmit hooks: the images and documents sent with the prompt, with a file path for each image · Added keys to select text and open links in fullscreen mode: Shift+Left at an empty prompt shows a cursor to select from, and Ctrl+] opens the link under it · Added CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP: with it set, claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting · Added a warning on stderr when claude -p continues although a managed hook couldn't run, timed out or returned invalid JSON (on Windows, only with te…"
+  },
+  {
+   "title": "Anthropic, OpenAI, and Meta have disrupted activity tied to an effort to deceptively recruit foreig…",
+   "url": "https://x.com/AnthropicAI/status/2132933588140392879",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-12-15T20:19:30Z",
+   "text": "Anthropic, OpenAI, and Meta have disrupted activity tied to an effort to deceptively recruit foreign nationals to support Russia’s war against Ukraine. Together, we’re sharing how the operation used each of our services:",
+   "author_name": "Anthropic",
+   "likes": 12985,
+   "story": "Anthropic, OpenAI, and Meta jointly detail a Russian recruitment drive that used AI tools to trick young men in Africa and elsewhere into fighting in Ukraine",
+   "links": [
+    "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+   ]
+  },
+  {
+   "title": "The Trump administration is asking Congress to provide $50B in AI-related DOD funding; Emil Michael…",
+   "url": "https://www.washingtonpost.com/national-security/2026/12/15/boost-ai-capacity-pentagon-requests-50-billion-computing-power/",
+   "source": "Washington Post",
+   "published_at": "2026-12-16T03:21:25Z",
+   "text": "The Trump administration is asking Congress to provide $50B in AI-related DOD funding; Emil Michael says it is a “fraction” of AI spending in the private sector. The figure illustrates the significant costs of the war-fighting and intelligence community's AI transformation.",
+   "via": "Techmeme"
+  },
+  {
    "title": "We call upon Congress to protect open source and open-weight A.I.",
    "url": "https://openintelligence.foundation/protect-open-models/",
    "source": "Hacker News",
    "published_at": "2026-12-16T00:36:57Z",
-   "text": "775 points and 268 comments on Hacker News.",
-   "points": 775,
+   "text": "799 points and 273 comments on Hacker News.",
+   "points": 799,
    "discussion": "https://news.ycombinator.com/item?id=50913048"
   },
   {
-   "title": "isn't Copilot forced upon you in Windows",
-   "url": "https://x.com/edzitron/status/2132978013209838035",
-   "source": "𝕏 @edzitron",
-   "published_at": "2026-12-15T23:16:01Z",
-   "text": "isn't Copilot forced upon you in Windows",
-   "author_name": "Ed Zitron",
-   "likes": 8449,
-   "story": "Sources: a Microsoft exec told staff that Copilot now has 80M+ weekly commercial users across paid and free tiers, more than double the figure from a year ago"
+   "title": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting t…",
+   "url": "https://x.com/OpenAI/status/2132963443158511930",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-15T22:18:08Z",
+   "text": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions. We describe a new exploitation technique called dynamic weird machine programming, where a model…",
+   "author_name": "OpenAI",
+   "likes": 3513,
+   "story": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial"
   },
   {
    "title": "Previewing the Model Hardware Standard",
@@ -82,30 +82,30 @@
    "text": "It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling. I'll share some of my own experiments and dig into how it achieved these results. 2D animated AI mega-slop Matthew Berman shared his result for the prompt \"Make the most AI-slop video you possibly can\". I couldn't resist trying that exact prompt myself. I ran it using the ChatGPT iOS app, in a fresh \"Work\" session using GPT-6.3 Astra Ultra."
   },
   {
-   "title": "The Trump administration is asking Congress to provide $50B in AI-related DOD funding; Emil Michael…",
-   "url": "https://www.washingtonpost.com/national-security/2026/12/15/boost-ai-capacity-pentagon-requests-50-billion-computing-power/",
-   "source": "Washington Post",
-   "published_at": "2026-12-16T03:21:25Z",
-   "text": "The Trump administration is asking Congress to provide $50B in AI-related DOD funding; Emil Michael says it is a “fraction” of AI spending in the private sector. The figure illustrates the significant costs of the war-fighting and intelligence community's AI transformation.",
+   "title": "Meta launches its AI agent Muse on iOS in India, with an Android rollout to follow; Muse will be av…",
+   "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+   "source": "TechCrunch",
+   "published_at": "2026-12-16T05:21:28Z",
+   "text": "Meta launches its AI agent Muse on iOS in India, with an Android rollout to follow; Muse will be available on WhatsApp, which has 500M+ users in India. Meta has launched its AI agent Muse in India, WhatsApp's largest market with more than 500 million users, more than three months …",
    "via": "Techmeme"
   },
   {
-   "title": "Every single AI game video ive seen just look like the game the fat kid played in GTA 5",
-   "url": "https://x.com/MoCa_070/status/2132346887575572725",
-   "source": "𝕏 @MoCa_070",
-   "published_at": "2026-12-14T05:28:09Z",
-   "text": "Every single AI game video ive seen just look like the game the fat kid played in GTA 5",
-   "author_name": "Massimo 𒉭🎧🦖",
-   "likes": 58100,
-   "story": "GPT-6.3 Astra users praise it for conversation, coding, 3D, music, and its persistent mode, but some report increased sycophancy and broader misalignment issues"
+   "title": "isn't Copilot forced upon you in Windows",
+   "url": "https://x.com/edzitron/status/2132978013209838035",
+   "source": "𝕏 @edzitron",
+   "published_at": "2026-12-15T23:16:01Z",
+   "text": "isn't Copilot forced upon you in Windows",
+   "author_name": "Ed Zitron",
+   "likes": 8755,
+   "story": "Sources: a Microsoft exec told staff that Copilot now has 80M+ weekly commercial users across paid and free tiers, more than double the figure from a year ago"
   },
   {
    "title": "AI attack tools are making margin calls on tech debt",
    "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
    "source": "Hacker News",
    "published_at": "2026-12-16T03:26:39Z",
-   "text": "203 points and 126 comments on Hacker News.",
-   "points": 203,
+   "text": "217 points and 138 comments on Hacker News.",
+   "points": 217,
    "discussion": "https://news.ycombinator.com/item?id=50914441"
   },
   {
@@ -115,7 +115,7 @@
    "published_at": "2026-12-15T16:03:36Z",
    "text": "Introducing NVIDIA Nemotron 3.5 Decision, an open 8B model for the decisions inside your agents. Route requests, check actions and prioritize tickets. Get probabilities for your supplied options in one pass. 1/6 🧵",
    "author_name": "NVIDIA AI",
-   "likes": 1316,
+   "likes": 1322,
    "story": "Nvidia releases Nemotron 3.5 Decision, an open ~8.5B-parameter decision model with a 128K-token context window and fast and accurate modes"
   },
   {
@@ -125,18 +125,18 @@
    "published_at": "2026-12-15T15:30:25Z",
    "text": "This is how open models will be shut out of the market — not through a direct ban but through liability that no developer can accept.",
    "author_name": "David Sacks",
-   "likes": 7344,
+   "likes": 7369,
    "story": "The draft US SAFE AI Act would make developers liable for foreseeable harm from frontier models and let CAISI block open-weight releases over safety issues"
   },
   {
-   "title": "OpenAI on future model capabilities: 'We would be surprised if curing cancer, reversing biological…",
-   "url": "https://x.com/AndrewCurran_/status/2132614264083157305",
-   "source": "𝕏 @AndrewCurran_",
-   "published_at": "2026-12-14T23:10:37Z",
-   "text": "OpenAI on future model capabilities: 'We would be surprised if curing cancer, reversing biological aging, achieving universal material abundance, or exploring the far reaches of the galaxy required ideas fundamentally beyond human comprehension.'",
-   "author_name": "Andrew Curran",
-   "likes": 2660,
-   "story": "OpenAI warns that delegating decisions to increasingly capable AI models risks eroding human judgment and agency; preserving human comprehension is paramount"
+   "title": "In fields where using AI is the focus, productivity gains can be extreme. This chart from Anthropic…",
+   "url": "https://x.com/emollick/status/2132866483365835141",
+   "source": "𝕏 @emollick",
+   "published_at": "2026-12-15T15:52:51Z",
+   "text": "In fields where using AI is the focus, productivity gains can be extreme. This chart from Anthropic's new report on using agents in their own AI research shows that work that used to take a month now takes an afternoon. Not all tasks are like this yet, but more will be, soon.",
+   "author_name": "Ethan Mollick",
+   "likes": 592,
+   "story": "Anthropic details how it uses agents internally: ~43K agents in October, vs. ~5,300 employees, with 72% collaborating in teams of 10+, many on open-ended tasks"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
