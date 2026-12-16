@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T21:20:51Z",
+ "generated_at": "2026-12-16T21:53:45Z",
  "items": [
   {
    "title": "The FTC says Google agreed to pay $1B and let parents and schools use Search without AI Mode, marki…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-16T16:01:17Z",
    "text": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the hardest security tasks. It excels across seven core cyber defense capabilities: vulnerability discovery, exploitation, penetration testing, patching, reverse engineering…",
    "author_name": "Sundar Pichai",
-   "likes": 17605,
+   "likes": 18111,
    "story": "Google unveils Gemini Titanium, its new frontier cybersecurity model, available to approved partners through Fairwind Beacon, a new tier of its Fairwind Program"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-16T20:04:26Z",
    "text": "Today, we’re expanding the Gemini Live family with Gemini Live Duplex 1 — our first full-duplex model that can see, listen, and talk all at the same time — and Gemini Live 1, our upgraded voice experience for everyday use and production voice agents. So, how do both models work?…",
    "author_name": "Google AI",
-   "likes": 362,
+   "likes": 442,
    "story": "Google launches Gemini Live Duplex 1, its first full-duplex model that can see, listen, and talk at once, and Gemini Live 1, an upgrade from Gemini 4 Live"
   },
   {
@@ -44,7 +44,7 @@
    "published_at": "2026-12-16T12:45:02Z",
    "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
    "author_name": "Jeff Dean",
-   "likes": 7037,
+   "likes": 7176,
    "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
   },
   {
@@ -60,19 +60,19 @@
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
    "source": "Hacker News",
    "published_at": "2026-12-16T16:03:28Z",
-   "text": "558 points and 260 comments on Hacker News.",
-   "points": 558,
+   "text": "573 points and 270 comments on Hacker News.",
+   "points": 573,
    "discussion": "https://news.ycombinator.com/item?id=50921547"
   },
   {
-   "title": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there…",
-   "url": "https://x.com/firastopher/status/2133090892437180915",
-   "source": "𝕏 @firastopher",
-   "published_at": "2026-12-16T06:44:34Z",
-   "text": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there hasnt been a single use case for any ai that isn't related to violating our privacy and autonomy. You're selling your future all because you don't want to write your own emails.",
-   "author_name": "Firastopher 🇵🇸",
-   "likes": 52323,
-   "story": "GPT-6.3 Astra guessed a phone's four-digit PIN from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon got 1/5 and Opus 5.5 refused"
+   "title": "Introducing π₁: an action-native multi-modal model that follows complex prompts with dexterity and…",
+   "url": "https://x.com/physical_int/status/2133217799464165405",
+   "source": "𝕏 @physical_int",
+   "published_at": "2026-12-16T15:08:51Z",
+   "text": "Introducing π₁: an action-native multi-modal model that follows complex prompts with dexterity and precision! π₁ completes tasks that are longer and much more complex, while reasoning at multiple levels. Watch it cook a dish, unload groceries, and make wire harnesses!",
+   "author_name": "Physical Intelligence",
+   "likes": 7239,
+   "story": "Physical Intelligence introduces π1, a robot foundation model pre-trained with robotic actions as a first-class modality alongside images, videos, and language"
   },
   {
    "title": "Disrupting a deceptive recruitment operation",
@@ -97,41 +97,38 @@
    "via": "Techmeme"
   },
   {
-   "title": "Introducing π₁: an action-native multi-modal model that follows complex prompts with dexterity and…",
-   "url": "https://x.com/physical_int/status/2133217799464165405",
-   "source": "𝕏 @physical_int",
-   "published_at": "2026-12-16T15:08:51Z",
-   "text": "Introducing π₁: an action-native multi-modal model that follows complex prompts with dexterity and precision! π₁ completes tasks that are longer and much more complex, while reasoning at multiple levels. Watch it cook a dish, unload groceries, and make wire harnesses!",
-   "author_name": "Physical Intelligence",
-   "likes": 6859,
-   "story": "Source: AI robotics startup Physical Intelligence raised $1.5B led by Avenir and Lux Capital at a $20.6B valuation, up from $11.5B earlier this year"
+   "title": "What sets frontier firms apart from others? Their teams were 7× as likely as those at typical firms…",
+   "url": "https://x.com/OpenAI/status/2132901997800239446",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-15T18:13:58Z",
+   "text": "What sets frontier firms apart from others? Their teams were 7× as likely as those at typical firms to regularly use AI agents for browser or computer use. Our latest Enterprise Signals report explores how leading companies are using AI and how businesses can prepare for 2027:…",
+   "author_name": "OpenAI",
+   "likes": 3747,
+   "story": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterprise output tokens in November, up from 38% in May 2026"
   },
   {
    "title": "Allstate has been attacked almost continuously by AI tools",
    "url": "https://www.allstate.com/serviceupdate",
    "source": "Hacker News",
    "published_at": "2026-12-16T16:22:03Z",
-   "text": "334 points and 258 comments on Hacker News.",
-   "points": 334,
+   "text": "341 points and 274 comments on Hacker News.",
+   "points": 341,
    "discussion": "https://news.ycombinator.com/item?id=50921788"
   },
   {
-   "title": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting t…",
-   "url": "https://x.com/OpenAI/status/2132963443158511930",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-15T22:18:08Z",
-   "text": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions. We describe a new exploitation technique called dynamic weird machine programming, where a model…",
-   "author_name": "OpenAI",
-   "likes": 4473,
-   "story": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial"
+   "title": "Speaker-designee Hakeem Jeffries releases an “AI Bill of Rights”, laying out 10 pillars that detail…",
+   "url": "https://www.cnbc.com/2026/12/16/ai-bill-of-rights-hakeem-jeffries.html",
+   "source": "Justin Papp / CNBC",
+   "published_at": "2026-12-16T17:46:01Z",
+   "text": "Speaker-designee Hakeem Jeffries releases an “AI Bill of Rights”, laying out 10 pillars that detail Democrats' plan to regulate the tech in the next Congress. Choose CNBC as your preferred source on Google and never miss a moment from the most trusted name in business news.",
+   "via": "Techmeme"
   },
   {
-   "title": "California law enforcement recovers $200M of stolen Nvidia chips from two tractor-trailers, blaming…",
-   "url": "https://www.nytimes.com/2026/12/16/us/california-nvidia-stolen-chips.html?unlocked_article_code=1.YVE.fVdn.C18O4ua-NDQM&smid=url-share",
-   "source": "Yan Zhuang / New York Times",
-   "published_at": "2026-12-16T12:55:57Z",
-   "text": "California law enforcement recovers $200M of stolen Nvidia chips from two tractor-trailers, blaming a “sophisticated criminal syndicate”, and arrests two men. The chips were stored in two tractor-trailers, the police said, describing the heist as the work of a sophisticated criminal syndicate.",
-   "via": "Techmeme"
+   "title": "Previewing the Model Hardware Standard",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+   "source": "Anthropic",
+   "published_at": "2026-12-16T15:59:16Z",
+   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
