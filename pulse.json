@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T14:52:18Z",
+ "generated_at": "2026-12-16T15:24:07Z",
  "items": [
   {
-   "title": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ult…",
-   "url": "https://www.nytimes.com/2026/12/16/technology/ai-lawsuit-states-new-mexico.html?unlocked_article_code=1.YVE.h_oJ.3KVLEMxCn8M8&smid=url-share",
-   "source": "Cecilia Kang / New York Tim…",
-   "published_at": "2026-12-16T12:30:54Z",
-   "text": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ultrahazardous activity”, seeking to halt new advanced AI models. A group of states led by New Mexico urged a federal court to force OpenAI, Anthropic and others to more safely develop technology …",
+   "title": "Sources: NY AG Letitia James is investigating what Nvidia's board and executives knew about Jensen…",
+   "url": "https://www.wsj.com/tech/new-york-attorney-general-probes-nvidia-over-huangs-affairs-megaspeed-dealings-ca6b499e?st=qChqiV&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-16T04:36:08Z",
+   "text": "Sources: NY AG Letitia James is investigating what Nvidia's board and executives knew about Jensen Huang's extramarital affairs and dealings with Megaspeed. State inquiry focuses on what company knew about the CEO's relationship with a former Megaspeed executive and dealings with her company",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-16T12:45:02Z",
    "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
    "author_name": "Jeff Dean",
-   "likes": 3021,
+   "likes": 3542,
    "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
   },
   {
@@ -28,21 +28,21 @@
    "text": "Added attachments to the input of UserPromptSubmit hooks: the images and documents sent with the prompt, with a file path for each image · Added keys to select text and open links in fullscreen mode: Shift+Left at an empty prompt shows a cursor to select from, and Ctrl+] opens the link under it · Added CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP: with it set, claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting · Added a warning on stderr when claude -p continues although a managed hook couldn't run, timed out or returned invalid JSON (on Windows, only with te…"
   },
   {
-   "title": "“If I had this when my body started to decline, I would not have had all the mental anguish and sel…",
-   "url": "https://x.com/OpenAI/status/2132580140375040288",
-   "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-14T20:55:01Z",
-   "text": "“If I had this when my body started to decline, I would not have had all the mental anguish and self-deprecation that I had. But I’m so grateful that at 35, I now have something I lost forever.” @TheSteveWay to @DannyKurtzman of @The_Good_Bad_X when he tried Skydive in ChatGPT…",
-   "author_name": "OpenAI",
-   "likes": 19245,
-   "story": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help a much larger group struggling with everyday computing tasks"
+   "title": "GPT-6.3 Astra can guess your phone password from a video. In 4 out of 5 videos taken with the phone…",
+   "url": "https://x.com/Intelligence_ai/status/2132995321836052915",
+   "source": "𝕏 @Intelligence_ai",
+   "published_at": "2026-12-16T00:24:48Z",
+   "text": "GPT-6.3 Astra can guess your phone password from a video. In 4 out of 5 videos taken with the phone screen completely obscured, 6.3 Astra guessed the correct password within its first 10 tries.",
+   "author_name": "Intelligence (DesignArena)",
+   "likes": 27880,
+   "story": "GPT-6.3 Astra guessed a phone password from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon hit 1/5 and Opus 5.5 refused the task"
   },
   {
-   "title": "Blacklight Science used AI to analyze 1M+ scientific papers, finding 500 with possible errors or fr…",
-   "url": "https://www.nytimes.com/2026/12/15/science/ai-science-fraud-errors.html?unlocked_article_code=1.YFE.yfSU.QsJzirWKiiPc",
-   "source": "New York Times",
-   "published_at": "2026-12-16T12:15:55Z",
-   "text": "Blacklight Science used AI to analyze 1M+ scientific papers, finding 500 with possible errors or fraud; Nobel laureate David Baker is investigating his work. Researchers once feared A.I. would enable greater deception in research. Now it is helping to ferret out inaccuracies …",
+   "title": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ult…",
+   "url": "https://www.nytimes.com/2026/12/16/technology/ai-lawsuit-states-new-mexico.html?unlocked_article_code=1.YVE.h_oJ.3KVLEMxCn8M8&smid=url-share",
+   "source": "Cecilia Kang / New York Tim…",
+   "published_at": "2026-12-16T12:30:54Z",
+   "text": "US state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek, and Moonshot over “ultrahazardous activity”, seeking to halt new advanced AI models. A group of states led by New Mexico urged a federal court to force OpenAI, Anthropic and others to more safely develop technology …",
    "via": "Techmeme"
   },
   {
@@ -50,19 +50,19 @@
    "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
    "source": "Hacker News",
    "published_at": "2026-12-16T03:26:39Z",
-   "text": "340 points and 217 comments on Hacker News.",
-   "points": 340,
+   "text": "363 points and 229 comments on Hacker News.",
+   "points": 363,
    "discussion": "https://news.ycombinator.com/item?id=50914441"
   },
   {
-   "title": "GPT-6.3 Astra can guess your phone password from a video. In 4 out of 5 videos taken with the phone…",
-   "url": "https://x.com/Intelligence_ai/status/2132995321836052915",
-   "source": "𝕏 @Intelligence_ai",
-   "published_at": "2026-12-16T00:24:48Z",
-   "text": "GPT-6.3 Astra can guess your phone password from a video. In 4 out of 5 videos taken with the phone screen completely obscured, 6.3 Astra guessed the correct password within its first 10 tries.",
-   "author_name": "Intelligence (DesignArena)",
-   "likes": 27086,
-   "story": "GPT-6.3 Astra guessed a phone password from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon hit 1/5 and Opus 5.5 refused the task"
+   "title": "“If I had this when my body started to decline, I would not have had all the mental anguish and sel…",
+   "url": "https://x.com/OpenAI/status/2132580140375040288",
+   "source": "𝕏 @OpenAI",
+   "published_at": "2026-12-14T20:55:01Z",
+   "text": "“If I had this when my body started to decline, I would not have had all the mental anguish and self-deprecation that I had. But I’m so grateful that at 35, I now have something I lost forever.” @TheSteveWay to @DannyKurtzman of @The_Good_Bad_X when he tried Skydive in ChatGPT…",
+   "author_name": "OpenAI",
+   "likes": 19289,
+   "story": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help a much larger group struggling with everyday computing tasks"
   },
   {
    "title": "Policy principles for embedding independent evaluators in frontier AI companies",
@@ -79,11 +79,11 @@
    "text": "It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling. I'll share some of my own experiments and dig into how it achieved these results. 2D animated AI mega-slop Matthew Berman shared his result for the prompt \"Make the most AI-slop video you possibly can\". I couldn't resist trying that exact prompt myself. I ran it using the ChatGPT iOS app, in a fresh \"Work\" session using GPT-6.3 Astra Ultra."
   },
   {
-   "title": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterp…",
-   "url": "https://openai.com/signals/enterprise-data/",
-   "source": "OpenAI",
-   "published_at": "2026-12-16T11:20:58Z",
-   "text": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterprise output tokens in November, up from 38% in May 2026. What frontier firms tell us about how enterprise AI will evolve in 2027. … Introduction — AI usage is rapidly growing across enterprises …",
+   "title": "UK PM Andy Burnham is using the UK's newly assumed G20 presidency to establish global “trusted AI”…",
+   "url": "https://www.ft.com/content/ffb0c5e9-2dfe-4133-81ca-129d35a39e66",
+   "source": "Lucy Fisher / Financial Tim…",
+   "published_at": "2026-12-16T11:02:30Z",
+   "text": "UK PM Andy Burnham is using the UK's newly assumed G20 presidency to establish global “trusted AI” guardrails, targeting a deal at the November 2027 summit. Prime minister faces struggle to draw up global plans as the US and China debate need for stronger regulation of artificial intelligence",
    "via": "Techmeme"
   },
   {
@@ -93,7 +93,7 @@
    "published_at": "2026-12-15T23:43:14Z",
    "text": "New from the Anthropic Economic Index: how has AI changed work so far? In the US, AI seems to be raising productivity. Workers in industries exposed to AI (such as software or banking) have become 20% more productive since 2022. By contrast, other, less-exposed industries have…",
    "author_name": "Anthropic",
-   "likes": 2353,
+   "likes": 2390,
    "story": "Study: AI has added an estimated 0.3-1 percentage points to annual US labor productivity growth since 2025, but has not visibly affected unemployment or pay"
   },
   {
@@ -101,33 +101,36 @@
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
    "source": "Hacker News",
    "published_at": "2026-12-15T22:07:20Z",
-   "text": "514 points and 151 comments on Hacker News.",
-   "points": 514,
+   "text": "528 points and 153 comments on Hacker News.",
+   "points": 528,
    "discussion": "https://news.ycombinator.com/item?id=50911482"
   },
   {
-   "title": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live tar…",
-   "url": "https://openai.com/index/dynamic-weird-machine-programming",
-   "source": "Dave Aitel / OpenAI",
-   "published_at": "2026-12-16T02:55:53Z",
-   "text": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial. When we started building Aardvark nearly two years ago, we learned that finding bugs was often much easier than validating them.",
+   "title": "BREAKING: Nobel Prize winner David Baker just apologized after AI flagged his Nature paper for what…",
+   "url": "https://x.com/ChatGPTGoneWild/status/2132979013404569605",
+   "source": "𝕏 @ChatGPTGoneWild",
+   "published_at": "2026-12-15T23:20:00Z",
+   "text": "BREAKING: Nobel Prize winner David Baker just apologized after AI flagged his Nature paper for what appears to be computer-generated random numbers passed off as real data, per Blacklight Science. His lab is now remeasuring.",
+   "author_name": "ChatGPT",
+   "likes": 18173,
+   "story": "Blacklight Science used AI to analyze 1M+ scientific papers, finding 500 with possible errors or fraud; Nobel laureate David Baker is investigating his work"
+  },
+  {
+   "title": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterp…",
+   "url": "https://openai.com/signals/enterprise-data/",
+   "source": "OpenAI",
+   "published_at": "2026-12-16T11:20:58Z",
+   "text": "Enterprise AI output is rapidly shifting toward agentic AI tools, which accounted for 76% of enterprise output tokens in November, up from 38% in May 2026. What frontier firms tell us about how enterprise AI will evolve in 2027. … Introduction — AI usage is rapidly growing across enterprises …",
    "via": "Techmeme"
   },
   {
-   "title": "New DeepSeek Flash gains 12 points on the Artificial Analysis Coding Agent Index",
-   "url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444",
+   "title": "Go Contributions in the LLM Era",
+   "url": "https://go.dev/blog/llm-era",
    "source": "Hacker News",
-   "published_at": "2026-12-16T09:15:56Z",
-   "text": "92 points and 46 comments on Hacker News.",
-   "points": 92,
-   "discussion": "https://news.ycombinator.com/item?id=50916885"
-  },
-  {
-   "title": "Previewing the Model Hardware Standard",
-   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
-   "source": "Anthropic",
-   "published_at": "2026-12-15T22:40:33Z",
-   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
+   "published_at": "2026-12-15T14:53:47Z",
+   "text": "490 points and 176 comments on Hacker News.",
+   "points": 490,
+   "discussion": "https://news.ycombinator.com/item?id=50905666"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
