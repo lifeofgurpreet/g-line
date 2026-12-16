@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T18:39:49Z",
+ "generated_at": "2026-12-16T19:11:38Z",
  "items": [
   {
    "title": "Google unveils Gemini Titanium, its new frontier cybersecurity model, available to approved partner…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-16T12:45:02Z",
    "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
    "author_name": "Jeff Dean",
-   "likes": 5868,
+   "likes": 6203,
    "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
   },
   {
@@ -34,8 +34,8 @@
    "published_at": "2026-12-16T06:44:34Z",
    "text": "Between this, the lip reading, restoring shredded documents, deciphering pen strokes etc etc there hasnt been a single use case for any ai that isn't related to violating our privacy and autonomy. You're selling your future all because you don't want to write your own emails.",
    "author_name": "Firastopher 🇵🇸",
-   "likes": 41345,
-   "story": "GPT-6.3 Astra guessed a phone password from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon hit 1/5 and Opus 5.5 refused the task"
+   "likes": 43956,
+   "story": "GPT-6.3 Astra guessed a phone's four-digit PIN from a video with the screen obscured within 10 tries on 4/5 tests; Gemini 4 Neon got 1/5 and Opus 5.5 refused"
   },
   {
    "title": "The FTC says Google agreed to pay $1B and let parents and schools use Search without AI Mode, marki…",
@@ -50,19 +50,19 @@
    "url": "https://www.allstate.com/serviceupdate",
    "source": "Hacker News",
    "published_at": "2026-12-16T16:22:03Z",
-   "text": "214 points and 145 comments on Hacker News.",
-   "points": 214,
+   "text": "259 points and 172 comments on Hacker News.",
+   "points": 259,
    "discussion": "https://news.ycombinator.com/item?id=50921788"
   },
   {
-   "title": "“If I had this when my body started to decline, I would not have had all the mental anguish and sel…",
-   "url": "https://x.com/OpenAI/status/2132580140375040288",
+   "title": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting t…",
+   "url": "https://x.com/OpenAI/status/2132963443158511930",
    "source": "𝕏 @OpenAI",
-   "published_at": "2026-12-14T20:55:01Z",
-   "text": "“If I had this when my body started to decline, I would not have had all the mental anguish and self-deprecation that I had. But I’m so grateful that at 35, I now have something I lost forever.” @TheSteveWay to @DannyKurtzman of @The_Good_Bad_X when he tried Skydive in ChatGPT…",
+   "published_at": "2026-12-15T22:18:08Z",
+   "text": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions. We describe a new exploitation technique called dynamic weird machine programming, where a model…",
    "author_name": "OpenAI",
-   "likes": 19541,
-   "story": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help an even larger group struggling to do things on their computers"
+   "likes": 4381,
+   "story": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial"
   },
   {
    "title": "Disrupting a deceptive recruitment operation",
@@ -91,24 +91,9 @@
    "url": "https://github.com/saadkamal/opensky",
    "source": "Hacker News",
    "published_at": "2026-12-16T15:19:06Z",
-   "text": "229 points and 69 comments on Hacker News.",
-   "points": 229,
+   "text": "251 points and 74 comments on Hacker News.",
+   "points": 251,
    "discussion": "https://news.ycombinator.com/item?id=50920909"
-  },
-  {
-   "title": "Howard Lutnick faces intense scrutiny over failures to stop Nvidia chip smuggling into China; a 202…",
-   "url": "https://www.ft.com/content/7113f4f7-7e41-493f-be6a-20a53878bc6b",
-   "source": "Financial Times",
-   "published_at": "2026-12-16T11:55:56Z",
-   "text": "Howard Lutnick faces intense scrutiny over failures to stop Nvidia chip smuggling into China; a 2025 demand for a 15% Samsung stake caused a diplomatic incident. Commerce secretary to face lawmakers over how he allowed advanced AI chips to reach Chinese buyers",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Previewing the Model Hardware Standard",
-   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
-   "source": "Anthropic",
-   "published_at": "2026-12-16T15:59:16Z",
-   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   },
   {
    "title": "California law enforcement recovers $200M of stolen Nvidia chips from two tractor-trailers, describ…",
@@ -119,11 +104,26 @@
    "via": "Techmeme"
   },
   {
+   "title": "Previewing the Model Hardware Standard",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+   "source": "Anthropic",
+   "published_at": "2026-12-16T15:59:16Z",
+   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
+  },
+  {
    "title": "Adobe adds a toggle to turn off all generative AI features in Photoshop and Lightroom on web and de…",
    "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
    "source": "Ivan Mehta / TechCrunch",
    "published_at": "2026-12-16T14:31:03Z",
    "text": "Adobe adds a toggle to turn off all generative AI features in Photoshop and Lightroom on web and desktop, after an NYT warning to freelance photographers. Adobe said today that it is rolling out a new setting in Creative Cloud apps like Lightroom and Photoshop to turn off all generative AI features.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Speaker-designee Hakeem Jeffries releases an “AI Bill of Rights”, laying out 10 pillars that detail…",
+   "url": "https://www.cnbc.com/2026/12/16/ai-bill-of-rights-hakeem-jeffries.html",
+   "source": "Justin Papp / CNBC",
+   "published_at": "2026-12-16T17:46:01Z",
+   "text": "Speaker-designee Hakeem Jeffries releases an “AI Bill of Rights”, laying out 10 pillars that detail Democrats' plan to regulate the tech in the next Congress. Choose CNBC as your preferred source on Google and never miss a moment from the most trusted name in business news.",
    "via": "Techmeme"
   }
  ],
