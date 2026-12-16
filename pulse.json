@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T10:28:34Z",
+ "generated_at": "2026-12-16T11:00:48Z",
  "items": [
   {
    "title": "OpenAI's Skydive could make computers far easier to use for people with disabilities and help a muc…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-15T21:48:31Z",
    "text": "Introducing Gemini Decision 2, our new SOTA decision model, with native image, audio, video, PDF, and text support. Gemini Decision 2 costs $0.10 per 1M input tokens and $0 for output tokens, with a free tier to get started! All with e2e latency of 120-170 ms + a 256K context…",
    "author_name": "Logan Kilpatrick",
-   "likes": 9779,
+   "likes": 9873,
    "story": "Google debuts Lyria 4, a music generation model that maps a timestamped song outline before rendering 48kHz audio and lets users edit one section or instrument"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-15T20:19:30Z",
    "text": "Anthropic, OpenAI, and Meta have disrupted activity tied to an effort to deceptively recruit foreign nationals to support Russia’s war against Ukraine. Together, we’re sharing how the operation used each of our services:",
    "author_name": "Anthropic",
-   "likes": 13273,
+   "likes": 13522,
    "story": "Anthropic, OpenAI, and Meta jointly detail a Russian recruitment drive that used AI tools to trick young men in Africa and elsewhere into fighting in Ukraine",
    "links": [
     "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
@@ -53,8 +53,8 @@
    "url": "https://openintelligence.foundation/protect-open-models/",
    "source": "Hacker News",
    "published_at": "2026-12-16T00:36:57Z",
-   "text": "815 points and 276 comments on Hacker News.",
-   "points": 815,
+   "text": "832 points and 284 comments on Hacker News.",
+   "points": 832,
    "discussion": "https://news.ycombinator.com/item?id=50913048"
   },
   {
@@ -64,15 +64,15 @@
    "published_at": "2026-12-15T22:18:08Z",
    "text": "GPT-6 Cyber reliably achieved code execution on an NGINX test server under heavy load by adapting the exploit as it ran. The original script failed under the same conditions. We describe a new exploitation technique called dynamic weird machine programming, where a model…",
    "author_name": "OpenAI",
-   "likes": 3568,
+   "likes": 3622,
    "story": "OpenAI details “dynamic weird machine programming” where a model adapts the exploits for a live target, and says GPT-6 Cyber got code execution in every trial"
   },
   {
-   "title": "Previewing the Model Hardware Standard",
-   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+   "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+   "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
    "source": "Anthropic",
-   "published_at": "2026-12-15T22:40:33Z",
-   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
+   "published_at": "2026-12-16T10:59:36Z",
+   "text": "Seven principles for laws that would embed independent evaluators inside frontier AI companies, covering access, independence, public reporting, and government action."
   },
   {
    "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
@@ -96,7 +96,7 @@
    "published_at": "2026-12-15T23:16:01Z",
    "text": "isn't Copilot forced upon you in Windows",
    "author_name": "Ed Zitron",
-   "likes": 9028,
+   "likes": 9287,
    "story": "Sources: a Microsoft exec told staff that Copilot now has 80M+ weekly commercial users across paid and free tiers, more than double the figure from a year ago"
   },
   {
@@ -104,9 +104,19 @@
    "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
    "source": "Hacker News",
    "published_at": "2026-12-16T03:26:39Z",
-   "text": "235 points and 153 comments on Hacker News.",
-   "points": 235,
+   "text": "241 points and 160 comments on Hacker News.",
+   "points": 241,
    "discussion": "https://news.ycombinator.com/item?id=50914441"
+  },
+  {
+   "title": "Every single AI game video ive seen just look like the game the fat kid played in GTA 5",
+   "url": "https://x.com/MoCa_070/status/2132346887575572725",
+   "source": "𝕏 @MoCa_070",
+   "published_at": "2026-12-14T05:28:09Z",
+   "text": "Every single AI game video ive seen just look like the game the fat kid played in GTA 5",
+   "author_name": "Massimo 𒉭🎧🦖",
+   "likes": 58109,
+   "story": "GPT-6.3 Astra users praise it for conversation, coding, 3D, music, and its persistent mode, but some report increased sycophancy and broader misalignment issues"
   },
   {
    "title": "Introducing NVIDIA Nemotron 3.5 Decision, an open 8B model for the decisions inside your agents. Ro…",
@@ -115,7 +125,7 @@
    "published_at": "2026-12-15T16:03:36Z",
    "text": "Introducing NVIDIA Nemotron 3.5 Decision, an open 8B model for the decisions inside your agents. Route requests, check actions and prioritize tickets. Get probabilities for your supplied options in one pass. 1/6 🧵",
    "author_name": "NVIDIA AI",
-   "likes": 1326,
+   "likes": 1339,
    "story": "Nvidia releases Nemotron 3.5 Decision, an open ~8.5B-parameter decision model with a 128K-token context window and fast and accurate modes"
   },
   {
@@ -125,18 +135,8 @@
    "published_at": "2026-12-15T15:30:25Z",
    "text": "This is how open models will be shut out of the market — not through a direct ban but through liability that no developer can accept.",
    "author_name": "David Sacks",
-   "likes": 7434,
+   "likes": 7490,
    "story": "The draft US SAFE AI Act would make developers liable for foreseeable harm from frontier models and let CAISI block open-weight releases over safety issues"
-  },
-  {
-   "title": "In fields where using AI is the focus, productivity gains can be extreme. This chart from Anthropic…",
-   "url": "https://x.com/emollick/status/2132866483365835141",
-   "source": "𝕏 @emollick",
-   "published_at": "2026-12-15T15:52:51Z",
-   "text": "In fields where using AI is the focus, productivity gains can be extreme. This chart from Anthropic's new report on using agents in their own AI research shows that work that used to take a month now takes an afternoon. Not all tasks are like this yet, but more will be, soon.",
-   "author_name": "Ethan Mollick",
-   "likes": 592,
-   "story": "Anthropic details how it uses agents internally: ~43K agents in October, vs. ~5,300 employees, with 72% collaborating in teams of 10+, many on open-ended tasks"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
