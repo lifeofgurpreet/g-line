@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T17:02:21Z",
+ "generated_at": "2026-12-17T17:34:11Z",
  "items": [
   {
    "title": "A State Department memo in June warned of “industrial scale” AI chip diversion to China worth $1.2B…",
@@ -11,14 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to sp…",
-   "url": "https://x.com/OfficialLoganK/status/2133291819282886742",
-   "source": "𝕏 @OfficialLoganK",
-   "published_at": "2026-12-16T20:02:59Z",
-   "text": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to speech models, including a brand new full Duplex model that can see, listen, and talk at the same time! Gemini Live 1 supports 70 languages, 2000 voices, and is production ready!",
-   "author_name": "Logan Kilpatrick",
-   "likes": 4468,
-   "story": "Google launches Gemini Live Duplex 1, its first full-duplex model that can see, listen, and talk at once, and Gemini Live 1, an upgrade from Gemini 4 Live"
+   "title": "KENNEDY: If your department has done such a swell job of enforcing our export control laws, then ho…",
+   "url": "https://x.com/atrupar/status/2133584599766737273",
+   "source": "𝕏 @atrupar",
+   "published_at": "2026-12-17T15:26:23Z",
+   "text": "KENNEDY: If your department has done such a swell job of enforcing our export control laws, then how did the CCP get this many Nvidia advanced chips? LUTNICK: Incredibly, the Biden administration ... KENNEDY: So it's Biden's fault? He ate your homework?",
+   "author_name": "Aaron Rupar",
+   "likes": 13402,
+   "story": "US Commerce Secretary Howard Lutnick says he expects ex-Megaspeed executive Alice Huang and associate Kang Wei to be indicted “very soon”, but gives few details"
   },
   {
    "title": "Claude Code 2.1.351 released",
@@ -34,7 +34,7 @@
    "published_at": "2026-12-17T14:34:54Z",
    "text": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise focus. Lots here, incl: - Device design (donut shaped!) - Jony Ive has privately criticized ChatGPT design - Other internal tensions w/ @jemimacmcevoy",
    "author_name": "Stephanie Palazzolo",
-   "likes": 90,
+   "likes": 98,
    "story": "Source: the timeline for OpenAI's first device, expected to be a $300+ donut-shaped speaker, has slipped from February 2027 to at least March or April",
    "links": [
     "https://www.theinformation.com/articles/openai-device-timeline-slips-company-looks-corporate-uses"
@@ -47,7 +47,7 @@
    "published_at": "2026-12-16T22:00:09Z",
    "text": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today.",
    "author_name": "Mark Zuckerberg",
-   "likes": 9679,
+   "likes": 9760,
    "story": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API"
   },
   {
@@ -63,8 +63,8 @@
    "url": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
    "source": "Hacker News",
    "published_at": "2026-12-17T16:05:10Z",
-   "text": "100 points and 31 comments on Hacker News.",
-   "points": 100,
+   "text": "191 points and 50 comments on Hacker News.",
+   "points": 191,
    "discussion": "https://news.ycombinator.com/item?id=50937919"
   },
   {
@@ -87,33 +87,9 @@
    "url": "https://news.ycombinator.com/item?id=50933107",
    "source": "Hacker News",
    "published_at": "2026-12-17T09:18:12Z",
-   "text": "534 points and 258 comments on Hacker News.",
-   "points": 534,
+   "text": "550 points and 272 comments on Hacker News.",
+   "points": 550,
    "discussion": "https://news.ycombinator.com/item?id=50933107"
-  },
-  {
-   "title": "The literary industry may hurt its credibility and help cheaters by rejecting AI detectors like Pan…",
-   "url": "https://www.theatlantic.com/ideas/2026/12/pangram-ai-literature-denial/689790/?gift=Afjo8ZWiYsxozi9wkwT7E17ChZGkAE9VDiikrwkNp9g&utm_source=copy-link&utm_medium=social&utm_campaign=share",
-   "source": "Gilad Edelman / The Atlantic",
-   "published_at": "2026-12-17T04:07:25Z",
-   "text": "The literary industry may hurt its credibility and help cheaters by rejecting AI detectors like Pangram as unreliable or biased, despite their high accuracy. People who claim that AI detectors don't work are the best friends a chatbot author could ask for.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "New Mistral Model",
-   "url": "https://twitter.com/MistralAI/status/2133584867233268201",
-   "source": "Hacker News",
-   "published_at": "2026-12-17T15:30:01Z",
-   "text": "79 points and 11 comments on Hacker News.",
-   "points": 79,
-   "discussion": "https://news.ycombinator.com/item?id=50937281"
-  },
-  {
-   "title": "Previewing the Model Hardware Standard",
-   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
-   "source": "Anthropic",
-   "published_at": "2026-12-16T15:59:16Z",
-   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   },
   {
    "title": "Filing: Allstate says AI-driven cyberattacks that started on November 18 led it to take apps offlin…",
@@ -124,11 +100,35 @@
    "via": "Techmeme"
   },
   {
-   "title": "Taiwanese media: ~100 Nvidia chips were stolen from Foxconn subsidiary Ingrasys' factory and sold i…",
-   "url": "https://www.reuters.com/world/asia-pacific/foxconn-cooperating-with-police-after-reported-nvidia-chip-theft-taiwan-2026-12-17/",
-   "source": "Wen-Yee Lee / Reuters",
-   "published_at": "2026-12-17T12:27:01Z",
-   "text": "Taiwanese media: ~100 Nvidia chips were stolen from Foxconn subsidiary Ingrasys' factory and sold into Hong Kong and China, with 10+ people allegedly involved. Foxconn (2317.TW) said on Thursday it had reported irregularities to police and dismissed staff after a Taiwanese media report …",
+   "title": "New Mistral Model",
+   "url": "https://twitter.com/MistralAI/status/2133584867233268201",
+   "source": "Hacker News",
+   "published_at": "2026-12-17T15:30:01Z",
+   "text": "96 points and 15 comments on Hacker News.",
+   "points": 96,
+   "discussion": "https://news.ycombinator.com/item?id=50937281"
+  },
+  {
+   "title": "Previewing the Model Hardware Standard",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+   "source": "Anthropic",
+   "published_at": "2026-12-16T15:59:16Z",
+   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
+  },
+  {
+   "title": "The literary industry may hurt its credibility and help cheaters by rejecting AI detectors like Pan…",
+   "url": "https://www.theatlantic.com/ideas/2026/12/pangram-ai-literature-denial/689790/?gift=Afjo8ZWiYsxozi9wkwT7E17ChZGkAE9VDiikrwkNp9g&utm_source=copy-link&utm_medium=social&utm_campaign=share",
+   "source": "Gilad Edelman / The Atlantic",
+   "published_at": "2026-12-17T04:07:25Z",
+   "text": "The literary industry may hurt its credibility and help cheaters by rejecting AI detectors like Pangram as unreliable or biased, despite their high accuracy. People who claim that AI detectors don't work are the best friends a chatbot author could ask for.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Sources: Sergey Brin's growing role in Google's AI strategy marks a shift toward commercial goals,…",
+   "url": "https://www.ft.com/content/7ec715e0-e1f3-42d4-89d1-d5ee9f63baa0",
+   "source": "Financial Times",
+   "published_at": "2026-12-17T05:41:31Z",
+   "text": "Sources: Sergey Brin's growing role in Google's AI strategy marks a shift toward commercial goals, prompting execs including Jeff Dean and Noam Shazeer to leave. The co-founder's emergence as a key figure in the tech giant's AI strategy has marked a shift away from the pursuit of knowledge and towards commercial goals.",
    "via": "Techmeme"
   }
  ],
