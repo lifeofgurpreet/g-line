@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T20:48:16Z",
+ "generated_at": "2026-12-17T21:21:12Z",
  "items": [
   {
    "title": "Lutnick says Nvidia's internal no-sale list, which included Megaspeed, was “identical in effect” to…",
@@ -11,17 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology…",
-   "url": "https://x.com/AnthropicAI/status/2133613460378243115",
-   "source": "𝕏 @AnthropicAI",
-   "published_at": "2026-12-17T17:21:04Z",
-   "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology. We’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them.…",
-   "author_name": "Anthropic",
-   "likes": 12360,
-   "story": "Anthropic launches Claude Conjectures, an open catalog of hundreds of candidate biology discoveries made using Claude agents, and offers up to $100M in grants",
-   "links": [
-    "https://www.anthropic.com/conjectures"
-   ]
+   "title": "You can now talk rather than type in almost any app on your computer with quick write. Hold a short…",
+   "url": "https://x.com/claudeai/status/2133624240683589660",
+   "source": "𝕏 @claudeai",
+   "published_at": "2026-12-17T18:03:54Z",
+   "text": "You can now talk rather than type in almost any app on your computer with quick write. Hold a shortcut and speak, or ask Claude to draft a reply for you. Turn it on in the Claude desktop app. In beta on Free, Pro, Max, and Ultra.",
+   "author_name": "Claude",
+   "likes": 12500,
+   "story": "Anthropic launches quick write in beta in the Claude desktop app, letting users talk instead of type in almost any app, and adds live translation on mobile"
   },
   {
    "title": "Claude Code 2.1.352 released",
@@ -31,51 +28,24 @@
    "text": "Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment, each finding goes to its own branch's pull request · Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp__github__create_pull_request(repo:acme*) · Added pluginRedirects managed setting: organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options · Added tabs to /diff for your session's repositories, such as one added with /add-dir, and…"
   },
   {
-   "title": "Meta's Muse Realtime Voice ranks #5 on the Artificial Analysis Speech to Speech Index at 86.6, at l…",
-   "url": "https://x.com/ArtificialAnlys/status/2133633029809876997",
+   "title": "In my past career in biology, I was struck by how much more progress we could make if only we were…",
+   "url": "https://x.com/DarioAmodei/status/2133656852638634030",
+   "source": "𝕏 @DarioAmodei",
+   "published_at": "2026-12-17T20:13:29Z",
+   "text": "In my past career in biology, I was struck by how much more progress we could make if only we were better at spotting patterns in the vast amount of biological data that scientists have collected. AI has made this pattern-spotting far easier—in fact, it has now reached a point…",
+   "author_name": "Dario Amodei",
+   "likes": 3756,
+   "story": "Anthropic launches Claude Conjectures, an open catalog of hundreds of candidate biology discoveries made using Claude agents, and offers up to $100M in grants"
+  },
+  {
+   "title": "Mistral 5 Flash and Mistral 5 Nano are now available in preview, and Mistral 5 Flash is the leading…",
+   "url": "https://x.com/ArtificialAnlys/status/2133640764735598733",
    "source": "𝕏 @ArtificialAnlys",
-   "published_at": "2026-12-17T18:38:49Z",
-   "text": "Meta's Muse Realtime Voice ranks #5 on the Artificial Analysis Speech to Speech Index at 86.6, at less than half the cost of any other model in the top 7 ➤ 𝜏-Voice 2.0: 83.8% (#5) ➤ Speech Agent Arena: #8, Task Success Rate 82.7% ➤ $1.41 per hour of input audio ($0.007 per…",
+   "published_at": "2026-12-17T19:09:34Z",
+   "text": "Mistral 5 Flash and Mistral 5 Nano are now available in preview, and Mistral 5 Flash is the leading open weights model developed outside China @MistralAI has released previews of two new open weights models: Mistral 5 Flash (422B total, 24B active parameters) and Mistral 5 Nano…",
    "author_name": "Artificial Analysis",
-   "likes": 59,
-   "story": "Meta opens Muse Realtime Voice, the speech-to-speech model powering Muse, to developers via its API; it ranks #5 on Artificial Analysis' Speech to Speech Index"
-  },
-  {
-   "title": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise…",
-   "url": "https://x.com/steph_palazzolo/status/2133571645201944801",
-   "source": "𝕏 @steph_palazzolo",
-   "published_at": "2026-12-17T14:34:54Z",
-   "text": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise focus. Lots here, incl: - Device design (donut shaped!) - Jony Ive has privately criticized ChatGPT design - Other internal tensions w/ @jemimacmcevoy",
-   "author_name": "Stephanie Palazzolo",
-   "likes": 120,
-   "story": "Source: the timeline for OpenAI's first device, expected to be a $300+ donut-shaped speaker, has slipped from February 2027 to at least March or April",
-   "links": [
-    "https://www.theinformation.com/articles/openai-device-timeline-slips-company-looks-corporate-uses"
-   ]
-  },
-  {
-   "title": "Investigation: Nvidia and Jensen Huang's yearslong campaign to dilute US chip controls went far bey…",
-   "url": "https://www.nytimes.com/2026/12/17/us/politics/nvidia-secretive-influence-campaign.html?unlocked_article_code=1.YlE.-jG3.Y84Qg3CfHkSH&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-17T11:46:04Z",
-   "text": "Investigation: Nvidia and Jensen Huang's yearslong campaign to dilute US chip controls went far beyond the standard playbook, including targeting think tanks. Jensen Huang, Nvidia's chief executive, departing Capitol Hill after testifying before the House Permanent Select Committee …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Mistral 5 Nano and Flash",
-   "url": "https://mistral.ai/news/mistral-5/",
-   "source": "Hacker News",
-   "published_at": "2026-12-17T18:33:57Z",
-   "text": "430 points and 164 comments on Hacker News.",
-   "points": 430,
-   "discussion": "https://news.ycombinator.com/item?id=50940325"
-  },
-  {
-   "title": "Disrupting a deceptive recruitment operation",
-   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
-   "source": "Anthropic",
-   "published_at": "2026-12-16T16:34:18Z",
-   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
+   "likes": 946,
+   "story": "Mistral launches a preview of open-weight models Mistral 5 Nano and Flash, dubbed “NemoChonks” and developed with Nvidia, claiming Flash beats US open models"
   },
   {
    "title": "Tsinghua mathematician Kaiyi Zhang says he used GPT-6.3 Astra to develop a classical, non-quantum a…",
@@ -86,20 +56,67 @@
    "via": "Techmeme"
   },
   {
-   "title": "I don't want your Claude output",
-   "url": "https://news.ycombinator.com/item?id=50927814",
+   "title": "Claude Conjectures",
+   "url": "https://www.anthropic.com/conjectures",
    "source": "Hacker News",
-   "published_at": "2026-12-16T23:28:40Z",
-   "text": "1775 points and 790 comments on Hacker News.",
-   "points": 1775,
-   "discussion": "https://news.ycombinator.com/item?id=50927814"
+   "published_at": "2026-12-17T17:05:34Z",
+   "text": "352 points and 197 comments on Hacker News.",
+   "points": 352,
+   "discussion": "https://news.ycombinator.com/item?id=50938868"
+  },
+  {
+   "title": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to t…",
+   "url": "https://x.com/alexandr_wang/status/2133624759003001014",
+   "source": "𝕏 @alexandr_wang",
+   "published_at": "2026-12-17T18:05:58Z",
+   "text": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to the api! it’s a conversational speech model on the pareto frontier that delegates to reasoning and agentic text backends, to deliver top-tier performance h",
+   "author_name": "Alexandr Wang",
+   "likes": 1177,
+   "story": "Meta opens Muse Realtime Voice, the speech-to-speech model powering Muse, to developers via its API; it ranks #5 on Artificial Analysis' Speech to Speech Index"
+  },
+  {
+   "title": "Disrupting a deceptive recruitment operation",
+   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+   "source": "Anthropic",
+   "published_at": "2026-12-16T16:34:18Z",
+   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
    "title": "Nvidia stock jumps 10%+, on track for its best day since Jensen Huang was reinstated, as traders co…",
    "url": "https://cnn.com/2026/12/17/investing/dow-nvidia-lutnick-stocks",
    "source": "Matt Egan / CNN",
    "published_at": "2026-12-17T19:36:12Z",
-   "text": "Nvidia stock jumps 10%+, on track for its best day since Jensen Huang was reinstated, as traders conclude Lutnick's testimony did not intensify the scandal",
+   "text": "Nvidia stock jumps 10%+, on track for its best day since Jensen Huang was reinstated, as traders conclude Lutnick's testimony did not intensify the scandal. US stocks raced back to life Thursday as traders concluded the bipartisan grilling of Commerce Secretary Howard Lutnick did not intensify the Nvidia scandal.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise…",
+   "url": "https://x.com/steph_palazzolo/status/2133571645201944801",
+   "source": "𝕏 @steph_palazzolo",
+   "published_at": "2026-12-17T14:34:54Z",
+   "text": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise focus. Lots here, incl: - Device design (donut shaped!) - Jony Ive has privately criticized ChatGPT design - Other internal tensions w/ @jemimacmcevoy",
+   "author_name": "Stephanie Palazzolo",
+   "likes": 123,
+   "story": "Source: the timeline for OpenAI's first device, expected to be a $300+ donut-shaped speaker, has slipped from February 2027 to at least March or April",
+   "links": [
+    "https://www.theinformation.com/articles/openai-device-timeline-slips-company-looks-corporate-uses"
+   ]
+  },
+  {
+   "title": "I don't want your Claude output",
+   "url": "https://news.ycombinator.com/item?id=50927814",
+   "source": "Hacker News",
+   "published_at": "2026-12-16T23:28:40Z",
+   "text": "1781 points and 791 comments on Hacker News.",
+   "points": 1781,
+   "discussion": "https://news.ycombinator.com/item?id=50927814"
+  },
+  {
+   "title": "Investigation: Nvidia and Jensen Huang's yearslong campaign to dilute US chip controls went far bey…",
+   "url": "https://www.nytimes.com/2026/12/17/us/politics/nvidia-secretive-influence-campaign.html?unlocked_article_code=1.YlE.-jG3.Y84Qg3CfHkSH&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-17T11:46:04Z",
+   "text": "Investigation: Nvidia and Jensen Huang's yearslong campaign to dilute US chip controls went far beyond the standard playbook, including targeting think tanks. Jensen Huang, Nvidia's chief executive, departing Capitol Hill after testifying before the House Permanent Select Committee …",
    "via": "Techmeme"
   },
   {
@@ -115,22 +132,6 @@
    "source": "Robert Hart / The Verge",
    "published_at": "2026-12-17T20:02:36Z",
    "text": "Viral clips claim to show people using GPT-6.3 Astra to reassemble shredded documents, guess passwords and read people's lips from video footage, and more. Can OpenAI's flagship model be used to recover shredded documents, guess passwords, and read people's lips? Our results were mixed but concerning.﻿",
-   "via": "Techmeme"
-  },
-  {
-   "title": "US Senate aide: the Banking Committee asks Nvidia board chair Harvey Jones, three directors, Tim Te…",
-   "url": "https://www.reuters.com/business/us-senate-panel-seek-testimony-nvidia-board-chair-directors-aide-says-2026-12-17/",
-   "source": "Courtney Rozen / Reuters",
-   "published_at": "2026-12-17T13:06:15Z",
-   "text": "US Senate aide: the Banking Committee asks Nvidia board chair Harvey Jones, three directors, Tim Teter, and US official Jeffrey Kessler to testify in public",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Anthropic launches quick write in beta in the Claude desktop app, letting users talk instead of typ…",
-   "url": "https://claude.com/resources/articles/talk-instead-of-type",
-   "source": "Claude",
-   "published_at": "2026-12-17T19:26:26Z",
-   "text": "Anthropic launches quick write in beta in the Claude desktop app, letting users talk instead of type in almost any app, and adds live translation on mobile. Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud. … ShareCopy link",
    "via": "Techmeme"
   }
  ],
