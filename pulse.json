@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T13:45:28Z",
+ "generated_at": "2026-12-17T14:18:06Z",
  "items": [
   {
    "title": "A State Department memo in June warned of “industrial-scale” AI chip diversion to China worth $1.2B…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-16T16:01:17Z",
    "text": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the hardest security tasks. It excels across seven core cyber defense capabilities: vulnerability discovery, exploitation, penetration testing, patching, reverse engineering…",
    "author_name": "Sundar Pichai",
-   "likes": 23776,
+   "likes": 23862,
    "story": "Google unveils Gemini Titanium, its new frontier cybersecurity model, available to approved partners through Fairwind Beacon, a new tier of its Fairwind Program"
   },
   {
@@ -34,15 +34,15 @@
    "published_at": "2026-12-16T22:10:21Z",
    "text": "I was a long term donator to Anna's Archive. Once OpenAI, Anthropic, and Google finished pillaging their collection of 72 million books and 239 million scientific papers for training data, they pulled the ladder up behind them. Another loss for humanity. 1.1 petabytes gone.",
    "author_name": "Zweil",
-   "likes": 93556,
+   "likes": 94958,
    "story": "Pirate library Anna's Archive says it is ceasing operations after losing access to its servers, data, and most donations in a suspected “enforcement action”"
   },
   {
-   "title": "Tsinghua mathematician Kaiyi Zhang says he used GPT-6.3 Astra to develop a classical, non-quantum a…",
-   "url": "https://www.ft.com/content/aa0e90d2-8ab7-462c-8989-cec716f91d23",
-   "source": "Cristina Criddle / Financia…",
-   "published_at": "2026-12-17T11:16:12Z",
-   "text": "Tsinghua mathematician Kaiyi Zhang says he used GPT-6.3 Astra to develop a classical, non-quantum algorithm to attack elliptic curve encryption in just 10 hours. Scientist says he used AI to find a theoretical way to attack elliptic curve encryption that underpins modern digital systems",
+   "title": "Docs: Google executives said it was too much of a “boy scout” in its strategy promoting Gemini to k…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-17/google-went-hardcore-in-bringing-ai-to-kids-documents-show?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzQ3OTgyNCwiZXhwIjoxNzk4MDg0NjI0LCJhcnRpY2xlSWQiOiJUUTYwTDVSS1YyVFgwMCIsImJjb25uZWN0SWQiOiIxMEJDQkE5REUzM0U0M0M0ODBBNzNCMjFFQzdGQ0Q2RiJ9.i365qKrEfxsY8yKDNZOzWAH6U0n6doNgbmioovyeqT0",
+   "source": "Julia Love / Bloomberg",
+   "published_at": "2026-12-17T04:41:11Z",
+   "text": "Docs: Google executives said it was too much of a “boy scout” in its strategy promoting Gemini to kids, telling workers to “stop playing nice” and go “hardcore”. Some Google employees were uncomfortable with the company's aggressive plan to push …",
    "via": "Techmeme"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://news.ycombinator.com/item?id=50933107",
    "source": "Hacker News",
    "published_at": "2026-12-17T09:18:12Z",
-   "text": "320 points and 122 comments on Hacker News.",
-   "points": 320,
+   "text": "368 points and 157 comments on Hacker News.",
+   "points": 368,
    "discussion": "https://news.ycombinator.com/item?id=50933107"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-16T20:02:59Z",
    "text": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to speech models, including a brand new full Duplex model that can see, listen, and talk at the same time! Gemini Live 1 supports 70 languages, 2000 voices, and is production ready!",
    "author_name": "Logan Kilpatrick",
-   "likes": 4339,
+   "likes": 4366,
    "story": "Google launches Gemini Live Duplex 1, its first full-duplex model that can see, listen, and talk at once, and Gemini Live 1, an upgrade from Gemini 4 Live"
   },
   {
@@ -72,11 +72,11 @@
    "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
-   "title": "Sources: Howard Lutnick did little in response to a March warning from staff that billions of dolla…",
-   "url": "https://www.wsj.com/politics/national-security/missed-warnings-and-lax-oversight-put-lutnick-in-the-hot-seat-8e63f9db?st=G5vPwT&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-17T02:21:25Z",
-   "text": "Sources: Howard Lutnick did little in response to a March warning from staff that billions of dollars of Nvidia chips were being illegally diverted to China",
+   "title": "Tsinghua mathematician Kaiyi Zhang says he used GPT-6.3 Astra to develop a classical, non-quantum a…",
+   "url": "https://www.ft.com/content/aa0e90d2-8ab7-462c-8989-cec716f91d23",
+   "source": "Cristina Criddle / Financia…",
+   "published_at": "2026-12-17T11:16:12Z",
+   "text": "Tsinghua mathematician Kaiyi Zhang says he used GPT-6.3 Astra to develop a classical, non-quantum algorithm to attack elliptic curve encryption in just 10 hours. Scientist says he used AI to find a theoretical way to attack elliptic curve encryption that underpins modern digital systems",
    "via": "Techmeme"
   },
   {
@@ -86,7 +86,7 @@
    "published_at": "2026-12-16T22:00:09Z",
    "text": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today.",
    "author_name": "Mark Zuckerberg",
-   "likes": 9052,
+   "likes": 9141,
    "story": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API"
   },
   {
@@ -94,16 +94,16 @@
    "url": "https://wisdomtable.ai/",
    "source": "Hacker News",
    "published_at": "2026-12-16T23:02:25Z",
-   "text": "364 points and 99 comments on Hacker News.",
-   "points": 364,
+   "text": "375 points and 107 comments on Hacker News.",
+   "points": 375,
    "discussion": "https://news.ycombinator.com/item?id=50927560"
   },
   {
-   "title": "The FTC says Google agreed to pay $1B and let parents and K-12 schools globally use Search without…",
-   "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
-   "source": "Jody Godoy / Reuters",
-   "published_at": "2026-12-16T16:31:19Z",
-   "text": "The FTC says Google agreed to pay $1B and let parents and K-12 schools globally use Search without AI Mode, marking the largest COPPA settlement to date. Alphabet's (GOOGL.O) Google has agreed to pay $1 billion and let parents and schools use its online search engine without AI mode …",
+   "title": "Investigation: Nvidia and Jensen Huang's yearslong campaign to dilute US chip controls went far bey…",
+   "url": "https://www.nytimes.com/2026/12/17/us/politics/nvidia-secretive-influence-campaign.html?unlocked_article_code=1.YlE.-jG3.Y84Qg3CfHkSH&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-17T11:46:04Z",
+   "text": "Investigation: Nvidia and Jensen Huang's yearslong campaign to dilute US chip controls went far beyond the standard playbook, including targeting think tanks. Jensen Huang, Nvidia's chief executive, departing Capitol Hill after testifying before the House Permanent Select Committee …",
    "via": "Techmeme"
   },
   {
@@ -111,8 +111,8 @@
    "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
    "source": "Hacker News",
    "published_at": "2026-12-16T16:23:17Z",
-   "text": "551 points and 227 comments on Hacker News.",
-   "points": 551,
+   "text": "554 points and 230 comments on Hacker News.",
+   "points": 554,
    "discussion": "https://news.ycombinator.com/item?id=50921804"
   },
   {
@@ -123,11 +123,11 @@
    "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   },
   {
-   "title": "Investigation: Nvidia and Jensen Huang's yearslong campaign to dilute US chip controls went far bey…",
-   "url": "https://www.nytimes.com/2026/12/17/us/politics/nvidia-secretive-influence-campaign.html?unlocked_article_code=1.YlE.-jG3.Y84Qg3CfHkSH&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-17T11:46:04Z",
-   "text": "Investigation: Nvidia and Jensen Huang's yearslong campaign to dilute US chip controls went far beyond the standard playbook, including targeting think tanks. Jensen Huang, Nvidia's chief executive, departing Capitol Hill after testifying before the House Permanent Select Committee …",
+   "title": "Filing: Allstate says it believes AI-driven cyberattacks starting on November 18 led it to take app…",
+   "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+   "source": "Sarah Perez / TechCrunch",
+   "published_at": "2026-12-17T04:16:00Z",
+   "text": "Filing: Allstate says it believes AI-driven cyberattacks starting on November 18 led it to take apps offline and it is investigating the incident's “full scope”. After telling employees its massive systems outage was “necessary,” Allstate on Tuesday finally admitted as to why: The company had experienced a cyberattack.",
    "via": "Techmeme"
   }
  ],
