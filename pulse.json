@@ -1,24 +1,27 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T22:58:55Z",
+ "generated_at": "2026-12-17T23:31:35Z",
  "items": [
   {
-   "title": "Howard Lutnick deflects responsibility for the flow of Nvidia chips to China, instead blaming Scott…",
-   "url": "https://www.nytimes.com/2026/12/17/technology/lutnick-blame-bessent-nvidia-chips.html?unlocked_article_code=1.YlE.zM8d.7Wmbb1QfKqlO&smid=url-share",
-   "source": "Alan Rappeport / New York T…",
-   "published_at": "2026-12-17T16:21:12Z",
-   "text": "Howard Lutnick deflects responsibility for the flow of Nvidia chips to China, instead blaming Scott Bessent, US trade rep Jamieson Greer, and agencies like DOD",
+   "title": "Lutnick says Nvidia's internal no-sale list, which included Megaspeed, was “identical in effect” to…",
+   "url": "https://www.axios.com/2026/12/17/nvidia-congress-commerce-howard-lutnick",
+   "source": "Axios",
+   "published_at": "2026-12-17T16:06:07Z",
+   "text": "Lutnick says Nvidia's internal no-sale list, which included Megaspeed, was “identical in effect” to Commerce's Entity List; senators in both parties disagree",
    "via": "Techmeme"
   },
   {
-   "title": "You can now talk rather than type in almost any app on your computer with quick write. Hold a short…",
-   "url": "https://x.com/claudeai/status/2133624240683589660",
-   "source": "𝕏 @claudeai",
-   "published_at": "2026-12-17T18:03:54Z",
-   "text": "You can now talk rather than type in almost any app on your computer with quick write. Hold a shortcut and speak, or ask Claude to draft a reply for you. Turn it on in the Claude desktop app. In beta on Free, Pro, Max, and Ultra.",
-   "author_name": "Claude",
-   "likes": 15091,
-   "story": "Anthropic launches quick write in beta in the Claude desktop app, letting users talk instead of type in almost any app, and adds live translation on mobile"
+   "title": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology…",
+   "url": "https://x.com/AnthropicAI/status/2133613460378243115",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-12-17T17:21:04Z",
+   "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology. We’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them.…",
+   "author_name": "Anthropic",
+   "likes": 16690,
+   "story": "Anthropic launches Claude Conjectures, an open catalog of hundreds of candidate biology discoveries made using Claude agents, and offers up to $100M in grants",
+   "links": [
+    "https://www.anthropic.com/conjectures"
+   ]
   },
   {
    "title": "Claude Code 2.1.352 released",
@@ -28,24 +31,14 @@
    "text": "Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment, each finding goes to its own branch's pull request · Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp__github__create_pull_request(repo:acme*) · Added pluginRedirects managed setting: organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options · Added tabs to /diff for your session's repositories, such as one added with /add-dir, and…"
   },
   {
-   "title": "In my past career in biology, I was struck by how much more progress we could make if only we were…",
-   "url": "https://x.com/DarioAmodei/status/2133656852638634030",
-   "source": "𝕏 @DarioAmodei",
-   "published_at": "2026-12-17T20:13:29Z",
-   "text": "In my past career in biology, I was struck by how much more progress we could make if only we were better at spotting patterns in the vast amount of biological data that scientists have collected. AI has made this pattern-spotting far easier—in fact, it has now reached a point…",
-   "author_name": "Dario Amodei",
-   "likes": 6514,
-   "story": "Anthropic launches Claude Conjectures, an open catalog of hundreds of candidate biology discoveries made using Claude agents, and offers up to $100M in grants"
-  },
-  {
-   "title": "As the world debates the fate of open weights, we’re running back the 7B… and setting the NemoChonk…",
-   "url": "https://x.com/MistralAI/status/2133629913743663493",
-   "source": "𝕏 @MistralAI",
-   "published_at": "2026-12-17T18:26:27Z",
-   "text": "As the world debates the fate of open weights, we’re running back the 7B… and setting the NemoChonks free. Hello from Mistral 5 Nano and Flash, aka the NemoChonks. Pound for pound (weight-for-weight?), they are the best open models ever released. They might even be the best…",
-   "author_name": "Mistral",
-   "likes": 9366,
-   "story": "Mistral launches a preview of open-weight models Mistral 5 Nano and Flash, dubbed “NemoChonks” and developed with Nvidia, claiming Flash beats US open models"
+   "title": "You can now talk rather than type in almost any app on your computer with quick write. Hold a short…",
+   "url": "https://x.com/claudeai/status/2133624240683589660",
+   "source": "𝕏 @claudeai",
+   "published_at": "2026-12-17T18:03:54Z",
+   "text": "You can now talk rather than type in almost any app on your computer with quick write. Hold a shortcut and speak, or ask Claude to draft a reply for you. Turn it on in the Claude desktop app. In beta on Free, Pro, Max, and Ultra.",
+   "author_name": "Claude",
+   "likes": 15745,
+   "story": "Anthropic launches quick write in beta in the Claude desktop app, letting users talk instead of type in almost any app, and adds live translation on mobile"
   },
   {
    "title": "Tsinghua mathematician Kaiyi Zhang says he used GPT-6.3 Astra to develop a classical, non-quantum a…",
@@ -56,13 +49,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "AI companies said the quiet part out loud",
-   "url": "https://coryalthoff.com/essays/ai-companies-finally-said-the-quiet-part-out-loud",
+   "title": "Mistral 5 Nano and Flash",
+   "url": "https://mistral.ai/news/mistral-5/",
    "source": "Hacker News",
-   "published_at": "2026-12-17T21:33:07Z",
-   "text": "102 points and 89 comments on Hacker News.",
-   "points": 102,
-   "discussion": "https://news.ycombinator.com/item?id=50943084"
+   "published_at": "2026-12-17T18:33:57Z",
+   "text": "802 points and 221 comments on Hacker News.",
+   "points": 802,
+   "discussion": "https://news.ycombinator.com/item?id=50940325"
   },
   {
    "title": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to t…",
@@ -71,7 +64,7 @@
    "published_at": "2026-12-17T18:05:58Z",
    "text": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to the api! it’s a conversational speech model on the pareto frontier that delegates to reasoning and agentic text backends, to deliver top-tier performance h",
    "author_name": "Alexandr Wang",
-   "likes": 1399,
+   "likes": 1473,
    "story": "Meta opens Muse Realtime Voice, the speech-to-speech model powering Muse, to developers via its API; it ranks #5 on Artificial Analysis' Speech to Speech Index"
   },
   {
@@ -96,17 +89,17 @@
    "published_at": "2026-12-17T17:56:03Z",
    "text": "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index at 60, by pairing Gemini 4 Carbon with a Claude Opus 5.5 \"critic\" Perplexity CLI runs Gemini 4 Carbon (high) with Claude Opus 5.5 (max) as a critic. It gains 5 points over Gemini 4…",
    "author_name": "Artificial Analysis",
-   "likes": 249,
+   "likes": 255,
    "story": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and cloud environments and lets users switch AI models mid-task"
   },
   {
-   "title": "Claude Conjectures",
-   "url": "https://www.anthropic.com/conjectures",
+   "title": "I don't want your Claude output",
+   "url": "https://news.ycombinator.com/item?id=50927814",
    "source": "Hacker News",
-   "published_at": "2026-12-17T17:05:34Z",
-   "text": "413 points and 236 comments on Hacker News.",
-   "points": 413,
-   "discussion": "https://news.ycombinator.com/item?id=50938868"
+   "published_at": "2026-12-16T23:28:40Z",
+   "text": "1798 points and 797 comments on Hacker News.",
+   "points": 1798,
+   "discussion": "https://news.ycombinator.com/item?id=50927814"
   },
   {
    "title": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise…",
@@ -115,7 +108,7 @@
    "published_at": "2026-12-17T14:34:54Z",
    "text": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise focus. Lots here, incl: - Device design (donut shaped!) - Jony Ive has privately criticized ChatGPT design - Other internal tensions w/ @jemimacmcevoy",
    "author_name": "Stephanie Palazzolo",
-   "likes": 129,
+   "likes": 130,
    "story": "Source: the timeline for OpenAI's first device, expected to be a $300+ donut-shaped speaker, has slipped from February 2027 to at least March or April",
    "links": [
     "https://www.theinformation.com/articles/openai-device-timeline-slips-company-looks-corporate-uses"
@@ -130,13 +123,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "I don't want your Claude output",
-   "url": "https://news.ycombinator.com/item?id=50927814",
-   "source": "Hacker News",
-   "published_at": "2026-12-16T23:28:40Z",
-   "text": "1795 points and 796 comments on Hacker News.",
-   "points": 1795,
-   "discussion": "https://news.ycombinator.com/item?id=50927814"
+   "title": "Previewing the Model Hardware Standard",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+   "source": "Anthropic",
+   "published_at": "2026-12-16T15:59:16Z",
+   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
+  },
+  {
+   "title": "Investigation: Nvidia and Jensen Huang's yearslong campaign to dilute US chip controls went far bey…",
+   "url": "https://www.nytimes.com/2026/12/17/us/politics/nvidia-secretive-influence-campaign.html?unlocked_article_code=1.YlE.-jG3.Y84Qg3CfHkSH&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-17T11:46:04Z",
+   "text": "Investigation: Nvidia and Jensen Huang's yearslong campaign to dilute US chip controls went far beyond the standard playbook, including targeting think tanks. Jensen Huang, Nvidia's chief executive, departing Capitol Hill after testifying before the House Permanent Select Committee …",
+   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
