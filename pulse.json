@@ -1,24 +1,27 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T17:34:11Z",
+ "generated_at": "2026-12-17T18:05:57Z",
  "items": [
   {
-   "title": "A State Department memo in June warned of “industrial scale” AI chip diversion to China worth $1.2B…",
-   "url": "https://www.cbsnews.com/news/state-department-warning-nvidia-chips-industrial-scale-diversion/",
-   "source": "Josh Boswell / CBS News",
-   "published_at": "2026-12-17T01:56:28Z",
-   "text": "A State Department memo in June warned of “industrial scale” AI chip diversion to China worth $1.2B+; source: “Commerce took no action” on 12 flagged companies. State Department officials in Taiwan were sounding alarms six months ago over what they deemed the failure …",
+   "title": "Howard Lutnick deflects responsibility for the flow of Nvidia chips to China, instead blaming Scott…",
+   "url": "https://www.nytimes.com/2026/12/17/technology/lutnick-blame-bessent-nvidia-chips.html?unlocked_article_code=1.YlE.zM8d.7Wmbb1QfKqlO&smid=url-share",
+   "source": "Alan Rappeport / New York T…",
+   "published_at": "2026-12-17T16:21:12Z",
+   "text": "Howard Lutnick deflects responsibility for the flow of Nvidia chips to China, instead blaming Scott Bessent, US trade rep Jamieson Greer, and agencies like DOD",
    "via": "Techmeme"
   },
   {
-   "title": "KENNEDY: If your department has done such a swell job of enforcing our export control laws, then ho…",
-   "url": "https://x.com/atrupar/status/2133584599766737273",
-   "source": "𝕏 @atrupar",
-   "published_at": "2026-12-17T15:26:23Z",
-   "text": "KENNEDY: If your department has done such a swell job of enforcing our export control laws, then how did the CCP get this many Nvidia advanced chips? LUTNICK: Incredibly, the Biden administration ... KENNEDY: So it's Biden's fault? He ate your homework?",
-   "author_name": "Aaron Rupar",
-   "likes": 13402,
-   "story": "US Commerce Secretary Howard Lutnick says he expects ex-Megaspeed executive Alice Huang and associate Kang Wei to be indicted “very soon”, but gives few details"
+   "title": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology…",
+   "url": "https://x.com/AnthropicAI/status/2133613460378243115",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-12-17T17:21:04Z",
+   "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology. We’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them.…",
+   "author_name": "Anthropic",
+   "likes": 3990,
+   "story": "Anthropic launches Claude Conjectures, an open catalog of hundreds of biological candidates discovered using Claude agents, and offers $100M in research grants",
+   "links": [
+    "https://www.anthropic.com/conjectures"
+   ]
   },
   {
    "title": "Claude Code 2.1.351 released",
@@ -28,27 +31,51 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise…",
-   "url": "https://x.com/steph_palazzolo/status/2133571645201944801",
-   "source": "𝕏 @steph_palazzolo",
-   "published_at": "2026-12-17T14:34:54Z",
-   "text": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise focus. Lots here, incl: - Device design (donut shaped!) - Jony Ive has privately criticized ChatGPT design - Other internal tensions w/ @jemimacmcevoy",
-   "author_name": "Stephanie Palazzolo",
-   "likes": 98,
-   "story": "Source: the timeline for OpenAI's first device, expected to be a $300+ donut-shaped speaker, has slipped from February 2027 to at least March or April",
-   "links": [
-    "https://www.theinformation.com/articles/openai-device-timeline-slips-company-looks-corporate-uses"
-   ]
-  },
-  {
    "title": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and e…",
    "url": "https://x.com/finkd/status/2133321305361613137",
    "source": "𝕏 @finkd",
    "published_at": "2026-12-16T22:00:09Z",
    "text": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today.",
    "author_name": "Mark Zuckerberg",
-   "likes": 9760,
+   "likes": 9864,
    "story": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API"
+  },
+  {
+   "title": "A State Department memo in June warned of “industrial scale” AI chip diversion to China worth $1.2B…",
+   "url": "https://www.cbsnews.com/news/state-department-warning-nvidia-chips-industrial-scale-diversion/",
+   "source": "Josh Boswell / CBS News",
+   "published_at": "2026-12-17T01:56:28Z",
+   "text": "A State Department memo in June warned of “industrial scale” AI chip diversion to China worth $1.2B+; source: “Commerce took no action” on 12 flagged companies. State Department officials in Taiwan were sounding alarms six months ago over what they deemed the failure …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Mistral 5 Flash and Nano",
+   "url": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
+   "source": "Hacker News",
+   "published_at": "2026-12-17T16:05:10Z",
+   "text": "239 points and 69 comments on Hacker News.",
+   "points": 239,
+   "discussion": "https://news.ycombinator.com/item?id=50937919"
+  },
+  {
+   "title": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise…",
+   "url": "https://x.com/steph_palazzolo/status/2133571645201944801",
+   "source": "𝕏 @steph_palazzolo",
+   "published_at": "2026-12-17T14:34:54Z",
+   "text": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise focus. Lots here, incl: - Device design (donut shaped!) - Jony Ive has privately criticized ChatGPT design - Other internal tensions w/ @jemimacmcevoy",
+   "author_name": "Stephanie Palazzolo",
+   "likes": 104,
+   "story": "Source: the timeline for OpenAI's first device, expected to be a $300+ donut-shaped speaker, has slipped from February 2027 to at least March or April",
+   "links": [
+    "https://www.theinformation.com/articles/openai-device-timeline-slips-company-looks-corporate-uses"
+   ]
+  },
+  {
+   "title": "Disrupting a deceptive recruitment operation",
+   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+   "source": "Anthropic",
+   "published_at": "2026-12-16T16:34:18Z",
+   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
    "title": "Tsinghua mathematician Kaiyi Zhang says he used GPT-6.3 Astra to develop a classical, non-quantum a…",
@@ -59,20 +86,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Mistral 5 Flash and Nano",
-   "url": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
+   "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
+   "url": "https://canarics.com/blog/google-suspended-our-gcp-project",
    "source": "Hacker News",
-   "published_at": "2026-12-17T16:05:10Z",
-   "text": "191 points and 50 comments on Hacker News.",
-   "points": 191,
-   "discussion": "https://news.ycombinator.com/item?id=50937919"
-  },
-  {
-   "title": "Disrupting a deceptive recruitment operation",
-   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
-   "source": "Anthropic",
-   "published_at": "2026-12-16T16:34:18Z",
-   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
+   "published_at": "2026-12-17T16:45:43Z",
+   "text": "103 points and 34 comments on Hacker News.",
+   "points": 103,
+   "discussion": "https://news.ycombinator.com/item?id=50938539"
   },
   {
    "title": "Investigation: Nvidia and Jensen Huang's yearslong campaign to dilute US chip controls went far bey…",
@@ -87,26 +107,9 @@
    "url": "https://news.ycombinator.com/item?id=50933107",
    "source": "Hacker News",
    "published_at": "2026-12-17T09:18:12Z",
-   "text": "550 points and 272 comments on Hacker News.",
-   "points": 550,
+   "text": "559 points and 276 comments on Hacker News.",
+   "points": 559,
    "discussion": "https://news.ycombinator.com/item?id=50933107"
-  },
-  {
-   "title": "Filing: Allstate says AI-driven cyberattacks that started on November 18 led it to take apps offlin…",
-   "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
-   "source": "Sarah Perez / TechCrunch",
-   "published_at": "2026-12-17T04:16:00Z",
-   "text": "Filing: Allstate says AI-driven cyberattacks that started on November 18 led it to take apps offline and that it is investigating the incident's “full scope”. After telling employees its massive systems outage was “necessary,” Allstate on Tuesday finally admitted as to why: The company had experienced a cyberattack.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "New Mistral Model",
-   "url": "https://twitter.com/MistralAI/status/2133584867233268201",
-   "source": "Hacker News",
-   "published_at": "2026-12-17T15:30:01Z",
-   "text": "96 points and 15 comments on Hacker News.",
-   "points": 96,
-   "discussion": "https://news.ycombinator.com/item?id=50937281"
   },
   {
    "title": "Previewing the Model Hardware Standard",
@@ -124,11 +127,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Sources: Sergey Brin's growing role in Google's AI strategy marks a shift toward commercial goals,…",
-   "url": "https://www.ft.com/content/7ec715e0-e1f3-42d4-89d1-d5ee9f63baa0",
-   "source": "Financial Times",
-   "published_at": "2026-12-17T05:41:31Z",
-   "text": "Sources: Sergey Brin's growing role in Google's AI strategy marks a shift toward commercial goals, prompting execs including Jeff Dean and Noam Shazeer to leave. The co-founder's emergence as a key figure in the tech giant's AI strategy has marked a shift away from the pursuit of knowledge and towards commercial goals.",
+   "title": "Filing: Allstate says AI-driven cyberattacks that started on November 18 led it to take apps offlin…",
+   "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+   "source": "Sarah Perez / TechCrunch",
+   "published_at": "2026-12-17T04:16:00Z",
+   "text": "Filing: Allstate says AI-driven cyberattacks that started on November 18 led it to take apps offline and that it is investigating the incident's “full scope”. After telling employees its massive systems outage was “necessary,” Allstate on Tuesday finally admitted as to why: The company had experienced a cyberattack.",
    "via": "Techmeme"
   }
  ],
