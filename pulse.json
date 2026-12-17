@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T13:13:45Z",
+ "generated_at": "2026-12-17T13:45:28Z",
  "items": [
   {
    "title": "A State Department memo in June warned of “industrial-scale” AI chip diversion to China worth $1.2B…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-16T16:01:17Z",
    "text": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the hardest security tasks. It excels across seven core cyber defense capabilities: vulnerability discovery, exploitation, penetration testing, patching, reverse engineering…",
    "author_name": "Sundar Pichai",
-   "likes": 23705,
+   "likes": 23776,
    "story": "Google unveils Gemini Titanium, its new frontier cybersecurity model, available to approved partners through Fairwind Beacon, a new tier of its Fairwind Program"
   },
   {
@@ -34,42 +34,8 @@
    "published_at": "2026-12-16T22:10:21Z",
    "text": "I was a long term donator to Anna's Archive. Once OpenAI, Anthropic, and Google finished pillaging their collection of 72 million books and 239 million scientific papers for training data, they pulled the ladder up behind them. Another loss for humanity. 1.1 petabytes gone.",
    "author_name": "Zweil",
-   "likes": 92198,
+   "likes": 93556,
    "story": "Pirate library Anna's Archive says it is ceasing operations after losing access to its servers, data, and most donations in a suspected “enforcement action”"
-  },
-  {
-   "title": "The FTC says Google agreed to pay $1B and let parents and K-12 schools globally use Search without…",
-   "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
-   "source": "Jody Godoy / Reuters",
-   "published_at": "2026-12-16T16:31:19Z",
-   "text": "The FTC says Google agreed to pay $1B and let parents and K-12 schools globally use Search without AI Mode, marking the largest COPPA settlement to date. Alphabet's (GOOGL.O) Google has agreed to pay $1 billion and let parents and schools use its online search engine without AI mode …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "I don't want your goddamn Claude output",
-   "url": "https://news.ycombinator.com/item?id=50927814",
-   "source": "Hacker News",
-   "published_at": "2026-12-16T23:28:40Z",
-   "text": "1633 points and 736 comments on Hacker News.",
-   "points": 1633,
-   "discussion": "https://news.ycombinator.com/item?id=50927814"
-  },
-  {
-   "title": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to sp…",
-   "url": "https://x.com/OfficialLoganK/status/2133291819282886742",
-   "source": "𝕏 @OfficialLoganK",
-   "published_at": "2026-12-16T20:02:59Z",
-   "text": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to speech models, including a brand new full Duplex model that can see, listen, and talk at the same time! Gemini Live 1 supports 70 languages, 2000 voices, and is production ready!",
-   "author_name": "Logan Kilpatrick",
-   "likes": 4310,
-   "story": "Google launches Gemini Live Duplex 1, its first full-duplex model that can see, listen, and talk at once, and Gemini Live 1, an upgrade from Gemini 4 Live"
-  },
-  {
-   "title": "Disrupting a deceptive recruitment operation",
-   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
-   "source": "Anthropic",
-   "published_at": "2026-12-16T16:34:18Z",
-   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
    "title": "Tsinghua mathematician Kaiyi Zhang says he used GPT-6.3 Astra to develop a classical, non-quantum a…",
@@ -80,23 +46,30 @@
    "via": "Techmeme"
   },
   {
-   "title": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and e…",
-   "url": "https://x.com/finkd/status/2133321305361613137",
-   "source": "𝕏 @finkd",
-   "published_at": "2026-12-16T22:00:09Z",
-   "text": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today.",
-   "author_name": "Mark Zuckerberg",
-   "likes": 8948,
-   "story": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API"
+   "title": "Opus5.5 safeguards trigger when asking about Huawei GPU and local models",
+   "url": "https://news.ycombinator.com/item?id=50933107",
+   "source": "Hacker News",
+   "published_at": "2026-12-17T09:18:12Z",
+   "text": "320 points and 122 comments on Hacker News.",
+   "points": 320,
+   "discussion": "https://news.ycombinator.com/item?id=50933107"
   },
   {
-   "title": "Show HN: I'm 80 and built a wisdom playground with AI",
-   "url": "https://wisdomtable.ai/",
-   "source": "Hacker News",
-   "published_at": "2026-12-16T23:02:25Z",
-   "text": "351 points and 94 comments on Hacker News.",
-   "points": 351,
-   "discussion": "https://news.ycombinator.com/item?id=50927560"
+   "title": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to sp…",
+   "url": "https://x.com/OfficialLoganK/status/2133291819282886742",
+   "source": "𝕏 @OfficialLoganK",
+   "published_at": "2026-12-16T20:02:59Z",
+   "text": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to speech models, including a brand new full Duplex model that can see, listen, and talk at the same time! Gemini Live 1 supports 70 languages, 2000 voices, and is production ready!",
+   "author_name": "Logan Kilpatrick",
+   "likes": 4339,
+   "story": "Google launches Gemini Live Duplex 1, its first full-duplex model that can see, listen, and talk at once, and Gemini Live 1, an upgrade from Gemini 4 Live"
+  },
+  {
+   "title": "Disrupting a deceptive recruitment operation",
+   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+   "source": "Anthropic",
+   "published_at": "2026-12-16T16:34:18Z",
+   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
    "title": "Sources: Howard Lutnick did little in response to a March warning from staff that billions of dolla…",
@@ -107,12 +80,39 @@
    "via": "Techmeme"
   },
   {
+   "title": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and e…",
+   "url": "https://x.com/finkd/status/2133321305361613137",
+   "source": "𝕏 @finkd",
+   "published_at": "2026-12-16T22:00:09Z",
+   "text": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today.",
+   "author_name": "Mark Zuckerberg",
+   "likes": 9052,
+   "story": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API"
+  },
+  {
+   "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+   "url": "https://wisdomtable.ai/",
+   "source": "Hacker News",
+   "published_at": "2026-12-16T23:02:25Z",
+   "text": "364 points and 99 comments on Hacker News.",
+   "points": 364,
+   "discussion": "https://news.ycombinator.com/item?id=50927560"
+  },
+  {
+   "title": "The FTC says Google agreed to pay $1B and let parents and K-12 schools globally use Search without…",
+   "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+   "source": "Jody Godoy / Reuters",
+   "published_at": "2026-12-16T16:31:19Z",
+   "text": "The FTC says Google agreed to pay $1B and let parents and K-12 schools globally use Search without AI Mode, marking the largest COPPA settlement to date. Alphabet's (GOOGL.O) Google has agreed to pay $1 billion and let parents and schools use its online search engine without AI mode …",
+   "via": "Techmeme"
+  },
+  {
    "title": "AI undermines decades of research on effective problem solving",
    "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
    "source": "Hacker News",
    "published_at": "2026-12-16T16:23:17Z",
-   "text": "538 points and 225 comments on Hacker News.",
-   "points": 538,
+   "text": "551 points and 227 comments on Hacker News.",
+   "points": 551,
    "discussion": "https://news.ycombinator.com/item?id=50921804"
   },
   {
