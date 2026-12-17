@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T10:23:13Z",
+ "generated_at": "2026-12-17T12:12:16Z",
  "items": [
   {
-   "title": "The FTC says Google agreed to pay $1B and let parents and K-12 schools globally use Search without…",
-   "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
-   "source": "Jody Godoy / Reuters",
-   "published_at": "2026-12-16T16:31:19Z",
-   "text": "The FTC says Google agreed to pay $1B and let parents and K-12 schools globally use Search without AI Mode, marking the largest COPPA settlement to date. Alphabet's (GOOGL.O) Google has agreed to pay $1 billion and let parents and schools use its online search engine without AI mode …",
+   "title": "Investigation: Nvidia and Jensen Huang's yearslong campaign to dilute US chip controls went far bey…",
+   "url": "https://www.nytimes.com/2026/12/17/us/politics/nvidia-secretive-influence-campaign.html?unlocked_article_code=1.YlE.-jG3.Y84Qg3CfHkSH&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-17T11:46:04Z",
+   "text": "Investigation: Nvidia and Jensen Huang's yearslong campaign to dilute US chip controls went far beyond the standard playbook, including targeting think tanks. Jensen Huang, Nvidia's chief executive, departing Capitol Hill after testifying before the House Permanent Select Committee …",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-16T16:01:17Z",
    "text": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the hardest security tasks. It excels across seven core cyber defense capabilities: vulnerability discovery, exploitation, penetration testing, patching, reverse engineering…",
    "author_name": "Sundar Pichai",
-   "likes": 23185,
+   "likes": 23498,
    "story": "Google unveils Gemini Titanium, its new frontier cybersecurity model, available to approved partners through Fairwind Beacon, a new tier of its Fairwind Program"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-16T22:10:21Z",
    "text": "I was a long term donator to Anna's Archive. Once OpenAI, Anthropic, and Google finished pillaging their collection of 72 million books and 239 million scientific papers for training data, they pulled the ladder up behind them. Another loss for humanity. 1.1 petabytes gone.",
    "author_name": "Zweil",
-   "likes": 84417,
+   "likes": 89666,
    "story": "Pirate library Anna's Archive says it is ceasing operations after losing access to its servers, data, and most donations in a suspected “enforcement action”"
   },
   {
@@ -50,8 +50,8 @@
    "url": "https://news.ycombinator.com/item?id=50927814",
    "source": "Hacker News",
    "published_at": "2026-12-16T23:28:40Z",
-   "text": "1552 points and 702 comments on Hacker News.",
-   "points": 1552,
+   "text": "1623 points and 730 comments on Hacker News.",
+   "points": 1623,
    "discussion": "https://news.ycombinator.com/item?id=50927814"
   },
   {
@@ -61,7 +61,7 @@
    "published_at": "2026-12-16T20:02:59Z",
    "text": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to speech models, including a brand new full Duplex model that can see, listen, and talk at the same time! Gemini Live 1 supports 70 languages, 2000 voices, and is production ready!",
    "author_name": "Logan Kilpatrick",
-   "likes": 4160,
+   "likes": 4267,
    "story": "Google launches Gemini Live Duplex 1, its first full-duplex model that can see, listen, and talk at once, and Gemini Live 1, an upgrade from Gemini 4 Live"
   },
   {
@@ -72,28 +72,38 @@
    "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
-   "title": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Mus…",
-   "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
-   "source": "Meta Newsroom",
-   "published_at": "2026-12-16T22:51:02Z",
-   "text": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API. Today, we're introducing new ways to create with Muse, powered by Muse Video 2 and Muse Image 2, our most capable models for creating and editing video and images.",
+   "title": "Tsinghua mathematician Kaiyi Zhang says he used GPT-6.3 Astra to develop a classical, non-quantum a…",
+   "url": "https://www.ft.com/content/aa0e90d2-8ab7-462c-8989-cec716f91d23",
+   "source": "Cristina Criddle / Financia…",
+   "published_at": "2026-12-17T11:16:12Z",
+   "text": "Tsinghua mathematician Kaiyi Zhang says he used GPT-6.3 Astra to develop a classical, non-quantum algorithm to attack elliptic curve encryption in just 10 hours. Scientist says he used AI to find a theoretical way to attack elliptic curve encryption that underpins modern digital systems",
    "via": "Techmeme"
+  },
+  {
+   "title": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and e…",
+   "url": "https://x.com/finkd/status/2133321305361613137",
+   "source": "𝕏 @finkd",
+   "published_at": "2026-12-16T22:00:09Z",
+   "text": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today.",
+   "author_name": "Mark Zuckerberg",
+   "likes": 8744,
+   "story": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API"
   },
   {
    "title": "Gemini Titanium",
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
    "source": "Hacker News",
    "published_at": "2026-12-16T16:03:28Z",
-   "text": "709 points and 322 comments on Hacker News.",
-   "points": 709,
+   "text": "715 points and 328 comments on Hacker News.",
+   "points": 715,
    "discussion": "https://news.ycombinator.com/item?id=50921547"
   },
   {
-   "title": "Filing: Allstate says it believes AI-driven cyberattacks starting on November 18 led it to take app…",
-   "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
-   "source": "Sarah Perez / TechCrunch",
-   "published_at": "2026-12-17T04:16:00Z",
-   "text": "Filing: Allstate says it believes AI-driven cyberattacks starting on November 18 led it to take apps offline and it is investigating the incident's “full scope”. After telling employees its massive systems outage was “necessary,” Allstate on Tuesday finally admitted as to why: The company had experienced a cyberattack.",
+   "title": "The FTC says Google agreed to pay $1B and let parents and K-12 schools globally use Search without…",
+   "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+   "source": "Jody Godoy / Reuters",
+   "published_at": "2026-12-16T16:31:19Z",
+   "text": "The FTC says Google agreed to pay $1B and let parents and K-12 schools globally use Search without AI Mode, marking the largest COPPA settlement to date. Alphabet's (GOOGL.O) Google has agreed to pay $1 billion and let parents and schools use its online search engine without AI mode …",
    "via": "Techmeme"
   },
   {
@@ -101,8 +111,8 @@
    "url": "https://wisdomtable.ai/",
    "source": "Hacker News",
    "published_at": "2026-12-16T23:02:25Z",
-   "text": "306 points and 75 comments on Hacker News.",
-   "points": 306,
+   "text": "345 points and 90 comments on Hacker News.",
+   "points": 345,
    "discussion": "https://news.ycombinator.com/item?id=50927560"
   },
   {
@@ -113,21 +123,12 @@
    "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   },
   {
-   "title": "Neocloud and data center companies backed by Nvidia, including Nscale and Firmus, face setbacks, te…",
-   "url": "https://www.ft.com/content/c414dcd8-6714-4ddd-94d1-30a7db3d9157",
-   "source": "Financial Times",
-   "published_at": "2026-12-17T07:27:12Z",
-   "text": "Neocloud and data center companies backed by Nvidia, including Nscale and Firmus, face setbacks, testing the AI chipmaker's support for the broader industry. Capital-intensive neoclouds fostered by Jensen Huang are hitting setbacks and testing the chipmaker's support for the wider industry",
+   "title": "Filing: Allstate says it believes AI-driven cyberattacks starting on November 18 led it to take app…",
+   "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+   "source": "Sarah Perez / TechCrunch",
+   "published_at": "2026-12-17T04:16:00Z",
+   "text": "Filing: Allstate says it believes AI-driven cyberattacks starting on November 18 led it to take apps offline and it is investigating the incident's “full scope”. After telling employees its massive systems outage was “necessary,” Allstate on Tuesday finally admitted as to why: The company had experienced a cyberattack.",
    "via": "Techmeme"
-  },
-  {
-   "title": "AI undermines decades of research on effective problem solving",
-   "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
-   "source": "Hacker News",
-   "published_at": "2026-12-16T16:23:17Z",
-   "text": "519 points and 214 comments on Hacker News.",
-   "points": 519,
-   "discussion": "https://news.ycombinator.com/item?id=50921804"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
