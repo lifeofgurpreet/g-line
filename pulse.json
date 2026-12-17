@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T15:23:29Z",
+ "generated_at": "2026-12-17T15:57:18Z",
  "items": [
   {
-   "title": "A State Department memo in June warned of “industrial scale” AI chip diversion to China worth $1.2B…",
-   "url": "https://www.cbsnews.com/news/state-department-warning-nvidia-chips-industrial-scale-diversion/",
-   "source": "Josh Boswell / CBS News",
-   "published_at": "2026-12-17T01:56:28Z",
-   "text": "A State Department memo in June warned of “industrial scale” AI chip diversion to China worth $1.2B+; source: “Commerce took no action” on 12 flagged companies. State Department officials in Taiwan were sounding alarms six months ago over what they deemed the failure …",
+   "title": "Sources: Howard Lutnick repeatedly slowed actions that could stymie Nvidia chip sales to China; off…",
+   "url": "https://www.nytimes.com/2026/12/17/business/economy/lutnick-stalled-chip-crackdowns.html?unlocked_article_code=1.YlE.3c2P.gPD_5CFoXTZg&smid=url-share",
+   "source": "Ana Swanson / New York Times",
+   "published_at": "2026-12-17T10:46:03Z",
+   "text": "Sources: Howard Lutnick repeatedly slowed actions that could stymie Nvidia chip sales to China; officials were barred from contacting Nvidia without approval. Commerce Secretary Howard Lutnick is claiming credit for pursuing chip smuggling cases he once seemed inclined to ignore.",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-16T22:10:21Z",
    "text": "I was a long term donator to Anna's Archive. Once OpenAI, Anthropic, and Google finished pillaging their collection of 72 million books and 239 million scientific papers for training data, they pulled the ladder up behind them. Another loss for humanity. 1.1 petabytes gone.",
    "author_name": "Zweil",
-   "likes": 97711,
+   "likes": 99130,
    "story": "Pirate library Anna's Archive says it is ceasing operations after losing access to its servers, data, and most donations in a suspected “enforcement action”"
   },
   {
@@ -28,48 +28,27 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
+   "title": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise…",
+   "url": "https://x.com/steph_palazzolo/status/2133571645201944801",
+   "source": "𝕏 @steph_palazzolo",
+   "published_at": "2026-12-17T14:34:54Z",
+   "text": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise focus. Lots here, incl: - Device design (donut shaped!) - Jony Ive has privately criticized ChatGPT design - Other internal tensions w/ @jemimacmcevoy",
+   "author_name": "Stephanie Palazzolo",
+   "likes": 67,
+   "story": "Source: the timeline for OpenAI's first device, expected to be a $300+ donut-shaped speaker, has slipped from February 2027 to at least March or April",
+   "links": [
+    "https://www.theinformation.com/articles/openai-device-timeline-slips-company-looks-corporate-uses"
+   ]
+  },
+  {
    "title": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to sp…",
    "url": "https://x.com/OfficialLoganK/status/2133291819282886742",
    "source": "𝕏 @OfficialLoganK",
    "published_at": "2026-12-16T20:02:59Z",
    "text": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to speech models, including a brand new full Duplex model that can see, listen, and talk at the same time! Gemini Live 1 supports 70 languages, 2000 voices, and is production ready!",
    "author_name": "Logan Kilpatrick",
-   "likes": 4413,
+   "likes": 4433,
    "story": "Google launches Gemini Live Duplex 1, its first full-duplex model that can see, listen, and talk at once, and Gemini Live 1, an upgrade from Gemini 4 Live"
-  },
-  {
-   "title": "Docs: Google executives said it was too much of a “boy scout” in its strategy promoting Gemini to k…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-17/google-went-hardcore-in-bringing-ai-to-kids-documents-show?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzQ3OTgyNCwiZXhwIjoxNzk4MDg0NjI0LCJhcnRpY2xlSWQiOiJUUTYwTDVSS1YyVFgwMCIsImJjb25uZWN0SWQiOiIxMEJDQkE5REUzM0U0M0M0ODBBNzNCMjFFQzdGQ0Q2RiJ9.i365qKrEfxsY8yKDNZOzWAH6U0n6doNgbmioovyeqT0",
-   "source": "Julia Love / Bloomberg",
-   "published_at": "2026-12-17T04:41:11Z",
-   "text": "Docs: Google executives said it was too much of a “boy scout” in its strategy promoting Gemini to kids, telling workers to “stop playing nice” and be “hardcore”. Some Google employees were uncomfortable with the company's aggressive plan to push …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Opus5.5 safeguards trigger when asking about Huawei GPU and local models",
-   "url": "https://news.ycombinator.com/item?id=50933107",
-   "source": "Hacker News",
-   "published_at": "2026-12-17T09:18:12Z",
-   "text": "448 points and 204 comments on Hacker News.",
-   "points": 448,
-   "discussion": "https://news.ycombinator.com/item?id=50933107"
-  },
-  {
-   "title": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and e…",
-   "url": "https://x.com/finkd/status/2133321305361613137",
-   "source": "𝕏 @finkd",
-   "published_at": "2026-12-16T22:00:09Z",
-   "text": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today.",
-   "author_name": "Mark Zuckerberg",
-   "likes": 9356,
-   "story": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API"
-  },
-  {
-   "title": "Disrupting a deceptive recruitment operation",
-   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
-   "source": "Anthropic",
-   "published_at": "2026-12-16T16:34:18Z",
-   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
    "title": "Tsinghua mathematician Kaiyi Zhang says he used GPT-6.3 Astra to develop a classical, non-quantum a…",
@@ -80,12 +59,46 @@
    "via": "Techmeme"
   },
   {
+   "title": "Opus5.5 safeguards trigger when asking about Huawei GPU and local models",
+   "url": "https://news.ycombinator.com/item?id=50933107",
+   "source": "Hacker News",
+   "published_at": "2026-12-17T09:18:12Z",
+   "text": "489 points and 224 comments on Hacker News.",
+   "points": 489,
+   "discussion": "https://news.ycombinator.com/item?id=50933107"
+  },
+  {
+   "title": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and e…",
+   "url": "https://x.com/finkd/status/2133321305361613137",
+   "source": "𝕏 @finkd",
+   "published_at": "2026-12-16T22:00:09Z",
+   "text": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today.",
+   "author_name": "Mark Zuckerberg",
+   "likes": 9477,
+   "story": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API"
+  },
+  {
+   "title": "Disrupting a deceptive recruitment operation",
+   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+   "source": "Anthropic",
+   "published_at": "2026-12-16T16:34:18Z",
+   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
+  },
+  {
+   "title": "A State Department memo in June warned of “industrial scale” AI chip diversion to China worth $1.2B…",
+   "url": "https://www.cbsnews.com/news/state-department-warning-nvidia-chips-industrial-scale-diversion/",
+   "source": "Josh Boswell / CBS News",
+   "published_at": "2026-12-17T01:56:28Z",
+   "text": "A State Department memo in June warned of “industrial scale” AI chip diversion to China worth $1.2B+; source: “Commerce took no action” on 12 flagged companies. State Department officials in Taiwan were sounding alarms six months ago over what they deemed the failure …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Show HN: I'm 80 and built a wisdom playground with AI",
    "url": "https://wisdomtable.ai/",
    "source": "Hacker News",
    "published_at": "2026-12-16T23:02:25Z",
-   "text": "403 points and 112 comments on Hacker News.",
-   "points": 403,
+   "text": "418 points and 117 comments on Hacker News.",
+   "points": 418,
    "discussion": "https://news.ycombinator.com/item?id=50927560"
   },
   {
@@ -101,8 +114,8 @@
    "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
    "source": "Hacker News",
    "published_at": "2026-12-16T16:23:17Z",
-   "text": "569 points and 238 comments on Hacker News.",
-   "points": 569,
+   "text": "578 points and 245 comments on Hacker News.",
+   "points": 578,
    "discussion": "https://news.ycombinator.com/item?id=50921804"
   },
   {
@@ -113,19 +126,11 @@
    "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   },
   {
-   "title": "Filing: Allstate says it believes AI-driven cyberattacks starting on November 18 led it to take app…",
+   "title": "Filing: Allstate says AI-driven cyberattacks that started on November 18 led it to take apps offlin…",
    "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
    "source": "Sarah Perez / TechCrunch",
    "published_at": "2026-12-17T04:16:00Z",
-   "text": "Filing: Allstate says it believes AI-driven cyberattacks starting on November 18 led it to take apps offline and it is investigating the incident's “full scope”. After telling employees its massive systems outage was “necessary,” Allstate on Tuesday finally admitted as to why: The company had experienced a cyberattack.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Sources: Sergey Brin's growing role in Google's AI strategy marks a shift toward commercial goals,…",
-   "url": "https://www.ft.com/content/7ec715e0-e1f3-42d4-89d1-d5ee9f63baa0",
-   "source": "Financial Times",
-   "published_at": "2026-12-17T05:41:31Z",
-   "text": "Sources: Sergey Brin's growing role in Google's AI strategy marks a shift toward commercial goals, prompting execs including Jeff Dean and Noam Shazeer to leave. The co-founder's emergence as a key figure in the tech giant's AI strategy has marked a shift away from the pursuit of knowledge and towards commercial goals.",
+   "text": "Filing: Allstate says AI-driven cyberattacks that started on November 18 led it to take apps offline and that it is investigating the incident's “full scope”. After telling employees its massive systems outage was “necessary,” Allstate on Tuesday finally admitted as to why: The company had experienced a cyberattack.",
    "via": "Techmeme"
   }
  ],
