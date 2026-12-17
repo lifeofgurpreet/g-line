@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T19:10:47Z",
+ "generated_at": "2026-12-17T19:43:35Z",
  "items": [
   {
    "title": "Investigation: Nvidia and Jensen Huang's yearslong campaign to dilute US chip controls went far bey…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-17T17:21:04Z",
    "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology. We’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them.…",
    "author_name": "Anthropic",
-   "likes": 8517,
+   "likes": 9891,
    "story": "Anthropic launches Claude Conjectures, an open catalog of hundreds of biological candidates discovered using Claude agents, and offers $100M in research grants",
    "links": [
     "https://www.anthropic.com/conjectures"
@@ -37,7 +37,7 @@
    "published_at": "2026-12-17T18:38:49Z",
    "text": "Meta's Muse Realtime Voice ranks #5 on the Artificial Analysis Speech to Speech Index at 86.6, at less than half the cost of any other model in the top 7 ➤ 𝜏-Voice 2.0: 83.8% (#5) ➤ Speech Agent Arena: #8, Task Success Rate 82.7% ➤ $1.41 per hour of input audio ($0.007 per…",
    "author_name": "Artificial Analysis",
-   "likes": 21,
+   "likes": 41,
    "story": "Meta opens Muse Realtime Voice, the speech-to-speech model powering Muse, to developers via its API; it ranks #5 on Artificial Analysis' Speech to Speech Index"
   },
   {
@@ -47,7 +47,7 @@
    "published_at": "2026-12-17T15:26:23Z",
    "text": "KENNEDY: If your department has done such a swell job of enforcing our export control laws, then how did the CCP get this many Nvidia advanced chips? LUTNICK: Incredibly, the Biden administration ... KENNEDY: So it's Biden's fault? He ate your homework?",
    "author_name": "Aaron Rupar",
-   "likes": 21022,
+   "likes": 22838,
    "story": "AG Todd Blanche distances himself from Howard Lutnick's comments that Alice Huang would be indicted “very soon”, saying “that's not knowledge I have”"
   },
   {
@@ -63,8 +63,8 @@
    "url": "https://mistral.ai/news/mistral-5/",
    "source": "Hacker News",
    "published_at": "2026-12-17T18:33:57Z",
-   "text": "112 points and 104 comments on Hacker News.",
-   "points": 112,
+   "text": "231 points and 124 comments on Hacker News.",
+   "points": 231,
    "discussion": "https://news.ycombinator.com/item?id=50940325"
   },
   {
@@ -74,7 +74,7 @@
    "published_at": "2026-12-16T22:00:09Z",
    "text": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today.",
    "author_name": "Mark Zuckerberg",
-   "likes": 9988,
+   "likes": 10061,
    "story": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API"
   },
   {
@@ -85,45 +85,34 @@
    "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
-   "title": "Source: the timeline for OpenAI's first device, expected to be a $300+ donut-shaped speaker, has sl…",
-   "url": "https://www.theinformation.com/articles/openai-device-timeline-slips-company-looks-corporate-uses",
-   "source": "The Information",
-   "published_at": "2026-12-17T15:36:08Z",
-   "text": "Source: the timeline for OpenAI's first device, expected to be a $300+ donut-shaped speaker, has slipped from February 2027 to at least March or April. OpenAI leaders Sam Altman and Greg Brockman are trying to stem delays for the company's long-awaited first hardware device.",
+   "title": "Nvidia stock jumps 10%+, on track for its best day since Jensen Huang was reinstated, as traders co…",
+   "url": "https://cnn.com/2026/12/17/investing/dow-nvidia-lutnick-stocks",
+   "source": "Matt Egan / CNN",
+   "published_at": "2026-12-17T19:36:12Z",
+   "text": "Nvidia stock jumps 10%+, on track for its best day since Jensen Huang was reinstated, as traders conclude Lutnick's testimony did not intensify the scandal",
    "via": "Techmeme"
+  },
+  {
+   "title": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise…",
+   "url": "https://x.com/steph_palazzolo/status/2133571645201944801",
+   "source": "𝕏 @steph_palazzolo",
+   "published_at": "2026-12-17T14:34:54Z",
+   "text": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise focus. Lots here, incl: - Device design (donut shaped!) - Jony Ive has privately criticized ChatGPT design - Other internal tensions w/ @jemimacmcevoy",
+   "author_name": "Stephanie Palazzolo",
+   "likes": 114,
+   "story": "Source: the timeline for OpenAI's first device, expected to be a $300+ donut-shaped speaker, has slipped from February 2027 to at least March or April",
+   "links": [
+    "https://www.theinformation.com/articles/openai-device-timeline-slips-company-looks-corporate-uses"
+   ]
   },
   {
    "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
    "url": "https://canarics.com/blog/google-suspended-our-gcp-project",
    "source": "Hacker News",
    "published_at": "2026-12-17T16:45:43Z",
-   "text": "281 points and 138 comments on Hacker News.",
-   "points": 281,
+   "text": "311 points and 149 comments on Hacker News.",
+   "points": 311,
    "discussion": "https://news.ycombinator.com/item?id=50938539"
-  },
-  {
-   "title": "The literary industry may hurt its credibility and help cheaters by rejecting AI detectors like Pan…",
-   "url": "https://www.theatlantic.com/ideas/2026/12/pangram-ai-literature-denial/689790/?gift=Afjo8ZWiYsxozi9wkwT7E17ChZGkAE9VDiikrwkNp9g&utm_source=copy-link&utm_medium=social&utm_campaign=share",
-   "source": "Gilad Edelman / The Atlantic",
-   "published_at": "2026-12-17T04:07:25Z",
-   "text": "The literary industry may hurt its credibility and help cheaters by rejecting AI detectors like Pangram as unreliable or biased, despite their high accuracy. People who claim that AI detectors don't work are the best friends a chatbot author could ask for.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Opus5.5 safeguards trigger when asking about Huawei GPU and local models",
-   "url": "https://news.ycombinator.com/item?id=50933107",
-   "source": "Hacker News",
-   "published_at": "2026-12-17T09:18:12Z",
-   "text": "597 points and 291 comments on Hacker News.",
-   "points": 597,
-   "discussion": "https://news.ycombinator.com/item?id=50933107"
-  },
-  {
-   "title": "Previewing the Model Hardware Standard",
-   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
-   "source": "Anthropic",
-   "published_at": "2026-12-16T15:59:16Z",
-   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   },
   {
    "title": "Filing: Allstate says AI-driven cyberattacks that started on November 18 led it to take apps offlin…",
@@ -132,6 +121,22 @@
    "published_at": "2026-12-17T04:16:00Z",
    "text": "Filing: Allstate says AI-driven cyberattacks that started on November 18 led it to take apps offline and that it is investigating the incident's “full scope”. After telling employees its massive systems outage was “necessary,” Allstate on Tuesday finally admitted as to why: The company had experienced a cyberattack.",
    "via": "Techmeme"
+  },
+  {
+   "title": "I don't want your Claude output",
+   "url": "https://news.ycombinator.com/item?id=50927814",
+   "source": "Hacker News",
+   "published_at": "2026-12-16T23:28:40Z",
+   "text": "1763 points and 786 comments on Hacker News.",
+   "points": 1763,
+   "discussion": "https://news.ycombinator.com/item?id=50927814"
+  },
+  {
+   "title": "Previewing the Model Hardware Standard",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+   "source": "Anthropic",
+   "published_at": "2026-12-16T15:59:16Z",
+   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
