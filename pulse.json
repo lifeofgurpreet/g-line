@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T09:50:49Z",
+ "generated_at": "2026-12-17T10:23:13Z",
  "items": [
   {
    "title": "The FTC says Google agreed to pay $1B and let parents and K-12 schools globally use Search without…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-16T16:01:17Z",
    "text": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the hardest security tasks. It excels across seven core cyber defense capabilities: vulnerability discovery, exploitation, penetration testing, patching, reverse engineering…",
    "author_name": "Sundar Pichai",
-   "likes": 23089,
+   "likes": 23185,
    "story": "Google unveils Gemini Titanium, its new frontier cybersecurity model, available to approved partners through Fairwind Beacon, a new tier of its Fairwind Program"
   },
   {
@@ -28,13 +28,13 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "It’s worth asking yourself why Anthropic is permitted to buy up and destroy millions of rare and ou…",
-   "url": "https://x.com/SketchesbyBoze/status/2133313675083784676",
-   "source": "𝕏 @SketchesbyBoze",
-   "published_at": "2026-12-16T21:29:49Z",
-   "text": "It’s worth asking yourself why Anthropic is permitted to buy up and destroy millions of rare and out-of-print books, but every attempt to create a digital archive of those books for the common reader is being systematically shut down.",
-   "author_name": "Boze Herrington, Library Owl 🎄🐗📯📯",
-   "likes": 39636,
+   "title": "I was a long term donator to Anna's Archive. Once OpenAI, Anthropic, and Google finished pillaging…",
+   "url": "https://x.com/somethings_awry/status/2133323873407963594",
+   "source": "𝕏 @somethings_awry",
+   "published_at": "2026-12-16T22:10:21Z",
+   "text": "I was a long term donator to Anna's Archive. Once OpenAI, Anthropic, and Google finished pillaging their collection of 72 million books and 239 million scientific papers for training data, they pulled the ladder up behind them. Another loss for humanity. 1.1 petabytes gone.",
+   "author_name": "Zweil",
+   "likes": 84417,
    "story": "Pirate library Anna's Archive says it is ceasing operations after losing access to its servers, data, and most donations in a suspected “enforcement action”"
   },
   {
@@ -50,19 +50,19 @@
    "url": "https://news.ycombinator.com/item?id=50927814",
    "source": "Hacker News",
    "published_at": "2026-12-16T23:28:40Z",
-   "text": "1535 points and 688 comments on Hacker News.",
-   "points": 1535,
+   "text": "1552 points and 702 comments on Hacker News.",
+   "points": 1552,
    "discussion": "https://news.ycombinator.com/item?id=50927814"
   },
   {
-   "title": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
-   "url": "https://x.com/JeffDean/status/2133181605690683397",
-   "source": "𝕏 @JeffDean",
-   "published_at": "2026-12-16T12:45:02Z",
-   "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
-   "author_name": "Jeff Dean",
-   "likes": 9206,
-   "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
+   "title": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to sp…",
+   "url": "https://x.com/OfficialLoganK/status/2133291819282886742",
+   "source": "𝕏 @OfficialLoganK",
+   "published_at": "2026-12-16T20:02:59Z",
+   "text": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to speech models, including a brand new full Duplex model that can see, listen, and talk at the same time! Gemini Live 1 supports 70 languages, 2000 voices, and is production ready!",
+   "author_name": "Logan Kilpatrick",
+   "likes": 4160,
+   "story": "Google launches Gemini Live Duplex 1, its first full-duplex model that can see, listen, and talk at once, and Gemini Live 1, an upgrade from Gemini 4 Live"
   },
   {
    "title": "Disrupting a deceptive recruitment operation",
@@ -72,22 +72,12 @@
    "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
-   "title": "Filing: Allstate says it believes AI-driven cyberattacks starting on November 18 led it to take app…",
-   "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
-   "source": "Sarah Perez / TechCrunch",
-   "published_at": "2026-12-17T04:16:00Z",
-   "text": "Filing: Allstate says it believes AI-driven cyberattacks starting on November 18 led it to take apps offline and it is investigating the incident's “full scope”. After telling employees its massive systems outage was “necessary,” Allstate on Tuesday finally admitted as to why: The company had experienced a cyberattack.",
+   "title": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Mus…",
+   "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+   "source": "Meta Newsroom",
+   "published_at": "2026-12-16T22:51:02Z",
+   "text": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API. Today, we're introducing new ways to create with Muse, powered by Muse Video 2 and Muse Image 2, our most capable models for creating and editing video and images.",
    "via": "Techmeme"
-  },
-  {
-   "title": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to sp…",
-   "url": "https://x.com/OfficialLoganK/status/2133291819282886742",
-   "source": "𝕏 @OfficialLoganK",
-   "published_at": "2026-12-16T20:02:59Z",
-   "text": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to speech models, including a brand new full Duplex model that can see, listen, and talk at the same time! Gemini Live 1 supports 70 languages, 2000 voices, and is production ready!",
-   "author_name": "Logan Kilpatrick",
-   "likes": 4123,
-   "story": "Google launches Gemini Live Duplex 1, its first full-duplex model that can see, listen, and talk at once, and Gemini Live 1, an upgrade from Gemini 4 Live"
   },
   {
    "title": "Gemini Titanium",
@@ -99,31 +89,11 @@
    "discussion": "https://news.ycombinator.com/item?id=50921547"
   },
   {
-   "title": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and e…",
-   "url": "https://x.com/finkd/status/2133321305361613137",
-   "source": "𝕏 @finkd",
-   "published_at": "2026-12-16T22:00:09Z",
-   "text": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today.",
-   "author_name": "Mark Zuckerberg",
-   "likes": 8351,
-   "story": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API"
-  },
-  {
-   "title": "Generative AI is so universally hated that fuckin *Adobe* of all companies felt forced to offer a w…",
-   "url": "https://x.com/IsThisA3DModel/status/2133268221226586449",
-   "source": "𝕏 @IsThisA3DModel",
-   "published_at": "2026-12-16T18:29:12Z",
-   "text": "Generative AI is so universally hated that fuckin *Adobe* of all companies felt forced to offer a way to disable it. that's how you know we're winning 🫖",
-   "author_name": "Is this a 3D model?",
-   "likes": 12574,
-   "story": "Adobe adds a toggle to turn off all generative AI features in Photoshop and Lightroom on web and desktop, after an NYT warning to freelance photographers"
-  },
-  {
-   "title": "Sources: Anthropic is in talks with lenders to raise ~$17B to buy chips from Nvidia, the first such…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-16/goldman-apollo-weigh-17-billion-chip-debt-deal-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzQzOTM0OSwiZXhwIjoxNzk4MDQ0MTQ5LCJhcnRpY2xlSWQiOiJUUTVCM01LSzNOWUEwMCIsImJjb25uZWN0SWQiOiI4OUM4OTNDMDhGOTQ0NThDQkQwQTQyREY1RDFCOTY0QyJ9.7jWWTPt7h0mgLpt0GrqC36zdFo0jSMZ64kc6FweM9ss",
-   "source": "Bloomberg",
-   "published_at": "2026-12-16T16:46:01Z",
-   "text": "Sources: Anthropic is in talks with lenders to raise ~$17B to buy chips from Nvidia, the first such deal out of a $500B partnership Nvidia announced in August. Anthropic PBC is in talks with lenders to raise about $17 billion to buy chips from Nvidia Corp., the first such deal …",
+   "title": "Filing: Allstate says it believes AI-driven cyberattacks starting on November 18 led it to take app…",
+   "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+   "source": "Sarah Perez / TechCrunch",
+   "published_at": "2026-12-17T04:16:00Z",
+   "text": "Filing: Allstate says it believes AI-driven cyberattacks starting on November 18 led it to take apps offline and it is investigating the incident's “full scope”. After telling employees its massive systems outage was “necessary,” Allstate on Tuesday finally admitted as to why: The company had experienced a cyberattack.",
    "via": "Techmeme"
   },
   {
@@ -131,9 +101,33 @@
    "url": "https://wisdomtable.ai/",
    "source": "Hacker News",
    "published_at": "2026-12-16T23:02:25Z",
-   "text": "294 points and 68 comments on Hacker News.",
-   "points": 294,
+   "text": "306 points and 75 comments on Hacker News.",
+   "points": 306,
    "discussion": "https://news.ycombinator.com/item?id=50927560"
+  },
+  {
+   "title": "Previewing the Model Hardware Standard",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+   "source": "Anthropic",
+   "published_at": "2026-12-16T15:59:16Z",
+   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
+  },
+  {
+   "title": "Neocloud and data center companies backed by Nvidia, including Nscale and Firmus, face setbacks, te…",
+   "url": "https://www.ft.com/content/c414dcd8-6714-4ddd-94d1-30a7db3d9157",
+   "source": "Financial Times",
+   "published_at": "2026-12-17T07:27:12Z",
+   "text": "Neocloud and data center companies backed by Nvidia, including Nscale and Firmus, face setbacks, testing the AI chipmaker's support for the broader industry. Capital-intensive neoclouds fostered by Jensen Huang are hitting setbacks and testing the chipmaker's support for the wider industry",
+   "via": "Techmeme"
+  },
+  {
+   "title": "AI undermines decades of research on effective problem solving",
+   "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+   "source": "Hacker News",
+   "published_at": "2026-12-16T16:23:17Z",
+   "text": "519 points and 214 comments on Hacker News.",
+   "points": 519,
+   "discussion": "https://news.ycombinator.com/item?id=50921804"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
