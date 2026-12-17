@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T20:16:25Z",
+ "generated_at": "2026-12-17T20:48:16Z",
  "items": [
   {
    "title": "Lutnick says Nvidia's internal no-sale list, which included Megaspeed, was “identical in effect” to…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-17T17:21:04Z",
    "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology. We’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them.…",
    "author_name": "Anthropic",
-   "likes": 11061,
+   "likes": 12360,
    "story": "Anthropic launches Claude Conjectures, an open catalog of hundreds of candidate biology discoveries made using Claude agents, and offers up to $100M in grants",
    "links": [
     "https://www.anthropic.com/conjectures"
@@ -37,7 +37,7 @@
    "published_at": "2026-12-17T18:38:49Z",
    "text": "Meta's Muse Realtime Voice ranks #5 on the Artificial Analysis Speech to Speech Index at 86.6, at less than half the cost of any other model in the top 7 ➤ 𝜏-Voice 2.0: 83.8% (#5) ➤ Speech Agent Arena: #8, Task Success Rate 82.7% ➤ $1.41 per hour of input audio ($0.007 per…",
    "author_name": "Artificial Analysis",
-   "likes": 52,
+   "likes": 59,
    "story": "Meta opens Muse Realtime Voice, the speech-to-speech model powering Muse, to developers via its API; it ranks #5 on Artificial Analysis' Speech to Speech Index"
   },
   {
@@ -47,7 +47,7 @@
    "published_at": "2026-12-17T14:34:54Z",
    "text": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise focus. Lots here, incl: - Device design (donut shaped!) - Jony Ive has privately criticized ChatGPT design - Other internal tensions w/ @jemimacmcevoy",
    "author_name": "Stephanie Palazzolo",
-   "likes": 118,
+   "likes": 120,
    "story": "Source: the timeline for OpenAI's first device, expected to be a $300+ donut-shaped speaker, has slipped from February 2027 to at least March or April",
    "links": [
     "https://www.theinformation.com/articles/openai-device-timeline-slips-company-looks-corporate-uses"
@@ -66,8 +66,8 @@
    "url": "https://mistral.ai/news/mistral-5/",
    "source": "Hacker News",
    "published_at": "2026-12-17T18:33:57Z",
-   "text": "319 points and 145 comments on Hacker News.",
-   "points": 319,
+   "text": "430 points and 164 comments on Hacker News.",
+   "points": 430,
    "discussion": "https://news.ycombinator.com/item?id=50940325"
   },
   {
@@ -86,13 +86,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
-   "url": "https://canarics.com/blog/google-suspended-our-gcp-project",
+   "title": "I don't want your Claude output",
+   "url": "https://news.ycombinator.com/item?id=50927814",
    "source": "Hacker News",
-   "published_at": "2026-12-17T16:45:43Z",
-   "text": "333 points and 158 comments on Hacker News.",
-   "points": 333,
-   "discussion": "https://news.ycombinator.com/item?id=50938539"
+   "published_at": "2026-12-16T23:28:40Z",
+   "text": "1775 points and 790 comments on Hacker News.",
+   "points": 1775,
+   "discussion": "https://news.ycombinator.com/item?id=50927814"
   },
   {
    "title": "Nvidia stock jumps 10%+, on track for its best day since Jensen Huang was reinstated, as traders co…",
@@ -101,15 +101,6 @@
    "published_at": "2026-12-17T19:36:12Z",
    "text": "Nvidia stock jumps 10%+, on track for its best day since Jensen Huang was reinstated, as traders conclude Lutnick's testimony did not intensify the scandal",
    "via": "Techmeme"
-  },
-  {
-   "title": "I don't want your Claude output",
-   "url": "https://news.ycombinator.com/item?id=50927814",
-   "source": "Hacker News",
-   "published_at": "2026-12-16T23:28:40Z",
-   "text": "1769 points and 788 comments on Hacker News.",
-   "points": 1769,
-   "discussion": "https://news.ycombinator.com/item?id=50927814"
   },
   {
    "title": "Previewing the Model Hardware Standard",
@@ -124,6 +115,14 @@
    "source": "Robert Hart / The Verge",
    "published_at": "2026-12-17T20:02:36Z",
    "text": "Viral clips claim to show people using GPT-6.3 Astra to reassemble shredded documents, guess passwords and read people's lips from video footage, and more. Can OpenAI's flagship model be used to recover shredded documents, guess passwords, and read people's lips? Our results were mixed but concerning.﻿",
+   "via": "Techmeme"
+  },
+  {
+   "title": "US Senate aide: the Banking Committee asks Nvidia board chair Harvey Jones, three directors, Tim Te…",
+   "url": "https://www.reuters.com/business/us-senate-panel-seek-testimony-nvidia-board-chair-directors-aide-says-2026-12-17/",
+   "source": "Courtney Rozen / Reuters",
+   "published_at": "2026-12-17T13:06:15Z",
+   "text": "US Senate aide: the Banking Committee asks Nvidia board chair Harvey Jones, three directors, Tim Teter, and US official Jeffrey Kessler to testify in public",
    "via": "Techmeme"
   },
   {
