@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T09:19:06Z",
+ "generated_at": "2026-12-17T09:50:49Z",
  "items": [
   {
    "title": "The FTC says Google agreed to pay $1B and let parents and K-12 schools globally use Search without…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-16T16:01:17Z",
    "text": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the hardest security tasks. It excels across seven core cyber defense capabilities: vulnerability discovery, exploitation, penetration testing, patching, reverse engineering…",
    "author_name": "Sundar Pichai",
-   "likes": 22967,
+   "likes": 23089,
    "story": "Google unveils Gemini Titanium, its new frontier cybersecurity model, available to approved partners through Fairwind Beacon, a new tier of its Fairwind Program"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-16T21:29:49Z",
    "text": "It’s worth asking yourself why Anthropic is permitted to buy up and destroy millions of rare and out-of-print books, but every attempt to create a digital archive of those books for the common reader is being systematically shut down.",
    "author_name": "Boze Herrington, Library Owl 🎄🐗📯📯",
-   "likes": 38986,
+   "likes": 39636,
    "story": "Pirate library Anna's Archive says it is ceasing operations after losing access to its servers, data, and most donations in a suspected “enforcement action”"
   },
   {
@@ -50,19 +50,19 @@
    "url": "https://news.ycombinator.com/item?id=50927814",
    "source": "Hacker News",
    "published_at": "2026-12-16T23:28:40Z",
-   "text": "1515 points and 685 comments on Hacker News.",
-   "points": 1515,
+   "text": "1535 points and 688 comments on Hacker News.",
+   "points": 1535,
    "discussion": "https://news.ycombinator.com/item?id=50927814"
   },
   {
-   "title": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to sp…",
-   "url": "https://x.com/OfficialLoganK/status/2133291819282886742",
-   "source": "𝕏 @OfficialLoganK",
-   "published_at": "2026-12-16T20:02:59Z",
-   "text": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to speech models, including a brand new full Duplex model that can see, listen, and talk at the same time! Gemini Live 1 supports 70 languages, 2000 voices, and is production ready!",
-   "author_name": "Logan Kilpatrick",
-   "likes": 4081,
-   "story": "Google launches Gemini Live Duplex 1, its first full-duplex model that can see, listen, and talk at once, and Gemini Live 1, an upgrade from Gemini 4 Live"
+   "title": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
+   "url": "https://x.com/JeffDean/status/2133181605690683397",
+   "source": "𝕏 @JeffDean",
+   "published_at": "2026-12-16T12:45:02Z",
+   "text": "I signed this. I believe strongly that open models are an important piece of the AI ecosystem.",
+   "author_name": "Jeff Dean",
+   "likes": 9206,
+   "story": "An open letter signed by AI researchers, engineers, and organizations urges Congress to protect open-source and open-weight AI against laws like the TRACE Act"
   },
   {
    "title": "Disrupting a deceptive recruitment operation",
@@ -70,43 +70,6 @@
    "source": "Anthropic",
    "published_at": "2026-12-16T16:34:18Z",
    "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
-  },
-  {
-   "title": "In sworn statements in a lawsuit by four US state AGs, former OpenAI and Anthropic researchers accu…",
-   "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
-   "source": "Rebecca Bellan / TechCrunch",
-   "published_at": "2026-12-17T07:21:05Z",
-   "text": "In sworn statements in a lawsuit by four US state AGs, former OpenAI and Anthropic researchers accuse both companies of compromising safety to stay competitive. Eight days before Anthropic launched Claude Opus 4 in May 2025, the AI company allegedly loosened its own security requirements.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and e…",
-   "url": "https://x.com/finkd/status/2133321305361613137",
-   "source": "𝕏 @finkd",
-   "published_at": "2026-12-16T22:00:09Z",
-   "text": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today.",
-   "author_name": "Mark Zuckerberg",
-   "likes": 8251,
-   "story": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API"
-  },
-  {
-   "title": "Gemini Titanium",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-   "source": "Hacker News",
-   "published_at": "2026-12-16T16:03:28Z",
-   "text": "704 points and 318 comments on Hacker News.",
-   "points": 704,
-   "discussion": "https://news.ycombinator.com/item?id=50921547"
-  },
-  {
-   "title": "Generative AI is so universally hated that fuckin *Adobe* of all companies felt forced to offer a w…",
-   "url": "https://x.com/IsThisA3DModel/status/2133268221226586449",
-   "source": "𝕏 @IsThisA3DModel",
-   "published_at": "2026-12-16T18:29:12Z",
-   "text": "Generative AI is so universally hated that fuckin *Adobe* of all companies felt forced to offer a way to disable it. that's how you know we're winning 🫖",
-   "author_name": "Is this a 3D model?",
-   "likes": 12494,
-   "story": "Adobe adds a toggle to turn off all generative AI features in Photoshop and Lightroom on web and desktop, after an NYT warning to freelance photographers"
   },
   {
    "title": "Filing: Allstate says it believes AI-driven cyberattacks starting on November 18 led it to take app…",
@@ -117,20 +80,60 @@
    "via": "Techmeme"
   },
   {
+   "title": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to sp…",
+   "url": "https://x.com/OfficialLoganK/status/2133291819282886742",
+   "source": "𝕏 @OfficialLoganK",
+   "published_at": "2026-12-16T20:02:59Z",
+   "text": "Introducing the new Gemini Live 1 and Gemini Live Duplex 1 models, our latest realtime speech to speech models, including a brand new full Duplex model that can see, listen, and talk at the same time! Gemini Live 1 supports 70 languages, 2000 voices, and is production ready!",
+   "author_name": "Logan Kilpatrick",
+   "likes": 4123,
+   "story": "Google launches Gemini Live Duplex 1, its first full-duplex model that can see, listen, and talk at once, and Gemini Live 1, an upgrade from Gemini 4 Live"
+  },
+  {
+   "title": "Gemini Titanium",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "source": "Hacker News",
+   "published_at": "2026-12-16T16:03:28Z",
+   "text": "709 points and 322 comments on Hacker News.",
+   "points": 709,
+   "discussion": "https://news.ycombinator.com/item?id=50921547"
+  },
+  {
+   "title": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and e…",
+   "url": "https://x.com/finkd/status/2133321305361613137",
+   "source": "𝕏 @finkd",
+   "published_at": "2026-12-16T22:00:09Z",
+   "text": "Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today.",
+   "author_name": "Mark Zuckerberg",
+   "likes": 8351,
+   "story": "Meta launches Muse Video 2, which can generate clips of up to 30 seconds with synced audio, and Muse Image 2, both available in Muse and via the Meta Model API"
+  },
+  {
+   "title": "Generative AI is so universally hated that fuckin *Adobe* of all companies felt forced to offer a w…",
+   "url": "https://x.com/IsThisA3DModel/status/2133268221226586449",
+   "source": "𝕏 @IsThisA3DModel",
+   "published_at": "2026-12-16T18:29:12Z",
+   "text": "Generative AI is so universally hated that fuckin *Adobe* of all companies felt forced to offer a way to disable it. that's how you know we're winning 🫖",
+   "author_name": "Is this a 3D model?",
+   "likes": 12574,
+   "story": "Adobe adds a toggle to turn off all generative AI features in Photoshop and Lightroom on web and desktop, after an NYT warning to freelance photographers"
+  },
+  {
+   "title": "Sources: Anthropic is in talks with lenders to raise ~$17B to buy chips from Nvidia, the first such…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-16/goldman-apollo-weigh-17-billion-chip-debt-deal-for-anthropic?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzQzOTM0OSwiZXhwIjoxNzk4MDQ0MTQ5LCJhcnRpY2xlSWQiOiJUUTVCM01LSzNOWUEwMCIsImJjb25uZWN0SWQiOiI4OUM4OTNDMDhGOTQ0NThDQkQwQTQyREY1RDFCOTY0QyJ9.7jWWTPt7h0mgLpt0GrqC36zdFo0jSMZ64kc6FweM9ss",
+   "source": "Bloomberg",
+   "published_at": "2026-12-16T16:46:01Z",
+   "text": "Sources: Anthropic is in talks with lenders to raise ~$17B to buy chips from Nvidia, the first such deal out of a $500B partnership Nvidia announced in August. Anthropic PBC is in talks with lenders to raise about $17 billion to buy chips from Nvidia Corp., the first such deal …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Show HN: I'm 80 and built a wisdom playground with AI",
    "url": "https://wisdomtable.ai/",
    "source": "Hacker News",
    "published_at": "2026-12-16T23:02:25Z",
-   "text": "281 points and 60 comments on Hacker News.",
-   "points": 281,
+   "text": "294 points and 68 comments on Hacker News.",
+   "points": 294,
    "discussion": "https://news.ycombinator.com/item?id=50927560"
-  },
-  {
-   "title": "Previewing the Model Hardware Standard",
-   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
-   "source": "Anthropic",
-   "published_at": "2026-12-16T15:59:16Z",
-   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
