@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-18T05:03:14Z",
+ "generated_at": "2026-12-18T05:35:11Z",
  "items": [
   {
    "title": "Howard Lutnick says Nvidia's internal no-sale list, which included Megaspeed, was “identical in eff…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-17T18:03:54Z",
    "text": "You can now talk rather than type in almost any app on your computer with quick write. Hold a shortcut and speak, or ask Claude to draft a reply for you. Turn it on in the Claude desktop app. In beta on Free, Pro, Max, and Ultra.",
    "author_name": "Claude",
-   "likes": 19795,
+   "likes": 20077,
    "story": "Anthropic launches quick write in beta in the Claude desktop app, letting users talk instead of type in almost any app, and adds live translation on mobile"
   },
   {
@@ -34,7 +34,7 @@
    "published_at": "2026-12-17T17:21:04Z",
    "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology. We’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them.…",
    "author_name": "Anthropic",
-   "likes": 21050,
+   "likes": 21302,
    "story": "Anthropic launches Claude Conjectures, an open catalog of hundreds of candidate biology discoveries made using Claude agents, and offers up to $100M in grants",
    "links": [
     "https://www.anthropic.com/conjectures"
@@ -53,34 +53,9 @@
    "url": "https://mistral.ai/news/mistral-5/",
    "source": "Hacker News",
    "published_at": "2026-12-17T18:33:57Z",
-   "text": "1127 points and 311 comments on Hacker News.",
-   "points": 1127,
+   "text": "1146 points and 314 comments on Hacker News.",
+   "points": 1146,
    "discussion": "https://news.ycombinator.com/item?id=50940325"
-  },
-  {
-   "title": "KENNEDY: If your department has done such a swell job of enforcing our export control laws, then ho…",
-   "url": "https://x.com/atrupar/status/2133584599766737273",
-   "source": "𝕏 @atrupar",
-   "published_at": "2026-12-17T15:26:23Z",
-   "text": "KENNEDY: If your department has done such a swell job of enforcing our export control laws, then how did the CCP get this many Nvidia advanced chips? LUTNICK: Incredibly, the Biden administration ... KENNEDY: So it's Biden's fault? He ate your homework?",
-   "author_name": "Aaron Rupar",
-   "likes": 33769,
-   "story": "Howard Lutnick mounted a combative defense of his record in testimony before the Senate Banking, Housing, and Urban Affairs Committee on chip export controls"
-  },
-  {
-   "title": "Disrupting a deceptive recruitment operation",
-   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
-   "source": "Anthropic",
-   "published_at": "2026-12-16T16:34:18Z",
-   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
-  },
-  {
-   "title": "Viral clips claim to show people using GPT-6.3 Astra to reassemble shredded documents, guess passwo…",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
-   "source": "Robert Hart / The Verge",
-   "published_at": "2026-12-17T20:02:36Z",
-   "text": "Viral clips claim to show people using GPT-6.3 Astra to reassemble shredded documents, guess passwords and read people's lips from video footage, and more. Can OpenAI's flagship model be used to recover shredded documents, guess passwords, and read people's lips? Our results were mixed but concerning.﻿",
-   "via": "Techmeme"
   },
   {
    "title": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to t…",
@@ -89,27 +64,15 @@
    "published_at": "2026-12-17T18:05:58Z",
    "text": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to the api! it’s a conversational speech model on the pareto frontier that delegates to reasoning and agentic text backends, to deliver top-tier performance h",
    "author_name": "Alexandr Wang",
-   "likes": 1834,
+   "likes": 1867,
    "story": "Meta opens Muse Realtime Voice, the speech-to-speech model powering Muse, to developers via its API; it ranks #5 on Artificial Analysis' Speech to Speech Index"
   },
   {
-   "title": "I don't want your Claude output",
-   "url": "https://news.ycombinator.com/item?id=50927814",
-   "source": "Hacker News",
-   "published_at": "2026-12-16T23:28:40Z",
-   "text": "1817 points and 803 comments on Hacker News.",
-   "points": 1817,
-   "discussion": "https://news.ycombinator.com/item?id=50927814"
-  },
-  {
-   "title": "How we interact with intelligence shapes what we can do together. Ideas grow as we riff and build o…",
-   "url": "https://x.com/miramurati/status/2133650714086056393",
-   "source": "𝕏 @miramurati",
-   "published_at": "2026-12-17T19:49:06Z",
-   "text": "How we interact with intelligence shapes what we can do together. Ideas grow as we riff and build on each other’s thoughts, with ease and a sense of play. Inkling Interaction is a step towards AI that can work with us this way. Try it today in the US",
-   "author_name": "Mira Murati",
-   "likes": 1613,
-   "story": "Thinking Machines launches a free US preview of Inkling Interaction, an AI model that can listen, watch, and talk in real time while running tools and agents"
+   "title": "Disrupting a deceptive recruitment operation",
+   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+   "source": "Anthropic",
+   "published_at": "2026-12-16T16:34:18Z",
+   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
    "title": "A family sues SpaceX, alleging Grok fueled a man's betting addiction and then gave him suicide inst…",
@@ -120,12 +83,39 @@
    "via": "Techmeme"
   },
   {
+   "title": "How we interact with intelligence shapes what we can do together. Ideas grow as we riff and build o…",
+   "url": "https://x.com/miramurati/status/2133650714086056393",
+   "source": "𝕏 @miramurati",
+   "published_at": "2026-12-17T19:49:06Z",
+   "text": "How we interact with intelligence shapes what we can do together. Ideas grow as we riff and build on each other’s thoughts, with ease and a sense of play. Inkling Interaction is a step towards AI that can work with us this way. Try it today in the US",
+   "author_name": "Mira Murati",
+   "likes": 1635,
+   "story": "Thinking Machines launches a free US preview of Inkling Interaction, an AI model that can listen, watch, and talk in real time while running tools and agents"
+  },
+  {
+   "title": "I don't want your Claude output",
+   "url": "https://news.ycombinator.com/item?id=50927814",
+   "source": "Hacker News",
+   "published_at": "2026-12-16T23:28:40Z",
+   "text": "1818 points and 804 comments on Hacker News.",
+   "points": 1818,
+   "discussion": "https://news.ycombinator.com/item?id=50927814"
+  },
+  {
+   "title": "Sources: Nvidia's model for non-US cloud providers involves multi-year commitments, taking the firs…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-17/nvidia-proposes-new-revenue-sharing-terms-to-cloud-providers",
+   "source": "Bloomberg",
+   "published_at": "2026-12-17T19:06:15Z",
+   "text": "Sources: Nvidia's model for non-US cloud providers involves multi-year commitments, taking the first ~$5/hour rental fee and splitting revenue above $8/hour. Nvidia Corp. has begun proposing pricing terms and other details of a new business model under which it will retain ownership …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Further theorems beyond the 41 dropped by Alpöge–Anon–Claude",
    "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
    "source": "Hacker News",
    "published_at": "2026-12-16T19:15:05Z",
-   "text": "173 points and 128 comments on Hacker News.",
-   "points": 173,
+   "text": "174 points and 128 comments on Hacker News.",
+   "points": 174,
    "discussion": "https://news.ycombinator.com/item?id=50924467"
   },
   {
@@ -134,6 +124,14 @@
    "source": "Anthropic",
    "published_at": "2026-12-16T15:59:16Z",
    "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
+  },
+  {
+   "title": "Viral clips claim to show people using GPT-6.3 Astra to reassemble shredded documents, guess passwo…",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+   "source": "Robert Hart / The Verge",
+   "published_at": "2026-12-17T20:02:36Z",
+   "text": "Viral clips claim to show people using GPT-6.3 Astra to reassemble shredded documents, guess passwords and read people's lips from video footage, and more. Can OpenAI's flagship model be used to recover shredded documents, guess passwords, and read people's lips? Our results were mixed but concerning.﻿",
+   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
