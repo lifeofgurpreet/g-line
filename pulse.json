@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T23:31:35Z",
+ "generated_at": "2026-12-18T00:03:28Z",
  "items": [
   {
    "title": "Lutnick says Nvidia's internal no-sale list, which included Megaspeed, was “identical in effect” to…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-17T17:21:04Z",
    "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology. We’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them.…",
    "author_name": "Anthropic",
-   "likes": 16690,
+   "likes": 17315,
    "story": "Anthropic launches Claude Conjectures, an open catalog of hundreds of candidate biology discoveries made using Claude agents, and offers up to $100M in grants",
    "links": [
     "https://www.anthropic.com/conjectures"
@@ -37,7 +37,7 @@
    "published_at": "2026-12-17T18:03:54Z",
    "text": "You can now talk rather than type in almost any app on your computer with quick write. Hold a shortcut and speak, or ask Claude to draft a reply for you. Turn it on in the Claude desktop app. In beta on Free, Pro, Max, and Ultra.",
    "author_name": "Claude",
-   "likes": 15745,
+   "likes": 16317,
    "story": "Anthropic launches quick write in beta in the Claude desktop app, letting users talk instead of type in almost any app, and adds live translation on mobile"
   },
   {
@@ -53,8 +53,8 @@
    "url": "https://mistral.ai/news/mistral-5/",
    "source": "Hacker News",
    "published_at": "2026-12-17T18:33:57Z",
-   "text": "802 points and 221 comments on Hacker News.",
-   "points": 802,
+   "text": "851 points and 230 comments on Hacker News.",
+   "points": 851,
    "discussion": "https://news.ycombinator.com/item?id=50940325"
   },
   {
@@ -64,7 +64,7 @@
    "published_at": "2026-12-17T18:05:58Z",
    "text": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to the api! it’s a conversational speech model on the pareto frontier that delegates to reasoning and agentic text backends, to deliver top-tier performance h",
    "author_name": "Alexandr Wang",
-   "likes": 1473,
+   "likes": 1532,
    "story": "Meta opens Muse Realtime Voice, the speech-to-speech model powering Muse, to developers via its API; it ranks #5 on Artificial Analysis' Speech to Speech Index"
   },
   {
@@ -89,7 +89,7 @@
    "published_at": "2026-12-17T17:56:03Z",
    "text": "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index at 60, by pairing Gemini 4 Carbon with a Claude Opus 5.5 \"critic\" Perplexity CLI runs Gemini 4 Carbon (high) with Claude Opus 5.5 (max) as a critic. It gains 5 points over Gemini 4…",
    "author_name": "Artificial Analysis",
-   "likes": 255,
+   "likes": 264,
    "story": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and cloud environments and lets users switch AI models mid-task"
   },
   {
@@ -97,8 +97,8 @@
    "url": "https://news.ycombinator.com/item?id=50927814",
    "source": "Hacker News",
    "published_at": "2026-12-16T23:28:40Z",
-   "text": "1798 points and 797 comments on Hacker News.",
-   "points": 1798,
+   "text": "1799 points and 799 comments on Hacker News.",
+   "points": 1799,
    "discussion": "https://news.ycombinator.com/item?id=50927814"
   },
   {
@@ -108,7 +108,7 @@
    "published_at": "2026-12-17T14:34:54Z",
    "text": "The timeline for OpenAI's device is slipping as leaders try to fit it into the company's enterprise focus. Lots here, incl: - Device design (donut shaped!) - Jony Ive has privately criticized ChatGPT design - Other internal tensions w/ @jemimacmcevoy",
    "author_name": "Stephanie Palazzolo",
-   "likes": 130,
+   "likes": 132,
    "story": "Source: the timeline for OpenAI's first device, expected to be a $300+ donut-shaped speaker, has slipped from February 2027 to at least March or April",
    "links": [
     "https://www.theinformation.com/articles/openai-device-timeline-slips-company-looks-corporate-uses"
