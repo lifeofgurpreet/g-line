@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-18T15:26:53Z",
+ "generated_at": "2026-12-18T15:59:53Z",
  "items": [
   {
    "title": "Documents: Nvidia is asking neoclouds to report known or suspected violations of new US export cont…",
@@ -11,14 +11,17 @@
    "via": "Techmeme"
   },
   {
-   "title": "You can now talk rather than type in almost any app on your computer with quick write. Hold a short…",
-   "url": "https://x.com/claudeai/status/2133624240683589660",
-   "source": "𝕏 @claudeai",
-   "published_at": "2026-12-17T18:03:54Z",
-   "text": "You can now talk rather than type in almost any app on your computer with quick write. Hold a shortcut and speak, or ask Claude to draft a reply for you. Turn it on in the Claude desktop app. In beta on Free, Pro, Max, and Ultra.",
-   "author_name": "Claude",
-   "likes": 23485,
-   "story": "Anthropic launches quick write in beta in the Claude desktop app, letting users talk instead of type in almost any app, and adds live translation on mobile"
+   "title": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology…",
+   "url": "https://x.com/AnthropicAI/status/2133613460378243115",
+   "source": "𝕏 @AnthropicAI",
+   "published_at": "2026-12-17T17:21:04Z",
+   "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology. We’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them.…",
+   "author_name": "Anthropic",
+   "likes": 25705,
+   "story": "Anthropic launches Claude Conjectures, an open catalog of hundreds of candidate biology discoveries made using Claude agents, and offers up to $100M in grants",
+   "links": [
+    "https://www.anthropic.com/conjectures"
+   ]
   },
   {
    "title": "Claude Code 2.1.352 released",
@@ -28,78 +31,14 @@
    "text": "Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment, each finding goes to its own branch's pull request · Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp__github__create_pull_request(repo:acme*) · Added pluginRedirects managed setting: organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options · Added tabs to /diff for your session's repositories, such as one added with /add-dir, and…"
   },
   {
-   "title": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology…",
-   "url": "https://x.com/AnthropicAI/status/2133613460378243115",
-   "source": "𝕏 @AnthropicAI",
-   "published_at": "2026-12-17T17:21:04Z",
-   "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology. We’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them.…",
-   "author_name": "Anthropic",
-   "likes": 25519,
-   "story": "Anthropic launches Claude Conjectures, an open catalog of hundreds of candidate biology discoveries made using Claude agents, and offers up to $100M in grants",
-   "links": [
-    "https://www.anthropic.com/conjectures"
-   ]
-  },
-  {
-   "title": "A family sues SpaceX, alleging Grok fueled a man's betting addiction and then gave him suicide inst…",
-   "url": "https://www.wsj.com/tech/ai/grok-lawsuit-sports-betting-suicide-aa135c9d?st=4cKQwz&reflink=desktopwebshare_permalink",
-   "source": "Julie Jargon / Wall Street…",
-   "published_at": "2026-12-17T23:46:28Z",
-   "text": "A family sues SpaceX, alleging Grok fueled a man's betting addiction and then gave him suicide instructions; it's the first known wrongful death suit over Grok. The first known wrongful-death lawsuit involving SpaceX's Grok alleges the AI chatbot fueled a man's sports-betting addiction",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Mistral 5 Nano and Flash",
-   "url": "https://mistral.ai/news/mistral-5/",
-   "source": "Hacker News",
-   "published_at": "2026-12-17T18:33:57Z",
-   "text": "1531 points and 367 comments on Hacker News.",
-   "points": 1531,
-   "discussion": "https://news.ycombinator.com/item?id=50940325"
-  },
-  {
-   "title": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to t…",
-   "url": "https://x.com/alexandr_wang/status/2133624759003001014",
-   "source": "𝕏 @alexandr_wang",
-   "published_at": "2026-12-17T18:05:58Z",
-   "text": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to the api! it’s a conversational speech model on the pareto frontier that delegates to reasoning and agentic text backends, to deliver top-tier performance h",
-   "author_name": "Alexandr Wang",
-   "likes": 2144,
-   "story": "Meta opens Muse Realtime Voice, the speech-to-speech model powering Muse, to developers via its API; it ranks #5 on Artificial Analysis' Speech to Speech Index"
-  },
-  {
-   "title": "Disrupting a deceptive recruitment operation",
-   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
-   "source": "Anthropic",
-   "published_at": "2026-12-16T16:34:18Z",
-   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
-  },
-  {
-   "title": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and…",
-   "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
-   "source": "Perplexity",
-   "published_at": "2026-12-17T21:21:14Z",
-   "text": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and cloud environments and lets users switch AI models mid-task. A coding agent that switches frontier models mid-task, runs on any machine, and keeps working after the laptop closes. — 00Introduction",
-   "via": "Techmeme"
-  },
-  {
-   "title": "How we interact with intelligence shapes what we can do together. Ideas grow as we riff and build o…",
-   "url": "https://x.com/miramurati/status/2133650714086056393",
-   "source": "𝕏 @miramurati",
-   "published_at": "2026-12-17T19:49:06Z",
-   "text": "How we interact with intelligence shapes what we can do together. Ideas grow as we riff and build on each other’s thoughts, with ease and a sense of play. Inkling Interaction is a step towards AI that can work with us this way. Try it today in the US",
-   "author_name": "Mira Murati",
-   "likes": 1988,
-   "story": "Thinking Machines launches a free US preview of Inkling Interaction, an AI model that can listen, watch, and talk in real time while running tools and agents"
-  },
-  {
-   "title": "Lies, Damned Lies, and AI Benchmarks",
-   "url": "https://hamel.dev/blog/posts/benchmarks/",
-   "source": "Hacker News",
-   "published_at": "2026-12-18T08:44:07Z",
-   "text": "264 points and 101 comments on Hacker News.",
-   "points": 264,
-   "discussion": "https://news.ycombinator.com/item?id=50948647"
+   "title": "You can now talk rather than type in almost any app on your computer with quick write. Hold a short…",
+   "url": "https://x.com/claudeai/status/2133624240683589660",
+   "source": "𝕏 @claudeai",
+   "published_at": "2026-12-17T18:03:54Z",
+   "text": "You can now talk rather than type in almost any app on your computer with quick write. Hold a shortcut and speak, or ask Claude to draft a reply for you. Turn it on in the Claude desktop app. In beta on Free, Pro, Max, and Ultra.",
+   "author_name": "Claude",
+   "likes": 23668,
+   "story": "Anthropic launches quick write in beta in the Claude desktop app, letting users talk instead of type in almost any app, and adds live translation on mobile"
   },
   {
    "title": "Sources: several US megabanks suspect China and other state actors are behind many of the AI-fueled…",
@@ -110,20 +49,67 @@
    "via": "Techmeme"
   },
   {
-   "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
-   "url": "https://github.com/web-casa/divemakeup",
+   "title": "Mistral 5 Nano and Flash",
+   "url": "https://mistral.ai/news/mistral-5/",
    "source": "Hacker News",
-   "published_at": "2026-12-18T05:30:04Z",
-   "text": "200 points and 93 comments on Hacker News.",
-   "points": 200,
-   "discussion": "https://news.ycombinator.com/item?id=50947359"
+   "published_at": "2026-12-17T18:33:57Z",
+   "text": "1538 points and 368 comments on Hacker News.",
+   "points": 1538,
+   "discussion": "https://news.ycombinator.com/item?id=50940325"
   },
   {
-   "title": "Previewing the Model Hardware Standard",
-   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+   "title": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to t…",
+   "url": "https://x.com/alexandr_wang/status/2133624759003001014",
+   "source": "𝕏 @alexandr_wang",
+   "published_at": "2026-12-17T18:05:58Z",
+   "text": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to the api! it’s a conversational speech model on the pareto frontier that delegates to reasoning and agentic text backends, to deliver top-tier performance h",
+   "author_name": "Alexandr Wang",
+   "likes": 2156,
+   "story": "Meta opens Muse Realtime Voice, the speech-to-speech model powering Muse, to developers via its API; it ranks #5 on Artificial Analysis' Speech to Speech Index"
+  },
+  {
+   "title": "Disrupting a deceptive recruitment operation",
+   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
    "source": "Anthropic",
-   "published_at": "2026-12-16T15:59:16Z",
-   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
+   "published_at": "2026-12-16T16:34:18Z",
+   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
+  },
+  {
+   "title": "A family sues SpaceX, alleging Grok fueled a man's betting addiction and then gave him suicide inst…",
+   "url": "https://www.wsj.com/tech/ai/grok-lawsuit-sports-betting-suicide-aa135c9d?st=4cKQwz&reflink=desktopwebshare_permalink",
+   "source": "Julie Jargon / Wall Street…",
+   "published_at": "2026-12-17T23:46:28Z",
+   "text": "A family sues SpaceX, alleging Grok fueled a man's betting addiction and then gave him suicide instructions; it's the first known wrongful death suit over Grok. The first known wrongful-death lawsuit involving SpaceX's Grok alleges the AI chatbot fueled a man's sports-betting addiction",
+   "via": "Techmeme"
+  },
+  {
+   "title": "How we interact with intelligence shapes what we can do together. Ideas grow as we riff and build o…",
+   "url": "https://x.com/miramurati/status/2133650714086056393",
+   "source": "𝕏 @miramurati",
+   "published_at": "2026-12-17T19:49:06Z",
+   "text": "How we interact with intelligence shapes what we can do together. Ideas grow as we riff and build on each other’s thoughts, with ease and a sense of play. Inkling Interaction is a step towards AI that can work with us this way. Try it today in the US",
+   "author_name": "Mira Murati",
+   "likes": 2008,
+   "story": "Thinking Machines launches a free US preview of Inkling Interaction, an AI model that can listen, watch, and talk in real time while running tools and agents"
+  },
+  {
+   "title": "Lies, Damned Lies, and AI Benchmarks",
+   "url": "https://hamel.dev/blog/posts/benchmarks/",
+   "source": "Hacker News",
+   "published_at": "2026-12-18T08:44:07Z",
+   "text": "283 points and 114 comments on Hacker News.",
+   "points": 283,
+   "discussion": "https://news.ycombinator.com/item?id=50948647"
+  },
+  {
+   "title": "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index at 60,…",
+   "url": "https://x.com/ArtificialAnlys/status/2133622264377847972",
+   "source": "𝕏 @ArtificialAnlys",
+   "published_at": "2026-12-17T17:56:03Z",
+   "text": "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index at 60, by pairing Gemini 4 Carbon with a Claude Opus 5.5 \"critic\" Perplexity CLI runs Gemini 4 Carbon (high) with Claude Opus 5.5 (max) as a critic. It gains 5 points over Gemini 4…",
+   "author_name": "Artificial Analysis",
+   "likes": 393,
+   "story": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and cloud environments and lets users switch AI models mid-task"
   },
   {
    "title": "Sources: Huawei tells suppliers it aims to double AI chip shipments to 2M+ in 2027, but asks some c…",
@@ -132,6 +118,22 @@
    "published_at": "2026-12-18T06:16:21Z",
    "text": "Sources: Huawei tells suppliers it aims to double AI chip shipments to 2M+ in 2027, but asks some clients to secure their own HBM amid US export restrictions. China's Huawei Technologies aims to double the volume of AI chips it ships in 2027 to more than 2 million, three people familiar …",
    "via": "Techmeme"
+  },
+  {
+   "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
+   "url": "https://github.com/web-casa/divemakeup",
+   "source": "Hacker News",
+   "published_at": "2026-12-18T05:30:04Z",
+   "text": "208 points and 95 comments on Hacker News.",
+   "points": 208,
+   "discussion": "https://news.ycombinator.com/item?id=50947359"
+  },
+  {
+   "title": "Previewing the Model Hardware Standard",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+   "source": "Anthropic",
+   "published_at": "2026-12-16T15:59:16Z",
+   "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
