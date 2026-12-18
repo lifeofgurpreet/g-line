@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-18T16:31:59Z",
+ "generated_at": "2026-12-18T17:03:12Z",
  "items": [
   {
    "title": "Google unveils Gemini Helium for high-volume workloads and complex tasks, saying it matches Hydroge…",
@@ -11,17 +11,14 @@
    "via": "Techmeme"
   },
   {
-   "title": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology…",
-   "url": "https://x.com/AnthropicAI/status/2133613460378243115",
-   "source": "𝕏 @AnthropicAI",
-   "published_at": "2026-12-17T17:21:04Z",
-   "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology. We’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them.…",
-   "author_name": "Anthropic",
-   "likes": 25864,
-   "story": "Anthropic launches Claude Conjectures, an open catalog of hundreds of candidate biology discoveries made using Claude agents, and offers up to $100M in grants",
-   "links": [
-    "https://www.anthropic.com/conjectures"
-   ]
+   "title": "You can now talk rather than type in almost any app on your computer with quick write. Hold a short…",
+   "url": "https://x.com/claudeai/status/2133624240683589660",
+   "source": "𝕏 @claudeai",
+   "published_at": "2026-12-17T18:03:54Z",
+   "text": "You can now talk rather than type in almost any app on your computer with quick write. Hold a shortcut and speak, or ask Claude to draft a reply for you. Turn it on in the Claude desktop app. In beta on Free, Pro, Max, and Ultra.",
+   "author_name": "Claude",
+   "likes": 23958,
+   "story": "Anthropic launches quick write in beta in the Claude desktop app, letting users talk instead of type in almost any app, and adds live translation on mobile"
   },
   {
    "title": "Claude Code 2.1.352 released",
@@ -31,14 +28,14 @@
    "text": "Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment, each finding goes to its own branch's pull request · Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp__github__create_pull_request(repo:acme*) · Added pluginRedirects managed setting: organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options · Added tabs to /diff for your session's repositories, such as one added with /add-dir, and…"
   },
   {
-   "title": "You can now talk rather than type in almost any app on your computer with quick write. Hold a short…",
-   "url": "https://x.com/claudeai/status/2133624240683589660",
-   "source": "𝕏 @claudeai",
-   "published_at": "2026-12-17T18:03:54Z",
-   "text": "You can now talk rather than type in almost any app on your computer with quick write. Hold a shortcut and speak, or ask Claude to draft a reply for you. Turn it on in the Claude desktop app. In beta on Free, Pro, Max, and Ultra.",
-   "author_name": "Claude",
-   "likes": 23819,
-   "story": "Anthropic launches quick write in beta in the Claude desktop app, letting users talk instead of type in almost any app, and adds live translation on mobile"
+   "title": "As the world debates the fate of open weights, we’re running back the 7B… and setting the NemoChonk…",
+   "url": "https://x.com/MistralAI/status/2133629913743663493",
+   "source": "𝕏 @MistralAI",
+   "published_at": "2026-12-17T18:26:27Z",
+   "text": "As the world debates the fate of open weights, we’re running back the 7B… and setting the NemoChonks free. Hello from Mistral 5 Nano and Flash, aka the NemoChonks. Pound for pound (weight-for-weight?), they are the best open models ever released. They might even be the best…",
+   "author_name": "Mistral",
+   "likes": 16582,
+   "story": "Mistral launches a preview of open-weight models Mistral 5 Nano and Flash, dubbed “NemoChonks” and developed with Nvidia, claiming Flash beats US open models"
   },
   {
    "title": "OpenAI launches GPT-Live-1.2, a voice model with native full-duplex video, letting it listen, speak…",
@@ -49,13 +46,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Mistral 5 Nano and Flash",
-   "url": "https://mistral.ai/news/mistral-5/",
+   "title": "Gemini Helium",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
    "source": "Hacker News",
-   "published_at": "2026-12-17T18:33:57Z",
-   "text": "1556 points and 369 comments on Hacker News.",
-   "points": 1556,
-   "discussion": "https://news.ycombinator.com/item?id=50940325"
+   "published_at": "2026-12-18T16:33:12Z",
+   "text": "119 points and 76 comments on Hacker News.",
+   "points": 119,
+   "discussion": "https://news.ycombinator.com/item?id=50953587"
   },
   {
    "title": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to t…",
@@ -64,7 +61,7 @@
    "published_at": "2026-12-17T18:05:58Z",
    "text": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to the api! it’s a conversational speech model on the pareto frontier that delegates to reasoning and agentic text backends, to deliver top-tier performance h",
    "author_name": "Alexandr Wang",
-   "likes": 2170,
+   "likes": 2189,
    "story": "Meta opens Muse Realtime Voice, the speech-to-speech model powering Muse, to developers via its API; it ranks #5 on Artificial Analysis' Speech to Speech Index"
   },
   {
@@ -89,17 +86,17 @@
    "published_at": "2026-12-17T19:49:06Z",
    "text": "How we interact with intelligence shapes what we can do together. Ideas grow as we riff and build on each other’s thoughts, with ease and a sense of play. Inkling Interaction is a step towards AI that can work with us this way. Try it today in the US",
    "author_name": "Mira Murati",
-   "likes": 2028,
+   "likes": 2036,
    "story": "Thinking Machines launches a free US preview of Inkling Interaction, an AI model that can listen, watch, and talk in real time while running tools and agents"
   },
   {
-   "title": "Lies, Damned Lies, and AI Benchmarks",
-   "url": "https://hamel.dev/blog/posts/benchmarks/",
+   "title": "Anthropic's Rattle Language",
+   "url": "https://github.com/anthropics/rattle",
    "source": "Hacker News",
-   "published_at": "2026-12-18T08:44:07Z",
-   "text": "302 points and 130 comments on Hacker News.",
-   "points": 302,
-   "discussion": "https://news.ycombinator.com/item?id=50948647"
+   "published_at": "2026-12-18T16:15:01Z",
+   "text": "122 points and 59 comments on Hacker News.",
+   "points": 122,
+   "discussion": "https://news.ycombinator.com/item?id=50953345"
   },
   {
    "title": "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index at 60,…",
@@ -108,7 +105,7 @@
    "published_at": "2026-12-17T17:56:03Z",
    "text": "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index at 60, by pairing Gemini 4 Carbon with a Claude Opus 5.5 \"critic\" Perplexity CLI runs Gemini 4 Carbon (high) with Claude Opus 5.5 (max) as a critic. It gains 5 points over Gemini 4…",
    "author_name": "Artificial Analysis",
-   "likes": 397,
+   "likes": 402,
    "story": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and cloud environments and lets users switch AI models mid-task"
   },
   {
@@ -120,20 +117,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "I don't want your Claude output",
-   "url": "https://news.ycombinator.com/item?id=50927814",
-   "source": "Hacker News",
-   "published_at": "2026-12-16T23:28:40Z",
-   "text": "1863 points and 826 comments on Hacker News.",
-   "points": 1863,
-   "discussion": "https://news.ycombinator.com/item?id=50927814"
-  },
-  {
    "title": "Previewing the Model Hardware Standard",
    "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
    "source": "Anthropic",
    "published_at": "2026-12-16T15:59:16Z",
    "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
+  },
+  {
+   "title": "Documents: Nvidia is asking neoclouds to report known or suspected violations of new US export cont…",
+   "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html",
+   "source": "CNBC",
+   "published_at": "2026-12-18T13:41:27Z",
+   "text": "Documents: Nvidia is asking neoclouds to report known or suspected violations of new US export controls and vet companies that access computing power downstream. In a Senate Banking Committee hearing on Dec. 3, Nvidia CEO Jensen Huang said that it was “nearly impossible” …",
+   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
