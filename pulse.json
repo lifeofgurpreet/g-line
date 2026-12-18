@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-18T06:39:11Z",
+ "generated_at": "2026-12-18T07:10:55Z",
  "items": [
   {
-   "title": "Howard Lutnick says Nvidia's internal no-sale list, which included Megaspeed, was “identical in eff…",
-   "url": "https://www.axios.com/2026/12/17/nvidia-congress-commerce-howard-lutnick",
-   "source": "Axios",
-   "published_at": "2026-12-17T16:06:07Z",
-   "text": "Howard Lutnick says Nvidia's internal no-sale list, which included Megaspeed, was “identical in effect” to Commerce's Entity List; senators dispute that. Commerce Secretary Howard Lutnick engaged in a fiery back-and-forth with senators Thursday as they demanded answers …",
+   "title": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and…",
+   "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+   "source": "Perplexity",
+   "published_at": "2026-12-17T21:21:14Z",
+   "text": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and cloud environments and lets users switch AI models mid-task. A coding agent that switches frontier models mid-task, runs on any machine, and keeps working after the laptop closes. — 00Introduction",
    "via": "Techmeme"
   },
   {
@@ -17,7 +17,7 @@
    "published_at": "2026-12-17T18:03:54Z",
    "text": "You can now talk rather than type in almost any app on your computer with quick write. Hold a shortcut and speak, or ask Claude to draft a reply for you. Turn it on in the Claude desktop app. In beta on Free, Pro, Max, and Ultra.",
    "author_name": "Claude",
-   "likes": 20583,
+   "likes": 20811,
    "story": "Anthropic launches quick write in beta in the Claude desktop app, letting users talk instead of type in almost any app, and adds live translation on mobile"
   },
   {
@@ -34,18 +34,18 @@
    "published_at": "2026-12-17T17:21:04Z",
    "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology. We’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them.…",
    "author_name": "Anthropic",
-   "likes": 21820,
+   "likes": 22060,
    "story": "Anthropic launches Claude Conjectures, an open catalog of hundreds of candidate biology discoveries made using Claude agents, and offers up to $100M in grants",
    "links": [
     "https://www.anthropic.com/conjectures"
    ]
   },
   {
-   "title": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and…",
-   "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
-   "source": "Perplexity",
-   "published_at": "2026-12-17T21:21:14Z",
-   "text": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and cloud environments and lets users switch AI models mid-task. A coding agent that switches frontier models mid-task, runs on any machine, and keeps working after the laptop closes. — 00Introduction",
+   "title": "Howard Lutnick says Nvidia's internal no-sale list, which included Megaspeed, was “identical in eff…",
+   "url": "https://www.axios.com/2026/12/17/nvidia-congress-commerce-howard-lutnick",
+   "source": "Axios",
+   "published_at": "2026-12-17T16:06:07Z",
+   "text": "Howard Lutnick says Nvidia's internal no-sale list, which included Megaspeed, was “identical in effect” to Commerce's Entity List; senators dispute that. Commerce Secretary Howard Lutnick engaged in a fiery back-and-forth with senators Thursday as they demanded answers …",
    "via": "Techmeme"
   },
   {
@@ -53,8 +53,8 @@
    "url": "https://mistral.ai/news/mistral-5/",
    "source": "Hacker News",
    "published_at": "2026-12-17T18:33:57Z",
-   "text": "1199 points and 318 comments on Hacker News.",
-   "points": 1199,
+   "text": "1230 points and 326 comments on Hacker News.",
+   "points": 1230,
    "discussion": "https://news.ycombinator.com/item?id=50940325"
   },
   {
@@ -64,7 +64,7 @@
    "published_at": "2026-12-17T18:05:58Z",
    "text": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to the api! it’s a conversational speech model on the pareto frontier that delegates to reasoning and agentic text backends, to deliver top-tier performance h",
    "author_name": "Alexandr Wang",
-   "likes": 1930,
+   "likes": 1948,
    "story": "Meta opens Muse Realtime Voice, the speech-to-speech model powering Muse, to developers via its API; it ranks #5 on Artificial Analysis' Speech to Speech Index"
   },
   {
@@ -89,7 +89,7 @@
    "published_at": "2026-12-17T19:49:06Z",
    "text": "How we interact with intelligence shapes what we can do together. Ideas grow as we riff and build on each other’s thoughts, with ease and a sense of play. Inkling Interaction is a step towards AI that can work with us this way. Try it today in the US",
    "author_name": "Mira Murati",
-   "likes": 1695,
+   "likes": 1721,
    "story": "Thinking Machines launches a free US preview of Inkling Interaction, an AI model that can listen, watch, and talk in real time while running tools and agents"
   },
   {
@@ -97,8 +97,8 @@
    "url": "https://news.ycombinator.com/item?id=50927814",
    "source": "Hacker News",
    "published_at": "2026-12-16T23:28:40Z",
-   "text": "1824 points and 807 comments on Hacker News.",
-   "points": 1824,
+   "text": "1826 points and 808 comments on Hacker News.",
+   "points": 1826,
    "discussion": "https://news.ycombinator.com/item?id=50927814"
   },
   {
