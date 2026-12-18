@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-18T14:22:38Z",
+ "generated_at": "2026-12-18T15:26:53Z",
  "items": [
   {
    "title": "Documents: Nvidia is asking neoclouds to report known or suspected violations of new US export cont…",
@@ -17,7 +17,7 @@
    "published_at": "2026-12-17T18:03:54Z",
    "text": "You can now talk rather than type in almost any app on your computer with quick write. Hold a shortcut and speak, or ask Claude to draft a reply for you. Turn it on in the Claude desktop app. In beta on Free, Pro, Max, and Ultra.",
    "author_name": "Claude",
-   "likes": 23128,
+   "likes": 23485,
    "story": "Anthropic launches quick write in beta in the Claude desktop app, letting users talk instead of type in almost any app, and adds live translation on mobile"
   },
   {
@@ -34,45 +34,11 @@
    "published_at": "2026-12-17T17:21:04Z",
    "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology. We’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them.…",
    "author_name": "Anthropic",
-   "likes": 25117,
+   "likes": 25519,
    "story": "Anthropic launches Claude Conjectures, an open catalog of hundreds of candidate biology discoveries made using Claude agents, and offers up to $100M in grants",
    "links": [
     "https://www.anthropic.com/conjectures"
    ]
-  },
-  {
-   "title": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and…",
-   "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
-   "source": "Perplexity",
-   "published_at": "2026-12-17T21:21:14Z",
-   "text": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and cloud environments and lets users switch AI models mid-task. A coding agent that switches frontier models mid-task, runs on any machine, and keeps working after the laptop closes. — 00Introduction",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Mistral 5 Nano and Flash",
-   "url": "https://mistral.ai/news/mistral-5/",
-   "source": "Hacker News",
-   "published_at": "2026-12-17T18:33:57Z",
-   "text": "1505 points and 363 comments on Hacker News.",
-   "points": 1505,
-   "discussion": "https://news.ycombinator.com/item?id=50940325"
-  },
-  {
-   "title": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to t…",
-   "url": "https://x.com/alexandr_wang/status/2133624759003001014",
-   "source": "𝕏 @alexandr_wang",
-   "published_at": "2026-12-17T18:05:58Z",
-   "text": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to the api! it’s a conversational speech model on the pareto frontier that delegates to reasoning and agentic text backends, to deliver top-tier performance h",
-   "author_name": "Alexandr Wang",
-   "likes": 2121,
-   "story": "Meta opens Muse Realtime Voice, the speech-to-speech model powering Muse, to developers via its API; it ranks #5 on Artificial Analysis' Speech to Speech Index"
-  },
-  {
-   "title": "Disrupting a deceptive recruitment operation",
-   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
-   "source": "Anthropic",
-   "published_at": "2026-12-16T16:34:18Z",
-   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
    "title": "A family sues SpaceX, alleging Grok fueled a man's betting addiction and then gave him suicide inst…",
@@ -83,13 +49,47 @@
    "via": "Techmeme"
   },
   {
+   "title": "Mistral 5 Nano and Flash",
+   "url": "https://mistral.ai/news/mistral-5/",
+   "source": "Hacker News",
+   "published_at": "2026-12-17T18:33:57Z",
+   "text": "1531 points and 367 comments on Hacker News.",
+   "points": 1531,
+   "discussion": "https://news.ycombinator.com/item?id=50940325"
+  },
+  {
+   "title": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to t…",
+   "url": "https://x.com/alexandr_wang/status/2133624759003001014",
+   "source": "𝕏 @alexandr_wang",
+   "published_at": "2026-12-17T18:05:58Z",
+   "text": "🚨 MODEL LAUNCH ALERT🚨 1/ we’re bringing muse realtime voice, the model powering voice in muse, to the api! it’s a conversational speech model on the pareto frontier that delegates to reasoning and agentic text backends, to deliver top-tier performance h",
+   "author_name": "Alexandr Wang",
+   "likes": 2144,
+   "story": "Meta opens Muse Realtime Voice, the speech-to-speech model powering Muse, to developers via its API; it ranks #5 on Artificial Analysis' Speech to Speech Index"
+  },
+  {
+   "title": "Disrupting a deceptive recruitment operation",
+   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+   "source": "Anthropic",
+   "published_at": "2026-12-16T16:34:18Z",
+   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
+  },
+  {
+   "title": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and…",
+   "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+   "source": "Perplexity",
+   "published_at": "2026-12-17T21:21:14Z",
+   "text": "Perplexity launches Perplexity for Engineering, a coding agent that works across local, remote, and cloud environments and lets users switch AI models mid-task. A coding agent that switches frontier models mid-task, runs on any machine, and keeps working after the laptop closes. — 00Introduction",
+   "via": "Techmeme"
+  },
+  {
    "title": "How we interact with intelligence shapes what we can do together. Ideas grow as we riff and build o…",
    "url": "https://x.com/miramurati/status/2133650714086056393",
    "source": "𝕏 @miramurati",
    "published_at": "2026-12-17T19:49:06Z",
    "text": "How we interact with intelligence shapes what we can do together. Ideas grow as we riff and build on each other’s thoughts, with ease and a sense of play. Inkling Interaction is a step towards AI that can work with us this way. Try it today in the US",
    "author_name": "Mira Murati",
-   "likes": 1963,
+   "likes": 1988,
    "story": "Thinking Machines launches a free US preview of Inkling Interaction, an AI model that can listen, watch, and talk in real time while running tools and agents"
   },
   {
@@ -97,8 +97,8 @@
    "url": "https://hamel.dev/blog/posts/benchmarks/",
    "source": "Hacker News",
    "published_at": "2026-12-18T08:44:07Z",
-   "text": "224 points and 86 comments on Hacker News.",
-   "points": 224,
+   "text": "264 points and 101 comments on Hacker News.",
+   "points": 264,
    "discussion": "https://news.ycombinator.com/item?id=50948647"
   },
   {
@@ -114,8 +114,8 @@
    "url": "https://github.com/web-casa/divemakeup",
    "source": "Hacker News",
    "published_at": "2026-12-18T05:30:04Z",
-   "text": "176 points and 90 comments on Hacker News.",
-   "points": 176,
+   "text": "200 points and 93 comments on Hacker News.",
+   "points": 200,
    "discussion": "https://news.ycombinator.com/item?id=50947359"
   },
   {
@@ -126,11 +126,11 @@
    "text": "Anthropic is opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers."
   },
   {
-   "title": "Viral clips claim to show people using GPT-6.3 Astra to reassemble shredded documents, guess passwo…",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
-   "source": "Robert Hart / The Verge",
-   "published_at": "2026-12-17T20:02:36Z",
-   "text": "Viral clips claim to show people using GPT-6.3 Astra to reassemble shredded documents, guess passwords and read people's lips from video footage, and more. Can OpenAI's flagship model be used to recover shredded documents, guess passwords, and read people's lips? Our results were mixed but concerning.﻿",
+   "title": "Sources: Huawei tells suppliers it aims to double AI chip shipments to 2M+ in 2027, but asks some c…",
+   "url": "https://www.reuters.com/world/china/huawei-targets-over-2-million-ai-chips-2027-memory-shortage-threatens-goal-2026-12-18/",
+   "source": "Reuters",
+   "published_at": "2026-12-18T06:16:21Z",
+   "text": "Sources: Huawei tells suppliers it aims to double AI chip shipments to 2M+ in 2027, but asks some clients to secure their own HBM amid US export restrictions. China's Huawei Technologies aims to double the volume of AI chips it ships in 2027 to more than 2 million, three people familiar …",
    "via": "Techmeme"
   }
  ],
