@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-19T21:00:58Z",
+ "generated_at": "2026-12-19T21:32:18Z",
  "items": [
   {
    "title": "Anthropic says it will block LLM pretraining research starting with its next Opus model and expects…",
@@ -30,8 +30,8 @@
    "url": "https://github.com/the-shop/mitnc",
    "source": "Hacker News",
    "published_at": "2026-12-19T16:14:51Z",
-   "text": "1280 points and 348 comments on Hacker News.",
-   "points": 1280,
+   "text": "1371 points and 363 comments on Hacker News.",
+   "points": 1371,
    "discussion": "https://news.ycombinator.com/item?id=50966598"
   },
   {
@@ -42,23 +42,6 @@
    "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
-   "title": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for paci…",
-   "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
-   "source": "Nick Robins-Early / The Gua…",
-   "published_at": "2026-12-18T22:52:10Z",
-   "text": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for pacing AI development and warns of an “AI Chernobyl”. Exclusive: Neel Nanda believes industry is advancing too fast and risks losing ability to monitor how AI models operate",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-   "url": "https://twitter.com/mark_k/status/2134189805395120497",
-   "source": "Hacker News",
-   "published_at": "2026-12-19T14:06:24Z",
-   "text": "1477 points and 578 comments on Hacker News.",
-   "points": 1477,
-   "discussion": "https://news.ycombinator.com/item?id=50965083"
-  },
-  {
    "title": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov.…",
    "url": "https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html?unlocked_article_code=1.ZFE.kJH1.BmbvHsGkeM42&smid=url-share",
    "source": "New York Times",
@@ -67,20 +50,37 @@
    "via": "Techmeme"
   },
   {
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497",
+   "source": "Hacker News",
+   "published_at": "2026-12-19T14:06:24Z",
+   "text": "1575 points and 612 comments on Hacker News.",
+   "points": 1575,
+   "discussion": "https://news.ycombinator.com/item?id=50965083"
+  },
+  {
+   "title": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for paci…",
+   "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
+   "source": "Nick Robins-Early / The Gua…",
+   "published_at": "2026-12-18T22:52:10Z",
+   "text": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for pacing AI development and warns of an “AI Chernobyl”",
+   "via": "Techmeme"
+  },
+  {
    "title": "Muse Glimmer 1.5",
    "url": "https://dev.meta.ai/models/muse-glimmer",
    "source": "Hacker News",
    "published_at": "2026-12-18T21:24:54Z",
-   "text": "730 points and 217 comments on Hacker News.",
-   "points": 730,
+   "text": "733 points and 220 comments on Hacker News.",
+   "points": 733,
    "discussion": "https://news.ycombinator.com/item?id=50957517"
   },
   {
-   "title": "Meta adds a feature called Interests letting Muse share users' interests and shopping preferences w…",
-   "url": "https://www.axios.com/2026/12/19/meta-muse-ai-ad-targeting-privacy",
-   "source": "Ina Fried / Axios",
-   "published_at": "2026-12-19T00:16:07Z",
-   "text": "Meta adds a feature called Interests letting Muse share users' interests and shopping preferences with Facebook and Instagram; it is on by default for new users. Meta is taking a step toward turning people's conversations with its Muse AI agent into fuel for its advertising business, with a move being announced late Friday.",
+   "title": "Amazon's AI smart glasses are helping its drivers reduce navigational errors and avoid unfriendly p…",
+   "url": "https://www.wsj.com/tech/amazon-smart-glasses-delivery-packages-christmas-748b00e1?st=3edgtr&reflink=desktopwebshare_permalink",
+   "source": "Esther Fung / Wall Street J…",
+   "published_at": "2026-12-19T21:01:35Z",
+   "text": "Amazon's AI smart glasses are helping its drivers reduce navigational errors and avoid unfriendly pets; Amazon deployed 5K+ pairs in 2026 and plans 20K+ in 2027. They snap doorstep photos, help drivers navigate and warn of nearby dogs, all to shave seconds off deliveries during the holiday rush",
    "via": "Techmeme"
   },
   {
@@ -116,11 +116,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Q&A with Axa CEO Thomas Buberl on AI's impact on his insurance company and the insurance industry,…",
-   "url": "https://www.ft.com/content/c95a7bdb-4f0d-4bc4-a3bb-4d0b9cf41b2e",
-   "source": "Lee Harris / Financial Times",
-   "published_at": "2026-12-19T15:41:09Z",
-   "text": "Q&A with Axa CEO Thomas Buberl on AI's impact on his insurance company and the insurance industry, why using Chinese models may become “unavoidable”, and more. Thomas Buberl signals openness to Chinese models and argues the technology could increase rather than reduce demand for workers",
+   "title": "Meta adds a feature called Interests letting Muse share users' interests and shopping preferences w…",
+   "url": "https://www.axios.com/2026/12/19/meta-muse-ai-ad-targeting-privacy",
+   "source": "Ina Fried / Axios",
+   "published_at": "2026-12-19T00:16:07Z",
+   "text": "Meta adds a feature called Interests letting Muse share users' interests and shopping preferences with Facebook and Instagram; it is on by default for new users",
    "via": "Techmeme"
   }
  ],
