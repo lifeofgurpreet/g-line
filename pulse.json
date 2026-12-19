@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-19T18:21:06Z",
+ "generated_at": "2026-12-19T18:52:35Z",
  "items": [
   {
    "title": "Anthropic says it will block LLM pretraining research starting with its next Opus model and expects…",
@@ -30,8 +30,8 @@
    "url": "https://github.com/the-shop/mitnc",
    "source": "Hacker News",
    "published_at": "2026-12-19T16:14:51Z",
-   "text": "594 points and 188 comments on Hacker News.",
-   "points": 594,
+   "text": "729 points and 222 comments on Hacker News.",
+   "points": 729,
    "discussion": "https://news.ycombinator.com/item?id=50966598"
   },
   {
@@ -54,8 +54,8 @@
    "url": "https://twitter.com/mark_k/status/2134189805395120497",
    "source": "Hacker News",
    "published_at": "2026-12-19T14:06:24Z",
-   "text": "953 points and 374 comments on Hacker News.",
-   "points": 953,
+   "text": "1061 points and 418 comments on Hacker News.",
+   "points": 1061,
    "discussion": "https://news.ycombinator.com/item?id=50965083"
   },
   {
@@ -71,8 +71,8 @@
    "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
    "source": "Hacker News",
    "published_at": "2026-12-19T13:39:22Z",
-   "text": "257 points and 161 comments on Hacker News.",
-   "points": 257,
+   "text": "277 points and 176 comments on Hacker News.",
+   "points": 277,
    "discussion": "https://news.ycombinator.com/item?id=50964854"
   },
   {
@@ -100,6 +100,14 @@
    "via": "Techmeme"
   },
   {
+   "title": "Some CEOs are hiring negotiators and printing crucial records on paper amid rising hacks; CrowdStri…",
+   "url": "https://www.wsj.com/tech/cybersecurity/cyberattacks-are-suddenly-everywhereand-ceos-are-freaking-out-7e3dd131?st=oiByEH&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-19T05:56:03Z",
+   "text": "Some CEOs are hiring negotiators and printing crucial records on paper amid rising hacks; CrowdStrike says AI-assisted hacks surged 91x from July to November. Executives are hiring negotiators and printing crucial records on paper amid increasing hacks — The CEOs are spooked.",
+   "via": "Techmeme"
+  },
+  {
    "title": "Letter: Nvidia's board told Sen. Booker that Scott Bessent and DNI Jay Clayton spoke to it about na…",
    "url": "https://www.bloomberg.com/news/articles/2026-12-18/bessent-spoke-to-nvidia-board-on-security-company-tells-senator?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzYzNDg1NiwiZXhwIjoxNzk4MjM5NjU2LCJhcnRpY2xlSWQiOiJUUTk3Sk5UOTZPU08wMCIsImJjb25uZWN0SWQiOiI4OUM4OTNDMDhGOTQ0NThDQkQwQTQyREY1RDFCOTY0QyJ9.OGay902D1TsWDR_yb7T19-xlNGwoEoAdlUOE8uL8eR0",
    "source": "Emily Birnbaum / Bloomberg",
@@ -113,14 +121,6 @@
    "source": "OpenAI",
    "published_at": "2026-12-19T01:35:53Z",
    "text": "OpenAI says its models can write inference software for unfamiliar chips, building a Kimi K3 kernel for Etched in 28 hours that neared its performance ceiling",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Q&A with Axa CEO Thomas Buberl on AI's impact on his insurance company and the insurance industry,…",
-   "url": "https://www.ft.com/content/c95a7bdb-4f0d-4bc4-a3bb-4d0b9cf41b2e",
-   "source": "Lee Harris / Financial Times",
-   "published_at": "2026-12-19T15:41:09Z",
-   "text": "Q&A with Axa CEO Thomas Buberl on AI's impact on his insurance company and the insurance industry, why using Chinese models may become “unavoidable”, and more. Thomas Buberl signals openness to Chinese models and argues the technology could increase rather than reduce demand for workers",
    "via": "Techmeme"
   }
  ],
