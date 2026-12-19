@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-19T04:01:55Z",
+ "generated_at": "2026-12-19T04:33:32Z",
  "items": [
   {
    "title": "Google unveils Gemini Helium for high-volume workloads and complex tasks, saying it matches Hydroge…",
@@ -30,8 +30,8 @@
    "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
    "source": "Hacker News",
    "published_at": "2026-12-18T23:17:24Z",
-   "text": "342 points and 82 comments on Hacker News.",
-   "points": 342,
+   "text": "366 points and 88 comments on Hacker News.",
+   "points": 366,
    "discussion": "https://news.ycombinator.com/item?id=50958822"
   },
   {
@@ -42,6 +42,23 @@
    "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
+   "title": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov.…",
+   "url": "https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html?unlocked_article_code=1.ZFE.kJH1.BmbvHsGkeM42&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-19T04:06:12Z",
+   "text": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov. meeting FAA plans to let AI direct high-altitude aircraft. In a recent meeting with air traffic leaders, a senior F.A.A. official described an initiative to use human controllers only by …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Muse Glimmer 1.5",
+   "url": "https://dev.meta.ai/models/muse-glimmer",
+   "source": "Hacker News",
+   "published_at": "2026-12-18T21:24:54Z",
+   "text": "400 points and 121 comments on Hacker News.",
+   "points": 400,
+   "discussion": "https://news.ycombinator.com/item?id=50957517"
+  },
+  {
    "title": "OpenAI launches GPT-Live-1.2, a voice model with native full-duplex video, letting it listen, speak…",
    "url": "https://openai.com/index/introducing-gpt-live-1-2/",
    "source": "OpenAI",
@@ -50,13 +67,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Muse Glimmer 1.5",
-   "url": "https://dev.meta.ai/models/muse-glimmer",
+   "title": "Gemini Helium",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
    "source": "Hacker News",
-   "published_at": "2026-12-18T21:24:54Z",
-   "text": "382 points and 118 comments on Hacker News.",
-   "points": 382,
-   "discussion": "https://news.ycombinator.com/item?id=50957517"
+   "published_at": "2026-12-18T16:33:12Z",
+   "text": "641 points and 530 comments on Hacker News.",
+   "points": 641,
+   "discussion": "https://news.ycombinator.com/item?id=50953587"
   },
   {
    "title": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for paci…",
@@ -65,15 +82,6 @@
    "published_at": "2026-12-18T22:52:10Z",
    "text": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for pacing AI development and warns of an “AI Chernobyl”. Exclusive: Neel Nanda believes industry is advancing too fast and risks losing ability to monitor how AI models operate",
    "via": "Techmeme"
-  },
-  {
-   "title": "Gemini Helium",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-   "source": "Hacker News",
-   "published_at": "2026-12-18T16:33:12Z",
-   "text": "636 points and 523 comments on Hacker News.",
-   "points": 636,
-   "discussion": "https://news.ycombinator.com/item?id=50953587"
   },
   {
    "title": "Meta unveils Muse Glimmer 1.5, a dense 30B open-weight model that it says is competitive with Haiku…",
@@ -85,7 +93,7 @@
   },
   {
    "title": "Letter to Sen. Booker: Nvidia board says it first spoke with Trump officials a day after Huang resi…",
-   "url": "https://www.nytimes.com/2026/12/18/technology/nvidia-board-congress-letter-jensen-huang.html",
+   "url": "https://www.nytimes.com/2026/12/18/technology/nvidia-board-congress-letter-jensen-huang.html?unlocked_article_code=1.ZFE.Qe3F.RFNMGIAdww3D&smid=url-share",
    "source": "New York Times",
    "published_at": "2026-12-18T17:36:47Z",
    "text": "Letter to Sen. Booker: Nvidia board says it first spoke with Trump officials a day after Huang resigned, and reinstated him as it had no obvious replacement. In a letter to Senator Cory Booker, the company explained why the embattled executive quickly returned, while detailing some interactions with Trump administration officials.",
@@ -97,14 +105,6 @@
    "source": "Ina Fried / Axios",
    "published_at": "2026-12-19T00:16:07Z",
    "text": "Meta adds a feature called Interests letting Muse share users' interests and shopping preferences with Facebook and Instagram; it is on by default for new users. Meta is taking a step toward turning people's conversations with its Muse AI agent into fuel for its advertising business, with a move being announced late Friday.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "An air traffic controller turned whistleblower tells Congress that the FAA's rollout of an AI tool…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-18/whistleblower-alleges-new-faa-ai-tool-jeopardizes-flight-safety",
-   "source": "Allyson Versprille / Bloomb…",
-   "published_at": "2026-12-18T20:01:39Z",
-   "text": "An air traffic controller turned whistleblower tells Congress that the FAA's rollout of an AI tool is confusing controllers and putting flight safety at risk. The Federal Aviation Administration's rapid rollout of a new artificial intelligence tool designed to reduce flight delays …",
    "via": "Techmeme"
   },
   {
@@ -120,7 +120,7 @@
    "url": "https://openai.com/index/human-oversight-of-ai-research",
    "source": "OpenAI",
    "published_at": "2026-12-19T03:05:49Z",
-   "text": "OpenAI study of its researchers: Codex-made research design decisions rose 16x from April to November; staff were unsure what their agent did 43% of the time. the key decisions shaping AI to AI itself. Making evidence-based decisions, especially regarding safety and alignment, is important for reducing loss of control risks.",
+   "text": "OpenAI study of its researchers: Codex-made research design decisions rose 16x from April to November; staff were unsure what their agent did 43% of the time",
    "via": "Techmeme"
   }
  ],
