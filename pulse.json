@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-19T16:44:02Z",
+ "generated_at": "2026-12-19T17:17:11Z",
  "items": [
   {
    "title": "Anthropic says it will block LLM pretraining research starting with its next Opus model and expects…",
@@ -26,13 +26,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-   "url": "https://twitter.com/mark_k/status/2134189805395120497",
+   "title": "Mitnc – MIT for everyone except Anthropic license",
+   "url": "https://github.com/the-shop/mitnc",
    "source": "Hacker News",
-   "published_at": "2026-12-19T14:06:24Z",
-   "text": "518 points and 186 comments on Hacker News.",
-   "points": 518,
-   "discussion": "https://news.ycombinator.com/item?id=50965083"
+   "published_at": "2026-12-19T16:14:51Z",
+   "text": "268 points and 83 comments on Hacker News.",
+   "points": 268,
+   "discussion": "https://news.ycombinator.com/item?id=50966598"
   },
   {
    "title": "Disrupting a deceptive recruitment operation",
@@ -50,13 +50,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Mitnc – MIT for everyone except Anthropic license",
-   "url": "https://github.com/the-shop/mitnc",
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497",
    "source": "Hacker News",
-   "published_at": "2026-12-19T16:14:51Z",
-   "text": "87 points and 13 comments on Hacker News.",
-   "points": 87,
-   "discussion": "https://news.ycombinator.com/item?id=50966598"
+   "published_at": "2026-12-19T14:06:24Z",
+   "text": "656 points and 240 comments on Hacker News.",
+   "points": 656,
+   "discussion": "https://news.ycombinator.com/item?id=50965083"
   },
   {
    "title": "Meta adds a feature called Interests letting Muse share users' interests and shopping preferences w…",
@@ -71,8 +71,8 @@
    "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
    "source": "Hacker News",
    "published_at": "2026-12-19T13:39:22Z",
-   "text": "159 points and 111 comments on Hacker News.",
-   "points": 159,
+   "text": "195 points and 124 comments on Hacker News.",
+   "points": 195,
    "discussion": "https://news.ycombinator.com/item?id=50964854"
   },
   {
@@ -92,22 +92,6 @@
    "via": "Techmeme"
   },
   {
-   "title": "Some CEOs are hiring negotiators and printing crucial records on paper amid rising hacks; CrowdStri…",
-   "url": "https://www.wsj.com/tech/cybersecurity/cyberattacks-are-suddenly-everywhereand-ceos-are-freaking-out-7e3dd131?st=oiByEH&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-19T05:56:03Z",
-   "text": "Some CEOs are hiring negotiators and printing crucial records on paper amid rising hacks; CrowdStrike says AI-assisted hacks surged 91x from July to November. Executives are hiring negotiators and printing crucial records on paper amid increasing hacks — The CEOs are spooked.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "OpenAI says its models can write inference software for unfamiliar chips, building a Kimi K3 kernel…",
-   "url": "https://openai.com/index/faster-inference-with-etched/",
-   "source": "OpenAI",
-   "published_at": "2026-12-19T01:35:53Z",
-   "text": "OpenAI says its models can write inference software for unfamiliar chips, building a Kimi K3 kernel for Etched in 28 hours that neared its performance ceiling. Developing and optimizing kernels for new silicon has traditionally required a deep understanding of the target hardware and painstaking kernel engineering.",
-   "via": "Techmeme"
-  },
-  {
    "title": "A look at Micron's planned $100B megafab near Syracuse, NY, which aims to employ 9,000 people and i…",
    "url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html",
    "source": "CNBC",
@@ -121,6 +105,22 @@
    "source": "Emily Birnbaum / Bloomberg",
    "published_at": "2026-12-18T23:10:47Z",
    "text": "Letter: Nvidia's board told Sen. Booker that Scott Bessent and DNI Jay Clayton spoke to it about national security while Nvidia weighed Jensen Huang's return",
+   "via": "Techmeme"
+  },
+  {
+   "title": "OpenAI says its models can write inference software for unfamiliar chips, building a Kimi K3 kernel…",
+   "url": "https://openai.com/index/faster-inference-with-etched/",
+   "source": "OpenAI",
+   "published_at": "2026-12-19T01:35:53Z",
+   "text": "OpenAI says its models can write inference software for unfamiliar chips, building a Kimi K3 kernel for Etched in 28 hours that neared its performance ceiling",
+   "via": "Techmeme"
+  },
+  {
+   "title": "OpenAI says its chief research officer Mark Chen is reassuming direct oversight of the company's sa…",
+   "url": "https://www.wsj.com/tech/ai/openai-reverses-summer-safety-shake-up-after-researcher-clashes-0773f45a?st=Vg3AQX&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-18T21:45:51Z",
+   "text": "OpenAI says its chief research officer Mark Chen is reassuming direct oversight of the company's safety teams, reversing a decision made earlier in the summer. The company's previous executive overseeing safety teams clashed with some researchers over model safeguards and third-party assessments",
    "via": "Techmeme"
   }
  ],
