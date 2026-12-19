@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-19T17:17:11Z",
+ "generated_at": "2026-12-19T17:48:54Z",
  "items": [
   {
    "title": "Anthropic says it will block LLM pretraining research starting with its next Opus model and expects…",
@@ -18,11 +18,11 @@
    "text": "Skills from MCP servers are now generally available · Added earlier_results to claude -p --output-format json: the answers of earlier turns, when background work starts another turn · Added ctrl+x d to deny a blocked site or command and go on to the next prompt · Added image thumbnails to the fullscreen transcript in Ghostty and kitty, except on third-party providers; click to enlarge, or set CLAUDE_CODE_IMAGE_THUMBNAILS=0 to turn them off"
   },
   {
-   "title": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for paci…",
-   "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
-   "source": "Nick Robins-Early / The Gua…",
-   "published_at": "2026-12-18T22:52:10Z",
-   "text": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for pacing AI development and warns of an “AI Chernobyl”. Exclusive: Neel Nanda believes industry is advancing too fast and risks losing ability to monitor how AI models operate",
+   "title": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov.…",
+   "url": "https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html?unlocked_article_code=1.ZFE.kJH1.BmbvHsGkeM42&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-19T04:06:12Z",
+   "text": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov. meeting FAA plans to let AI direct high-altitude aircraft. In a recent meeting with air traffic leaders, a senior F.A.A. official described an initiative to use human controllers only by …",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://github.com/the-shop/mitnc",
    "source": "Hacker News",
    "published_at": "2026-12-19T16:14:51Z",
-   "text": "268 points and 83 comments on Hacker News.",
-   "points": 268,
+   "text": "458 points and 139 comments on Hacker News.",
+   "points": 458,
    "discussion": "https://news.ycombinator.com/item?id=50966598"
   },
   {
@@ -42,11 +42,11 @@
    "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
-   "title": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov.…",
-   "url": "https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html?unlocked_article_code=1.ZFE.kJH1.BmbvHsGkeM42&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-19T04:06:12Z",
-   "text": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov. meeting FAA plans to let AI direct high-altitude aircraft. In a recent meeting with air traffic leaders, a senior F.A.A. official described an initiative to use human controllers only by …",
+   "title": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for paci…",
+   "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
+   "source": "Nick Robins-Early / The Gua…",
+   "published_at": "2026-12-18T22:52:10Z",
+   "text": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for pacing AI development and warns of an “AI Chernobyl”. Exclusive: Neel Nanda believes industry is advancing too fast and risks losing ability to monitor how AI models operate",
    "via": "Techmeme"
   },
   {
@@ -54,8 +54,8 @@
    "url": "https://twitter.com/mark_k/status/2134189805395120497",
    "source": "Hacker News",
    "published_at": "2026-12-19T14:06:24Z",
-   "text": "656 points and 240 comments on Hacker News.",
-   "points": 656,
+   "text": "817 points and 315 comments on Hacker News.",
+   "points": 817,
    "discussion": "https://news.ycombinator.com/item?id=50965083"
   },
   {
@@ -71,8 +71,8 @@
    "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
    "source": "Hacker News",
    "published_at": "2026-12-19T13:39:22Z",
-   "text": "195 points and 124 comments on Hacker News.",
-   "points": 195,
+   "text": "235 points and 145 comments on Hacker News.",
+   "points": 235,
    "discussion": "https://news.ycombinator.com/item?id=50964854"
   },
   {
@@ -100,6 +100,14 @@
    "via": "Techmeme"
   },
   {
+   "title": "Some CEOs are hiring negotiators and printing crucial records on paper amid rising hacks; CrowdStri…",
+   "url": "https://www.wsj.com/tech/cybersecurity/cyberattacks-are-suddenly-everywhereand-ceos-are-freaking-out-7e3dd131?st=oiByEH&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-19T05:56:03Z",
+   "text": "Some CEOs are hiring negotiators and printing crucial records on paper amid rising hacks; CrowdStrike says AI-assisted hacks surged 91x from July to November. Executives are hiring negotiators and printing crucial records on paper amid increasing hacks — The CEOs are spooked.",
+   "via": "Techmeme"
+  },
+  {
    "title": "Letter: Nvidia's board told Sen. Booker that Scott Bessent and DNI Jay Clayton spoke to it about na…",
    "url": "https://www.bloomberg.com/news/articles/2026-12-18/bessent-spoke-to-nvidia-board-on-security-company-tells-senator?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzYzNDg1NiwiZXhwIjoxNzk4MjM5NjU2LCJhcnRpY2xlSWQiOiJUUTk3Sk5UOTZPU08wMCIsImJjb25uZWN0SWQiOiI4OUM4OTNDMDhGOTQ0NThDQkQwQTQyREY1RDFCOTY0QyJ9.OGay902D1TsWDR_yb7T19-xlNGwoEoAdlUOE8uL8eR0",
    "source": "Emily Birnbaum / Bloomberg",
@@ -113,14 +121,6 @@
    "source": "OpenAI",
    "published_at": "2026-12-19T01:35:53Z",
    "text": "OpenAI says its models can write inference software for unfamiliar chips, building a Kimi K3 kernel for Etched in 28 hours that neared its performance ceiling",
-   "via": "Techmeme"
-  },
-  {
-   "title": "OpenAI says its chief research officer Mark Chen is reassuming direct oversight of the company's sa…",
-   "url": "https://www.wsj.com/tech/ai/openai-reverses-summer-safety-shake-up-after-researcher-clashes-0773f45a?st=Vg3AQX&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-18T21:45:51Z",
-   "text": "OpenAI says its chief research officer Mark Chen is reassuming direct oversight of the company's safety teams, reversing a decision made earlier in the summer. The company's previous executive overseeing safety teams clashed with some researchers over model safeguards and third-party assessments",
    "via": "Techmeme"
   }
  ],
