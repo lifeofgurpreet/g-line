@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-19T14:17:42Z",
+ "generated_at": "2026-12-19T14:49:31Z",
  "items": [
   {
    "title": "Anthropic says it will block LLM pretraining research starting with its next Opus model and expects…",
@@ -18,11 +18,11 @@
    "text": "Skills from MCP servers are now generally available · Added earlier_results to claude -p --output-format json: the answers of earlier turns, when background work starts another turn · Added ctrl+x d to deny a blocked site or command and go on to the next prompt · Added image thumbnails to the fullscreen transcript in Ghostty and kitty, except on third-party providers; click to enlarge, or set CLAUDE_CODE_IMAGE_THUMBNAILS=0 to turn them off"
   },
   {
-   "title": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for paci…",
-   "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
-   "source": "Nick Robins-Early / The Gua…",
-   "published_at": "2026-12-18T22:52:10Z",
-   "text": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for pacing AI development and warns of an “AI Chernobyl”. Exclusive: Neel Nanda believes industry is advancing too fast and risks losing ability to monitor how AI models operate",
+   "title": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov.…",
+   "url": "https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html?unlocked_article_code=1.ZFE.kJH1.BmbvHsGkeM42&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-19T04:06:12Z",
+   "text": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov. meeting FAA plans to let AI direct high-altitude aircraft. In a recent meeting with air traffic leaders, a senior F.A.A. official described an initiative to use human controllers only by …",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://dev.meta.ai/models/muse-glimmer",
    "source": "Hacker News",
    "published_at": "2026-12-18T21:24:54Z",
-   "text": "629 points and 186 comments on Hacker News.",
-   "points": 629,
+   "text": "637 points and 186 comments on Hacker News.",
+   "points": 637,
    "discussion": "https://news.ycombinator.com/item?id=50957517"
   },
   {
@@ -42,11 +42,11 @@
    "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
-   "title": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov.…",
-   "url": "https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html?unlocked_article_code=1.ZFE.kJH1.BmbvHsGkeM42&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-19T04:06:12Z",
-   "text": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov. meeting FAA plans to let AI direct high-altitude aircraft. In a recent meeting with air traffic leaders, a senior F.A.A. official described an initiative to use human controllers only by …",
+   "title": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for paci…",
+   "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
+   "source": "Nick Robins-Early / The Gua…",
+   "published_at": "2026-12-18T22:52:10Z",
+   "text": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for pacing AI development and warns of an “AI Chernobyl”. Exclusive: Neel Nanda believes industry is advancing too fast and risks losing ability to monitor how AI models operate",
    "via": "Techmeme"
   },
   {
@@ -54,26 +54,9 @@
    "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
    "source": "Hacker News",
    "published_at": "2026-12-18T23:17:24Z",
-   "text": "512 points and 130 comments on Hacker News.",
-   "points": 512,
+   "text": "516 points and 131 comments on Hacker News.",
+   "points": 516,
    "discussion": "https://news.ycombinator.com/item?id=50958822"
-  },
-  {
-   "title": "Meta adds a feature called Interests letting Muse share users' interests and shopping preferences w…",
-   "url": "https://www.axios.com/2026/12/19/meta-muse-ai-ad-targeting-privacy",
-   "source": "Ina Fried / Axios",
-   "published_at": "2026-12-19T00:16:07Z",
-   "text": "Meta adds a feature called Interests letting Muse share users' interests and shopping preferences with Facebook and Instagram; it is on by default for new users. Meta is taking a step toward turning people's conversations with its Muse AI agent into fuel for its advertising business, with a move being announced late Friday.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Ask HN: How can one help improve open models?",
-   "url": "https://news.ycombinator.com/item?id=50960937",
-   "source": "Hacker News",
-   "published_at": "2026-12-19T03:07:18Z",
-   "text": "318 points and 109 comments on Hacker News.",
-   "points": 318,
-   "discussion": "https://news.ycombinator.com/item?id=50960937"
   },
   {
    "title": "Google unveils Gemini Helium for high-volume workloads and complex tasks, saying it matches Hydroge…",
@@ -81,6 +64,23 @@
    "source": "MacKenzie Sigalos / CNBC",
    "published_at": "2026-12-18T16:18:35Z",
    "text": "Google unveils Gemini Helium for high-volume workloads and complex tasks, saying it matches Hydrogen's top intelligence score with 40%+ fewer output tokens. Google on Friday released Gemini Helium, an artificial intelligence model it says can cut the cost of some coding tasks by 20% to 30% …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Ask HN: How can one help improve open models?",
+   "url": "https://news.ycombinator.com/item?id=50960937",
+   "source": "Hacker News",
+   "published_at": "2026-12-19T03:07:18Z",
+   "text": "328 points and 111 comments on Hacker News.",
+   "points": 328,
+   "discussion": "https://news.ycombinator.com/item?id=50960937"
+  },
+  {
+   "title": "Meta adds a feature called Interests letting Muse share users' interests and shopping preferences w…",
+   "url": "https://www.axios.com/2026/12/19/meta-muse-ai-ad-targeting-privacy",
+   "source": "Ina Fried / Axios",
+   "published_at": "2026-12-19T00:16:07Z",
+   "text": "Meta adds a feature called Interests letting Muse share users' interests and shopping preferences with Facebook and Instagram; it is on by default for new users. Meta is taking a step toward turning people's conversations with its Muse AI agent into fuel for its advertising business, with a move being announced late Friday.",
    "via": "Techmeme"
   },
   {
@@ -116,11 +116,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "OpenAI says its chief research officer Mark Chen is reassuming direct oversight of the company's sa…",
-   "url": "https://www.wsj.com/tech/ai/openai-reverses-summer-safety-shake-up-after-researcher-clashes-0773f45a?st=Vg3AQX&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-18T21:45:51Z",
-   "text": "OpenAI says its chief research officer Mark Chen is reassuming direct oversight of the company's safety teams, reversing a decision made earlier in the summer. The company's previous executive overseeing safety teams clashed with some researchers over model safeguards and third-party assessments",
+   "title": "A look at Micron's planned $100B megafab near Syracuse, NY, which aims to employ 9,000 people and i…",
+   "url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html",
+   "source": "CNBC",
+   "published_at": "2026-12-19T10:36:08Z",
+   "text": "A look at Micron's planned $100B megafab near Syracuse, NY, which aims to employ 9,000 people and is broadly popular locally despite national anti-AI sentiment. An abandoned Nestlé factory in upstate New York, roughly 90 miles south of the Canadian border by car …",
    "via": "Techmeme"
   }
  ],
