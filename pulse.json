@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-19T19:23:42Z",
+ "generated_at": "2026-12-19T19:56:03Z",
  "items": [
   {
    "title": "Anthropic says it will block LLM pretraining research starting with its next Opus model and expects…",
@@ -30,8 +30,8 @@
    "url": "https://github.com/the-shop/mitnc",
    "source": "Hacker News",
    "published_at": "2026-12-19T16:14:51Z",
-   "text": "891 points and 262 comments on Hacker News.",
-   "points": 891,
+   "text": "1038 points and 280 comments on Hacker News.",
+   "points": 1038,
    "discussion": "https://news.ycombinator.com/item?id=50966598"
   },
   {
@@ -42,23 +42,6 @@
    "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
-   "title": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for paci…",
-   "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
-   "source": "Nick Robins-Early / The Gua…",
-   "published_at": "2026-12-18T22:52:10Z",
-   "text": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for pacing AI development and warns of an “AI Chernobyl”. Exclusive: Neel Nanda believes industry is advancing too fast and risks losing ability to monitor how AI models operate",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-   "url": "https://twitter.com/mark_k/status/2134189805395120497",
-   "source": "Hacker News",
-   "published_at": "2026-12-19T14:06:24Z",
-   "text": "1165 points and 474 comments on Hacker News.",
-   "points": 1165,
-   "discussion": "https://news.ycombinator.com/item?id=50965083"
-  },
-  {
    "title": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov.…",
    "url": "https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html?unlocked_article_code=1.ZFE.kJH1.BmbvHsGkeM42&smid=url-share",
    "source": "New York Times",
@@ -67,21 +50,30 @@
    "via": "Techmeme"
   },
   {
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497",
+   "source": "Hacker News",
+   "published_at": "2026-12-19T14:06:24Z",
+   "text": "1268 points and 502 comments on Hacker News.",
+   "points": 1268,
+   "discussion": "https://news.ycombinator.com/item?id=50965083"
+  },
+  {
+   "title": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for paci…",
+   "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
+   "source": "Nick Robins-Early / The Gua…",
+   "published_at": "2026-12-18T22:52:10Z",
+   "text": "Neel Nanda, a lead on Google DeepMind's interpretability team, resigns to join METR, calls for pacing AI development and warns of an “AI Chernobyl”",
+   "via": "Techmeme"
+  },
+  {
    "title": "Muse Glimmer 1.5",
    "url": "https://dev.meta.ai/models/muse-glimmer",
    "source": "Hacker News",
    "published_at": "2026-12-18T21:24:54Z",
-   "text": "711 points and 209 comments on Hacker News.",
-   "points": 711,
+   "text": "721 points and 213 comments on Hacker News.",
+   "points": 721,
    "discussion": "https://news.ycombinator.com/item?id=50957517"
-  },
-  {
-   "title": "Meta unveils Muse Glimmer 1.5, a dense 30B open-weight model that it says is competitive with Haiku…",
-   "url": "https://thenewstack.io/meta-muse-glimmer-1-5-local/",
-   "source": "Frederic Lardinois / The Ne…",
-   "published_at": "2026-12-18T21:36:55Z",
-   "text": "Meta unveils Muse Glimmer 1.5, a dense 30B open-weight model that it says is competitive with Haiku 5.5, and releases muse-inference, a local inference engine. On Friday, Meta launched Muse Glimmer 1.5, a new dense 30B open-weight model that easily outperforms recent Chinese models in its class …",
-   "via": "Techmeme"
   },
   {
    "title": "Meta adds a feature called Interests letting Muse share users' interests and shopping preferences w…",
@@ -108,19 +100,27 @@
    "via": "Techmeme"
   },
   {
-   "title": "Some CEOs are hiring negotiators and printing crucial records on paper amid rising hacks; CrowdStri…",
-   "url": "https://www.wsj.com/tech/cybersecurity/cyberattacks-are-suddenly-everywhereand-ceos-are-freaking-out-7e3dd131?st=oiByEH&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-19T05:56:03Z",
-   "text": "Some CEOs are hiring negotiators and printing crucial records on paper amid rising hacks; CrowdStrike says AI-assisted hacks surged 91x from July to November. Executives are hiring negotiators and printing crucial records on paper amid increasing hacks — The CEOs are spooked.",
+   "title": "Meta unveils Muse Glimmer 1.5, a dense 30B open-weight model that it says is competitive with Haiku…",
+   "url": "https://thenewstack.io/meta-muse-glimmer-1-5-local/",
+   "source": "Frederic Lardinois / The Ne…",
+   "published_at": "2026-12-18T21:36:55Z",
+   "text": "Meta unveils Muse Glimmer 1.5, a dense 30B open-weight model that it says is competitive with Haiku 5.5, and releases muse-inference, a local inference engine",
    "via": "Techmeme"
   },
   {
-   "title": "Q&A with Axa CEO Thomas Buberl on AI's impact on his insurance company and the insurance industry,…",
-   "url": "https://www.ft.com/content/c95a7bdb-4f0d-4bc4-a3bb-4d0b9cf41b2e",
-   "source": "Lee Harris / Financial Times",
-   "published_at": "2026-12-19T15:41:09Z",
-   "text": "Q&A with Axa CEO Thomas Buberl on AI's impact on his insurance company and the insurance industry, why using Chinese models may become “unavoidable”, and more. Thomas Buberl signals openness to Chinese models and argues the technology could increase rather than reduce demand for workers",
+   "title": "Letter: Nvidia's board told Sen. Booker that Scott Bessent and DNI Jay Clayton spoke to it about na…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-18/bessent-spoke-to-nvidia-board-on-security-company-tells-senator?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzYzNDg1NiwiZXhwIjoxNzk4MjM5NjU2LCJhcnRpY2xlSWQiOiJUUTk3Sk5UOTZPU08wMCIsImJjb25uZWN0SWQiOiI4OUM4OTNDMDhGOTQ0NThDQkQwQTQyREY1RDFCOTY0QyJ9.OGay902D1TsWDR_yb7T19-xlNGwoEoAdlUOE8uL8eR0",
+   "source": "Emily Birnbaum / Bloomberg",
+   "published_at": "2026-12-18T23:10:47Z",
+   "text": "Letter: Nvidia's board told Sen. Booker that Scott Bessent and DNI Jay Clayton spoke to it about national security while Nvidia weighed Jensen Huang's return",
+   "via": "Techmeme"
+  },
+  {
+   "title": "OpenAI says its models can write inference software for unfamiliar chips, building a Kimi K3 kernel…",
+   "url": "https://openai.com/index/faster-inference-with-etched/",
+   "source": "OpenAI",
+   "published_at": "2026-12-19T01:35:53Z",
+   "text": "OpenAI says its models can write inference software for unfamiliar chips, building a Kimi K3 kernel for Etched in 28 hours that neared its performance ceiling",
    "via": "Techmeme"
   }
  ],
