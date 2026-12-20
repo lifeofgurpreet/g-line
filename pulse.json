@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T02:55:00Z",
+ "generated_at": "2026-12-20T03:27:55Z",
  "items": [
   {
    "title": "Anthropic says it will block LLM pretraining research starting with its next Opus model and expects…",
@@ -26,13 +26,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Don't pay Claude API rates",
-   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+   "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+   "url": "https://github.com/the-shop/mitnc",
    "source": "Hacker News",
-   "published_at": "2026-12-19T22:47:07Z",
-   "text": "473 points and 223 comments on Hacker News.",
-   "points": 473,
-   "discussion": "https://news.ycombinator.com/item?id=50971112"
+   "published_at": "2026-12-19T16:14:51Z",
+   "text": "1735 points and 415 comments on Hacker News.",
+   "points": 1735,
+   "discussion": "https://news.ycombinator.com/item?id=50966598"
   },
   {
    "title": "Disrupting a deceptive recruitment operation",
@@ -46,34 +46,17 @@
    "url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html",
    "source": "MacKenzie Sigalos / CNBC",
    "published_at": "2026-12-18T16:18:35Z",
-   "text": "Google unveils Gemini Helium for high-volume workloads and complex tasks, saying it matches Hydrogen's top intelligence score with 40%+ fewer output tokens. Google on Friday released Gemini Helium, an artificial intelligence model it says can cut the cost of some coding tasks by 20% to 30% …",
+   "text": "Google unveils Gemini Helium for high-volume workloads and complex tasks, saying it matches Hydrogen's top intelligence score with 40%+ fewer output tokens",
    "via": "Techmeme"
   },
   {
-   "title": "MIT + NO CLAUDE License (MITNC-1.0)",
-   "url": "https://github.com/the-shop/mitnc",
+   "title": "Don't pay Claude API rates",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
    "source": "Hacker News",
-   "published_at": "2026-12-19T16:14:51Z",
-   "text": "1715 points and 411 comments on Hacker News.",
-   "points": 1715,
-   "discussion": "https://news.ycombinator.com/item?id=50966598"
-  },
-  {
-   "title": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov.…",
-   "url": "https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html?unlocked_article_code=1.ZFE.kJH1.BmbvHsGkeM42&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-19T04:06:12Z",
-   "text": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov. meeting FAA plans to let AI direct high-altitude aircraft. In a recent meeting with air traffic leaders, a senior F.A.A. official described an initiative to use human controllers only by …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-   "url": "https://twitter.com/mark_k/status/2134189805395120497",
-   "source": "Hacker News",
-   "published_at": "2026-12-19T14:06:24Z",
-   "text": "2092 points and 731 comments on Hacker News.",
-   "points": 2092,
-   "discussion": "https://news.ycombinator.com/item?id=50965083"
+   "published_at": "2026-12-19T22:47:07Z",
+   "text": "505 points and 238 comments on Hacker News.",
+   "points": 505,
+   "discussion": "https://news.ycombinator.com/item?id=50971112"
   },
   {
    "title": "Amazon's AI smart glasses are helping its drivers reduce navigational errors and avoid unfriendly p…",
@@ -84,12 +67,29 @@
    "via": "Techmeme"
   },
   {
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497",
+   "source": "Hacker News",
+   "published_at": "2026-12-19T14:06:24Z",
+   "text": "2115 points and 737 comments on Hacker News.",
+   "points": 2115,
+   "discussion": "https://news.ycombinator.com/item?id=50965083"
+  },
+  {
+   "title": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov.…",
+   "url": "https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html?unlocked_article_code=1.ZFE.kJH1.BmbvHsGkeM42&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-19T04:06:12Z",
+   "text": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov. meeting FAA plans to let AI direct high-altitude aircraft. In a recent meeting with air traffic leaders, a senior F.A.A. official described an initiative to use human controllers only by …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Claudnt: A chatbot that refuses every request",
    "url": "https://www.daniellitt.com/research-preview/",
    "source": "Hacker News",
    "published_at": "2026-12-20T02:16:33Z",
-   "text": "60 points and 12 comments on Hacker News.",
-   "points": 60,
+   "text": "110 points and 18 comments on Hacker News.",
+   "points": 110,
    "discussion": "https://news.ycombinator.com/item?id=50972693"
   },
   {
