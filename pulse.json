@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T04:33:00Z",
+ "generated_at": "2026-12-20T05:05:51Z",
  "items": [
   {
    "title": "Anthropic says it will block LLM pretraining research starting with its next Opus model and expects…",
@@ -30,8 +30,8 @@
    "url": "https://github.com/the-shop/mitnc",
    "source": "Hacker News",
    "published_at": "2026-12-19T16:14:51Z",
-   "text": "1767 points and 424 comments on Hacker News.",
-   "points": 1767,
+   "text": "1775 points and 425 comments on Hacker News.",
+   "points": 1775,
    "discussion": "https://news.ycombinator.com/item?id=50966598"
   },
   {
@@ -46,17 +46,17 @@
    "url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html",
    "source": "MacKenzie Sigalos / CNBC",
    "published_at": "2026-12-18T16:18:35Z",
-   "text": "Google unveils Gemini Helium for high-volume workloads and complex tasks, saying it matches Hydrogen's top intelligence score with 40%+ fewer output tokens. Google on Friday released Gemini Helium, an artificial intelligence model it says can cut the cost of some coding tasks by 20% to 30% …",
+   "text": "Google unveils Gemini Helium for high-volume workloads and complex tasks, saying it matches Hydrogen's top intelligence score with 40%+ fewer output tokens",
    "via": "Techmeme"
   },
   {
-   "title": "Don't pay Claude API rates",
-   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497",
    "source": "Hacker News",
-   "published_at": "2026-12-19T22:47:07Z",
-   "text": "565 points and 267 comments on Hacker News.",
-   "points": 565,
-   "discussion": "https://news.ycombinator.com/item?id=50971112"
+   "published_at": "2026-12-19T14:06:24Z",
+   "text": "2195 points and 760 comments on Hacker News.",
+   "points": 2195,
+   "discussion": "https://news.ycombinator.com/item?id=50965083"
   },
   {
    "title": "Sources: FAA officials push for AI to take over some air traffic duties; an official said at a Nov.…",
@@ -67,13 +67,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-   "url": "https://twitter.com/mark_k/status/2134189805395120497",
+   "title": "Don't pay Claude API rates",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
    "source": "Hacker News",
-   "published_at": "2026-12-19T14:06:24Z",
-   "text": "2174 points and 753 comments on Hacker News.",
-   "points": 2174,
-   "discussion": "https://news.ycombinator.com/item?id=50965083"
+   "published_at": "2026-12-19T22:47:07Z",
+   "text": "581 points and 275 comments on Hacker News.",
+   "points": 581,
+   "discussion": "https://news.ycombinator.com/item?id=50971112"
   },
   {
    "title": "Amazon's AI smart glasses are helping its drivers reduce navigational errors and avoid unfriendly p…",
@@ -88,8 +88,8 @@
    "url": "https://www.daniellitt.com/research-preview/",
    "source": "Hacker News",
    "published_at": "2026-12-20T02:16:33Z",
-   "text": "172 points and 31 comments on Hacker News.",
-   "points": 172,
+   "text": "187 points and 33 comments on Hacker News.",
+   "points": 187,
    "discussion": "https://news.ycombinator.com/item?id=50972693"
   },
   {
@@ -109,19 +109,19 @@
    "via": "Techmeme"
   },
   {
+   "title": "OpenAI study of its researchers: Codex-made research design decisions rose 16x from April to Novemb…",
+   "url": "https://openai.com/index/human-oversight-of-ai-research",
+   "source": "OpenAI",
+   "published_at": "2026-12-19T03:05:49Z",
+   "text": "OpenAI study of its researchers: Codex-made research design decisions rose 16x from April to November; staff were unsure what their agent did 43% of the time",
+   "via": "Techmeme"
+  },
+  {
    "title": "A look at Micron's planned $100B megafab near Syracuse, NY, which aims to employ 9,000 people and i…",
    "url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html",
    "source": "CNBC",
    "published_at": "2026-12-19T10:36:08Z",
    "text": "A look at Micron's planned $100B megafab near Syracuse, NY, which aims to employ 9,000 people and is broadly popular locally despite national anti-AI sentiment. An abandoned Nestlé factory in upstate New York, roughly 90 miles south of the Canadian border by car …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Q&A with Axa CEO Thomas Buberl on AI's impact on his insurance company and the insurance industry,…",
-   "url": "https://www.ft.com/content/c95a7bdb-4f0d-4bc4-a3bb-4d0b9cf41b2e",
-   "source": "Lee Harris / Financial Times",
-   "published_at": "2026-12-19T15:41:09Z",
-   "text": "Q&A with Axa CEO Thomas Buberl on AI's impact on his insurance company and the insurance industry, why using Chinese models may become “unavoidable”, and more. Thomas Buberl signals openness to Chinese models and argues the technology could increase rather than reduce demand for workers",
    "via": "Techmeme"
   }
  ],
