@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T10:17:54Z",
+ "generated_at": "2026-12-20T10:48:52Z",
  "items": [
   {
    "title": "Anthropic releases Rattle, a Rust-like language with built-in formal verification for AI-written co…",
@@ -18,11 +18,11 @@
    "text": "Skills from MCP servers are now generally available · Added earlier_results to claude -p --output-format json: the answers of earlier turns, when background work starts another turn · Added ctrl+x d to deny a blocked site or command and go on to the next prompt · Added image thumbnails to the fullscreen transcript in Ghostty and kitty, except on third-party providers; click to enlarge, or set CLAUDE_CODE_IMAGE_THUMBNAILS=0 to turn them off"
   },
   {
-   "title": "Germany-based energy and environmental commodities marketplace Enmacc raised €75M led by Sixth Stre…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-17/sixth-street-invests-in-broker-free-energy-marketplace-enmacc",
-   "source": "Charles Gorrivan / Bloomberg",
-   "published_at": "2026-12-20T06:40:44Z",
-   "text": "Germany-based energy and environmental commodities marketplace Enmacc raised €75M led by Sixth Street; Enmacc lets users deploy AI agents to arrange trades. Sixth Street has led a €75 million ($80.7 million) equity investment in Enmacc, a digital trading platform for energy and environmental commodities.",
+   "title": "Anthropic's plan to block Claude from LLM pretraining research presumes AI knowledge is a societal…",
+   "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+   "source": "Nathan Lambert / Interconne…",
+   "published_at": "2026-12-19T16:20:57Z",
+   "text": "Anthropic's plan to block Claude from LLM pretraining research presumes AI knowledge is a societal risk and that AI is closer to its endgame than it is. Yesterday, Anthropic Co-Founder and Responsible Scaling Officer Sam McCandlish posted an update, expanding on their safeguards on AI research.",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://twitter.com/mark_k/status/2134189805395120497",
    "source": "Hacker News",
    "published_at": "2026-12-19T14:06:24Z",
-   "text": "2437 points and 823 comments on Hacker News.",
-   "points": 2437,
+   "text": "2469 points and 831 comments on Hacker News.",
+   "points": 2469,
    "discussion": "https://news.ycombinator.com/item?id=50965083"
   },
   {
@@ -42,11 +42,11 @@
    "text": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
   },
   {
-   "title": "Anthropic's plan to block Claude from LLM pretraining research presumes AI knowledge is a societal…",
-   "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
-   "source": "Nathan Lambert / Interconne…",
-   "published_at": "2026-12-19T16:20:57Z",
-   "text": "Anthropic's plan to block Claude from LLM pretraining research presumes AI knowledge is a societal risk and that AI is closer to its endgame than it is. Yesterday, Anthropic Co-Founder and Responsible Scaling Officer Sam McCandlish posted an update, expanding on their safeguards on AI research.",
+   "title": "S&P Global: 60% to 80% of data centers in India, Asia's second-largest data center market, could fa…",
+   "url": "https://www.ft.com/content/5657c186-1397-478a-9a56-86d09ea0ecbf?accessToken=zwAAAaKSN6_mkc9WV8GGE5dHitOaVobQnqDsvw.MEQCIBSFnrflhOIgmyrVQIqiRPAgWLw4XtrTXhC89HxxowfIAiBovde2lXn1CVwXEpgatyMSoB550OU3BieW0ISwUSVCMQ&sharetype=gift&token=76616871-6eed-4a81-98ed-8667ff2c3400",
+   "source": "Financial Times",
+   "published_at": "2026-12-20T07:01:27Z",
+   "text": "S&P Global: 60% to 80% of data centers in India, Asia's second-largest data center market, could face high water stress this decade, as public backlash grows. Shortages of water underline anxiety about the build-out of AI infrastructure — When US tech group Amazon started work …",
    "via": "Techmeme"
   },
   {
@@ -54,8 +54,8 @@
    "url": "https://github.com/the-shop/mitnc",
    "source": "Hacker News",
    "published_at": "2026-12-19T16:14:51Z",
-   "text": "1908 points and 449 comments on Hacker News.",
-   "points": 1908,
+   "text": "1923 points and 449 comments on Hacker News.",
+   "points": 1923,
    "discussion": "https://news.ycombinator.com/item?id=50966598"
   },
   {
@@ -71,8 +71,8 @@
    "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
    "source": "Hacker News",
    "published_at": "2026-12-19T22:47:07Z",
-   "text": "773 points and 358 comments on Hacker News.",
-   "points": 773,
+   "text": "791 points and 362 comments on Hacker News.",
+   "points": 791,
    "discussion": "https://news.ycombinator.com/item?id=50971112"
   },
   {
@@ -95,8 +95,8 @@
    "url": "https://compute.cheap/models/deepseek-v4-1-flash",
    "source": "Hacker News",
    "published_at": "2026-12-20T02:44:21Z",
-   "text": "401 points and 170 comments on Hacker News.",
-   "points": 401,
+   "text": "421 points and 179 comments on Hacker News.",
+   "points": 421,
    "discussion": "https://news.ycombinator.com/item?id=50972876"
   },
   {
@@ -108,19 +108,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "S&P Global: 60% to 80% of data centers in India, Asia's second-largest data center market, could fa…",
-   "url": "https://www.ft.com/content/5657c186-1397-478a-9a56-86d09ea0ecbf?accessToken=zwAAAaKSN6_mkc9WV8GGE5dHitOaVobQnqDsvw.MEQCIBSFnrflhOIgmyrVQIqiRPAgWLw4XtrTXhC89HxxowfIAiBovde2lXn1CVwXEpgatyMSoB550OU3BieW0ISwUSVCMQ&sharetype=gift&token=76616871-6eed-4a81-98ed-8667ff2c3400",
-   "source": "Financial Times",
-   "published_at": "2026-12-20T07:01:27Z",
-   "text": "S&P Global: 60% to 80% of data centers in India, Asia's second-largest data center market, could face high water stress this decade, as public backlash grows. Shortages of water underline anxiety about the build-out of AI infrastructure — When US tech group Amazon started work …",
-   "via": "Techmeme"
-  },
-  {
    "title": "Japanese sovereign AI consortium Noetra, led by SoftBank, Sony, Honda, and others, releases two phy…",
    "url": "https://asia.nikkei.com/business/technology/artificial-intelligence/softbank-sony-backed-venture-develops-sovereign-physical-ai-models-for-japan",
    "source": "Nikkei Asia",
    "published_at": "2026-12-20T06:30:48Z",
    "text": "Japanese sovereign AI consortium Noetra, led by SoftBank, Sony, Honda, and others, releases two physical AI foundation models, and says they outperform Qwen3. TOKYO — Noetra has developed foundation models for robots and other physical artificial intelligence applications …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "The UK Ministry of Defence partners with London-based AI startup Valarian to build a secure system…",
+   "url": "https://www.ft.com/content/274e246e-6a94-4c5a-8bf6-eab10e9294cc",
+   "source": "Sylvia Pfeifer / Financial…",
+   "published_at": "2026-12-20T05:55:46Z",
+   "text": "The UK Ministry of Defence partners with London-based AI startup Valarian to build a secure system for storing and sharing sensitive military information. UK government deal with Valarian comes as concerns increase over reliance on foreign suppliers and conflict preparation",
    "via": "Techmeme"
   }
  ],
