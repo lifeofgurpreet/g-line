@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T20:14:53Z",
+ "generated_at": "2026-12-21T20:46:57Z",
  "items": [
   {
-   "title": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-21/openai-to-offer-select-customers-access-to-powerful-unreleased-ai-models",
-   "source": "Bloomberg",
-   "published_at": "2026-12-21T13:50:43Z",
-   "text": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and Epic early access to unreleased AI models like GPT-Ada. OpenAI is letting a select group of companies and research organizations use its powerful unreleased artificial intelligence models …",
+   "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding,…",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T19:48:28Z",
+   "text": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding, analysis, and design, priced the same as their predecessors. We're launching Opus 5.6 and Sonnet 5.6: two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.",
    "via": "Techmeme"
   },
   {
@@ -18,20 +18,20 @@
    "text": "Added Claude Opus 5.6 (claude-opus-5-6), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok · Added Claude Sonnet 5.6 (claude-sonnet-5-6), now the default Sonnet model on most plans and providers — 1M context, $2/$10 per Mtok · Changed Opus 5.5 and Sonnet 5.5 picks saved to your account to move to 5.6 (on Enterprise, once an admin allows it); model IDs in settings stay. To go back, use /model claude-opus-5-5 · Changed effort to start at medium on Opus 5.6 and Sonnet 5.6: a level or auto-compact window you saved for Opus 5.5 or Sonnet 5.5 doesn't carry over."
   },
   {
-   "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding,…",
-   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-   "source": "Anthropic",
-   "published_at": "2026-12-21T19:48:28Z",
-   "text": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding, analysis, and design, priced the same as their predecessors. We're launching Opus 5.6 and Sonnet 5.6: two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.",
+   "title": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-21/openai-to-offer-select-customers-access-to-powerful-unreleased-ai-models",
+   "source": "Bloomberg",
+   "published_at": "2026-12-21T13:50:43Z",
+   "text": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and Epic early access to unreleased AI models like GPT-Ada. OpenAI is letting a select group of companies and research organizations use its powerful unreleased artificial intelligence models …",
    "via": "Techmeme"
   },
   {
-   "title": "Claude sabotaged latest Strata 0.2.35 release",
+   "title": "Claude sabotaged latest Strata release?",
    "url": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
    "source": "Hacker News",
    "published_at": "2026-12-21T18:40:23Z",
-   "text": "240 points and 35 comments on Hacker News.",
-   "points": 240,
+   "text": "380 points and 67 comments on Hacker News.",
+   "points": 380,
    "discussion": "https://news.ycombinator.com/item?id=50994725"
   },
   {
@@ -50,13 +50,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
-   "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+   "title": "I hope Anthropic don’t bring an end to our luck",
+   "url": "https://simmsreeve.com/blog/lucky/",
    "source": "Hacker News",
-   "published_at": "2026-12-21T19:20:53Z",
-   "text": "117 points and 65 comments on Hacker News.",
-   "points": 117,
-   "discussion": "https://news.ycombinator.com/item?id=50995436"
+   "published_at": "2026-12-21T14:47:45Z",
+   "text": "824 points and 431 comments on Hacker News.",
+   "points": 824,
+   "discussion": "https://news.ycombinator.com/item?id=50991352"
   },
   {
    "title": "Amazon partners with AI assistant Instinct to roll out agentic shopping recommendations to Instinct…",
@@ -67,13 +67,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "OpenAI Voyager",
-   "url": "https://openai.com/index/voyager/",
+   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
+   "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
    "source": "Hacker News",
-   "published_at": "2026-12-21T13:58:01Z",
-   "text": "443 points and 341 comments on Hacker News.",
-   "points": 443,
-   "discussion": "https://news.ycombinator.com/item?id=50990681"
+   "published_at": "2026-12-21T19:20:53Z",
+   "text": "149 points and 75 comments on Hacker News.",
+   "points": 149,
+   "discussion": "https://news.ycombinator.com/item?id=50995436"
   },
   {
    "title": "Expanding our safeguards on AI research",
@@ -91,13 +91,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
-   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+   "title": "OpenAI Voyager",
+   "url": "https://openai.com/index/voyager/",
    "source": "Hacker News",
-   "published_at": "2026-12-21T15:50:02Z",
-   "text": "192 points and 67 comments on Hacker News.",
-   "points": 192,
-   "discussion": "https://news.ycombinator.com/item?id=50992330"
+   "published_at": "2026-12-21T13:58:01Z",
+   "text": "452 points and 344 comments on Hacker News.",
+   "points": 452,
+   "discussion": "https://news.ycombinator.com/item?id=50990681"
   },
   {
    "title": "In an end-of-the-year note to employees, Jensen Huang promises stricter oversight and says “we will…",
@@ -108,19 +108,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses th…",
-   "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/",
-   "source": "Satya Nadella / sn scratchp…",
-   "published_at": "2026-12-20T22:21:06Z",
-   "text": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses than exploits, and defenders need early, at-cost model access. Jamie Dimon recently compared paying frontier AI labs for cyber defense to “buying a fire extinguisher from the arsonists.”",
-   "via": "Techmeme"
-  },
-  {
    "title": "George Hotz criticizes Anthropic's safety and restriction messaging as fear-mongering and “doom pro…",
    "url": "https://geohot.github.io/blog/jekyll/update/2026/12/20/its-already-too-late.html",
    "source": "George Hotz / the singulari…",
    "published_at": "2026-12-21T15:10:47Z",
    "text": "George Hotz criticizes Anthropic's safety and restriction messaging as fear-mongering and “doom propaganda”, and predicts IP-heavy US business models will fail. It's funny seeing the latest round of Anthropic doom propaganda. The future is coming fast, it's very scary …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Anthropic details Claude's alignment training and evals, including filtering AI misalignment exampl…",
+   "url": "https://www.anthropic.com/research/aligning-claude",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T18:05:49Z",
+   "text": "Anthropic details Claude's alignment training and evals, including filtering AI misalignment examples from pretraining data and rewarding safe behavior in RL. We're publishing two technical reports on our process for alignment—how we train our AI models to behave safely, follow user instructions …",
    "via": "Techmeme"
   }
  ],
