@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T10:36:53Z",
+ "generated_at": "2026-12-21T11:08:17Z",
  "items": [
   {
    "title": "OpenAI says a misconfiguration caused agents powered by experimental model EIM1 to bypass safeguard…",
@@ -11,35 +11,35 @@
    "via": "Techmeme"
   },
   {
+   "title": "Claude Code 2.1.353 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+   "source": "Claude Code releases",
+   "published_at": "2026-12-18T20:34:55Z",
+   "text": "Skills from MCP servers are now generally available · Added earlier_results to claude -p --output-format json: the answers of earlier turns, when background work starts another turn · Added ctrl+x d to deny a blocked site or command and go on to the next prompt · Added image thumbnails to the fullscreen transcript in Ghostty and kitty, except on third-party providers; click to enlarge, or set CLAUDE_CODE_IMAGE_THUMBNAILS=0 to turn them off"
+  },
+  {
+   "title": "Timothée Chalamet uses his SNL close to urge lawmakers to add AI “guardrails”; Chuck Schumer, Eliza…",
+   "url": "https://www.nbcnews.com/politics/congress/democrats-praise-timothee-chalamets-plea-ai-guardrails-snl-rcna615716",
+   "source": "Raquel Coronell Uribe / NBC…",
+   "published_at": "2026-12-21T10:55:42Z",
+   "text": "Timothée Chalamet uses his SNL close to urge lawmakers to add AI “guardrails”; Chuck Schumer, Elizabeth Warren, and other Democrats endorse the idea on X. Incoming Senate Majority Leader Chuck Schumer, D-N.Y., has said AI regulation will be a top priority in the new Congress.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "To Anthropic: \"Not a great way for paying back what you learned from others\"",
+   "url": "https://twitter.com/arthurmensch/status/2134902728568774739",
+   "source": "Hacker News",
+   "published_at": "2026-12-21T09:32:34Z",
+   "text": "162 points and 63 comments on Hacker News.",
+   "points": 162,
+   "discussion": "https://news.ycombinator.com/item?id=50988103"
+  },
+  {
    "title": "Expanding our safeguards on AI research",
    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
    "source": "Anthropic",
    "published_at": "2026-12-19T16:01:24Z",
    "text": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
-  },
-  {
-   "title": "A recap of DC's past week of AI regulation advancements, including Hakeem Jeffries' roadmap, Sam Al…",
-   "url": "https://www.wsj.com/tech/ai/big-tech-ai-regulation-congress-0904c927?st=aSffuT",
-   "source": "Tim Higgins / Wall Street J…",
-   "published_at": "2026-12-21T09:16:30Z",
-   "text": "A recap of DC's past week of AI regulation advancements, including Hakeem Jeffries' roadmap, Sam Altman's visit, and Trump signaling the need for regulation. The week gave us a preview of what's to come under a Democratic-controlled Congress — WASHINGTON—For years …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Goodbye, Anthropic",
-   "url": "https://verne.sh/goodbye-anthropic/",
-   "source": "Hacker News",
-   "published_at": "2026-12-20T23:50:36Z",
-   "text": "1392 points and 695 comments on Hacker News.",
-   "points": 1392,
-   "discussion": "https://news.ycombinator.com/item?id=50983207"
-  },
-  {
-   "title": "Disrupting a deceptive recruitment operation",
-   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
-   "source": "Anthropic",
-   "published_at": "2026-12-18T23:46:46Z",
-   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
    "title": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses th…",
@@ -50,30 +50,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "To Anthropic: \"Not a great way for paying back what you learned from others\"",
-   "url": "https://twitter.com/arthurmensch/status/2134902728568774739",
+   "title": "Goodbye, Anthropic",
+   "url": "https://verne.sh/goodbye-anthropic/",
    "source": "Hacker News",
-   "published_at": "2026-12-21T09:32:34Z",
-   "text": "75 points and 28 comments on Hacker News.",
-   "points": 75,
-   "discussion": "https://news.ycombinator.com/item?id=50988103"
-  },
-  {
-   "title": "AI is advancing rapidly, yet the world remains largely unchanged, as most problems are held back by…",
-   "url": "https://www.nytimes.com/2026/12/20/opinion/artificial-intelligence-google-go-deep-mind.html?unlocked_article_code=1.ZlE.pTBN.akYAXg_c_ie5&smid=url-share",
-   "source": "Ezra Klein / New York Times",
-   "published_at": "2026-12-21T08:50:42Z",
-   "text": "AI is advancing rapidly, yet the world remains largely unchanged, as most problems are held back by laws, bureaucracy, and politics, not a lack of intelligence. There's a pair of chapters in “The Infinity Machine,” Sebastian Mallaby's excellent book on Demis Hassabis …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Anthropic to block Claude from being used to pretrain new AI models",
-   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-   "source": "Hacker News",
-   "published_at": "2026-12-21T01:30:52Z",
-   "text": "546 points and 122 comments on Hacker News.",
-   "points": 546,
-   "discussion": "https://news.ycombinator.com/item?id=50984048"
+   "published_at": "2026-12-20T23:50:36Z",
+   "text": "1421 points and 707 comments on Hacker News.",
+   "points": 1421,
+   "discussion": "https://news.ycombinator.com/item?id=50983207"
   },
   {
    "title": "Sources and drone footage: Nscale suffered a structural collapse at its West Virginia data center,…",
@@ -84,13 +67,45 @@
    "via": "Techmeme"
   },
   {
-   "title": "Block Anthropic traffic from your websites",
-   "url": "https://github.com/LEXUGE/robotic",
+   "title": "Anthropic to block Claude from being used to pretrain new AI models",
+   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
    "source": "Hacker News",
-   "published_at": "2026-12-20T12:37:23Z",
-   "text": "1565 points and 629 comments on Hacker News.",
-   "points": 1565,
-   "discussion": "https://news.ycombinator.com/item?id=50976255"
+   "published_at": "2026-12-21T01:30:52Z",
+   "text": "549 points and 122 comments on Hacker News.",
+   "points": 549,
+   "discussion": "https://news.ycombinator.com/item?id=50984048"
+  },
+  {
+   "title": "Disrupting a deceptive recruitment operation",
+   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+   "source": "Anthropic",
+   "published_at": "2026-12-18T23:46:46Z",
+   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
+  },
+  {
+   "title": "AI is advancing rapidly, yet the world remains largely unchanged, as most problems are held back by…",
+   "url": "https://www.nytimes.com/2026/12/20/opinion/artificial-intelligence-google-go-deep-mind.html?unlocked_article_code=1.ZlE.pTBN.akYAXg_c_ie5&smid=url-share",
+   "source": "Ezra Klein / New York Times",
+   "published_at": "2026-12-21T08:50:42Z",
+   "text": "AI is advancing rapidly, yet the world remains largely unchanged, as most problems are held back by laws, bureaucracy, and politics, not a lack of intelligence. There's a pair of chapters in “The Infinity Machine,” Sebastian Mallaby's excellent book on Demis Hassabis …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "I got a live feed of everyone's Gemini chat titles",
+   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+   "source": "Hacker News",
+   "published_at": "2026-12-20T19:52:05Z",
+   "text": "785 points and 193 comments on Hacker News.",
+   "points": 785,
+   "discussion": "https://news.ycombinator.com/item?id=50980867"
+  },
+  {
+   "title": "Epic is updating its ToS across all titles, including Fortnite, to ban using its code and content i…",
+   "url": "https://www.pcmag.com/news/epic-games-updates-terms-to-curb-ai-training-on-its-game-data",
+   "source": "Jibin Joseph / PCMag",
+   "published_at": "2026-12-21T10:40:58Z",
+   "text": "Epic is updating its ToS across all titles, including Fortnite, to ban using its code and content in AI training effective January 21; Epic is “all in on AI”. Epic Games is revising its terms of service to prohibit the use of its content for AI training and to hold guardians responsible …",
+   "via": "Techmeme"
   },
   {
    "title": "Freight Company, whose AI-native platform lets shippers contract directly with trucking companies,…",
@@ -106,22 +121,6 @@
    "source": "Eleanor Olcott / Financial…",
    "published_at": "2026-12-21T09:31:49Z",
    "text": "Gloom grips China's AI industry as the model performance gap widens after US chip and distillation curbs; Z.ai and MiniMax shares fell ~80% from their peaks. Setbacks severely dented the ability to keep pace with increasingly powerful American models — The mood in China's AI sector is dark.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Sensor Tower: astrology app downloads rose 100%+ YoY to 190M+ in India in 2026 to November, above d…",
-   "url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
-   "source": "Jagmeet Singh / TechCrunch",
-   "published_at": "2026-12-21T09:40:59Z",
-   "text": "Sensor Tower: astrology app downloads rose 100%+ YoY to 190M+ in India in 2026 to November, above dating apps for the first time, as AI-powered apps fuel growth. Astrology apps are having a breakout year in India, surpassing dating apps in downloads for the first time as digital fortune …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "BVIO, which builds personal agent device Violoop X that plugs into and controls users' PCs, raised…",
-   "url": "https://techfundingnews.com/bvio-raises-22m-to-turn-the-computer-you-already-own-into-an-ai-agent-workspace/",
-   "source": "Abhinaya Prabhu / Tech Fund…",
-   "published_at": "2026-12-21T05:55:34Z",
-   "text": "BVIO, which builds personal agent device Violoop X that plugs into and controls users' PCs, raised a $22M seed led by Lanchi after a $3.4M+ Kickstarter campaign",
    "via": "Techmeme"
   }
  ],
