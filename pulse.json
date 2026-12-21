@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T13:51:03Z",
+ "generated_at": "2026-12-21T14:23:28Z",
  "items": [
   {
    "title": "OpenAI says a misconfiguration caused agents powered by experimental model EIM1 to bypass safeguard…",
@@ -30,8 +30,8 @@
    "url": "https://twitter.com/arthurmensch/status/2134902728568774739",
    "source": "Hacker News",
    "published_at": "2026-12-21T09:32:34Z",
-   "text": "643 points and 259 comments on Hacker News.",
-   "points": 643,
+   "text": "728 points and 299 comments on Hacker News.",
+   "points": 728,
    "discussion": "https://news.ycombinator.com/item?id=50988103"
   },
   {
@@ -42,6 +42,23 @@
    "text": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
   },
   {
+   "title": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-21/openai-to-offer-select-customers-access-to-powerful-unreleased-ai-models",
+   "source": "Bloomberg",
+   "published_at": "2026-12-21T13:50:43Z",
+   "text": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and Epic early access to unreleased AI models like GPT-Ada. OpenAI is letting a select group of companies and research organizations use its powerful unreleased artificial intelligence models …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Goodbye, Anthropic",
+   "url": "https://verne.sh/goodbye-anthropic/",
+   "source": "Hacker News",
+   "published_at": "2026-12-20T23:50:36Z",
+   "text": "1591 points and 803 comments on Hacker News.",
+   "points": 1591,
+   "discussion": "https://news.ycombinator.com/item?id=50983207"
+  },
+  {
    "title": "After the US Senate passed new chip curbs, Chinese Foreign Minister Wang Yi warns of a “silicon cur…",
    "url": "https://www.bloomberg.com/news/articles/2026-12-21/china-warns-of-silicon-curtain-as-us-moves-on-export-controls",
    "source": "Grady McGregor / Bloomberg",
@@ -50,29 +67,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "Goodbye, Anthropic",
-   "url": "https://verne.sh/goodbye-anthropic/",
-   "source": "Hacker News",
-   "published_at": "2026-12-20T23:50:36Z",
-   "text": "1562 points and 787 comments on Hacker News.",
-   "points": 1562,
-   "discussion": "https://news.ycombinator.com/item?id=50983207"
-  },
-  {
-   "title": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses th…",
-   "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/",
-   "source": "Satya Nadella / sn scratchp…",
-   "published_at": "2026-12-20T22:21:06Z",
-   "text": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses than exploits, and defenders need early, at-cost model access. Jamie Dimon recently compared paying frontier AI labs for cyber defense to “buying a fire extinguisher from the arsonists.”",
-   "via": "Techmeme"
-  },
-  {
    "title": "Meta Spies on Muse Conversations",
    "url": "https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html",
    "source": "Hacker News",
    "published_at": "2026-12-21T12:23:01Z",
-   "text": "71 points and 28 comments on Hacker News.",
-   "points": 71,
+   "text": "123 points and 49 comments on Hacker News.",
+   "points": 123,
    "discussion": "https://news.ycombinator.com/item?id=50989599"
   },
   {
@@ -83,11 +83,11 @@
    "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
-   "title": "Epic is updating its ToS across all titles, including Fortnite, to ban using its code and content i…",
-   "url": "https://www.pcmag.com/news/epic-games-updates-terms-to-curb-ai-training-on-its-game-data",
-   "source": "Jibin Joseph / PCMag",
-   "published_at": "2026-12-21T10:40:58Z",
-   "text": "Epic is updating its ToS across all titles, including Fortnite, to ban using its code and content in AI training effective January 21; Epic is “all in on AI”. Epic Games is revising its terms of service to prohibit the use of its content for AI training and to hold guardians responsible …",
+   "title": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses th…",
+   "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/",
+   "source": "Satya Nadella / sn scratchp…",
+   "published_at": "2026-12-20T22:21:06Z",
+   "text": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses than exploits, and defenders need early, at-cost model access. Jamie Dimon recently compared paying frontier AI labs for cyber defense to “buying a fire extinguisher from the arsonists.”",
    "via": "Techmeme"
   },
   {
@@ -98,6 +98,14 @@
    "text": "555 points and 124 comments on Hacker News.",
    "points": 555,
    "discussion": "https://news.ycombinator.com/item?id=50984048"
+  },
+  {
+   "title": "Epic is updating its ToS across all titles, including Fortnite, to ban using its code and content i…",
+   "url": "https://www.pcmag.com/news/epic-games-updates-terms-to-curb-ai-training-on-its-game-data",
+   "source": "Jibin Joseph / PCMag",
+   "published_at": "2026-12-21T10:40:58Z",
+   "text": "Epic is updating its ToS across all titles, including Fortnite, to ban using its code and content in AI training effective January 21; Epic is “all in on AI”. Epic Games is revising its terms of service to prohibit the use of its content for AI training and to hold guardians responsible …",
+   "via": "Techmeme"
   },
   {
    "title": "AI is advancing rapidly, yet the world remains largely unchanged, as most problems are held back by…",
@@ -113,14 +121,6 @@
    "source": "Rafe Rosner-Uddin / Financi…",
    "published_at": "2026-12-21T10:05:38Z",
    "text": "Sources and drone footage: Nscale suffered a structural collapse at its West Virginia data center, days before it paused the site's construction over financing. Development for Anthropic in West Virginia has been held up amid financing and environmental troubles",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Freight Company, whose AI-native platform lets shippers contract directly with trucking companies,…",
-   "url": "https://www.freightwaves.com/news/freight-company-raises-20m-seed-eclipse",
-   "source": "Thomas Wasson / FreightWaves",
-   "published_at": "2026-12-21T08:35:35Z",
-   "text": "Freight Company, whose AI-native platform lets shippers contract directly with trucking companies, emerges from stealth with a $20M seed led by Eclipse. Freight Company, a San Francisco startup that lets shippers contract directly with trucking companies, emerged from stealth Tuesday with $20 million in seed funding led by Eclipse.",
    "via": "Techmeme"
   }
  ],
