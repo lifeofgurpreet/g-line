@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T19:42:30Z",
+ "generated_at": "2026-12-21T20:14:53Z",
  "items": [
   {
    "title": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and…",
@@ -18,6 +18,30 @@
    "text": "Added Claude Opus 5.6 (claude-opus-5-6), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok · Added Claude Sonnet 5.6 (claude-sonnet-5-6), now the default Sonnet model on most plans and providers — 1M context, $2/$10 per Mtok · Changed Opus 5.5 and Sonnet 5.5 picks saved to your account to move to 5.6 (on Enterprise, once an admin allows it); model IDs in settings stay. To go back, use /model claude-opus-5-5 · Changed effort to start at medium on Opus 5.6 and Sonnet 5.6: a level or auto-compact window you saved for Opus 5.5 or Sonnet 5.5 doesn't carry over."
   },
   {
+   "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding,…",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T19:48:28Z",
+   "text": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding, analysis, and design, priced the same as their predecessors. We're launching Opus 5.6 and Sonnet 5.6: two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Claude sabotaged latest Strata 0.2.35 release",
+   "url": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
+   "source": "Hacker News",
+   "published_at": "2026-12-21T18:40:23Z",
+   "text": "240 points and 35 comments on Hacker News.",
+   "points": 240,
+   "discussion": "https://news.ycombinator.com/item?id=50994725"
+  },
+  {
+   "title": "Updating Claude’s constitution",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T18:40:56Z",
+   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
+  },
+  {
    "title": "OpenAI says a misconfiguration caused agents powered by experimental model EIM1 to bypass safeguard…",
    "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
    "source": "OpenAI",
@@ -26,20 +50,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "I hope Anthropic don’t bring an end to our luck",
-   "url": "https://simmsreeve.com/blog/lucky/",
+   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
+   "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
    "source": "Hacker News",
-   "published_at": "2026-12-21T14:47:45Z",
-   "text": "802 points and 416 comments on Hacker News.",
-   "points": 802,
-   "discussion": "https://news.ycombinator.com/item?id=50991352"
-  },
-  {
-   "title": "Updating Claude’s constitution",
-   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-   "source": "Anthropic",
-   "published_at": "2026-12-21T18:40:56Z",
-   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
+   "published_at": "2026-12-21T19:20:53Z",
+   "text": "117 points and 65 comments on Hacker News.",
+   "points": 117,
+   "discussion": "https://news.ycombinator.com/item?id=50995436"
   },
   {
    "title": "Amazon partners with AI assistant Instinct to roll out agentic shopping recommendations to Instinct…",
@@ -50,13 +67,20 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude sabotaged latest Strata 0.2.35 release",
-   "url": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
+   "title": "OpenAI Voyager",
+   "url": "https://openai.com/index/voyager/",
    "source": "Hacker News",
-   "published_at": "2026-12-21T18:40:23Z",
-   "text": "168 points and 28 comments on Hacker News.",
-   "points": 168,
-   "discussion": "https://news.ycombinator.com/item?id=50994725"
+   "published_at": "2026-12-21T13:58:01Z",
+   "text": "443 points and 341 comments on Hacker News.",
+   "points": 443,
+   "discussion": "https://news.ycombinator.com/item?id=50990681"
+  },
+  {
+   "title": "Expanding our safeguards on AI research",
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "source": "Anthropic",
+   "published_at": "2026-12-19T16:01:24Z",
+   "text": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
   },
   {
    "title": "Timothée Chalamet uses his SNL close to urge lawmakers to add AI “guardrails”; Chuck Schumer, Eliza…",
@@ -67,20 +91,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
-   "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+   "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
    "source": "Hacker News",
-   "published_at": "2026-12-21T19:20:53Z",
-   "text": "86 points and 39 comments on Hacker News.",
-   "points": 86,
-   "discussion": "https://news.ycombinator.com/item?id=50995436"
-  },
-  {
-   "title": "Expanding our safeguards on AI research",
-   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-   "source": "Anthropic",
-   "published_at": "2026-12-19T16:01:24Z",
-   "text": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
+   "published_at": "2026-12-21T15:50:02Z",
+   "text": "192 points and 67 comments on Hacker News.",
+   "points": 192,
+   "discussion": "https://news.ycombinator.com/item?id=50992330"
   },
   {
    "title": "In an end-of-the-year note to employees, Jensen Huang promises stricter oversight and says “we will…",
@@ -91,28 +108,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "OpenAI Voyager",
-   "url": "https://openai.com/index/voyager/",
-   "source": "Hacker News",
-   "published_at": "2026-12-21T13:58:01Z",
-   "text": "433 points and 333 comments on Hacker News.",
-   "points": 433,
-   "discussion": "https://news.ycombinator.com/item?id=50990681"
-  },
-  {
-   "title": "AI training data startup Micro1 agrees to acquire AI coding startup OpenHands for $100M+, paid most…",
-   "url": "https://www.businessinsider.com/micro1-buys-coding-company-openhands-for-100-million-2026-12",
-   "source": "Business Insider",
-   "published_at": "2026-12-21T18:25:52Z",
-   "text": "AI training data startup Micro1 agrees to acquire AI coding startup OpenHands for $100M+, paid mostly in stock that values Micro1 at $8B. Micro1 is purchasing OpenHands for more than $100 million, bringing an agentic AI coding startup inside one of the industry's most prominent data sellers.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Anthropic details Claude's alignment training and evals, including filtering AI misalignment exampl…",
-   "url": "https://www.anthropic.com/research/aligning-claude",
-   "source": "Anthropic",
-   "published_at": "2026-12-21T18:05:49Z",
-   "text": "Anthropic details Claude's alignment training and evals, including filtering AI misalignment examples from pretraining data and rewarding safe behavior in RL. We're publishing two technical reports on our process for alignment—how we train our AI models to behave safely, follow user instructions …",
+   "title": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses th…",
+   "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/",
+   "source": "Satya Nadella / sn scratchp…",
+   "published_at": "2026-12-20T22:21:06Z",
+   "text": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses than exploits, and defenders need early, at-cost model access. Jamie Dimon recently compared paying frontier AI labs for cyber defense to “buying a fire extinguisher from the arsonists.”",
    "via": "Techmeme"
   },
   {
