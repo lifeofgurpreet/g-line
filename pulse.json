@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T11:08:17Z",
+ "generated_at": "2026-12-21T11:41:03Z",
  "items": [
   {
    "title": "OpenAI says a misconfiguration caused agents powered by experimental model EIM1 to bypass safeguard…",
@@ -11,11 +11,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Code 2.1.353 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
-   "source": "Claude Code releases",
-   "published_at": "2026-12-18T20:34:55Z",
-   "text": "Skills from MCP servers are now generally available · Added earlier_results to claude -p --output-format json: the answers of earlier turns, when background work starts another turn · Added ctrl+x d to deny a blocked site or command and go on to the next prompt · Added image thumbnails to the fullscreen transcript in Ghostty and kitty, except on third-party providers; click to enlarge, or set CLAUDE_CODE_IMAGE_THUMBNAILS=0 to turn them off"
+   "title": "Expanding our safeguards on AI research",
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "source": "Anthropic",
+   "published_at": "2026-12-19T16:01:24Z",
+   "text": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
   },
   {
    "title": "Timothée Chalamet uses his SNL close to urge lawmakers to add AI “guardrails”; Chuck Schumer, Eliza…",
@@ -30,50 +30,9 @@
    "url": "https://twitter.com/arthurmensch/status/2134902728568774739",
    "source": "Hacker News",
    "published_at": "2026-12-21T09:32:34Z",
-   "text": "162 points and 63 comments on Hacker News.",
-   "points": 162,
+   "text": "248 points and 99 comments on Hacker News.",
+   "points": 248,
    "discussion": "https://news.ycombinator.com/item?id=50988103"
-  },
-  {
-   "title": "Expanding our safeguards on AI research",
-   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-   "source": "Anthropic",
-   "published_at": "2026-12-19T16:01:24Z",
-   "text": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
-  },
-  {
-   "title": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses th…",
-   "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/",
-   "source": "Satya Nadella / sn scratchp…",
-   "published_at": "2026-12-20T22:21:06Z",
-   "text": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses than exploits, and defenders need early, at-cost model access. Jamie Dimon recently compared paying frontier AI labs for cyber defense to “buying a fire extinguisher from the arsonists.”",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Goodbye, Anthropic",
-   "url": "https://verne.sh/goodbye-anthropic/",
-   "source": "Hacker News",
-   "published_at": "2026-12-20T23:50:36Z",
-   "text": "1421 points and 707 comments on Hacker News.",
-   "points": 1421,
-   "discussion": "https://news.ycombinator.com/item?id=50983207"
-  },
-  {
-   "title": "Sources and drone footage: Nscale suffered a structural collapse at its West Virginia data center,…",
-   "url": "https://www.ft.com/content/ac56e6f7-6a0a-4a51-a34d-f51168271509",
-   "source": "Rafe Rosner-Uddin / Financi…",
-   "published_at": "2026-12-21T10:05:38Z",
-   "text": "Sources and drone footage: Nscale suffered a structural collapse at its West Virginia data center, days before it paused the site's construction over financing. Development for Anthropic in West Virginia has been held up amid financing and environmental troubles",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Anthropic to block Claude from being used to pretrain new AI models",
-   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-   "source": "Hacker News",
-   "published_at": "2026-12-21T01:30:52Z",
-   "text": "549 points and 122 comments on Hacker News.",
-   "points": 549,
-   "discussion": "https://news.ycombinator.com/item?id=50984048"
   },
   {
    "title": "Disrupting a deceptive recruitment operation",
@@ -83,21 +42,21 @@
    "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
-   "title": "AI is advancing rapidly, yet the world remains largely unchanged, as most problems are held back by…",
-   "url": "https://www.nytimes.com/2026/12/20/opinion/artificial-intelligence-google-go-deep-mind.html?unlocked_article_code=1.ZlE.pTBN.akYAXg_c_ie5&smid=url-share",
-   "source": "Ezra Klein / New York Times",
-   "published_at": "2026-12-21T08:50:42Z",
-   "text": "AI is advancing rapidly, yet the world remains largely unchanged, as most problems are held back by laws, bureaucracy, and politics, not a lack of intelligence. There's a pair of chapters in “The Infinity Machine,” Sebastian Mallaby's excellent book on Demis Hassabis …",
+   "title": "After the US Senate passed new chip curbs, Chinese Foreign Minister Wang Yi warns of a “silicon cur…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-21/china-warns-of-silicon-curtain-as-us-moves-on-export-controls",
+   "source": "Grady McGregor / Bloomberg",
+   "published_at": "2026-12-21T11:10:54Z",
+   "text": "After the US Senate passed new chip curbs, Chinese Foreign Minister Wang Yi warns of a “silicon curtain” over AI, among the most senior officials to do so. China warned the US against raising a “silicon curtain” over artificial intelligence as Washington moves closer to enacting …",
    "via": "Techmeme"
   },
   {
-   "title": "I got a live feed of everyone's Gemini chat titles",
-   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+   "title": "Goodbye, Anthropic",
+   "url": "https://verne.sh/goodbye-anthropic/",
    "source": "Hacker News",
-   "published_at": "2026-12-20T19:52:05Z",
-   "text": "785 points and 193 comments on Hacker News.",
-   "points": 785,
-   "discussion": "https://news.ycombinator.com/item?id=50980867"
+   "published_at": "2026-12-20T23:50:36Z",
+   "text": "1446 points and 722 comments on Hacker News.",
+   "points": 1446,
+   "discussion": "https://news.ycombinator.com/item?id=50983207"
   },
   {
    "title": "Epic is updating its ToS across all titles, including Fortnite, to ban using its code and content i…",
@@ -108,19 +67,61 @@
    "via": "Techmeme"
   },
   {
+   "title": "Anthropic to block Claude from being used to pretrain new AI models",
+   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+   "source": "Hacker News",
+   "published_at": "2026-12-21T01:30:52Z",
+   "text": "552 points and 122 comments on Hacker News.",
+   "points": 552,
+   "discussion": "https://news.ycombinator.com/item?id=50984048"
+  },
+  {
+   "title": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses th…",
+   "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/",
+   "source": "Satya Nadella / sn scratchp…",
+   "published_at": "2026-12-20T22:21:06Z",
+   "text": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses than exploits, and defenders need early, at-cost model access. Jamie Dimon recently compared paying frontier AI labs for cyber defense to “buying a fire extinguisher from the arsonists.”",
+   "via": "Techmeme"
+  },
+  {
+   "title": "I got a live feed of everyone's Gemini chat titles",
+   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+   "source": "Hacker News",
+   "published_at": "2026-12-20T19:52:05Z",
+   "text": "790 points and 193 comments on Hacker News.",
+   "points": 790,
+   "discussion": "https://news.ycombinator.com/item?id=50980867"
+  },
+  {
+   "title": "AI is advancing rapidly, yet the world remains largely unchanged, as most problems are held back by…",
+   "url": "https://www.nytimes.com/2026/12/20/opinion/artificial-intelligence-google-go-deep-mind.html?unlocked_article_code=1.ZlE.pTBN.akYAXg_c_ie5&smid=url-share",
+   "source": "Ezra Klein / New York Times",
+   "published_at": "2026-12-21T08:50:42Z",
+   "text": "AI is advancing rapidly, yet the world remains largely unchanged, as most problems are held back by laws, bureaucracy, and politics, not a lack of intelligence. There's a pair of chapters in “The Infinity Machine,” Sebastian Mallaby's excellent book on Demis Hassabis …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Sources and drone footage: Nscale suffered a structural collapse at its West Virginia data center,…",
+   "url": "https://www.ft.com/content/ac56e6f7-6a0a-4a51-a34d-f51168271509",
+   "source": "Rafe Rosner-Uddin / Financi…",
+   "published_at": "2026-12-21T10:05:38Z",
+   "text": "Sources and drone footage: Nscale suffered a structural collapse at its West Virginia data center, days before it paused the site's construction over financing. Development for Anthropic in West Virginia has been held up amid financing and environmental troubles",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Texas data center developers are pushing ahead despite Governor-elect Gina Hinojosa's moratorium pl…",
+   "url": "https://www.nytimes.com/2026/12/21/business/energy-environment/texas-data-centers-gina-hinojosa.html?unlocked_article_code=1.ZlE.EOoO.lnByvIDKr8aT&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-21T11:30:38Z",
+   "text": "Texas data center developers are pushing ahead despite Governor-elect Gina Hinojosa's moratorium pledge; Cleanview says Texas hosts ~25% of planned US capacity. The incoming Democratic governor has promised to pause data center permitting, but regulatory uncertainty has done little to dissuade many developers.",
+   "via": "Techmeme"
+  },
+  {
    "title": "Freight Company, whose AI-native platform lets shippers contract directly with trucking companies,…",
    "url": "https://www.freightwaves.com/news/freight-company-raises-20m-seed-eclipse",
    "source": "Thomas Wasson / FreightWaves",
    "published_at": "2026-12-21T08:35:35Z",
    "text": "Freight Company, whose AI-native platform lets shippers contract directly with trucking companies, emerges from stealth with a $20M seed led by Eclipse. Freight Company, a San Francisco startup that lets shippers contract directly with trucking companies, emerged from stealth Tuesday with $20 million in seed funding led by Eclipse.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Gloom grips China's AI industry as the model performance gap widens after US chip and distillation…",
-   "url": "https://www.ft.com/content/24659e1c-618d-406c-94f8-df24e8de44bd",
-   "source": "Eleanor Olcott / Financial…",
-   "published_at": "2026-12-21T09:31:49Z",
-   "text": "Gloom grips China's AI industry as the model performance gap widens after US chip and distillation curbs; Z.ai and MiniMax shares fell ~80% from their peaks. Setbacks severely dented the ability to keep pace with increasingly powerful American models — The mood in China's AI sector is dark.",
    "via": "Techmeme"
   }
  ],
