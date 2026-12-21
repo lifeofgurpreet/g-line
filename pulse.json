@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T06:35:58Z",
+ "generated_at": "2026-12-21T09:00:47Z",
  "items": [
   {
    "title": "OpenAI says a misconfiguration caused agents powered by an experimental model to bypass safeguards…",
@@ -30,8 +30,8 @@
    "url": "https://verne.sh/goodbye-anthropic/",
    "source": "Hacker News",
    "published_at": "2026-12-20T23:50:36Z",
-   "text": "1011 points and 484 comments on Hacker News.",
-   "points": 1011,
+   "text": "1276 points and 623 comments on Hacker News.",
+   "points": 1276,
    "discussion": "https://news.ycombinator.com/item?id=50983207"
   },
   {
@@ -50,13 +50,54 @@
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
-   "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+   "title": "Anthropic to block Claude from being used to pretrain new AI models",
+   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
    "source": "Hacker News",
-   "published_at": "2026-12-21T00:41:17Z",
-   "text": "484 points and 161 comments on Hacker News.",
-   "points": 484,
-   "discussion": "https://news.ycombinator.com/item?id=50983657"
+   "published_at": "2026-12-21T01:30:52Z",
+   "text": "535 points and 110 comments on Hacker News.",
+   "points": 535,
+   "discussion": "https://news.ycombinator.com/item?id=50984048"
+  },
+  {
+   "title": "AI is advancing rapidly, yet the world remains largely unchanged, as most problems are held back by…",
+   "url": "https://www.nytimes.com/2026/12/20/opinion/artificial-intelligence-google-go-deep-mind.html",
+   "source": "Ezra Klein / New York Times",
+   "published_at": "2026-12-21T08:50:42Z",
+   "text": "AI is advancing rapidly, yet the world remains largely unchanged, as most problems are held back by laws, bureaucracy, and politics, not a lack of intelligence. There's a pair of chapters in “The Infinity Machine,” Sebastian Mallaby's excellent book on Demis Hassabis …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Block Anthropic traffic from your websites",
+   "url": "https://github.com/LEXUGE/robotic",
+   "source": "Hacker News",
+   "published_at": "2026-12-20T12:37:23Z",
+   "text": "1544 points and 620 comments on Hacker News.",
+   "points": 1544,
+   "discussion": "https://news.ycombinator.com/item?id=50976255"
+  },
+  {
+   "title": "Disrupting a deceptive recruitment operation",
+   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+   "source": "Anthropic",
+   "published_at": "2026-12-18T23:46:46Z",
+   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
+  },
+  {
+   "title": "Freight Company, whose AI-native platform lets shippers contract directly with trucking companies,…",
+   "url": "https://www.freightwaves.com/news/freight-company-raises-20m-seed-eclipse",
+   "source": "Thomas Wasson / FreightWaves",
+   "published_at": "2026-12-21T08:35:35Z",
+   "text": "Freight Company, whose AI-native platform lets shippers contract directly with trucking companies, emerges from stealth with a $20M seed led by Eclipse. Freight Company, a San Francisco startup that lets shippers contract directly with trucking companies, emerged from stealth Tuesday with $20 million in seed funding led by Eclipse.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "I got a live feed of everyone's Gemini chat titles",
+   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+   "source": "Hacker News",
+   "published_at": "2026-12-20T19:52:05Z",
+   "text": "758 points and 187 comments on Hacker News.",
+   "points": 758,
+   "discussion": "https://news.ycombinator.com/item?id=50980867"
   },
   {
    "title": "BVIO, which builds personal agent device Violoop X that plugs into and controls users' PCs, raised…",
@@ -67,22 +108,6 @@
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic to block Claude from being used to pretrain new AI models",
-   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
-   "source": "Hacker News",
-   "published_at": "2026-12-21T01:30:52Z",
-   "text": "361 points and 68 comments on Hacker News.",
-   "points": 361,
-   "discussion": "https://news.ycombinator.com/item?id=50984048"
-  },
-  {
-   "title": "Disrupting a deceptive recruitment operation",
-   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
-   "source": "Anthropic",
-   "published_at": "2026-12-18T23:46:46Z",
-   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
-  },
-  {
    "title": "How Artex, which Chinese security researcher Puhua Li built to help companies spot network flaws, b…",
    "url": "https://www.wsj.com/tech/cybersecurity/how-artex-became-the-open-source-weapon-for-global-hackers-543613fc",
    "source": "Wall Street Journal",
@@ -91,36 +116,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic's developer backlash has officially broken a GitHub record",
-   "url": "https://twitter.com/hanoverr56/status/2134663585133412667",
-   "source": "Hacker News",
-   "published_at": "2026-12-21T00:50:08Z",
-   "text": "421 points and 196 comments on Hacker News.",
-   "points": 421,
-   "discussion": "https://news.ycombinator.com/item?id=50983734"
-  },
-  {
-   "title": "SuperDial, which offers AI voice agents to automate communications between healthcare providers and…",
-   "url": "https://www.axios.com/pro/health-tech-deals/2026/12/16/superdial-38m-series-b",
-   "source": "Will Maddox / Axios",
-   "published_at": "2026-12-21T05:25:35Z",
-   "text": "SuperDial, which offers AI voice agents to automate communications between healthcare providers and insurers, raised a $38.5M Series B led by N47. SuperDial raised $38.5 million in Series B funding to scale its AI voice agents across insurers and providers, CEO Sam Schwager tells Axios Pro exclusively.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "SchoolDash: just 32% of 6,439 secondary schools and colleges in England made “substantive” AI polic…",
-   "url": "https://www.ft.com/content/ccaf2469-d9e3-477e-82ba-b4f7b3b4f6ee",
-   "source": "Andrew Jack / Financial Tim…",
-   "published_at": "2026-12-21T01:16:22Z",
-   "text": "SchoolDash: just 32% of 6,439 secondary schools and colleges in England made “substantive” AI policy references on their websites; <1% said they had banned AI. Educators call for greater insights and guidance on use of the technology by students",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Sources: lenders now demand three vs. five years on OpenAI's chip-backed debt, as Broadcom backstop…",
-   "url": "https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f",
-   "source": "Financial Times",
-   "published_at": "2026-12-20T17:01:59Z",
-   "text": "Sources: lenders now demand three vs. five years on OpenAI's chip-backed debt, as Broadcom backstops Jalapeño and neoclouds may need Nvidia to back OpenAI deals",
+   "title": "Kira, which builds agentic learning management and other systems for schools, raised a $35M Series…",
+   "url": "https://fortune.com/2026/12/17/andrew-ng-kira-35-million-series-b-ai-schools-chatbot-pasinetti/",
+   "source": "Nick Lichtenberg / Fortune",
+   "published_at": "2026-12-21T06:55:45Z",
+   "text": "Kira, which builds agentic learning management and other systems for schools, raised a $35M Series B led by NEA and Solari, bringing its total funding to $57.5M. Andrea Pasinetti's business runs on a riddle. Make schoolwork too easy, and students hand the thinking to AI and learn nothing.",
    "via": "Techmeme"
   }
  ],
