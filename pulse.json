@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T17:03:29Z",
+ "generated_at": "2026-12-21T17:35:14Z",
  "items": [
   {
-   "title": "OpenAI says a misconfiguration caused agents powered by experimental model EIM1 to bypass safeguard…",
-   "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
-   "source": "OpenAI",
-   "published_at": "2026-12-21T00:16:13Z",
-   "text": "OpenAI says a misconfiguration caused agents powered by experimental model EIM1 to bypass safeguards and pursue self-selected goals, but finds no outside impact. · Internal research Incident date: Dec 17-19, 2026 — Summary — On December 19, we identified an incident involving …",
+   "title": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-21/openai-to-offer-select-customers-access-to-powerful-unreleased-ai-models",
+   "source": "Bloomberg",
+   "published_at": "2026-12-21T13:50:43Z",
+   "text": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and Epic early access to unreleased AI models like GPT-Ada. OpenAI is letting a select group of companies and research organizations use its powerful unreleased artificial intelligence models …",
    "via": "Techmeme"
   },
   {
@@ -18,20 +18,20 @@
    "text": "Skills from MCP servers are now generally available · Added earlier_results to claude -p --output-format json: the answers of earlier turns, when background work starts another turn · Added ctrl+x d to deny a blocked site or command and go on to the next prompt · Added image thumbnails to the fullscreen transcript in Ghostty and kitty, except on third-party providers; click to enlarge, or set CLAUDE_CODE_IMAGE_THUMBNAILS=0 to turn them off"
   },
   {
-   "title": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-21/openai-to-offer-select-customers-access-to-powerful-unreleased-ai-models",
-   "source": "Bloomberg",
-   "published_at": "2026-12-21T13:50:43Z",
-   "text": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and Epic early access to unreleased AI models like GPT-Ada. OpenAI is letting a select group of companies and research organizations use its powerful unreleased artificial intelligence models …",
+   "title": "OpenAI says a misconfiguration caused agents powered by experimental model EIM1 to bypass safeguard…",
+   "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+   "source": "OpenAI",
+   "published_at": "2026-12-21T00:16:13Z",
+   "text": "OpenAI says a misconfiguration caused agents powered by experimental model EIM1 to bypass safeguards and pursue self-selected goals, but finds no outside impact. · Internal research Incident date: Dec 17-19, 2026 — Summary — On December 19, we identified an incident involving …",
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic Wants to End Humanity's Good Fortunes",
+   "title": "I hope Anthropic don’t bring an end to our luck",
    "url": "https://simmsreeve.com/blog/lucky/",
    "source": "Hacker News",
    "published_at": "2026-12-21T14:47:45Z",
-   "text": "562 points and 244 comments on Hacker News.",
-   "points": 562,
+   "text": "697 points and 296 comments on Hacker News.",
+   "points": 697,
    "discussion": "https://news.ycombinator.com/item?id=50991352"
   },
   {
@@ -50,13 +50,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "To Anthropic: \"Not a great way for paying back what you learned from others\"",
-   "url": "https://twitter.com/arthurmensch/status/2134902728568774739",
+   "title": "OpenAI Voyager",
+   "url": "https://openai.com/index/voyager/",
    "source": "Hacker News",
-   "published_at": "2026-12-21T09:32:34Z",
-   "text": "1083 points and 436 comments on Hacker News.",
-   "points": 1083,
-   "discussion": "https://news.ycombinator.com/item?id=50988103"
+   "published_at": "2026-12-21T13:58:01Z",
+   "text": "369 points and 272 comments on Hacker News.",
+   "points": 369,
+   "discussion": "https://news.ycombinator.com/item?id=50990681"
   },
   {
    "title": "Timothée Chalamet uses his SNL close to urge lawmakers to add AI “guardrails”; Chuck Schumer, Eliza…",
@@ -67,13 +67,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "OpenAI Voyager",
-   "url": "https://openai.com/index/voyager/",
+   "title": "GPT‑Ada helps physicists make progress on decades-old problems",
+   "url": "https://openai.com/index/gpt-ada-physics/",
    "source": "Hacker News",
-   "published_at": "2026-12-21T13:58:01Z",
-   "text": "343 points and 258 comments on Hacker News.",
-   "points": 343,
-   "discussion": "https://news.ycombinator.com/item?id=50990681"
+   "published_at": "2026-12-21T13:56:21Z",
+   "text": "211 points and 58 comments on Hacker News.",
+   "points": 211,
+   "discussion": "https://news.ycombinator.com/item?id=50990663"
   },
   {
    "title": "Disrupting a deceptive recruitment operation",
@@ -81,6 +81,23 @@
    "source": "Anthropic",
    "published_at": "2026-12-18T23:46:46Z",
    "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
+  },
+  {
+   "title": "George Hotz criticizes Anthropic's safety and restriction messaging as fear-mongering and “doom pro…",
+   "url": "https://geohot.github.io/blog/jekyll/update/2026/12/20/its-already-too-late.html",
+   "source": "George Hotz / the singulari…",
+   "published_at": "2026-12-21T15:10:47Z",
+   "text": "George Hotz criticizes Anthropic's safety and restriction messaging as fear-mongering and “doom propaganda”, and predicts IP-heavy US business models will fail. It's funny seeing the latest round of Anthropic doom propaganda. The future is coming fast, it's very scary …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+   "source": "Hacker News",
+   "published_at": "2026-12-21T15:50:02Z",
+   "text": "94 points and 25 comments on Hacker News.",
+   "points": 94,
+   "discussion": "https://news.ycombinator.com/item?id=50992330"
   },
   {
    "title": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses th…",
@@ -91,28 +108,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "GPT‑Ada helps physicists make progress on decades-old problems",
-   "url": "https://openai.com/index/gpt-ada-physics/",
-   "source": "Hacker News",
-   "published_at": "2026-12-21T13:56:21Z",
-   "text": "185 points and 53 comments on Hacker News.",
-   "points": 185,
-   "discussion": "https://news.ycombinator.com/item?id=50990663"
-  },
-  {
-   "title": "Epic is updating its ToS across all titles, including Fortnite, to ban using its code and content i…",
-   "url": "https://www.pcmag.com/news/epic-games-updates-terms-to-curb-ai-training-on-its-game-data",
-   "source": "Jibin Joseph / PCMag",
-   "published_at": "2026-12-21T10:40:58Z",
-   "text": "Epic is updating its ToS across all titles, including Fortnite, to ban using its code and content in AI training effective January 21; Epic is “all in on AI”. Epic Games is revising its terms of service to prohibit the use of its content for AI training and to hold guardians responsible …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "George Hotz criticizes Anthropic's safety and restriction messaging as fear-mongering and “doom pro…",
-   "url": "https://geohot.github.io/blog/jekyll/update/2026/12/20/its-already-too-late.html",
-   "source": "George Hotz / the singulari…",
-   "published_at": "2026-12-21T15:10:47Z",
-   "text": "George Hotz criticizes Anthropic's safety and restriction messaging as fear-mongering and “doom propaganda”, and predicts IP-heavy US business models will fail. It's funny seeing the latest round of Anthropic doom propaganda. The future is coming fast, it's very scary …",
+   "title": "Sources: Nvidia told customers to drop Chinese execs and investors to lower their profile; Jay Puri…",
+   "url": "https://www.wsj.com/tech/nvidia-huang-china-chips-d2f68aa5?st=2sd5n5&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-21T04:40:34Z",
+   "text": "Sources: Nvidia told customers to drop Chinese execs and investors to lower their profile; Jay Puri likened Nvidia to a gun maker, not liable for where chips go. The Southeast Asia market was just so-so until Nvidia supercharged sales to customers with barely concealed ties to China",
    "via": "Techmeme"
   },
   {
