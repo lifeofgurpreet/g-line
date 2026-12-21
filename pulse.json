@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T10:05:27Z",
+ "generated_at": "2026-12-21T10:36:53Z",
  "items": [
   {
    "title": "OpenAI says a misconfiguration caused agents powered by experimental model EIM1 to bypass safeguard…",
@@ -11,11 +11,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Code 2.1.353 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
-   "source": "Claude Code releases",
-   "published_at": "2026-12-18T20:34:55Z",
-   "text": "Skills from MCP servers are now generally available · Added earlier_results to claude -p --output-format json: the answers of earlier turns, when background work starts another turn · Added ctrl+x d to deny a blocked site or command and go on to the next prompt · Added image thumbnails to the fullscreen transcript in Ghostty and kitty, except on third-party providers; click to enlarge, or set CLAUDE_CODE_IMAGE_THUMBNAILS=0 to turn them off"
+   "title": "Expanding our safeguards on AI research",
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "source": "Anthropic",
+   "published_at": "2026-12-19T16:01:24Z",
+   "text": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
   },
   {
    "title": "A recap of DC's past week of AI regulation advancements, including Hakeem Jeffries' roadmap, Sam Al…",
@@ -30,16 +30,16 @@
    "url": "https://verne.sh/goodbye-anthropic/",
    "source": "Hacker News",
    "published_at": "2026-12-20T23:50:36Z",
-   "text": "1367 points and 666 comments on Hacker News.",
-   "points": 1367,
+   "text": "1392 points and 695 comments on Hacker News.",
+   "points": 1392,
    "discussion": "https://news.ycombinator.com/item?id=50983207"
   },
   {
-   "title": "Expanding our safeguards on AI research",
-   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "title": "Disrupting a deceptive recruitment operation",
+   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
    "source": "Anthropic",
-   "published_at": "2026-12-19T16:01:24Z",
-   "text": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
+   "published_at": "2026-12-18T23:46:46Z",
+   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
    "title": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses th…",
@@ -50,13 +50,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic to block Claude from being used to pretrain new AI models",
-   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+   "title": "To Anthropic: \"Not a great way for paying back what you learned from others\"",
+   "url": "https://twitter.com/arthurmensch/status/2134902728568774739",
    "source": "Hacker News",
-   "published_at": "2026-12-21T01:30:52Z",
-   "text": "546 points and 121 comments on Hacker News.",
-   "points": 546,
-   "discussion": "https://news.ycombinator.com/item?id=50984048"
+   "published_at": "2026-12-21T09:32:34Z",
+   "text": "75 points and 28 comments on Hacker News.",
+   "points": 75,
+   "discussion": "https://news.ycombinator.com/item?id=50988103"
   },
   {
    "title": "AI is advancing rapidly, yet the world remains largely unchanged, as most problems are held back by…",
@@ -67,20 +67,30 @@
    "via": "Techmeme"
   },
   {
+   "title": "Anthropic to block Claude from being used to pretrain new AI models",
+   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+   "source": "Hacker News",
+   "published_at": "2026-12-21T01:30:52Z",
+   "text": "546 points and 122 comments on Hacker News.",
+   "points": 546,
+   "discussion": "https://news.ycombinator.com/item?id=50984048"
+  },
+  {
+   "title": "Sources and drone footage: Nscale suffered a structural collapse at its West Virginia data center,…",
+   "url": "https://www.ft.com/content/ac56e6f7-6a0a-4a51-a34d-f51168271509",
+   "source": "Rafe Rosner-Uddin / Financi…",
+   "published_at": "2026-12-21T10:05:38Z",
+   "text": "Sources and drone footage: Nscale suffered a structural collapse at its West Virginia data center, days before it paused the site's construction over financing. Development for Anthropic in West Virginia has been held up amid financing and environmental troubles",
+   "via": "Techmeme"
+  },
+  {
    "title": "Block Anthropic traffic from your websites",
    "url": "https://github.com/LEXUGE/robotic",
    "source": "Hacker News",
    "published_at": "2026-12-20T12:37:23Z",
-   "text": "1555 points and 627 comments on Hacker News.",
-   "points": 1555,
+   "text": "1565 points and 629 comments on Hacker News.",
+   "points": 1565,
    "discussion": "https://news.ycombinator.com/item?id=50976255"
-  },
-  {
-   "title": "Disrupting a deceptive recruitment operation",
-   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
-   "source": "Anthropic",
-   "published_at": "2026-12-18T23:46:46Z",
-   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
    "title": "Freight Company, whose AI-native platform lets shippers contract directly with trucking companies,…",
@@ -89,15 +99,6 @@
    "published_at": "2026-12-21T08:35:35Z",
    "text": "Freight Company, whose AI-native platform lets shippers contract directly with trucking companies, emerges from stealth with a $20M seed led by Eclipse. Freight Company, a San Francisco startup that lets shippers contract directly with trucking companies, emerged from stealth Tuesday with $20 million in seed funding led by Eclipse.",
    "via": "Techmeme"
-  },
-  {
-   "title": "I got a live feed of everyone's Gemini chat titles",
-   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
-   "source": "Hacker News",
-   "published_at": "2026-12-20T19:52:05Z",
-   "text": "773 points and 190 comments on Hacker News.",
-   "points": 773,
-   "discussion": "https://news.ycombinator.com/item?id=50980867"
   },
   {
    "title": "Gloom grips China's AI industry as the model performance gap widens after US chip and distillation…",
@@ -116,11 +117,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Kira, which builds agentic learning management and other systems for schools, raised a $35M Series…",
-   "url": "https://fortune.com/2026/12/17/andrew-ng-kira-35-million-series-b-ai-schools-chatbot-pasinetti/",
-   "source": "Nick Lichtenberg / Fortune",
-   "published_at": "2026-12-21T06:55:45Z",
-   "text": "Kira, which builds agentic learning management and other systems for schools, raised a $35M Series B led by NEA and Solari, bringing its total funding to $57.5M. Andrea Pasinetti's business runs on a riddle. Make schoolwork too easy, and students hand the thinking to AI and learn nothing.",
+   "title": "BVIO, which builds personal agent device Violoop X that plugs into and controls users' PCs, raised…",
+   "url": "https://techfundingnews.com/bvio-raises-22m-to-turn-the-computer-you-already-own-into-an-ai-agent-workspace/",
+   "source": "Abhinaya Prabhu / Tech Fund…",
+   "published_at": "2026-12-21T05:55:34Z",
+   "text": "BVIO, which builds personal agent device Violoop X that plugs into and controls users' PCs, raised a $22M seed led by Lanchi after a $3.4M+ Kickstarter campaign",
    "via": "Techmeme"
   }
  ],
