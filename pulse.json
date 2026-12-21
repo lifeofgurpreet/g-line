@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T17:35:14Z",
+ "generated_at": "2026-12-21T18:07:23Z",
  "items": [
   {
    "title": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and…",
@@ -30,16 +30,16 @@
    "url": "https://simmsreeve.com/blog/lucky/",
    "source": "Hacker News",
    "published_at": "2026-12-21T14:47:45Z",
-   "text": "697 points and 296 comments on Hacker News.",
-   "points": 697,
+   "text": "739 points and 352 comments on Hacker News.",
+   "points": 739,
    "discussion": "https://news.ycombinator.com/item?id=50991352"
   },
   {
-   "title": "Expanding our safeguards on AI research",
-   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "title": "Updating Claude’s constitution",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
    "source": "Anthropic",
-   "published_at": "2026-12-19T16:01:24Z",
-   "text": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
+   "published_at": "2026-12-21T17:52:29Z",
+   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
    "title": "Amazon partners with AI assistant Instinct to roll out agentic shopping recommendations to Instinct…",
@@ -54,8 +54,8 @@
    "url": "https://openai.com/index/voyager/",
    "source": "Hacker News",
    "published_at": "2026-12-21T13:58:01Z",
-   "text": "369 points and 272 comments on Hacker News.",
-   "points": 369,
+   "text": "386 points and 289 comments on Hacker News.",
+   "points": 386,
    "discussion": "https://news.ycombinator.com/item?id=50990681"
   },
   {
@@ -67,20 +67,20 @@
    "via": "Techmeme"
   },
   {
-   "title": "GPT‑Ada helps physicists make progress on decades-old problems",
-   "url": "https://openai.com/index/gpt-ada-physics/",
+   "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
    "source": "Hacker News",
-   "published_at": "2026-12-21T13:56:21Z",
-   "text": "211 points and 58 comments on Hacker News.",
-   "points": 211,
-   "discussion": "https://news.ycombinator.com/item?id=50990663"
+   "published_at": "2026-12-21T15:50:02Z",
+   "text": "127 points and 39 comments on Hacker News.",
+   "points": 127,
+   "discussion": "https://news.ycombinator.com/item?id=50992330"
   },
   {
-   "title": "Disrupting a deceptive recruitment operation",
-   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+   "title": "Expanding our safeguards on AI research",
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
    "source": "Anthropic",
-   "published_at": "2026-12-18T23:46:46Z",
-   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
+   "published_at": "2026-12-19T16:01:24Z",
+   "text": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
   },
   {
    "title": "George Hotz criticizes Anthropic's safety and restriction messaging as fear-mongering and “doom pro…",
@@ -91,13 +91,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
-   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+   "title": "GPT‑Ada helps physicists make progress on decades-old problems",
+   "url": "https://openai.com/index/gpt-ada-physics/",
    "source": "Hacker News",
-   "published_at": "2026-12-21T15:50:02Z",
-   "text": "94 points and 25 comments on Hacker News.",
-   "points": 94,
-   "discussion": "https://news.ycombinator.com/item?id=50992330"
+   "published_at": "2026-12-21T13:56:21Z",
+   "text": "237 points and 64 comments on Hacker News.",
+   "points": 237,
+   "discussion": "https://news.ycombinator.com/item?id=50990663"
   },
   {
    "title": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses th…",
@@ -108,19 +108,19 @@
    "via": "Techmeme"
   },
   {
+   "title": "Earendil, developer of the open-source AI model harness Pi, raised a $25M seed and releases Pi Roam…",
+   "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+   "source": "Tim Fernholz / TechCrunch",
+   "published_at": "2026-12-21T17:20:45Z",
+   "text": "Earendil, developer of the open-source AI model harness Pi, raised a $25M seed and releases Pi Roam, a shared space for users to build, share, and run AI agents. The start-up behind Pi, a popular open-source AI model harness, is releasing Pi Roam, a novel platform that allows multiple users to build, share and run AI agents.",
+   "via": "Techmeme"
+  },
+  {
    "title": "Sources: Nvidia told customers to drop Chinese execs and investors to lower their profile; Jay Puri…",
    "url": "https://www.wsj.com/tech/nvidia-huang-china-chips-d2f68aa5?st=2sd5n5&reflink=desktopwebshare_permalink",
    "source": "Wall Street Journal",
    "published_at": "2026-12-21T04:40:34Z",
    "text": "Sources: Nvidia told customers to drop Chinese execs and investors to lower their profile; Jay Puri likened Nvidia to a gun maker, not liable for where chips go. The Southeast Asia market was just so-so until Nvidia supercharged sales to customers with barely concealed ties to China",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Sources and drone footage: Nscale suffered a structural collapse at its West Virginia data center,…",
-   "url": "https://www.ft.com/content/ac56e6f7-6a0a-4a51-a34d-f51168271509",
-   "source": "Rafe Rosner-Uddin / Financi…",
-   "published_at": "2026-12-21T10:05:38Z",
-   "text": "Sources and drone footage: Nscale suffered a structural collapse at its West Virginia data center, days before it paused the site's construction over financing. Development for Anthropic in West Virginia has been held up amid financing and environmental troubles",
    "via": "Techmeme"
   }
  ],
