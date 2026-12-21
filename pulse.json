@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T18:39:11Z",
+ "generated_at": "2026-12-21T19:11:03Z",
  "items": [
   {
    "title": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and…",
@@ -30,15 +30,15 @@
    "url": "https://simmsreeve.com/blog/lucky/",
    "source": "Hacker News",
    "published_at": "2026-12-21T14:47:45Z",
-   "text": "764 points and 372 comments on Hacker News.",
-   "points": 764,
+   "text": "787 points and 399 comments on Hacker News.",
+   "points": 787,
    "discussion": "https://news.ycombinator.com/item?id=50991352"
   },
   {
    "title": "Updating Claude’s constitution",
    "url": "https://www.anthropic.com/news/updating-claudes-constitution",
    "source": "Anthropic",
-   "published_at": "2026-12-21T17:52:29Z",
+   "published_at": "2026-12-21T18:40:56Z",
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
@@ -50,13 +50,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "OpenAI Voyager",
-   "url": "https://openai.com/index/voyager/",
+   "title": "Claude sabotaged latest Strata 0.2.35 release",
+   "url": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
    "source": "Hacker News",
-   "published_at": "2026-12-21T13:58:01Z",
-   "text": "408 points and 301 comments on Hacker News.",
-   "points": 408,
-   "discussion": "https://news.ycombinator.com/item?id=50990681"
+   "published_at": "2026-12-21T18:40:23Z",
+   "text": "75 points and 13 comments on Hacker News.",
+   "points": 75,
+   "discussion": "https://news.ycombinator.com/item?id=50994725"
   },
   {
    "title": "Timothée Chalamet uses his SNL close to urge lawmakers to add AI “guardrails”; Chuck Schumer, Eliza…",
@@ -67,13 +67,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
-   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+   "title": "OpenAI Voyager",
+   "url": "https://openai.com/index/voyager/",
    "source": "Hacker News",
-   "published_at": "2026-12-21T15:50:02Z",
-   "text": "153 points and 51 comments on Hacker News.",
-   "points": 153,
-   "discussion": "https://news.ycombinator.com/item?id=50992330"
+   "published_at": "2026-12-21T13:58:01Z",
+   "text": "420 points and 314 comments on Hacker News.",
+   "points": 420,
+   "discussion": "https://news.ycombinator.com/item?id=50990681"
   },
   {
    "title": "Expanding our safeguards on AI research",
@@ -81,6 +81,23 @@
    "source": "Anthropic",
    "published_at": "2026-12-19T16:01:24Z",
    "text": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
+  },
+  {
+   "title": "In an end-of-the-year note to employees, Jensen Huang promises stricter oversight and says “we will…",
+   "url": "https://www.nytimes.com/2026/12/21/technology/jensen-huang-note-nvidia-employees.html?unlocked_article_code=1.ZlE.3gFs.1ogv_HWjp8HR&smid=url-share",
+   "source": "Tripp Mickle / New York Tim…",
+   "published_at": "2026-12-21T18:55:55Z",
+   "text": "In an end-of-the-year note to employees, Jensen Huang promises stricter oversight and says “we will work with policymakers to keep AI both open and safe”. In an end-of-year note, Jensen Huang promised stricter oversight after a scandal involving Chinese intelligence and urged employees to maintain a lead in A.I.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+   "source": "Hacker News",
+   "published_at": "2026-12-21T15:50:02Z",
+   "text": "169 points and 57 comments on Hacker News.",
+   "points": 169,
+   "discussion": "https://news.ycombinator.com/item?id=50992330"
   },
   {
    "title": "George Hotz criticizes Anthropic's safety and restriction messaging as fear-mongering and “doom pro…",
@@ -91,20 +108,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Meta Spies on Muse Conversations",
-   "url": "https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html",
-   "source": "Hacker News",
-   "published_at": "2026-12-21T12:23:01Z",
-   "text": "360 points and 119 comments on Hacker News.",
-   "points": 360,
-   "discussion": "https://news.ycombinator.com/item?id=50989599"
-  },
-  {
-   "title": "Sources: Nvidia told customers to drop Chinese execs and investors to lower their profile; Jay Puri…",
-   "url": "https://www.wsj.com/tech/nvidia-huang-china-chips-d2f68aa5?st=2sd5n5&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-21T04:40:34Z",
-   "text": "Sources: Nvidia told customers to drop Chinese execs and investors to lower their profile; Jay Puri likened Nvidia to a gun maker, not liable for where chips go. The Southeast Asia market was just so-so until Nvidia supercharged sales to customers with barely concealed ties to China",
+   "title": "Anthropic details Claude's alignment training and evals, including filtering AI misalignment exampl…",
+   "url": "https://www.anthropic.com/research/aligning-claude",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T18:05:49Z",
+   "text": "Anthropic details Claude's alignment training and evals, including filtering AI misalignment examples from pretraining data and rewarding safe behavior in RL. We're publishing two technical reports on our process for alignment—how we train our AI models to behave safely, follow user instructions …",
    "via": "Techmeme"
   },
   {
@@ -113,14 +121,6 @@
    "source": "Tim Fernholz / TechCrunch",
    "published_at": "2026-12-21T17:20:45Z",
    "text": "Earendil, developer of the open-source AI model harness Pi, raised a $25M seed and releases Pi Roam, a shared space for users to build, share, and run AI agents. The start-up behind Pi, a popular open-source AI model harness, is releasing Pi Roam, a novel platform that allows multiple users to build, share and run AI agents.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses th…",
-   "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/",
-   "source": "Satya Nadella / sn scratchp…",
-   "published_at": "2026-12-20T22:21:06Z",
-   "text": "AI's “new physics of cyber” favors attackers; frontier labs should put more effort into defenses than exploits, and defenders need early, at-cost model access. Jamie Dimon recently compared paying frontier AI labs for cyber defense to “buying a fire extinguisher from the arsonists.”",
    "via": "Techmeme"
   }
  ],
