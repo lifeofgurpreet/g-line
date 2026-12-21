@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T19:11:03Z",
+ "generated_at": "2026-12-21T19:42:30Z",
  "items": [
   {
    "title": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and…",
@@ -11,11 +11,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Code 2.1.353 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+   "title": "Claude Code 2.1.354 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
    "source": "Claude Code releases",
-   "published_at": "2026-12-18T20:34:55Z",
-   "text": "Skills from MCP servers are now generally available · Added earlier_results to claude -p --output-format json: the answers of earlier turns, when background work starts another turn · Added ctrl+x d to deny a blocked site or command and go on to the next prompt · Added image thumbnails to the fullscreen transcript in Ghostty and kitty, except on third-party providers; click to enlarge, or set CLAUDE_CODE_IMAGE_THUMBNAILS=0 to turn them off"
+   "published_at": "2026-12-21T19:35:06Z",
+   "text": "Added Claude Opus 5.6 (claude-opus-5-6), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok · Added Claude Sonnet 5.6 (claude-sonnet-5-6), now the default Sonnet model on most plans and providers — 1M context, $2/$10 per Mtok · Changed Opus 5.5 and Sonnet 5.5 picks saved to your account to move to 5.6 (on Enterprise, once an admin allows it); model IDs in settings stay. To go back, use /model claude-opus-5-5 · Changed effort to start at medium on Opus 5.6 and Sonnet 5.6: a level or auto-compact window you saved for Opus 5.5 or Sonnet 5.5 doesn't carry over."
   },
   {
    "title": "OpenAI says a misconfiguration caused agents powered by experimental model EIM1 to bypass safeguard…",
@@ -30,8 +30,8 @@
    "url": "https://simmsreeve.com/blog/lucky/",
    "source": "Hacker News",
    "published_at": "2026-12-21T14:47:45Z",
-   "text": "787 points and 399 comments on Hacker News.",
-   "points": 787,
+   "text": "802 points and 416 comments on Hacker News.",
+   "points": 802,
    "discussion": "https://news.ycombinator.com/item?id=50991352"
   },
   {
@@ -54,8 +54,8 @@
    "url": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
    "source": "Hacker News",
    "published_at": "2026-12-21T18:40:23Z",
-   "text": "75 points and 13 comments on Hacker News.",
-   "points": 75,
+   "text": "168 points and 28 comments on Hacker News.",
+   "points": 168,
    "discussion": "https://news.ycombinator.com/item?id=50994725"
   },
   {
@@ -67,13 +67,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "OpenAI Voyager",
-   "url": "https://openai.com/index/voyager/",
+   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
+   "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
    "source": "Hacker News",
-   "published_at": "2026-12-21T13:58:01Z",
-   "text": "420 points and 314 comments on Hacker News.",
-   "points": 420,
-   "discussion": "https://news.ycombinator.com/item?id=50990681"
+   "published_at": "2026-12-21T19:20:53Z",
+   "text": "86 points and 39 comments on Hacker News.",
+   "points": 86,
+   "discussion": "https://news.ycombinator.com/item?id=50995436"
   },
   {
    "title": "Expanding our safeguards on AI research",
@@ -91,20 +91,20 @@
    "via": "Techmeme"
   },
   {
-   "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
-   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+   "title": "OpenAI Voyager",
+   "url": "https://openai.com/index/voyager/",
    "source": "Hacker News",
-   "published_at": "2026-12-21T15:50:02Z",
-   "text": "169 points and 57 comments on Hacker News.",
-   "points": 169,
-   "discussion": "https://news.ycombinator.com/item?id=50992330"
+   "published_at": "2026-12-21T13:58:01Z",
+   "text": "433 points and 333 comments on Hacker News.",
+   "points": 433,
+   "discussion": "https://news.ycombinator.com/item?id=50990681"
   },
   {
-   "title": "George Hotz criticizes Anthropic's safety and restriction messaging as fear-mongering and “doom pro…",
-   "url": "https://geohot.github.io/blog/jekyll/update/2026/12/20/its-already-too-late.html",
-   "source": "George Hotz / the singulari…",
-   "published_at": "2026-12-21T15:10:47Z",
-   "text": "George Hotz criticizes Anthropic's safety and restriction messaging as fear-mongering and “doom propaganda”, and predicts IP-heavy US business models will fail. It's funny seeing the latest round of Anthropic doom propaganda. The future is coming fast, it's very scary …",
+   "title": "AI training data startup Micro1 agrees to acquire AI coding startup OpenHands for $100M+, paid most…",
+   "url": "https://www.businessinsider.com/micro1-buys-coding-company-openhands-for-100-million-2026-12",
+   "source": "Business Insider",
+   "published_at": "2026-12-21T18:25:52Z",
+   "text": "AI training data startup Micro1 agrees to acquire AI coding startup OpenHands for $100M+, paid mostly in stock that values Micro1 at $8B. Micro1 is purchasing OpenHands for more than $100 million, bringing an agentic AI coding startup inside one of the industry's most prominent data sellers.",
    "via": "Techmeme"
   },
   {
@@ -116,11 +116,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Earendil, developer of the open-source AI model harness Pi, raised a $25M seed and releases Pi Roam…",
-   "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
-   "source": "Tim Fernholz / TechCrunch",
-   "published_at": "2026-12-21T17:20:45Z",
-   "text": "Earendil, developer of the open-source AI model harness Pi, raised a $25M seed and releases Pi Roam, a shared space for users to build, share, and run AI agents. The start-up behind Pi, a popular open-source AI model harness, is releasing Pi Roam, a novel platform that allows multiple users to build, share and run AI agents.",
+   "title": "George Hotz criticizes Anthropic's safety and restriction messaging as fear-mongering and “doom pro…",
+   "url": "https://geohot.github.io/blog/jekyll/update/2026/12/20/its-already-too-late.html",
+   "source": "George Hotz / the singulari…",
+   "published_at": "2026-12-21T15:10:47Z",
+   "text": "George Hotz criticizes Anthropic's safety and restriction messaging as fear-mongering and “doom propaganda”, and predicts IP-heavy US business models will fail. It's funny seeing the latest round of Anthropic doom propaganda. The future is coming fast, it's very scary …",
    "via": "Techmeme"
   }
  ],
