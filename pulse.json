@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T13:16:49Z",
+ "generated_at": "2026-12-21T13:51:03Z",
  "items": [
   {
    "title": "OpenAI says a misconfiguration caused agents powered by experimental model EIM1 to bypass safeguard…",
@@ -30,9 +30,16 @@
    "url": "https://twitter.com/arthurmensch/status/2134902728568774739",
    "source": "Hacker News",
    "published_at": "2026-12-21T09:32:34Z",
-   "text": "531 points and 212 comments on Hacker News.",
-   "points": 531,
+   "text": "643 points and 259 comments on Hacker News.",
+   "points": 643,
    "discussion": "https://news.ycombinator.com/item?id=50988103"
+  },
+  {
+   "title": "Expanding our safeguards on AI research",
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "source": "Anthropic",
+   "published_at": "2026-12-19T16:01:24Z",
+   "text": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
   },
   {
    "title": "After the US Senate passed new chip curbs, Chinese Foreign Minister Wang Yi warns of a “silicon cur…",
@@ -47,8 +54,8 @@
    "url": "https://verne.sh/goodbye-anthropic/",
    "source": "Hacker News",
    "published_at": "2026-12-20T23:50:36Z",
-   "text": "1531 points and 772 comments on Hacker News.",
-   "points": 1531,
+   "text": "1562 points and 787 comments on Hacker News.",
+   "points": 1562,
    "discussion": "https://news.ycombinator.com/item?id=50983207"
   },
   {
@@ -60,13 +67,20 @@
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic to block Claude from being used to pretrain new AI models",
-   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+   "title": "Meta Spies on Muse Conversations",
+   "url": "https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html",
    "source": "Hacker News",
-   "published_at": "2026-12-21T01:30:52Z",
-   "text": "555 points and 123 comments on Hacker News.",
-   "points": 555,
-   "discussion": "https://news.ycombinator.com/item?id=50984048"
+   "published_at": "2026-12-21T12:23:01Z",
+   "text": "71 points and 28 comments on Hacker News.",
+   "points": 71,
+   "discussion": "https://news.ycombinator.com/item?id=50989599"
+  },
+  {
+   "title": "Disrupting a deceptive recruitment operation",
+   "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+   "source": "Anthropic",
+   "published_at": "2026-12-18T23:46:46Z",
+   "text": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded."
   },
   {
    "title": "Epic is updating its ToS across all titles, including Fortnite, to ban using its code and content i…",
@@ -77,13 +91,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "I got a live feed of everyone's Gemini chat titles",
-   "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+   "title": "Anthropic to block Claude from being used to pretrain new AI models",
+   "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
    "source": "Hacker News",
-   "published_at": "2026-12-20T19:52:05Z",
-   "text": "810 points and 204 comments on Hacker News.",
-   "points": 810,
-   "discussion": "https://news.ycombinator.com/item?id=50980867"
+   "published_at": "2026-12-21T01:30:52Z",
+   "text": "555 points and 124 comments on Hacker News.",
+   "points": 555,
+   "discussion": "https://news.ycombinator.com/item?id=50984048"
   },
   {
    "title": "AI is advancing rapidly, yet the world remains largely unchanged, as most problems are held back by…",
@@ -102,27 +116,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Nvidia, Oracle, Anthropic, OpenAI, Alphabet, Amazon, and Microsoft are hiring energy traders, negot…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-21/amazon-nvidia-among-tech-firms-competing-to-hire-energy-experts-for-ai-boom",
-   "source": "Bloomberg",
-   "published_at": "2026-12-21T12:35:46Z",
-   "text": "Nvidia, Oracle, Anthropic, OpenAI, Alphabet, Amazon, and Microsoft are hiring energy traders, negotiators, and engineers to power the AI infrastructure boom. The world's largest tech firms are racing to hire energy and natural gas experts in the high-stakes scramble for the electricity needed to power massive data centers.",
-   "via": "Techmeme"
-  },
-  {
    "title": "Freight Company, whose AI-native platform lets shippers contract directly with trucking companies,…",
    "url": "https://www.freightwaves.com/news/freight-company-raises-20m-seed-eclipse",
    "source": "Thomas Wasson / FreightWaves",
    "published_at": "2026-12-21T08:35:35Z",
    "text": "Freight Company, whose AI-native platform lets shippers contract directly with trucking companies, emerges from stealth with a $20M seed led by Eclipse. Freight Company, a San Francisco startup that lets shippers contract directly with trucking companies, emerged from stealth Tuesday with $20 million in seed funding led by Eclipse.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Gloom grips China's AI industry as the model performance gap widens after US chip and distillation…",
-   "url": "https://www.ft.com/content/24659e1c-618d-406c-94f8-df24e8de44bd",
-   "source": "Eleanor Olcott / Financial…",
-   "published_at": "2026-12-21T09:31:49Z",
-   "text": "Gloom grips China's AI industry as the model performance gap widens after US chip and distillation curbs; Z.ai and MiniMax shares fell ~80% from their peaks. Setbacks severely dented the ability to keep pace with increasingly powerful American models — The mood in China's AI sector is dark.",
    "via": "Techmeme"
   }
  ],
