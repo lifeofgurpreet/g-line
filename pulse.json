@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T08:41:39Z",
+ "generated_at": "2026-12-22T09:39:50Z",
  "items": [
   {
    "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding,…",
@@ -18,11 +18,11 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "House votes 331-0 to pass a chip export control package with AI Overwatch, MATCH, and Chip Security…",
-   "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
-   "source": "Justin Papp / CNBC",
-   "published_at": "2026-12-21T22:02:42Z",
-   "text": "House votes 331-0 to pass a chip export control package with AI Overwatch, MATCH, and Chip Security acts, sending it to Trump after unanimous Senate approval. The House on Monday sent a package of export control proposals aimed at limiting China's access to advanced artificial intelligence chips …",
+   "title": "Anthropic says it finished training Model 8 on December 3 and details the results of its first 14-d…",
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "source": "Anthropic",
+   "published_at": "2026-12-22T09:05:13Z",
+   "text": "Anthropic says it finished training Model 8 on December 3 and details the results of its first 14-day waiting period aimed at slowing recursive self-improvement. On November 30, we announced a small step toward a “speed limit” on using AI to build more advanced AI.",
    "via": "Techmeme"
   },
   {
@@ -30,16 +30,16 @@
    "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
    "source": "Hacker News",
    "published_at": "2026-12-22T06:05:14Z",
-   "text": "388 points and 112 comments on Hacker News.",
-   "points": 388,
+   "text": "520 points and 144 comments on Hacker News.",
+   "points": 520,
    "discussion": "https://news.ycombinator.com/item?id=51002442"
   },
   {
-   "title": "Piloting a speed limit on AI self-improvement",
-   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "title": "Updating Claude’s constitution",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
    "source": "Anthropic",
-   "published_at": "2026-12-22T00:51:34Z",
-   "text": "What we learned from holding a new frontier model back from capabilities research for 14 days."
+   "published_at": "2026-12-21T18:40:56Z",
+   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
    "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
@@ -49,11 +49,11 @@
    "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
   },
   {
-   "title": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests vs. 15.6 for Claude Fable 5.2 and toppe…",
+   "title": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests, above 15.6 for Claude Fable 5.2, and t…",
    "url": "https://openai.com/index/voyager/",
    "source": "OpenAI",
    "published_at": "2026-12-21T16:31:07Z",
-   "text": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests vs. 15.6 for Claude Fable 5.2 and topped Higgsfield's new code-to-video benchmark. Resize the artwork. Use the arrow keys to move a square. Press Enter to select the next square. … What can Voyager models do?",
+   "text": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests, above 15.6 for Claude Fable 5.2, and topped Higgsfield's new code-to-video benchmark. Resize the artwork. Use the arrow keys to move a square. Press Enter to select the next square. … What can Voyager models do?",
    "via": "Techmeme"
   },
   {
@@ -61,9 +61,34 @@
    "url": "https://news.ycombinator.com/item?id=51002896",
    "source": "Hacker News",
    "published_at": "2026-12-22T07:21:28Z",
-   "text": "137 points and 63 comments on Hacker News.",
-   "points": 137,
+   "text": "254 points and 134 comments on Hacker News.",
+   "points": 254,
    "discussion": "https://news.ycombinator.com/item?id=51002896"
+  },
+  {
+   "title": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security…",
+   "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
+   "source": "Justin Papp / CNBC",
+   "published_at": "2026-12-21T22:02:42Z",
+   "text": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security Acts, sending it to Trump after unanimous Senate approval. The House on Monday sent a package of export control proposals aimed at limiting China's access to advanced artificial intelligence chips …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+   "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+   "source": "Hacker News",
+   "published_at": "2026-12-22T02:18:16Z",
+   "text": "640 points and 266 comments on Hacker News.",
+   "points": 640,
+   "discussion": "https://news.ycombinator.com/item?id=51000839"
+  },
+  {
+   "title": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, an…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-22/moonshot-unveils-new-ai-model-with-focus-on-speed-affordability-mxy2v6q2",
+   "source": "Debby Wu / Bloomberg",
+   "published_at": "2026-12-22T04:03:01Z",
+   "text": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, and improved document processing, research, and video editing. China's Moonshot AI and Tencent Holdings Ltd. unveiled AI models that put emphasis on cost efficiency at a time that Washington …",
+   "via": "Techmeme"
   },
   {
    "title": "Meta launches Muse Network, letting users' Muse agents work with those of family, friends, and coll…",
@@ -74,27 +99,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
-   "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
-   "source": "Hacker News",
-   "published_at": "2026-12-22T02:18:16Z",
-   "text": "574 points and 219 comments on Hacker News.",
-   "points": 574,
-   "discussion": "https://news.ycombinator.com/item?id=51000839"
-  },
-  {
-   "title": "Updating Claude’s constitution",
-   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-   "source": "Anthropic",
-   "published_at": "2026-12-21T18:40:56Z",
-   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
-  },
-  {
-   "title": "Moonshot AI unveils Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, and…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-22/moonshot-unveils-new-ai-model-with-focus-on-speed-affordability-mxy2v6q2",
-   "source": "Debby Wu / Bloomberg",
-   "published_at": "2026-12-22T04:03:01Z",
-   "text": "Moonshot AI unveils Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, and improved document processing, research, and video editing. China's Moonshot AI and Tencent Holdings Ltd. unveiled AI models that put emphasis on cost efficiency at a time that Washington …",
+   "title": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce…",
+   "url": "https://www.ft.com/content/ae669e4b-efb0-4e74-b0c5-8660ae4796b7?accessToken=zwAAAaM1Hb2QkdOuZp5L77BOdNOwxYZgrkeWtwE.MEUCIQD17_tgRw_YYKHD27bd8rEnk3jcDmUVZV075H5ShTs9VgIgGBA8J9uZFTs-Kz2M5C-RJ_E0VRTdIdlgNp73vkniRRY&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
+   "source": "Financial Times",
+   "published_at": "2026-12-22T05:46:11Z",
+   "text": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce models capable of doing the most economically valuable work. Please use the sharing tools found via the share button at the top or side of articles. Copying articles to share with others …",
    "via": "Techmeme"
   },
   {
@@ -111,14 +120,6 @@
    "source": "About Amazon",
    "published_at": "2026-12-21T14:01:35Z",
    "text": "Amazon partners with AI assistant Instinct to roll out agentic shopping recommendations to Instinct users across the US via iMessage and RCS messaging",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce…",
-   "url": "https://www.ft.com/content/ae669e4b-efb0-4e74-b0c5-8660ae4796b7?accessToken=zwAAAaM1Hb2QkdOuZp5L77BOdNOwxYZgrkeWtwE.MEUCIQD17_tgRw_YYKHD27bd8rEnk3jcDmUVZV075H5ShTs9VgIgGBA8J9uZFTs-Kz2M5C-RJ_E0VRTdIdlgNp73vkniRRY&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
-   "source": "Financial Times",
-   "published_at": "2026-12-22T05:46:11Z",
-   "text": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce models capable of doing the most economically valuable work. Please use the sharing tools found via the share button at the top or side of articles. Copying articles to share with others …",
    "via": "Techmeme"
   }
  ],
