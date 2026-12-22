@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T19:26:23Z",
+ "generated_at": "2026-12-22T19:58:01Z",
  "items": [
   {
-   "title": "Anthropic says ~50% of its AI R&D work hit Automation Level 4, where humans supervise while agents…",
-   "url": "https://www.anthropic.com/research/ai-changing-ai-research",
-   "source": "Anthropic",
-   "published_at": "2026-12-22T11:11:05Z",
-   "text": "Anthropic says ~50% of its AI R&D work hit Automation Level 4, where humans supervise while agents execute most tasks, in November, up from under 1% in February. We're sharing an update on how AI is changing AI research at Anthropic. It builds on some of the metrics we've reported …",
+   "title": "Claude Code's creator says “we are entering the software singularity” where “software becomes faste…",
+   "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+   "source": "Boris Cherny / Boris Cherny…",
+   "published_at": "2026-12-22T11:06:05Z",
+   "text": "Claude Code's creator says “we are entering the software singularity” where “software becomes faster to build than to plan”, signaling “a general singularity”. In 1948, the era of software began. Starting with machine code, we began to program …",
    "via": "Techmeme"
   },
   {
@@ -18,54 +18,6 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "Anthropic says it finished training Model 8 on December 3 and details the results of its first 14-d…",
-   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
-   "source": "Anthropic",
-   "published_at": "2026-12-22T09:05:13Z",
-   "text": "Anthropic says it finished training Model 8 on December 3 and details the results of its first 14-day “speed limit” waiting period aimed at slowing RSI. On November 30, we announced a small step toward a “speed limit” on using AI to build more advanced AI.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-   "url": "https://mistral.ai/news/mistral-discovery/",
-   "source": "Hacker News",
-   "published_at": "2026-12-22T15:58:09Z",
-   "text": "771 points and 154 comments on Hacker News.",
-   "points": 771,
-   "discussion": "https://news.ycombinator.com/item?id=51008586"
-  },
-  {
-   "title": "Updating Claude’s constitution",
-   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-   "source": "Anthropic",
-   "published_at": "2026-12-21T18:40:56Z",
-   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
-  },
-  {
-   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-21T23:47:39Z",
-   "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
-  },
-  {
-   "title": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security…",
-   "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
-   "source": "Justin Papp / CNBC",
-   "published_at": "2026-12-21T22:02:42Z",
-   "text": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security Acts, sending it to Trump after unanimous Senate approval. The House on Monday sent a package of export control proposals aimed at limiting China's access to advanced artificial intelligence chips …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Claude Opus 5.6 requires data retention by default",
-   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
-   "source": "Hacker News",
-   "published_at": "2026-12-22T17:21:32Z",
-   "text": "412 points and 203 comments on Hacker News.",
-   "points": 412,
-   "discussion": "https://news.ycombinator.com/item?id=51009951"
-  },
-  {
    "title": "Congress' AI policy feels like bringing a chainsaw to surgery, as it unanimously passes chip curbs…",
    "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/it-s-hard-to-see-where-congress-is-going-with-ai-policy",
    "source": "Bloomberg",
@@ -74,13 +26,27 @@
    "via": "Techmeme"
   },
   {
-   "title": "Rattle, Anthropic's new language: 70% from open source, under 6% net-new code?",
-   "url": "https://www.garygitton.com/notes/rattle-lineage-audit",
+   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+   "url": "https://mistral.ai/news/mistral-discovery/",
    "source": "Hacker News",
-   "published_at": "2026-12-22T17:56:45Z",
-   "text": "169 points and 64 comments on Hacker News.",
-   "points": 169,
-   "discussion": "https://news.ycombinator.com/item?id=51010508"
+   "published_at": "2026-12-22T15:58:09Z",
+   "text": "861 points and 176 comments on Hacker News.",
+   "points": 861,
+   "discussion": "https://news.ycombinator.com/item?id=51008586"
+  },
+  {
+   "title": "Piloting a speed limit on AI self-improvement",
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "source": "Anthropic",
+   "published_at": "2026-12-22T00:51:34Z",
+   "text": "What we learned from holding a new frontier model back from capabilities research for 14 days."
+  },
+  {
+   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-21T23:47:39Z",
+   "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
   },
   {
    "title": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce…",
@@ -91,13 +57,37 @@
    "via": "Techmeme"
   },
   {
+   "title": "Claude Opus 5.6 requires data retention by default",
+   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+   "source": "Hacker News",
+   "published_at": "2026-12-22T17:21:32Z",
+   "text": "458 points and 219 comments on Hacker News.",
+   "points": 458,
+   "discussion": "https://news.ycombinator.com/item?id=51009951"
+  },
+  {
+   "title": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security…",
+   "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
+   "source": "Justin Papp / CNBC",
+   "published_at": "2026-12-21T22:02:42Z",
+   "text": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security Acts, sending it to Trump after unanimous Senate approval. The House on Monday sent a package of export control proposals aimed at limiting China's access to advanced artificial intelligence chips …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Ask HN: Are you going to stop using Claude at work?",
    "url": "https://news.ycombinator.com/item?id=51010756",
    "source": "Hacker News",
    "published_at": "2026-12-22T18:13:58Z",
-   "text": "126 points and 77 comments on Hacker News.",
-   "points": 126,
+   "text": "250 points and 224 comments on Hacker News.",
+   "points": 250,
    "discussion": "https://news.ycombinator.com/item?id=51010756"
+  },
+  {
+   "title": "Updating Claude’s constitution",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T18:40:56Z",
+   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
    "title": "Artificial Analysis: Kimi K3.2 Flash improves on K3.1 Pro in physics and coding, matching MiniMax-M…",
@@ -106,6 +96,15 @@
    "published_at": "2026-12-22T06:21:26Z",
    "text": "Artificial Analysis: Kimi K3.2 Flash improves on K3.1 Pro in physics and coding, matching MiniMax-M4 in intelligence and GPT-6.3 Astra in agentic knowledge work. Kimi K3.2 Flash matches Kimi K3.1 Pro's score of 43 on the Artificial Analysis Intelligence Index @Kimi_Moonshot 's Kimi K3.2 Flash is similar in Intelligence level as MiniMax-M4 (max, 43) and 5 points ahead of DeepSeek V4.1 Flash 1214 (max, 38). Key results: ➤ Strong...",
    "via": "Techmeme"
+  },
+  {
+   "title": "Rattle, Anthropic's new language: 70% from open source, under 6% net-new code?",
+   "url": "https://www.garygitton.com/notes/rattle-lineage-audit",
+   "source": "Hacker News",
+   "published_at": "2026-12-22T17:56:45Z",
+   "text": "205 points and 73 comments on Hacker News.",
+   "points": 205,
+   "discussion": "https://news.ycombinator.com/item?id=51010508"
   },
   {
    "title": "An interview with Jensen Huang about his return to Nvidia, the company's plans to retain ownership…",
