@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T10:13:00Z",
+ "generated_at": "2026-12-22T10:45:03Z",
  "items": [
   {
    "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding,…",
@@ -30,8 +30,8 @@
    "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
    "source": "Hacker News",
    "published_at": "2026-12-22T06:05:14Z",
-   "text": "586 points and 149 comments on Hacker News.",
-   "points": 586,
+   "text": "655 points and 168 comments on Hacker News.",
+   "points": 655,
    "discussion": "https://news.ycombinator.com/item?id=51002442"
   },
   {
@@ -49,11 +49,11 @@
    "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
   },
   {
-   "title": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests, above 15.6 for Claude Fable 5.2, and t…",
-   "url": "https://openai.com/index/voyager/",
-   "source": "OpenAI",
-   "published_at": "2026-12-21T16:31:07Z",
-   "text": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests, above 15.6 for Claude Fable 5.2, and topped Higgsfield's new code-to-video benchmark. Resize the artwork. Use the arrow keys to move a square. Press Enter to select the next square. … What can Voyager models do?",
+   "title": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, an…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-22/moonshot-unveils-new-ai-model-with-focus-on-speed-affordability-mxy2v6q2",
+   "source": "Debby Wu / Bloomberg",
+   "published_at": "2026-12-22T04:03:01Z",
+   "text": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, and improved document processing, research, and video editing. China's Moonshot AI and Tencent Holdings Ltd. unveiled AI models that put emphasis on cost efficiency at a time that Washington …",
    "via": "Techmeme"
   },
   {
@@ -61,26 +61,17 @@
    "url": "https://news.ycombinator.com/item?id=51002983",
    "source": "Hacker News",
    "published_at": "2026-12-22T07:34:38Z",
-   "text": "304 points and 42 comments on Hacker News.",
-   "points": 304,
+   "text": "363 points and 74 comments on Hacker News.",
+   "points": 363,
    "discussion": "https://news.ycombinator.com/item?id=51002983"
   },
   {
-   "title": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security…",
-   "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
-   "source": "Justin Papp / CNBC",
-   "published_at": "2026-12-21T22:02:42Z",
-   "text": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security Acts, sending it to Trump after unanimous Senate approval. The House on Monday sent a package of export control proposals aimed at limiting China's access to advanced artificial intelligence chips …",
+   "title": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests, above 15.6 for Claude Fable 5.2, and t…",
+   "url": "https://openai.com/index/voyager/",
+   "source": "OpenAI",
+   "published_at": "2026-12-21T16:31:07Z",
+   "text": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests, above 15.6 for Claude Fable 5.2, and topped Higgsfield's new code-to-video benchmark. Resize the artwork. Use the arrow keys to move a square. Press Enter to select the next square. … What can Voyager models do?",
    "via": "Techmeme"
-  },
-  {
-   "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
-   "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
-   "source": "Hacker News",
-   "published_at": "2026-12-22T02:18:16Z",
-   "text": "673 points and 277 comments on Hacker News.",
-   "points": 673,
-   "discussion": "https://news.ycombinator.com/item?id=51000839"
   },
   {
    "title": "Updating Claude’s constitution",
@@ -90,11 +81,11 @@
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
-   "title": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, an…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-22/moonshot-unveils-new-ai-model-with-focus-on-speed-affordability-mxy2v6q2",
-   "source": "Debby Wu / Bloomberg",
-   "published_at": "2026-12-22T04:03:01Z",
-   "text": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, and improved document processing, research, and video editing. China's Moonshot AI and Tencent Holdings Ltd. unveiled AI models that put emphasis on cost efficiency at a time that Washington …",
+   "title": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security…",
+   "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
+   "source": "Justin Papp / CNBC",
+   "published_at": "2026-12-21T22:02:42Z",
+   "text": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security Acts, sending it to Trump after unanimous Senate approval. The House on Monday sent a package of export control proposals aimed at limiting China's access to advanced artificial intelligence chips …",
    "via": "Techmeme"
   },
   {
@@ -119,6 +110,14 @@
    "source": "About Amazon",
    "published_at": "2026-12-21T14:01:35Z",
    "text": "Amazon partners with AI assistant Instinct to roll out agentic shopping recommendations to Instinct users across the US via iMessage and RCS messaging",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Reflection releases Beam 2.0 Base, an 839B-parameter MoE model, making its weights available only t…",
+   "url": "https://venturebeat.com/technology/reflection-ai-opens-access-to-beam-2-0-base-allowing-approved-enterprises-to-build-and-own-custom-post-trained-models",
+   "source": "Carl Franzen / VentureBeat",
+   "published_at": "2026-12-22T05:56:46Z",
+   "text": "Reflection releases Beam 2.0 Base, an 839B-parameter MoE model, making its weights available only through its Trusted Access Program, citing safety risks. Reflection does not claim ownership over a customer's specialized derivative model. — Reflection AI, the New York City-headquartered startup that's …",
    "via": "Techmeme"
   }
  ],
