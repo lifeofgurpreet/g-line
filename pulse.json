@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T18:23:36Z",
+ "generated_at": "2026-12-22T18:55:20Z",
  "items": [
   {
    "title": "Anthropic says ~50% of its AI R&D work hit Automation Level 4, where humans supervise while agents…",
@@ -11,10 +11,10 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Code 2.1.355 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.355",
+   "title": "Claude Code 2.1.356 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
    "source": "Claude Code releases",
-   "published_at": "2026-12-22T05:55:45Z",
+   "published_at": "2026-12-22T18:45:18Z",
    "text": "Bug fixes and reliability improvements"
   },
   {
@@ -26,13 +26,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Opus 5.6 requires data retention by default",
-   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+   "url": "https://mistral.ai/news/mistral-discovery/",
    "source": "Hacker News",
-   "published_at": "2026-12-22T17:21:32Z",
-   "text": "292 points and 154 comments on Hacker News.",
-   "points": 292,
-   "discussion": "https://news.ycombinator.com/item?id=51009951"
+   "published_at": "2026-12-22T15:58:09Z",
+   "text": "674 points and 132 comments on Hacker News.",
+   "points": 674,
+   "discussion": "https://news.ycombinator.com/item?id=51008586"
   },
   {
    "title": "Updating Claude’s constitution",
@@ -57,13 +57,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-   "url": "https://mistral.ai/news/mistral-discovery/",
+   "title": "Claude Opus 5.6 requires data retention by default",
+   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
    "source": "Hacker News",
-   "published_at": "2026-12-22T15:58:09Z",
-   "text": "557 points and 109 comments on Hacker News.",
-   "points": 557,
-   "discussion": "https://news.ycombinator.com/item?id=51008586"
+   "published_at": "2026-12-22T17:21:32Z",
+   "text": "353 points and 184 comments on Hacker News.",
+   "points": 353,
+   "discussion": "https://news.ycombinator.com/item?id=51009951"
   },
   {
    "title": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce…",
@@ -74,30 +74,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
-   "url": "https://news.ycombinator.com/item?id=51004044",
+   "title": "Rattle, Anthropic's new language: 70% from open source, under 6% net-new code?",
+   "url": "https://www.garygitton.com/notes/rattle-lineage-audit",
    "source": "Hacker News",
-   "published_at": "2026-12-22T09:36:14Z",
-   "text": "1123 points and 490 comments on Hacker News.",
-   "points": 1123,
-   "discussion": "https://news.ycombinator.com/item?id=51004044"
-  },
-  {
-   "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding,…",
-   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-   "source": "Anthropic",
-   "published_at": "2026-12-21T19:48:28Z",
-   "text": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding, analysis, and design, priced the same as their predecessors. We're launching Opus 5.6 and Sonnet 5.6: two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
-   "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
-   "source": "Hacker News",
-   "published_at": "2026-12-22T06:05:14Z",
-   "text": "1485 points and 454 comments on Hacker News.",
-   "points": 1485,
-   "discussion": "https://news.ycombinator.com/item?id=51002442"
+   "published_at": "2026-12-22T17:56:45Z",
+   "text": "122 points and 45 comments on Hacker News.",
+   "points": 122,
+   "discussion": "https://news.ycombinator.com/item?id=51010508"
   },
   {
    "title": "Artificial Analysis: Kimi K3.2 Flash improves on K3.1 Pro in physics and coding, matching MiniMax-M…",
@@ -108,11 +91,28 @@
    "via": "Techmeme"
   },
   {
+   "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+   "url": "https://news.ycombinator.com/item?id=51004044",
+   "source": "Hacker News",
+   "published_at": "2026-12-22T09:36:14Z",
+   "text": "1154 points and 498 comments on Hacker News.",
+   "points": 1154,
+   "discussion": "https://news.ycombinator.com/item?id=51004044"
+  },
+  {
    "title": "An interview with Jensen Huang about his return to Nvidia, the company's plans to retain ownership…",
    "url": "https://www.youtube.com/watch?v=RW2ExRs1U3o",
    "source": "No Priors on YouTube",
    "published_at": "2026-12-22T17:50:49Z",
    "text": "An interview with Jensen Huang about his return to Nvidia, the company's plans to retain ownership of computing infrastructure, his personal lessons, and more. NVIDIA's next chapter could reshape not just AI, but America's economy, national security, and the future of the company itself.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Congress' AI policy feels like bringing a chainsaw to surgery, as it unanimously passes chip curbs…",
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/it-s-hard-to-see-where-congress-is-going-with-ai-policy",
+   "source": "Bloomberg",
+   "published_at": "2026-12-22T18:30:55Z",
+   "text": "Congress' AI policy feels like bringing a chainsaw to surgery, as it unanimously passes chip curbs and Democrats seek DOJ scrutiny of Nvidia's Hugging Face deal",
    "via": "Techmeme"
   },
   {
