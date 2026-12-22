@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T09:39:50Z",
+ "generated_at": "2026-12-22T10:13:00Z",
  "items": [
   {
    "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding,…",
@@ -18,11 +18,11 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "Anthropic says it finished training Model 8 on December 3 and details the results of its first 14-d…",
-   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
-   "source": "Anthropic",
-   "published_at": "2026-12-22T09:05:13Z",
-   "text": "Anthropic says it finished training Model 8 on December 3 and details the results of its first 14-day waiting period aimed at slowing recursive self-improvement. On November 30, we announced a small step toward a “speed limit” on using AI to build more advanced AI.",
+   "title": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce…",
+   "url": "https://www.ft.com/content/ae669e4b-efb0-4e74-b0c5-8660ae4796b7?accessToken=zwAAAaM1Hb2QkdOuZp5L77BOdNOwxYZgrkeWtwE.MEUCIQD17_tgRw_YYKHD27bd8rEnk3jcDmUVZV075H5ShTs9VgIgGBA8J9uZFTs-Kz2M5C-RJ_E0VRTdIdlgNp73vkniRRY&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
+   "source": "Financial Times",
+   "published_at": "2026-12-22T05:46:11Z",
+   "text": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce models capable of doing the most economically valuable work. Please use the sharing tools found via the share button at the top or side of articles. Copying articles to share with others …",
    "via": "Techmeme"
   },
   {
@@ -30,16 +30,16 @@
    "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
    "source": "Hacker News",
    "published_at": "2026-12-22T06:05:14Z",
-   "text": "520 points and 144 comments on Hacker News.",
-   "points": 520,
+   "text": "586 points and 149 comments on Hacker News.",
+   "points": 586,
    "discussion": "https://news.ycombinator.com/item?id=51002442"
   },
   {
-   "title": "Updating Claude’s constitution",
-   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "title": "Piloting a speed limit on AI self-improvement",
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
    "source": "Anthropic",
-   "published_at": "2026-12-21T18:40:56Z",
-   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
+   "published_at": "2026-12-22T00:51:34Z",
+   "text": "What we learned from holding a new frontier model back from capabilities research for 14 days."
   },
   {
    "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
@@ -57,13 +57,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Ask HN: Where did you move to from Claude Code",
-   "url": "https://news.ycombinator.com/item?id=51002896",
+   "title": "I'm canceling my Anthropic Max subscription",
+   "url": "https://news.ycombinator.com/item?id=51002983",
    "source": "Hacker News",
-   "published_at": "2026-12-22T07:21:28Z",
-   "text": "254 points and 134 comments on Hacker News.",
-   "points": 254,
-   "discussion": "https://news.ycombinator.com/item?id=51002896"
+   "published_at": "2026-12-22T07:34:38Z",
+   "text": "304 points and 42 comments on Hacker News.",
+   "points": 304,
+   "discussion": "https://news.ycombinator.com/item?id=51002983"
   },
   {
    "title": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security…",
@@ -78,9 +78,16 @@
    "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
    "source": "Hacker News",
    "published_at": "2026-12-22T02:18:16Z",
-   "text": "640 points and 266 comments on Hacker News.",
-   "points": 640,
+   "text": "673 points and 277 comments on Hacker News.",
+   "points": 673,
    "discussion": "https://news.ycombinator.com/item?id=51000839"
+  },
+  {
+   "title": "Updating Claude’s constitution",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T18:40:56Z",
+   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
    "title": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, an…",
@@ -96,14 +103,6 @@
    "source": "Meta Newsroom",
    "published_at": "2026-12-21T21:02:35Z",
    "text": "Meta launches Muse Network, letting users' Muse agents work with those of family, friends, and colleagues to compare calendars, coordinate plans, and more. We built Muse as a step toward personal superintelligence — AI that helps you do more of what matters to you.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce…",
-   "url": "https://www.ft.com/content/ae669e4b-efb0-4e74-b0c5-8660ae4796b7?accessToken=zwAAAaM1Hb2QkdOuZp5L77BOdNOwxYZgrkeWtwE.MEUCIQD17_tgRw_YYKHD27bd8rEnk3jcDmUVZV075H5ShTs9VgIgGBA8J9uZFTs-Kz2M5C-RJ_E0VRTdIdlgNp73vkniRRY&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
-   "source": "Financial Times",
-   "published_at": "2026-12-22T05:46:11Z",
-   "text": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce models capable of doing the most economically valuable work. Please use the sharing tools found via the share button at the top or side of articles. Copying articles to share with others …",
    "via": "Techmeme"
   },
   {
