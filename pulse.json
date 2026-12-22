@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T01:32:40Z",
+ "generated_at": "2026-12-22T02:49:38Z",
  "items": [
   {
    "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding,…",
@@ -30,8 +30,8 @@
    "url": "https://commontraces.org/",
    "source": "Hacker News",
    "published_at": "2026-12-21T19:52:37Z",
-   "text": "415 points and 46 comments on Hacker News.",
-   "points": 415,
+   "text": "485 points and 53 comments on Hacker News.",
+   "points": 485,
    "discussion": "https://news.ycombinator.com/item?id=50996047"
   },
   {
@@ -61,8 +61,8 @@
    "url": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
    "source": "Hacker News",
    "published_at": "2026-12-21T18:40:23Z",
-   "text": "395 points and 87 comments on Hacker News.",
-   "points": 395,
+   "text": "397 points and 89 comments on Hacker News.",
+   "points": 397,
    "discussion": "https://news.ycombinator.com/item?id=50994725"
   },
   {
@@ -78,8 +78,8 @@
    "url": "https://openai.com/index/voyager/",
    "source": "Hacker News",
    "published_at": "2026-12-21T13:58:01Z",
-   "text": "539 points and 389 comments on Hacker News.",
-   "points": 539,
+   "text": "556 points and 398 comments on Hacker News.",
+   "points": 556,
    "discussion": "https://news.ycombinator.com/item?id=50990681"
   },
   {
@@ -90,6 +90,14 @@
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
+   "title": "OpenAI releases GPT-6.2 Cyber to select Daybreak customers, calling it its strongest model for find…",
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+   "source": "OpenAI",
+   "published_at": "2026-12-21T21:26:29Z",
+   "text": "OpenAI releases GPT-6.2 Cyber to select Daybreak customers, calling it its strongest model for finding exploits and patching bugs, even without source code. We are introducing GPT-6.2 Cyber, our strongest model for finding exploits, patching associated bugs, and redteaming the robustness of its own patches.",
+   "via": "Techmeme"
+  },
+  {
    "title": "Amazon partners with AI assistant Instinct to roll out agentic shopping recommendations to Instinct…",
    "url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping",
    "source": "About Amazon",
@@ -98,20 +106,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
-   "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
-   "source": "Hacker News",
-   "published_at": "2026-12-21T19:20:53Z",
-   "text": "175 points and 1 comments on Hacker News.",
-   "points": 175,
-   "discussion": "https://news.ycombinator.com/item?id=50995436"
-  },
-  {
-   "title": "OpenAI releases GPT-6.2 Cyber to select Daybreak customers, calling it its strongest model for find…",
-   "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
-   "source": "OpenAI",
-   "published_at": "2026-12-21T21:26:29Z",
-   "text": "OpenAI releases GPT-6.2 Cyber to select Daybreak customers, calling it its strongest model for finding exploits and patching bugs, even without source code. We are introducing GPT-6.2 Cyber, our strongest model for finding exploits, patching associated bugs, and redteaming the robustness of its own patches.",
+   "title": "Timothée Chalamet uses his SNL close to urge lawmakers to add AI “guardrails”; Chuck Schumer, Eliza…",
+   "url": "https://www.nbcnews.com/politics/congress/democrats-praise-timothee-chalamets-plea-ai-guardrails-snl-rcna615716",
+   "source": "Raquel Coronell Uribe / NBC…",
+   "published_at": "2026-12-21T10:55:42Z",
+   "text": "Timothée Chalamet uses his SNL close to urge lawmakers to add AI “guardrails”; Chuck Schumer, Elizabeth Warren, and other Democrats endorse the idea on X. Incoming Senate Majority Leader Chuck Schumer, D-N.Y., has said AI regulation will be a top priority in the new Congress.",
    "via": "Techmeme"
   },
   {
