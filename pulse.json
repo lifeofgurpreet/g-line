@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T16:48:35Z",
+ "generated_at": "2026-12-22T17:20:49Z",
  "items": [
   {
-   "title": "Claude Code's creator says “we are entering the software singularity” where “software becomes faste…",
-   "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
-   "source": "Boris Cherny / Boris Cherny…",
-   "published_at": "2026-12-22T11:06:05Z",
-   "text": "Claude Code's creator says “we are entering the software singularity” where “software becomes faster to build than to plan”, signaling “a general singularity”. In 1948, the era of software began. Starting with machine code, we began to program …",
+   "title": "Anthropic says ~50% of its AI R&D work hit Automation Level 4, where humans supervise while agents…",
+   "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+   "source": "Anthropic",
+   "published_at": "2026-12-22T11:11:05Z",
+   "text": "Anthropic says ~50% of its AI R&D work hit Automation Level 4, where humans supervise while agents execute most tasks, in November, up from under 1% in February. We're sharing an update on how AI is changing AI research at Anthropic. It builds on some of the metrics we've reported …",
    "via": "Techmeme"
   },
   {
@@ -26,13 +26,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
-   "url": "https://news.ycombinator.com/item?id=51004044",
+   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+   "url": "https://mistral.ai/news/mistral-discovery/",
    "source": "Hacker News",
-   "published_at": "2026-12-22T09:36:14Z",
-   "text": "993 points and 438 comments on Hacker News.",
-   "points": 993,
-   "discussion": "https://news.ycombinator.com/item?id=51004044"
+   "published_at": "2026-12-22T15:58:09Z",
+   "text": "297 points and 73 comments on Hacker News.",
+   "points": 297,
+   "discussion": "https://news.ycombinator.com/item?id=51008586"
   },
   {
    "title": "Piloting a speed limit on AI self-improvement",
@@ -57,13 +57,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-   "url": "https://mistral.ai/news/mistral-discovery/",
+   "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+   "url": "https://news.ycombinator.com/item?id=51004044",
    "source": "Hacker News",
-   "published_at": "2026-12-22T15:58:09Z",
-   "text": "93 points and 15 comments on Hacker News.",
-   "points": 93,
-   "discussion": "https://news.ycombinator.com/item?id=51008586"
+   "published_at": "2026-12-22T09:36:14Z",
+   "text": "1054 points and 465 comments on Hacker News.",
+   "points": 1054,
+   "discussion": "https://news.ycombinator.com/item?id=51004044"
   },
   {
    "title": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security…",
@@ -78,8 +78,8 @@
    "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
    "source": "Hacker News",
    "published_at": "2026-12-22T06:05:14Z",
-   "text": "1371 points and 408 comments on Hacker News.",
-   "points": 1371,
+   "text": "1416 points and 435 comments on Hacker News.",
+   "points": 1416,
    "discussion": "https://news.ycombinator.com/item?id=51002442"
   },
   {
@@ -90,6 +90,14 @@
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
+   "title": "Claude Code's creator says “we are entering the software singularity” where “software becomes faste…",
+   "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+   "source": "Boris Cherny / Boris Cherny…",
+   "published_at": "2026-12-22T11:06:05Z",
+   "text": "Claude Code's creator says “we are entering the software singularity” where “software becomes faster to build than to plan”, signaling “a general singularity”. In 1948, the era of software began. Starting with machine code, we began to program …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Artificial Analysis: Kimi K3.2 Flash improves on K3.1 Pro in physics and coding, matching MiniMax-M…",
    "url": "https://x.com/artificialanlys/status/2135204301094150176",
    "source": "@artificialanlys",
@@ -98,27 +106,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "AI evaluator Vals details using 200 Codex agents running GPT-Ada to build 100M-parameter language m…",
-   "url": "https://www.vals.ai/research/hand-built-language-model",
-   "source": "Geby Jaff / Vals AI",
-   "published_at": "2026-12-22T12:41:28Z",
-   "text": "AI evaluator Vals details using 200 Codex agents running GPT-Ada to build 100M-parameter language model Loch Ericht by hand in 73 hours, without training. Problem — Most of the language models you have used have been trained in much the same way. The weights were optimized using …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Meta launches Muse Network, letting users' Muse agents work with those of family, friends, and coll…",
-   "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
-   "source": "Meta Newsroom",
-   "published_at": "2026-12-21T21:02:35Z",
-   "text": "Meta launches Muse Network, letting users' Muse agents work with those of family, friends, and colleagues to compare calendars, coordinate plans, and more. We built Muse as a step toward personal superintelligence — AI that helps you do more of what matters to you.",
-   "via": "Techmeme"
-  },
-  {
    "title": "Sources: Google is testing changes to AI Overviews and AI Mode to boost ad click-throughs, includin…",
    "url": "https://www.wsj.com/tech/ai/googles-ai-powered-answers-are-squeezing-its-cash-cow-ad-business-45cd1bc1?st=wFYd59&reflink=desktopwebshare_permalink",
    "source": "Wall Street Journal",
    "published_at": "2026-12-22T11:03:38Z",
    "text": "Sources: Google is testing changes to AI Overviews and AI Mode to boost ad click-throughs, including experimenting with ad placement within AI Overviews answers. The company is testing new ad products as it tries to monetize the AI overhaul of its core search function",
+   "via": "Techmeme"
+  },
+  {
+   "title": "AI evaluator Vals details using 200 Codex agents running GPT-Ada to build 100M-parameter language m…",
+   "url": "https://www.vals.ai/research/hand-built-language-model",
+   "source": "Geby Jaff / Vals AI",
+   "published_at": "2026-12-22T12:41:28Z",
+   "text": "AI evaluator Vals details using 200 Codex agents running GPT-Ada to build 100M-parameter language model Loch Ericht by hand in 73 hours, without training. Problem — Most of the language models you have used have been trained in much the same way. The weights were optimized using …",
    "via": "Techmeme"
   }
  ],
