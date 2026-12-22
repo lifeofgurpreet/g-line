@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T08:09:11Z",
+ "generated_at": "2026-12-22T08:41:39Z",
  "items": [
   {
    "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding,…",
@@ -18,11 +18,11 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests vs. 15.6 for Claude Fable 5.2 and toppe…",
-   "url": "https://openai.com/index/voyager/",
-   "source": "OpenAI",
-   "published_at": "2026-12-21T16:31:07Z",
-   "text": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests vs. 15.6 for Claude Fable 5.2 and topped Higgsfield's new code-to-video benchmark. Resize the artwork. Use the arrow keys to move a square. Press Enter to select the next square. … What can Voyager models do?",
+   "title": "House votes 331-0 to pass a chip export control package with AI Overwatch, MATCH, and Chip Security…",
+   "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
+   "source": "Justin Papp / CNBC",
+   "published_at": "2026-12-21T22:02:42Z",
+   "text": "House votes 331-0 to pass a chip export control package with AI Overwatch, MATCH, and Chip Security acts, sending it to Trump after unanimous Senate approval. The House on Monday sent a package of export control proposals aimed at limiting China's access to advanced artificial intelligence chips …",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
    "source": "Hacker News",
    "published_at": "2026-12-22T06:05:14Z",
-   "text": "318 points and 93 comments on Hacker News.",
-   "points": 318,
+   "text": "388 points and 112 comments on Hacker News.",
+   "points": 388,
    "discussion": "https://news.ycombinator.com/item?id=51002442"
   },
   {
@@ -49,21 +49,21 @@
    "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
   },
   {
-   "title": "House votes 331-0 to pass a chip export control package with AI Overwatch, MATCH, and Chip Security…",
-   "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
-   "source": "Justin Papp / CNBC",
-   "published_at": "2026-12-21T22:02:42Z",
-   "text": "House votes 331-0 to pass a chip export control package with AI Overwatch, MATCH, and Chip Security acts, sending it to Trump after unanimous Senate approval. The House on Monday sent a package of export control proposals aimed at limiting China's access to advanced artificial intelligence chips …",
+   "title": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests vs. 15.6 for Claude Fable 5.2 and toppe…",
+   "url": "https://openai.com/index/voyager/",
+   "source": "OpenAI",
+   "published_at": "2026-12-21T16:31:07Z",
+   "text": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests vs. 15.6 for Claude Fable 5.2 and topped Higgsfield's new code-to-video benchmark. Resize the artwork. Use the arrow keys to move a square. Press Enter to select the next square. … What can Voyager models do?",
    "via": "Techmeme"
   },
   {
-   "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
-   "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+   "title": "Ask HN: Where did you move to from Claude Code",
+   "url": "https://news.ycombinator.com/item?id=51002896",
    "source": "Hacker News",
-   "published_at": "2026-12-22T02:18:16Z",
-   "text": "534 points and 201 comments on Hacker News.",
-   "points": 534,
-   "discussion": "https://news.ycombinator.com/item?id=51000839"
+   "published_at": "2026-12-22T07:21:28Z",
+   "text": "137 points and 63 comments on Hacker News.",
+   "points": 137,
+   "discussion": "https://news.ycombinator.com/item?id=51002896"
   },
   {
    "title": "Meta launches Muse Network, letting users' Muse agents work with those of family, friends, and coll…",
@@ -74,13 +74,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Ask HN: Where did you move to from Claude Code",
-   "url": "https://news.ycombinator.com/item?id=51002896",
+   "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+   "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
    "source": "Hacker News",
-   "published_at": "2026-12-22T07:21:28Z",
-   "text": "71 points and 34 comments on Hacker News.",
-   "points": 71,
-   "discussion": "https://news.ycombinator.com/item?id=51002896"
+   "published_at": "2026-12-22T02:18:16Z",
+   "text": "574 points and 219 comments on Hacker News.",
+   "points": 574,
+   "discussion": "https://news.ycombinator.com/item?id=51000839"
   },
   {
    "title": "Updating Claude’s constitution",
@@ -106,19 +106,19 @@
    "via": "Techmeme"
   },
   {
+   "title": "Amazon partners with AI assistant Instinct to roll out agentic shopping recommendations to Instinct…",
+   "url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping",
+   "source": "About Amazon",
+   "published_at": "2026-12-21T14:01:35Z",
+   "text": "Amazon partners with AI assistant Instinct to roll out agentic shopping recommendations to Instinct users across the US via iMessage and RCS messaging",
+   "via": "Techmeme"
+  },
+  {
    "title": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce…",
    "url": "https://www.ft.com/content/ae669e4b-efb0-4e74-b0c5-8660ae4796b7?accessToken=zwAAAaM1Hb2QkdOuZp5L77BOdNOwxYZgrkeWtwE.MEUCIQD17_tgRw_YYKHD27bd8rEnk3jcDmUVZV075H5ShTs9VgIgGBA8J9uZFTs-Kz2M5C-RJ_E0VRTdIdlgNp73vkniRRY&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
    "source": "Financial Times",
    "published_at": "2026-12-22T05:46:11Z",
    "text": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce models capable of doing the most economically valuable work. Please use the sharing tools found via the share button at the top or side of articles. Copying articles to share with others …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "In an end-of-the-year note to employees, Jensen Huang promises stricter oversight and says “we will…",
-   "url": "https://www.nytimes.com/2026/12/21/technology/jensen-huang-note-nvidia-employees.html?unlocked_article_code=1.ZlE.3gFs.1ogv_HWjp8HR&smid=url-share",
-   "source": "Tripp Mickle / New York Tim…",
-   "published_at": "2026-12-21T18:55:55Z",
-   "text": "In an end-of-the-year note to employees, Jensen Huang promises stricter oversight and says “we will work with policymakers to keep AI both open and safe”. In an end-of-year note, Jensen Huang promised stricter oversight after a scandal involving Chinese intelligence and urged employees to maintain a lead in A.I.",
    "via": "Techmeme"
   }
  ],
