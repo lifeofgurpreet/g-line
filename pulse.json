@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T06:03:12Z",
+ "generated_at": "2026-12-22T06:34:53Z",
  "items": [
   {
    "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding,…",
@@ -18,21 +18,21 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-21/openai-to-offer-select-customers-access-to-powerful-unreleased-ai-models",
-   "source": "Bloomberg",
-   "published_at": "2026-12-21T13:50:43Z",
-   "text": "OpenAI launches Voyager, an initiative to give select corporate and research partners like AMD and Epic early access to unreleased AI models like GPT-Ada. OpenAI is letting a select group of companies and research organizations use its powerful unreleased artificial intelligence models …",
+   "title": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests vs. 15.6 for Claude Fable 5.2 and toppe…",
+   "url": "https://openai.com/index/voyager/",
+   "source": "OpenAI",
+   "published_at": "2026-12-21T16:31:07Z",
+   "text": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests vs. 15.6 for Claude Fable 5.2 and topped Higgsfield's new code-to-video benchmark. Resize the artwork. Use the arrow keys to move a square. Press Enter to select the next square. … What can Voyager models do?",
    "via": "Techmeme"
   },
   {
-   "title": "Sitting Congress members have ties to Anthropic",
-   "url": "https://kevinnbass.github.io/anthropic-network-money-congress/",
+   "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+   "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
    "source": "Hacker News",
-   "published_at": "2026-12-22T03:33:41Z",
-   "text": "219 points and 60 comments on Hacker News.",
-   "points": 219,
-   "discussion": "https://news.ycombinator.com/item?id=51001448"
+   "published_at": "2026-12-22T02:18:16Z",
+   "text": "387 points and 164 comments on Hacker News.",
+   "points": 387,
+   "discussion": "https://news.ycombinator.com/item?id=51000839"
   },
   {
    "title": "Piloting a speed limit on AI self-improvement",
@@ -57,13 +57,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
-   "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+   "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
+   "url": "https://news.ycombinator.com/item?id=51000903",
    "source": "Hacker News",
-   "published_at": "2026-12-22T02:18:16Z",
-   "text": "337 points and 141 comments on Hacker News.",
-   "points": 337,
-   "discussion": "https://news.ycombinator.com/item?id=51000839"
+   "published_at": "2026-12-22T02:25:42Z",
+   "text": "220 points and 36 comments on Hacker News.",
+   "points": 220,
+   "discussion": "https://news.ycombinator.com/item?id=51000903"
   },
   {
    "title": "Meta launches Muse Network, letting users' Muse agents work with those of family, friends, and coll…",
@@ -74,13 +74,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
-   "url": "https://news.ycombinator.com/item?id=51000903",
+   "title": "Upload your agent logs to accelerate open-source LLM research",
+   "url": "https://commontraces.org/",
    "source": "Hacker News",
-   "published_at": "2026-12-22T02:25:42Z",
-   "text": "181 points and 24 comments on Hacker News.",
-   "points": 181,
-   "discussion": "https://news.ycombinator.com/item?id=51000903"
+   "published_at": "2026-12-21T19:52:37Z",
+   "text": "628 points and 236 comments on Hacker News.",
+   "points": 628,
+   "discussion": "https://news.ycombinator.com/item?id=50996047"
   },
   {
    "title": "Updating Claude’s constitution",
@@ -88,6 +88,14 @@
    "source": "Anthropic",
    "published_at": "2026-12-21T18:40:56Z",
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
+  },
+  {
+   "title": "Artificial Analysis: Kimi K3.2 Flash improves on K3.1 Pro in physics and coding, matching MiniMax-M…",
+   "url": "https://x.com/artificialanlys/status/2135204301094150176",
+   "source": "@artificialanlys",
+   "published_at": "2026-12-22T06:21:26Z",
+   "text": "Artificial Analysis: Kimi K3.2 Flash improves on K3.1 Pro in physics and coding, matching MiniMax-M4 in intelligence and GPT-6.3 Astra in agentic knowledge work. Kimi K3.2 Flash matches Kimi K3.1 Pro's score of 43 on the Artificial Analysis Intelligence Index @Kimi_Moonshot 's Kimi K3.2 Flash is similar in Intelligence level as MiniMax-M4 (max, 43) and 5 points ahead of DeepSeek V4.1 Flash 1214 (max, 38). Key results: ➤ Strong...",
+   "via": "Techmeme"
   },
   {
    "title": "OpenAI releases GPT-6.2 Cyber to select Daybreak customers, calling it its strongest model for find…",
@@ -98,28 +106,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "Upload your agent logs to accelerate open-source LLM research",
-   "url": "https://commontraces.org/",
-   "source": "Hacker News",
-   "published_at": "2026-12-21T19:52:37Z",
-   "text": "607 points and 232 comments on Hacker News.",
-   "points": 607,
-   "discussion": "https://news.ycombinator.com/item?id=50996047"
+   "title": "In an end-of-the-year note to employees, Jensen Huang promises stricter oversight and says “we will…",
+   "url": "https://www.nytimes.com/2026/12/21/technology/jensen-huang-note-nvidia-employees.html?unlocked_article_code=1.ZlE.3gFs.1ogv_HWjp8HR&smid=url-share",
+   "source": "Tripp Mickle / New York Tim…",
+   "published_at": "2026-12-21T18:55:55Z",
+   "text": "In an end-of-the-year note to employees, Jensen Huang promises stricter oversight and says “we will work with policymakers to keep AI both open and safe”. In an end-of-year note, Jensen Huang promised stricter oversight after a scandal involving Chinese intelligence and urged employees to maintain a lead in A.I.",
+   "via": "Techmeme"
   },
   {
    "title": "Amazon partners with AI assistant Instinct to roll out agentic shopping recommendations to Instinct…",
    "url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping",
    "source": "About Amazon",
    "published_at": "2026-12-21T14:01:35Z",
-   "text": "Amazon partners with AI assistant Instinct to roll out agentic shopping recommendations to Instinct users across the US via iMessage and RCS messaging. Alexa for Shopping brings relevant items from Amazon's broad selection of products at everyday low prices with fast delivery to Instinct …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "In an end-of-the-year note to employees, Jensen Huang promises stricter oversight and says “we will…",
-   "url": "https://www.nytimes.com/2026/12/21/technology/jensen-huang-note-nvidia-employees.html?unlocked_article_code=1.ZlE.3gFs.1ogv_HWjp8HR&smid=url-share",
-   "source": "Tripp Mickle / New York Tim…",
-   "published_at": "2026-12-21T18:55:55Z",
-   "text": "In an end-of-the-year note to employees, Jensen Huang promises stricter oversight and says “we will work with policymakers to keep AI both open and safe”. In an end-of-year note, Jensen Huang promised stricter oversight after a scandal involving Chinese intelligence and urged employees to maintain a lead in A.I.",
+   "text": "Amazon partners with AI assistant Instinct to roll out agentic shopping recommendations to Instinct users across the US via iMessage and RCS messaging",
    "via": "Techmeme"
   }
  ],
