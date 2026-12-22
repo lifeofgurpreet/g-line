@@ -44,6 +44,8 @@ test('pace waits for a meaningful rate, then projects it', async () => {
 
 test('model ids read as names', async () => {
   expect(modelName('claude-opus-5-5')).toBe('Opus 5.5')
+  expect(modelName('claude-opus-5-6')).toBe('Opus 5.6')
+  expect(modelName('claude-sonnet-5-6[1m]')).toBe('Sonnet 5.6 (1M)')
   expect(modelName('claude-sonnet-5-20260901')).toBe('Sonnet 5')
   expect(modelName('claude-fable-5-1[1m]')).toBe('Fable 5.1 (1M)')
   expect(modelName('claude-fable-5-2')).toBe('Fable 5.2')

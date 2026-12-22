@@ -858,7 +858,7 @@ test('0.29.1: an effort rule applies on the models that keep their cache across 
   // The list named the one release it was written against: Fable 5.2 fell outside it, and an effort
   // rule then waited for a cold cache that a busy or kept-warm session never has.
   for (const id of ['claude-fable-5-1', 'claude-fable-5-2', 'claude-fable-5-2[1m]', 'claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5',
-    'claude-mythos-5-1', 'claude-opus-5-6', 'claude-fable-6', 'claude-opus-6-1']) expect(effortKeepsCache(id, {})).toBe(true)
+    'claude-mythos-5-1', 'claude-opus-5-6', 'claude-opus-5-6[1m]', 'claude-sonnet-5-6', 'claude-fable-6', 'claude-opus-6-1']) expect(effortKeepsCache(id, {})).toBe(true)
   for (const id of ['claude-opus-5', 'claude-sonnet-5-20260901', 'claude-haiku-4-5', 'gpt-oss', undefined]) expect(effortKeepsCache(id, {})).toBe(false)
   // Another provider, or experimental betas off: never assumed.
   expect(effortKeepsCache('claude-fable-5-2', { bedrock: true })).toBe(false)

@@ -878,8 +878,8 @@ export function cappedEffort(current: unknown, cap: Effort | undefined): Effort 
 }
 
 /**
- * Whether a lower effort keeps the prompt cache: on Opus 5.5, Sonnet 5.5,
- * Haiku 5.5 and Fable 5.1 through the Claude API (an API key or a subscription),
+ * Whether a lower effort keeps the prompt cache: on Opus and Sonnet 5.5 and later (5.6 included),
+ * Haiku 5.5 and Fable 5.1 and later through the Claude API (an API key or a subscription),
  * as Claude Code's prompt-caching page says. Elsewhere a change of effort reads
  * the whole conversation again, so the guard waits for the cache to lapse.
  */

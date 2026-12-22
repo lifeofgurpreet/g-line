@@ -33,8 +33,9 @@ Read top to bottom:
 ## What a rule can do
 
 - **`effort`** lowers the main conversation's effort, never raises it, and applies from the
-  start of a turn to its end. On Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.1 through the
-  Claude API (an API key or a Claude subscription), Claude Code keeps the prompt cache when
+  start of a turn to its end. On Opus and Sonnet 5.5 and later (5.6 included), Haiku 5.5, and
+  Fable 5.1 and later through the Claude API (an API key or a Claude subscription), Claude
+  Code keeps the prompt cache when
   effort changes. Elsewhere (Bedrock, Vertex, Foundry, other models) a change of effort reads
   the whole conversation again, so the guard waits until the cache has gone cold, and line 2
   says `effort medium when cache cold`. The guard never switches the main model, since that
