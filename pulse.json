@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T10:45:03Z",
+ "generated_at": "2026-12-22T11:17:42Z",
  "items": [
   {
    "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding,…",
@@ -26,13 +26,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
-   "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+   "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+   "url": "https://news.ycombinator.com/item?id=51004044",
    "source": "Hacker News",
-   "published_at": "2026-12-22T06:05:14Z",
-   "text": "655 points and 168 comments on Hacker News.",
-   "points": 655,
-   "discussion": "https://news.ycombinator.com/item?id=51002442"
+   "published_at": "2026-12-22T09:36:14Z",
+   "text": "225 points and 82 comments on Hacker News.",
+   "points": 225,
+   "discussion": "https://news.ycombinator.com/item?id=51004044"
   },
   {
    "title": "Piloting a speed limit on AI self-improvement",
@@ -49,23 +49,6 @@
    "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
   },
   {
-   "title": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, an…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-22/moonshot-unveils-new-ai-model-with-focus-on-speed-affordability-mxy2v6q2",
-   "source": "Debby Wu / Bloomberg",
-   "published_at": "2026-12-22T04:03:01Z",
-   "text": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, and improved document processing, research, and video editing. China's Moonshot AI and Tencent Holdings Ltd. unveiled AI models that put emphasis on cost efficiency at a time that Washington …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "I'm canceling my Anthropic Max subscription",
-   "url": "https://news.ycombinator.com/item?id=51002983",
-   "source": "Hacker News",
-   "published_at": "2026-12-22T07:34:38Z",
-   "text": "363 points and 74 comments on Hacker News.",
-   "points": 363,
-   "discussion": "https://news.ycombinator.com/item?id=51002983"
-  },
-  {
    "title": "OpenAI says GPT-Ada scored 37.1 on GDPx's chip design tests, above 15.6 for Claude Fable 5.2, and t…",
    "url": "https://openai.com/index/voyager/",
    "source": "OpenAI",
@@ -74,11 +57,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Updating Claude’s constitution",
-   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-   "source": "Anthropic",
-   "published_at": "2026-12-21T18:40:56Z",
-   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
+   "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+   "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+   "source": "Hacker News",
+   "published_at": "2026-12-22T06:05:14Z",
+   "text": "708 points and 180 comments on Hacker News.",
+   "points": 708,
+   "discussion": "https://news.ycombinator.com/item?id=51002442"
   },
   {
    "title": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security…",
@@ -89,11 +74,34 @@
    "via": "Techmeme"
   },
   {
+   "title": "Updating Claude’s constitution",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T18:40:56Z",
+   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
+  },
+  {
+   "title": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, an…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-22/moonshot-unveils-new-ai-model-with-focus-on-speed-affordability-mxy2v6q2",
+   "source": "Debby Wu / Bloomberg",
+   "published_at": "2026-12-22T04:03:01Z",
+   "text": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, and improved document processing, research, and video editing. China's Moonshot AI and Tencent Holdings Ltd. unveiled AI models that put emphasis on cost efficiency at a time that Washington …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Meta launches Muse Network, letting users' Muse agents work with those of family, friends, and coll…",
    "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
    "source": "Meta Newsroom",
    "published_at": "2026-12-21T21:02:35Z",
    "text": "Meta launches Muse Network, letting users' Muse agents work with those of family, friends, and colleagues to compare calendars, coordinate plans, and more. We built Muse as a step toward personal superintelligence — AI that helps you do more of what matters to you.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Claude Code's creator says “we are entering the software singularity” where “software becomes faste…",
+   "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+   "source": "Boris Cherny / Boris Cherny…",
+   "published_at": "2026-12-22T11:06:05Z",
+   "text": "Claude Code's creator says “we are entering the software singularity” where “software becomes faster to build than to plan”, signaling “a general singularity”. In 1948, the era of software began. Starting with machine code, we began to program …",
    "via": "Techmeme"
   },
   {
@@ -110,14 +118,6 @@
    "source": "About Amazon",
    "published_at": "2026-12-21T14:01:35Z",
    "text": "Amazon partners with AI assistant Instinct to roll out agentic shopping recommendations to Instinct users across the US via iMessage and RCS messaging",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Reflection releases Beam 2.0 Base, an 839B-parameter MoE model, making its weights available only t…",
-   "url": "https://venturebeat.com/technology/reflection-ai-opens-access-to-beam-2-0-base-allowing-approved-enterprises-to-build-and-own-custom-post-trained-models",
-   "source": "Carl Franzen / VentureBeat",
-   "published_at": "2026-12-22T05:56:46Z",
-   "text": "Reflection releases Beam 2.0 Base, an 839B-parameter MoE model, making its weights available only through its Trusted Access Program, citing safety risks. Reflection does not claim ownership over a customer's specialized derivative model. — Reflection AI, the New York City-headquartered startup that's …",
    "via": "Techmeme"
   }
  ],
