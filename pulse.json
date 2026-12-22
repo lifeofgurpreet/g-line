@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T23:57:20Z",
+ "generated_at": "2026-12-22T00:28:55Z",
  "items": [
   {
    "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them “much more intelligent” for coding,…",
@@ -26,19 +26,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude sabotaged latest Strata release?",
-   "url": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
+   "title": "Upload your agent logs to accelerate open-source LLM research",
+   "url": "https://commontraces.org/",
    "source": "Hacker News",
-   "published_at": "2026-12-21T18:40:23Z",
-   "text": "393 points and 84 comments on Hacker News.",
-   "points": 393,
-   "discussion": "https://news.ycombinator.com/item?id=50994725"
+   "published_at": "2026-12-21T19:52:37Z",
+   "text": "325 points and 38 comments on Hacker News.",
+   "points": 325,
+   "discussion": "https://news.ycombinator.com/item?id=50996047"
   },
   {
    "title": "Piloting a speed limit on AI self-improvement",
    "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
    "source": "Anthropic",
-   "published_at": "2026-12-21T23:53:37Z",
+   "published_at": "2026-12-22T00:03:06Z",
    "text": "What we learned from holding a new frontier model back from capabilities research for 14 days."
   },
   {
@@ -57,30 +57,37 @@
    "via": "Techmeme"
   },
   {
-   "title": "Upload your agent logs to accelerate open-source LLM research",
-   "url": "https://commontraces.org/",
+   "title": "Claude sabotaged latest Strata release?",
+   "url": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
    "source": "Hacker News",
-   "published_at": "2026-12-21T19:52:37Z",
-   "text": "274 points and 36 comments on Hacker News.",
-   "points": 274,
-   "discussion": "https://news.ycombinator.com/item?id=50996047"
+   "published_at": "2026-12-21T18:40:23Z",
+   "text": "394 points and 85 comments on Hacker News.",
+   "points": 394,
+   "discussion": "https://news.ycombinator.com/item?id=50994725"
   },
   {
-   "title": "Anthropic updates Claude's constitution to add safeguards against misuse, including discouraging it…",
-   "url": "https://www.reuters.com/business/anthropic-revises-claude-constitution-curb-ai-agent-misuse-2026-12-21/",
-   "source": "Anhata Rooprai / Reuters",
-   "published_at": "2026-12-21T19:02:04Z",
-   "text": "Anthropic updates Claude's constitution to add safeguards against misuse, including discouraging it from exposing wrongdoing outside approved channels. Anthropic (ANT.O) updated Claude's guiding principles on Monday, introducing new safeguards against unauthorized actions and harmful behavior …",
+   "title": "Meta launches Muse Network, letting users' Muse agents work with those of family, friends, and coll…",
+   "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+   "source": "Meta Newsroom",
+   "published_at": "2026-12-21T21:02:35Z",
+   "text": "Meta launches Muse Network, letting users' Muse agents work with those of family, friends, and colleagues to compare calendars, coordinate plans, and more. We built Muse as a step toward personal superintelligence — AI that helps you do more of what matters to you.",
    "via": "Techmeme"
   },
   {
-   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
-   "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+   "title": "OpenAI Voyager",
+   "url": "https://openai.com/index/voyager/",
    "source": "Hacker News",
-   "published_at": "2026-12-21T19:20:53Z",
-   "text": "175 points and 1 comments on Hacker News.",
-   "points": 175,
-   "discussion": "https://news.ycombinator.com/item?id=50995436"
+   "published_at": "2026-12-21T13:58:01Z",
+   "text": "517 points and 384 comments on Hacker News.",
+   "points": 517,
+   "discussion": "https://news.ycombinator.com/item?id=50990681"
+  },
+  {
+   "title": "Updating Claude’s constitution",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T18:40:56Z",
+   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
    "title": "Amazon partners with AI assistant Instinct to roll out agentic shopping recommendations to Instinct…",
@@ -91,21 +98,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "OpenAI Voyager",
-   "url": "https://openai.com/index/voyager/",
+   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
+   "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
    "source": "Hacker News",
-   "published_at": "2026-12-21T13:58:01Z",
-   "text": "507 points and 375 comments on Hacker News.",
-   "points": 507,
-   "discussion": "https://news.ycombinator.com/item?id=50990681"
-  },
-  {
-   "title": "Meta launches Muse Network, letting users' Muse agents work with those of family, friends, and coll…",
-   "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
-   "source": "Meta Newsroom",
-   "published_at": "2026-12-21T21:02:35Z",
-   "text": "Meta launches Muse Network, letting users' Muse agents work with those of family, friends, and colleagues to compare calendars, coordinate plans, and more. We built Muse as a step toward personal superintelligence — AI that helps you do more of what matters to you.",
-   "via": "Techmeme"
+   "published_at": "2026-12-21T19:20:53Z",
+   "text": "175 points and 1 comments on Hacker News.",
+   "points": 175,
+   "discussion": "https://news.ycombinator.com/item?id=50995436"
   },
   {
    "title": "OpenAI releases GPT-6.2 Cyber to select Daybreak customers, calling it its strongest model for find…",
