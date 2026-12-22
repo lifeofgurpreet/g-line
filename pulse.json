@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T14:39:59Z",
+ "generated_at": "2026-12-22T15:12:01Z",
  "items": [
   {
    "title": "Anthropic says ~50% of its AI R&D work hit Automation Level 4, where humans supervise while agents…",
    "url": "https://www.anthropic.com/research/ai-changing-ai-research",
    "source": "Anthropic",
    "published_at": "2026-12-22T11:11:05Z",
-   "text": "Anthropic says ~50% of its AI R&D work hit Automation Level 4, where humans supervise while agents execute most tasks, in November, up from under 1% in February. We're sharing an update on how AI is changing AI research at Anthropic. It builds on some of the metrics we've reported …",
+   "text": "Anthropic says ~50% of its AI R&D work hit Automation Level 4, where humans supervise while agents execute most tasks, in November, up from under 1% in February",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://news.ycombinator.com/item?id=51004044",
    "source": "Hacker News",
    "published_at": "2026-12-22T09:36:14Z",
-   "text": "757 points and 338 comments on Hacker News.",
-   "points": 757,
+   "text": "826 points and 362 comments on Hacker News.",
+   "points": 826,
    "discussion": "https://news.ycombinator.com/item?id=51004044"
   },
   {
@@ -61,8 +61,8 @@
    "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
    "source": "Hacker News",
    "published_at": "2026-12-22T06:05:14Z",
-   "text": "1159 points and 316 comments on Hacker News.",
-   "points": 1159,
+   "text": "1215 points and 343 comments on Hacker News.",
+   "points": 1215,
    "discussion": "https://news.ycombinator.com/item?id=51002442"
   },
   {
@@ -81,19 +81,19 @@
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
-   "title": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, an…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-22/moonshot-unveils-new-ai-model-with-focus-on-speed-affordability-mxy2v6q2",
-   "source": "Debby Wu / Bloomberg",
-   "published_at": "2026-12-22T04:03:01Z",
-   "text": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, and improved document processing, research, and video editing. China's Moonshot AI and Tencent Holdings Ltd. unveiled AI models that put emphasis on cost efficiency at a time that Washington …",
-   "via": "Techmeme"
-  },
-  {
    "title": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce…",
    "url": "https://www.ft.com/content/ae669e4b-efb0-4e74-b0c5-8660ae4796b7?accessToken=zwAAAaM1Hb2QkdOuZp5L77BOdNOwxYZgrkeWtwE.MEUCIQD17_tgRw_YYKHD27bd8rEnk3jcDmUVZV075H5ShTs9VgIgGBA8J9uZFTs-Kz2M5C-RJ_E0VRTdIdlgNp73vkniRRY&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
    "source": "Financial Times",
    "published_at": "2026-12-22T05:46:11Z",
    "text": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce models capable of doing the most economically valuable work. Please use the sharing tools found via the share button at the top or side of articles. Copying articles to share with others …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, an…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-22/moonshot-unveils-new-ai-model-with-focus-on-speed-affordability-mxy2v6q2",
+   "source": "Debby Wu / Bloomberg",
+   "published_at": "2026-12-22T04:03:01Z",
+   "text": "Moonshot AI launches Kimi K3.2 Flash, its first Flash model, touting greater speed, lower costs, and improved document processing, research, and video editing. China's Moonshot AI and Tencent Holdings Ltd. unveiled AI models that put emphasis on cost efficiency at a time that Washington …",
    "via": "Techmeme"
   },
   {
@@ -105,19 +105,19 @@
    "via": "Techmeme"
   },
   {
+   "title": "Sources: Google is testing changes to AI Overviews and AI Mode to boost ad click-throughs, includin…",
+   "url": "https://www.wsj.com/tech/ai/googles-ai-powered-answers-are-squeezing-its-cash-cow-ad-business-45cd1bc1?st=wFYd59&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-22T11:03:38Z",
+   "text": "Sources: Google is testing changes to AI Overviews and AI Mode to boost ad click-throughs, including experimenting with ad placement within AI Overviews answers. The company is testing new ad products as it tries to monetize the AI overhaul of its core search function",
+   "via": "Techmeme"
+  },
+  {
    "title": "OpenAI releases GPT-6.2 Cyber to select Daybreak customers, calling it its strongest model for find…",
    "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
    "source": "OpenAI",
    "published_at": "2026-12-21T21:26:29Z",
    "text": "OpenAI releases GPT-6.2 Cyber to select Daybreak customers, calling it its strongest model for finding exploits and patching bugs, even without source code. We are introducing GPT-6.2 Cyber, our strongest model for finding exploits, patching associated bugs, and redteaming the robustness of its own patches.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Sources: ByteDance, Alibaba, Tencent, and others commit to buying 2M+ Intel Crescent Island AI chip…",
-   "url": "https://www.reuters.com/world/china/intel-wins-major-china-ai-chip-commitments-nvidia-falters-2026-12-22/",
-   "source": "Reuters",
-   "published_at": "2026-12-22T09:11:15Z",
-   "text": "Sources: ByteDance, Alibaba, Tencent, and others commit to buying 2M+ Intel Crescent Island AI chips, potentially worth $20B+, but have yet to place firm orders. Intel has won major purchase commitments for its new artificial intelligence chips in China, three people familiar with the matter said …",
    "via": "Techmeme"
   }
  ],
