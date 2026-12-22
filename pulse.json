@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T21:33:55Z",
+ "generated_at": "2026-12-22T22:05:48Z",
  "items": [
   {
-   "title": "Claude Code's creator says “we are entering the software singularity” where “software becomes faste…",
-   "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
-   "source": "Boris Cherny / Boris Cherny…",
-   "published_at": "2026-12-22T11:06:05Z",
-   "text": "Claude Code's creator says “we are entering the software singularity” where “software becomes faster to build than to plan”, signaling “a general singularity”. In 1948, the era of software began. Starting with machine code, we began to program …",
+   "title": "Anthropic says it finished training Model 8 on December 3 and details the results of its first 14-d…",
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "source": "Anthropic",
+   "published_at": "2026-12-22T09:05:13Z",
+   "text": "Anthropic says it finished training Model 8 on December 3 and details the results of its first 14-day “speed limit” waiting period aimed at slowing RSI. On November 30, we announced a small step toward a “speed limit” on using AI to build more advanced AI.",
    "via": "Techmeme"
   },
   {
@@ -18,11 +18,11 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "Anthropic says it finished training Model 8 on December 3 and details the results of its first 14-d…",
-   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
-   "source": "Anthropic",
-   "published_at": "2026-12-22T09:05:13Z",
-   "text": "Anthropic says it finished training Model 8 on December 3 and details the results of its first 14-day “speed limit” waiting period aimed at slowing RSI. On November 30, we announced a small step toward a “speed limit” on using AI to build more advanced AI.",
+   "title": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce…",
+   "url": "https://www.ft.com/content/ae669e4b-efb0-4e74-b0c5-8660ae4796b7?accessToken=zwAAAaM1Hb2QkdOuZp5L77BOdNOwxYZgrkeWtwE.MEUCIQD17_tgRw_YYKHD27bd8rEnk3jcDmUVZV075H5ShTs9VgIgGBA8J9uZFTs-Kz2M5C-RJ_E0VRTdIdlgNp73vkniRRY&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
+   "source": "Financial Times",
+   "published_at": "2026-12-22T05:46:11Z",
+   "text": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce models capable of doing the most economically valuable work. Please use the sharing tools found via the share button at the top or side of articles. Copying articles to share with others …",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://mistral.ai/news/mistral-discovery/",
    "source": "Hacker News",
    "published_at": "2026-12-22T15:58:09Z",
-   "text": "1050 points and 216 comments on Hacker News.",
-   "points": 1050,
+   "text": "1091 points and 221 comments on Hacker News.",
+   "points": 1091,
    "discussion": "https://news.ycombinator.com/item?id=51008586"
   },
   {
@@ -57,29 +57,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "Ask HN: Are you going to stop using Claude at work?",
-   "url": "https://news.ycombinator.com/item?id=51010756",
-   "source": "Hacker News",
-   "published_at": "2026-12-22T18:13:58Z",
-   "text": "423 points and 420 comments on Hacker News.",
-   "points": 423,
-   "discussion": "https://news.ycombinator.com/item?id=51010756"
-  },
-  {
-   "title": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce…",
-   "url": "https://www.ft.com/content/ae669e4b-efb0-4e74-b0c5-8660ae4796b7?accessToken=zwAAAaM1Hb2QkdOuZp5L77BOdNOwxYZgrkeWtwE.MEUCIQD17_tgRw_YYKHD27bd8rEnk3jcDmUVZV075H5ShTs9VgIgGBA8J9uZFTs-Kz2M5C-RJ_E0VRTdIdlgNp73vkniRRY&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
-   "source": "Financial Times",
-   "published_at": "2026-12-22T05:46:11Z",
-   "text": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce models capable of doing the most economically valuable work. Please use the sharing tools found via the share button at the top or side of articles. Copying articles to share with others …",
-   "via": "Techmeme"
-  },
-  {
    "title": "Claude Opus 5.6 requires data retention by default",
    "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
    "source": "Hacker News",
    "published_at": "2026-12-22T17:21:32Z",
-   "text": "550 points and 250 comments on Hacker News.",
-   "points": 550,
+   "text": "570 points and 252 comments on Hacker News.",
+   "points": 570,
    "discussion": "https://news.ycombinator.com/item?id=51009951"
   },
   {
@@ -87,17 +70,34 @@
    "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
    "source": "Justin Papp / CNBC",
    "published_at": "2026-12-21T22:02:42Z",
-   "text": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security Acts, sending it to Trump after unanimous Senate approval. The House on Monday sent a package of export control proposals aimed at limiting China's access to advanced artificial intelligence chips …",
+   "text": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security Acts, sending it to Trump after unanimous Senate approval",
    "via": "Techmeme"
   },
   {
-   "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
-   "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+   "title": "Ask HN: Are you going to stop using Claude at work?",
+   "url": "https://news.ycombinator.com/item?id=51010756",
    "source": "Hacker News",
-   "published_at": "2026-12-22T06:05:14Z",
-   "text": "1643 points and 498 comments on Hacker News.",
-   "points": 1643,
-   "discussion": "https://news.ycombinator.com/item?id=51002442"
+   "published_at": "2026-12-22T18:13:58Z",
+   "text": "443 points and 451 comments on Hacker News.",
+   "points": 443,
+   "discussion": "https://news.ycombinator.com/item?id=51010756"
+  },
+  {
+   "title": "OpenAI says every research job involving inference now needs an approved safety case, enforced via…",
+   "url": "https://openai.com/index/openai-safety-cases-update",
+   "source": "OpenAI",
+   "published_at": "2026-12-22T20:40:51Z",
+   "text": "OpenAI says every research job involving inference now needs an approved safety case, enforced via its Control Room system, following the Hugging Face incident. Since the Hugging Face incident, we have started requiring safety cases for novel research workloads.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "AI is worse for the climate than previously known",
+   "url": "https://skepticalscience.com/ai-worse-for-climate.html",
+   "source": "Hacker News",
+   "published_at": "2026-12-22T21:02:33Z",
+   "text": "100 points and 47 comments on Hacker News.",
+   "points": 100,
+   "discussion": "https://news.ycombinator.com/item?id=51013474"
   },
   {
    "title": "An interview with Jensen Huang about his return to Nvidia, the company's plans to retain ownership…",
