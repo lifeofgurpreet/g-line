@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T22:05:48Z",
+ "generated_at": "2026-12-22T22:37:53Z",
  "items": [
   {
    "title": "Anthropic says it finished training Model 8 on December 3 and details the results of its first 14-d…",
@@ -18,11 +18,11 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce…",
-   "url": "https://www.ft.com/content/ae669e4b-efb0-4e74-b0c5-8660ae4796b7?accessToken=zwAAAaM1Hb2QkdOuZp5L77BOdNOwxYZgrkeWtwE.MEUCIQD17_tgRw_YYKHD27bd8rEnk3jcDmUVZV075H5ShTs9VgIgGBA8J9uZFTs-Kz2M5C-RJ_E0VRTdIdlgNp73vkniRRY&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
-   "source": "Financial Times",
-   "published_at": "2026-12-22T05:46:11Z",
-   "text": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce models capable of doing the most economically valuable work. Please use the sharing tools found via the share button at the top or side of articles. Copying articles to share with others …",
+   "title": "Congress' chip export rules are a win for bipartisanship, OpenAI, Anthropic, and Micron, and a loss…",
+   "url": "https://punchbowl.news/article/tech/winners-losers-congress-chips-package/",
+   "source": "Punchbowl News",
+   "published_at": "2026-12-22T15:40:47Z",
+   "text": "Congress' chip export rules are a win for bipartisanship, OpenAI, Anthropic, and Micron, and a loss for Jensen Huang, the Trump administration, and China",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://mistral.ai/news/mistral-discovery/",
    "source": "Hacker News",
    "published_at": "2026-12-22T15:58:09Z",
-   "text": "1091 points and 221 comments on Hacker News.",
-   "points": 1091,
+   "text": "1134 points and 231 comments on Hacker News.",
+   "points": 1134,
    "discussion": "https://news.ycombinator.com/item?id=51008586"
   },
   {
@@ -49,6 +49,23 @@
    "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
   },
   {
+   "title": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce…",
+   "url": "https://www.ft.com/content/ae669e4b-efb0-4e74-b0c5-8660ae4796b7?accessToken=zwAAAaM1Hb2QkdOuZp5L77BOdNOwxYZgrkeWtwE.MEUCIQD17_tgRw_YYKHD27bd8rEnk3jcDmUVZV075H5ShTs9VgIgGBA8J9uZFTs-Kz2M5C-RJ_E0VRTdIdlgNp73vkniRRY&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
+   "source": "Financial Times",
+   "published_at": "2026-12-22T05:46:11Z",
+   "text": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce models capable of doing the most economically valuable work. Please use the sharing tools found via the share button at the top or side of articles. Copying articles to share with others …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Claude Opus 5.6 requires data retention by default",
+   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+   "source": "Hacker News",
+   "published_at": "2026-12-22T17:21:32Z",
+   "text": "590 points and 254 comments on Hacker News.",
+   "points": 590,
+   "discussion": "https://news.ycombinator.com/item?id=51009951"
+  },
+  {
    "title": "Congress' AI policy feels like bringing a chainsaw to surgery, as it unanimously passes chip curbs…",
    "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/it-s-hard-to-see-where-congress-is-going-with-ai-policy",
    "source": "Bloomberg",
@@ -57,37 +74,20 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Opus 5.6 requires data retention by default",
-   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
-   "source": "Hacker News",
-   "published_at": "2026-12-22T17:21:32Z",
-   "text": "570 points and 252 comments on Hacker News.",
-   "points": 570,
-   "discussion": "https://news.ycombinator.com/item?id=51009951"
-  },
-  {
-   "title": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security…",
-   "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
-   "source": "Justin Papp / CNBC",
-   "published_at": "2026-12-21T22:02:42Z",
-   "text": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security Acts, sending it to Trump after unanimous Senate approval",
-   "via": "Techmeme"
-  },
-  {
    "title": "Ask HN: Are you going to stop using Claude at work?",
    "url": "https://news.ycombinator.com/item?id=51010756",
    "source": "Hacker News",
    "published_at": "2026-12-22T18:13:58Z",
-   "text": "443 points and 451 comments on Hacker News.",
-   "points": 443,
+   "text": "451 points and 459 comments on Hacker News.",
+   "points": 451,
    "discussion": "https://news.ycombinator.com/item?id=51010756"
   },
   {
-   "title": "OpenAI says every research job involving inference now needs an approved safety case, enforced via…",
-   "url": "https://openai.com/index/openai-safety-cases-update",
-   "source": "OpenAI",
-   "published_at": "2026-12-22T20:40:51Z",
-   "text": "OpenAI says every research job involving inference now needs an approved safety case, enforced via its Control Room system, following the Hugging Face incident. Since the Hugging Face incident, we have started requiring safety cases for novel research workloads.",
+   "title": "Report: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model…",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "source": "METR",
+   "published_at": "2026-12-22T19:35:56Z",
+   "text": "Report: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model development pipeline undetected, if motivated to do so. Primary assessment window: Mid-October - early December … Executive summary — Overview — Between October 8 and December 11 …",
    "via": "Techmeme"
   },
   {
@@ -95,8 +95,8 @@
    "url": "https://skepticalscience.com/ai-worse-for-climate.html",
    "source": "Hacker News",
    "published_at": "2026-12-22T21:02:33Z",
-   "text": "100 points and 47 comments on Hacker News.",
-   "points": 100,
+   "text": "136 points and 61 comments on Hacker News.",
+   "points": 136,
    "discussion": "https://news.ycombinator.com/item?id=51013474"
   },
   {
@@ -108,19 +108,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "Report: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model…",
-   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
-   "source": "METR",
-   "published_at": "2026-12-22T19:35:56Z",
-   "text": "Report: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model development pipeline undetected, if motivated to do so. Primary assessment window: Mid-October - early December … Executive summary — Overview — Between October 8 and December 11 …",
+   "title": "OpenAI says every research job involving inference now needs an approved safety case, enforced via…",
+   "url": "https://openai.com/index/openai-safety-cases-update",
+   "source": "OpenAI",
+   "published_at": "2026-12-22T20:40:51Z",
+   "text": "OpenAI says every research job involving inference now needs an approved safety case, enforced via its Control Room system, following the Hugging Face incident. Since the Hugging Face incident, we have started requiring safety cases for novel research workloads.",
    "via": "Techmeme"
   },
   {
-   "title": "Artificial Analysis: Kimi K3.2 Flash improves on K3.1 Pro in physics and coding, matching MiniMax-M…",
-   "url": "https://x.com/artificialanlys/status/2135204301094150176",
-   "source": "@artificialanlys",
-   "published_at": "2026-12-22T06:21:26Z",
-   "text": "Artificial Analysis: Kimi K3.2 Flash improves on K3.1 Pro in physics and coding, matching MiniMax-M4 in intelligence and GPT-6.3 Astra in agentic knowledge work. Kimi K3.2 Flash matches Kimi K3.1 Pro's score of 43 on the Artificial Analysis Intelligence Index @Kimi_Moonshot 's Kimi K3.2 Flash is similar in Intelligence level as MiniMax-M4 (max, 43) and 5 points ahead of DeepSeek V4.1 Flash 1214 (max, 38). Key results: ➤ Strong...",
+   "title": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still…",
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/brian-armstrong-s-hard-truth-about-crypto-doesn-t-go-down-easy",
+   "source": "Muyao Shen / Bloomberg",
+   "published_at": "2026-12-22T22:25:52Z",
+   "text": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still lists hundreds of tokens and say his realization came late. For years, Coinbase helped turn up the volume. … Muyao Shen writes about the backlash triggered by Brian Armstrong declaring …",
    "via": "Techmeme"
   }
  ],
