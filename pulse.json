@@ -1,14 +1,38 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T08:46:23Z",
+ "generated_at": "2026-12-23T09:18:17Z",
  "items": [
   {
-   "title": "Report: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model…",
+   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
+   "source": "Bloomberg",
+   "published_at": "2026-12-23T00:40:50Z",
+   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin. Bitcoin rallied after Anthropic published research on GitHub, a popular collaboration platform for software developers …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Claude Code 2.1.357 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
+   "source": "Claude Code releases",
+   "published_at": "2026-12-23T03:05:04Z",
+   "text": "Bug fixes and reliability improvements"
+  },
+  {
+   "title": "Analysis: Anthropic's frontier internal models could plausibly have sabotaged its oversight and mod…",
    "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
    "source": "METR",
    "published_at": "2026-12-22T19:35:56Z",
-   "text": "Report: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model development pipeline undetected, if motivated to do so. Primary assessment window: Mid-October - early December … Executive summary — Overview — Between October 8 and December 11 …",
+   "text": "Analysis: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model development pipeline undetected, if motivated to do so. Primary assessment window: Mid-October - early December … Executive summary — Overview — Between October 8 and December 11 …",
    "via": "Techmeme"
+  },
+  {
+   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+   "url": "https://mistral.ai/news/mistral-discovery/",
+   "source": "Hacker News",
+   "published_at": "2026-12-22T15:58:09Z",
+   "text": "1488 points and 307 comments on Hacker News.",
+   "points": 1488,
+   "discussion": "https://news.ycombinator.com/item?id=51008586"
   },
   {
    "title": "Piloting a speed limit on AI self-improvement",
@@ -18,21 +42,45 @@
    "text": "What we learned from holding a new frontier model back from capabilities research for 14 days."
   },
   {
-   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
-   "source": "Muyao Shen / Bloomberg",
-   "published_at": "2026-12-23T00:40:50Z",
-   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin. Bitcoin rallied after Anthropic published research on GitHub, a popular collaboration platform for software developers …",
+   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-21T23:47:39Z",
+   "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
+  },
+  {
+   "title": "Ivanti takes its entire cloud-hosted IT Service Management platform offline after an AI-powered att…",
+   "url": "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108",
+   "source": "Carly Page / The Register",
+   "published_at": "2026-12-23T04:50:56Z",
+   "text": "Ivanti takes its entire cloud-hosted IT Service Management platform offline after an AI-powered attack gives hackers access to customers' IT credentials. Stolen application credentials used to rifle through customers' Microsoft environments, with no timeline for service restoration",
    "via": "Techmeme"
   },
   {
-   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-   "url": "https://mistral.ai/news/mistral-discovery/",
+   "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+   "url": "https://news.ycombinator.com/item?id=51016411",
    "source": "Hacker News",
-   "published_at": "2026-12-22T15:58:09Z",
-   "text": "1479 points and 304 comments on Hacker News.",
-   "points": 1479,
-   "discussion": "https://news.ycombinator.com/item?id=51008586"
+   "published_at": "2026-12-23T00:28:03Z",
+   "text": "491 points and 54 comments on Hacker News.",
+   "points": 491,
+   "discussion": "https://news.ycombinator.com/item?id=51016411"
+  },
+  {
+   "title": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still…",
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/brian-armstrong-s-hard-truth-about-crypto-doesn-t-go-down-easy",
+   "source": "Muyao Shen / Bloomberg",
+   "published_at": "2026-12-22T22:25:52Z",
+   "text": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still lists hundreds of tokens and say his realization came late. For years, Coinbase helped turn up the volume. … Muyao Shen writes about the backlash triggered by Brian Armstrong declaring …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+   "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+   "source": "Hacker News",
+   "published_at": "2026-12-22T06:05:14Z",
+   "text": "1709 points and 515 comments on Hacker News.",
+   "points": 1709,
+   "discussion": "https://news.ycombinator.com/item?id=51002442"
   },
   {
    "title": "Updating Claude’s constitution",
@@ -42,28 +90,12 @@
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
-   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-21T23:47:39Z",
-   "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
-  },
-  {
-   "title": "Ivanti takes its entire cloud-hosted IT Service Management (ITSM) platform offline after an AI-powe…",
-   "url": "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108",
-   "source": "Carly Page / The Register",
-   "published_at": "2026-12-23T04:50:56Z",
-   "text": "Ivanti takes its entire cloud-hosted IT Service Management (ITSM) platform offline after an AI-powered attack gives hackers access to customers' IT credentials. Stolen application credentials used to rifle through customers' Microsoft environments, with no timeline for service restoration",
+   "title": "How AI researcher Andrew Gritsevskiy stumbled upon public open-source files with disguised referenc…",
+   "url": "https://www.wsj.com/tech/the-accidental-detective-who-discovered-banned-nvidia-chips-inside-china-e2f11312?st=mHrJHQ&reflink=desktopwebshare_permalink",
+   "source": "Stu Woo / Wall Street Journ…",
+   "published_at": "2026-12-23T04:10:59Z",
+   "text": "How AI researcher Andrew Gritsevskiy stumbled upon public open-source files with disguised references to restricted Nvidia AI chips used by Alibaba inside China. San Francisco startup founder stumbles upon files indicating Alibaba has cutting-edge hardware",
    "via": "Techmeme"
-  },
-  {
-   "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
-   "url": "https://news.ycombinator.com/item?id=51016411",
-   "source": "Hacker News",
-   "published_at": "2026-12-23T00:28:03Z",
-   "text": "475 points and 52 comments on Hacker News.",
-   "points": 475,
-   "discussion": "https://news.ycombinator.com/item?id=51016411"
   },
   {
    "title": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostea…",
@@ -72,15 +104,6 @@
    "published_at": "2026-12-23T05:41:02Z",
    "text": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's “Hot” list. Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says.",
    "via": "Techmeme"
-  },
-  {
-   "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
-   "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
-   "source": "Hacker News",
-   "published_at": "2026-12-22T06:05:14Z",
-   "text": "1708 points and 515 comments on Hacker News.",
-   "points": 1708,
-   "discussion": "https://news.ycombinator.com/item?id=51002442"
   },
   {
    "title": "An interview with Jensen Huang about his return to Nvidia, the company's plans to retain ownership…",
@@ -96,30 +119,6 @@
    "source": "OpenAI",
    "published_at": "2026-12-22T20:40:51Z",
    "text": "OpenAI says every research job involving inference now needs an approved safety case, enforced via its Control Room system, following the Hugging Face incident. Since the Hugging Face incident, we have started requiring safety cases for novel research workloads.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Congress' AI policy feels like bringing a chainsaw to surgery, as it unanimously passes chip curbs…",
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/it-s-hard-to-see-where-congress-is-going-with-ai-policy",
-   "source": "Bloomberg",
-   "published_at": "2026-12-22T18:30:55Z",
-   "text": "Congress' AI policy feels like bringing a chainsaw to surgery, as it unanimously passes chip curbs and Democrats seek DOJ scrutiny of Nvidia's Hugging Face deal. Like bringing a chainsaw to a surgery. … Hello and welcome to the newsletter, a grab bag of daily content from the Odd Lots universe.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Grammarly parent Superhuman settles a suit by agreeing to pay $3M-$3.5M over Expert Review, which g…",
-   "url": "https://www.nytimes.com/2026/12/22/business/grammarly-authors-ai-lawsuit-settled.html?unlocked_article_code=1.Z1E.ACHj.eXPmJyuGiAG7&smid=url-share",
-   "source": "Noam Scheiber / New York Ti…",
-   "published_at": "2026-12-22T20:55:54Z",
-   "text": "Grammarly parent Superhuman settles a suit by agreeing to pay $3M-$3.5M over Expert Review, which gave AI advice “inspired by” real writers without permission. A group of prominent writers had accused the company of appropriating their identities through an artificial intelligence editing service for users.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still…",
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/brian-armstrong-s-hard-truth-about-crypto-doesn-t-go-down-easy",
-   "source": "Muyao Shen / Bloomberg",
-   "published_at": "2026-12-22T22:25:52Z",
-   "text": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still lists hundreds of tokens and say his realization came late. For years, Coinbase helped turn up the volume. … Muyao Shen writes about the backlash triggered by Brian Armstrong declaring …",
    "via": "Techmeme"
   }
  ],
