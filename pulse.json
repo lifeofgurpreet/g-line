@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T21:29:03Z",
+ "generated_at": "2026-12-23T22:00:57Z",
  "items": [
   {
    "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
@@ -18,11 +18,11 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
-   "source": "Bloomberg",
-   "published_at": "2026-12-23T00:40:50Z",
-   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin. Bitcoin rallied after Anthropic published research on GitHub, a popular collaboration platform for software developers …",
+   "title": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other cust…",
+   "url": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html?unlocked_article_code=1.aFE.47TW.6K9VZkj_FUt7&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-23T10:46:49Z",
+   "text": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other customers combined; SpaceX is set to buy ~$250B of chips in 2027. The two tech titans have fostered a mutually beneficial friendship, but tensions have surfaced in private.",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://news.ycombinator.com/item?id=51019938",
    "source": "Hacker News",
    "published_at": "2026-12-23T08:07:08Z",
-   "text": "1559 points and 691 comments on Hacker News.",
-   "points": 1559,
+   "text": "1562 points and 696 comments on Hacker News.",
+   "points": 1562,
    "discussion": "https://news.ycombinator.com/item?id=51019938"
   },
   {
@@ -49,23 +49,6 @@
    "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
   },
   {
-   "title": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other cust…",
-   "url": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html?unlocked_article_code=1.aFE.47TW.6K9VZkj_FUt7&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-23T10:46:49Z",
-   "text": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other customers combined; SpaceX is set to buy ~$250B of chips in 2027. The two tech titans have fostered a mutually beneficial friendship, but tensions have surfaced in private.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
-   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
-   "source": "Hacker News",
-   "published_at": "2026-12-23T17:46:50Z",
-   "text": "225 points and 105 comments on Hacker News.",
-   "points": 225,
-   "discussion": "https://news.ycombinator.com/item?id=51026332"
-  },
-  {
    "title": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks…",
    "url": "https://www.calcalistech.com/ctechnews/article/cn64e4wv6",
    "source": "Meir Orbach / CTech",
@@ -74,12 +57,29 @@
    "via": "Techmeme"
   },
   {
+   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+   "source": "Hacker News",
+   "published_at": "2026-12-23T17:46:50Z",
+   "text": "253 points and 126 comments on Hacker News.",
+   "points": 253,
+   "discussion": "https://news.ycombinator.com/item?id=51026332"
+  },
+  {
+   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
+   "source": "Bloomberg",
+   "published_at": "2026-12-23T00:40:50Z",
+   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin. Bitcoin rallied after Anthropic published research on GitHub, a popular collaboration platform for software developers …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
    "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
    "source": "Hacker News",
    "published_at": "2026-12-23T13:19:20Z",
-   "text": "562 points and 177 comments on Hacker News.",
-   "points": 562,
+   "text": "563 points and 183 comments on Hacker News.",
+   "points": 563,
    "discussion": "https://news.ycombinator.com/item?id=51022703"
   },
   {
@@ -90,19 +90,11 @@
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
-   "title": "Analysis: since January 2024, top open-weight AI models that fit on a laptop have trailed frontier…",
-   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-   "source": "Avery Yen / Epoch AI",
-   "published_at": "2026-12-23T09:05:53Z",
-   "text": "Analysis: since January 2024, top open-weight AI models that fit on a laptop have trailed frontier models by 11.2 months on average; the gap is now 16.2 months. Since January 2024, the most capable open-weight models small enough to fit on a 48GB MacBook Pro took 11.2 months on average …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hack…",
-   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-   "source": "Sarah Perez / TechCrunch",
-   "published_at": "2026-12-23T21:06:18Z",
-   "text": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hackers increasingly use autonomous AI tools to carry out attacks. Internet infrastructure provider Cloudflare says that calls to its cyberattack response team have increased by 3,000% since December 1 …",
+   "title": "Sam Altman outlines principles for a federal AI agency, including focusing on a “handful of compani…",
+   "url": "https://x.com/sama/status/2135841878721589325",
+   "source": "Sam Altman / @sama",
+   "published_at": "2026-12-23T21:30:53Z",
+   "text": "Sam Altman outlines principles for a federal AI agency, including focusing on a “handful of companies” and limiting “how smart AI can be relative to people”. This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government. To be clear, OpenAI's commitment to safety does not depend on whether or how governments regulate AI....",
    "via": "Techmeme"
   },
   {
@@ -114,11 +106,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still…",
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/brian-armstrong-s-hard-truth-about-crypto-doesn-t-go-down-easy",
-   "source": "Muyao Shen / Bloomberg",
-   "published_at": "2026-12-22T22:25:52Z",
-   "text": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still lists hundreds of tokens and say his realization came late",
+   "title": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hack…",
+   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+   "source": "Sarah Perez / TechCrunch",
+   "published_at": "2026-12-23T21:06:18Z",
+   "text": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hackers increasingly use autonomous AI tools to carry out attacks. Internet infrastructure provider Cloudflare says that calls to its cyberattack response team have increased by 3,000% since December 1 …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Analysis: since January 2024, top open-weight AI models that fit on a laptop have trailed frontier…",
+   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+   "source": "Avery Yen / Epoch AI",
+   "published_at": "2026-12-23T09:05:53Z",
+   "text": "Analysis: since January 2024, top open-weight AI models that fit on a laptop have trailed frontier models by 11.2 months on average; the gap is now 16.2 months. Since January 2024, the most capable open-weight models small enough to fit on a 48GB MacBook Pro took 11.2 months on average …",
    "via": "Techmeme"
   }
  ],
