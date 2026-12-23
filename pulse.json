@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T16:43:47Z",
+ "generated_at": "2026-12-23T17:16:03Z",
  "items": [
   {
    "title": "Analysis: Anthropic's frontier internal models could plausibly have sabotaged its oversight and mod…",
    "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
    "source": "METR",
    "published_at": "2026-12-22T19:35:56Z",
-   "text": "Analysis: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model development pipeline undetected, if motivated to do so. Primary assessment window: Mid-October - early December … Executive summary — Overview — Between October 8 and December 11 …",
+   "text": "Analysis: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model development pipeline undetected, if motivated to do so",
    "via": "Techmeme"
   },
   {
@@ -18,11 +18,11 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
-   "source": "Bloomberg",
-   "published_at": "2026-12-23T00:40:50Z",
-   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin. Bitcoin rallied after Anthropic published research on GitHub, a popular collaboration platform for software developers …",
+   "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
+   "url": "https://www.redwoodresearch.org/blog/my-personal-takes-on-metrs-alignment",
+   "source": "Buck Shlegeris / Redwood Re…",
+   "published_at": "2026-12-23T16:40:55Z",
+   "text": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back key claims about how it detects and mitigates misalignment. Today, METR released their reports on the state of alignment and control at Anthropic. … It paints a picture that's …",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://news.ycombinator.com/item?id=51019938",
    "source": "Hacker News",
    "published_at": "2026-12-23T08:07:08Z",
-   "text": "1221 points and 493 comments on Hacker News.",
-   "points": 1221,
+   "text": "1293 points and 546 comments on Hacker News.",
+   "points": 1293,
    "discussion": "https://news.ycombinator.com/item?id=51019938"
   },
   {
@@ -49,6 +49,23 @@
    "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
   },
   {
+   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
+   "source": "Bloomberg",
+   "published_at": "2026-12-23T00:40:50Z",
+   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin. Bitcoin rallied after Anthropic published research on GitHub, a popular collaboration platform for software developers …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+   "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+   "source": "Hacker News",
+   "published_at": "2026-12-23T13:19:20Z",
+   "text": "322 points and 110 comments on Hacker News.",
+   "points": 322,
+   "discussion": "https://news.ycombinator.com/item?id=51022703"
+  },
+  {
    "title": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other cust…",
    "url": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html?unlocked_article_code=1.aFE.47TW.6K9VZkj_FUt7&smid=url-share",
    "source": "New York Times",
@@ -57,29 +74,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
-   "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
-   "source": "Hacker News",
-   "published_at": "2026-12-23T13:19:20Z",
-   "text": "271 points and 91 comments on Hacker News.",
-   "points": 271,
-   "discussion": "https://news.ycombinator.com/item?id=51022703"
-  },
-  {
-   "title": "Streamer xQc faces intense social media criticism for using AI on a Kick livestream to clone a phys…",
-   "url": "https://www.eurogamer.net/xqc-generative-ai-clone-basement-to-the-sky",
-   "source": "Sherif Saed / Eurogamer.net",
-   "published_at": "2026-12-23T14:50:54Z",
-   "text": "Streamer xQc faces intense social media criticism for using AI on a Kick livestream to clone a physics-based rocket-building indie game after playing its demo. “I'm really disappointed and stressed out.” — Follow Basement to the Sky … Félix “xQc” Lengyel …",
-   "via": "Techmeme"
-  },
-  {
    "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
    "url": "https://github.com/erfanzar/inferrex",
    "source": "Hacker News",
    "published_at": "2026-12-23T13:43:24Z",
-   "text": "156 points and 35 comments on Hacker News.",
-   "points": 156,
+   "text": "194 points and 44 comments on Hacker News.",
+   "points": 194,
    "discussion": "https://news.ycombinator.com/item?id=51022963"
   },
   {
@@ -90,19 +90,19 @@
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
+   "title": "Streamer xQc faces intense social media criticism for using AI on a Kick livestream to clone a phys…",
+   "url": "https://www.eurogamer.net/xqc-generative-ai-clone-basement-to-the-sky",
+   "source": "Sherif Saed / Eurogamer.net",
+   "published_at": "2026-12-23T14:50:54Z",
+   "text": "Streamer xQc faces intense social media criticism for using AI on a Kick livestream to clone a physics-based rocket-building indie game after playing its demo",
+   "via": "Techmeme"
+  },
+  {
    "title": "Ivanti takes its entire cloud-hosted IT Service Management platform offline after an AI-powered att…",
    "url": "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108",
    "source": "Carly Page / The Register",
    "published_at": "2026-12-23T04:50:56Z",
    "text": "Ivanti takes its entire cloud-hosted IT Service Management platform offline after an AI-powered attack gives hackers access to customers' IT credentials. Stolen application credentials used to rifle through customers' Microsoft environments, with no timeline for service restoration",
-   "via": "Techmeme"
-  },
-  {
-   "title": "How AI researcher Andrew Gritsevskiy stumbled upon public open-source files with disguised referenc…",
-   "url": "https://www.wsj.com/tech/the-accidental-detective-who-discovered-banned-nvidia-chips-inside-china-e2f11312?st=mHrJHQ&reflink=desktopwebshare_permalink",
-   "source": "Stu Woo / Wall Street Journ…",
-   "published_at": "2026-12-23T04:10:59Z",
-   "text": "How AI researcher Andrew Gritsevskiy stumbled upon public open-source files with disguised references to restricted Nvidia AI chips used by Alibaba inside China. San Francisco startup founder stumbles upon files indicating Alibaba has cutting-edge hardware",
    "via": "Techmeme"
   },
   {
@@ -114,11 +114,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Some Silicon Valley technologists and AI executives are turning to occult and metaphysical practiti…",
-   "url": "https://www.businessinsider.com/silicon-valley-tech-elite-hiring-witches-astrologers-2026-12",
-   "source": "Arielle Pardes / Business I…",
-   "published_at": "2026-12-23T12:21:09Z",
-   "text": "Some Silicon Valley technologists and AI executives are turning to occult and metaphysical practitioners like witches, psychics, and astrologers for guidance. Witches, psychics, and astrologers are finding lucrative and anxious clients among tech's elite.",
+   "title": "How AI researcher Andrew Gritsevskiy stumbled upon public open-source files with disguised referenc…",
+   "url": "https://www.wsj.com/tech/the-accidental-detective-who-discovered-banned-nvidia-chips-inside-china-e2f11312?st=mHrJHQ&reflink=desktopwebshare_permalink",
+   "source": "Stu Woo / Wall Street Journ…",
+   "published_at": "2026-12-23T04:10:59Z",
+   "text": "How AI researcher Andrew Gritsevskiy stumbled upon public open-source files with disguised references to restricted Nvidia AI chips used by Alibaba inside China. San Francisco startup founder stumbles upon files indicating Alibaba has cutting-edge hardware",
    "via": "Techmeme"
   }
  ],
