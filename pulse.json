@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T19:22:20Z",
+ "generated_at": "2026-12-23T19:54:06Z",
  "items": [
   {
    "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
@@ -30,8 +30,8 @@
    "url": "https://news.ycombinator.com/item?id=51019938",
    "source": "Hacker News",
    "published_at": "2026-12-23T08:07:08Z",
-   "text": "1531 points and 672 comments on Hacker News.",
-   "points": 1531,
+   "text": "1534 points and 683 comments on Hacker News.",
+   "points": 1534,
    "discussion": "https://news.ycombinator.com/item?id=51019938"
   },
   {
@@ -61,16 +61,16 @@
    "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
    "source": "Hacker News",
    "published_at": "2026-12-23T13:19:20Z",
-   "text": "551 points and 169 comments on Hacker News.",
-   "points": 551,
+   "text": "554 points and 173 comments on Hacker News.",
+   "points": 554,
    "discussion": "https://news.ycombinator.com/item?id=51022703"
   },
   {
-   "title": "An Anthropic researcher describes a “shadow company” of AI agents inside Anthropic, 10x larger than…",
-   "url": "https://x.com/saprmarks/status/2135505059924656192",
-   "source": "Samuel Marks / @saprmarks",
-   "published_at": "2026-12-23T17:06:07Z",
-   "text": "An Anthropic researcher describes a “shadow company” of AI agents inside Anthropic, 10x larger than its staff, that does most work with its own jargon and rules. Most work inside Anthropic is done by an enormous fleet of interacting multi-agent systems. It's been a few months since I've seen one of my coworkers reading or writing code. Instead Anthropic employees work by chatting with an agent that goes on to autonomously write code, run...",
+   "title": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks…",
+   "url": "https://www.calcalistech.com/ctechnews/article/cn64e4wv6",
+   "source": "Meir Orbach / CTech",
+   "published_at": "2026-12-23T19:25:59Z",
+   "text": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks to find flaws, sources say for ~$550M; Terra has raised $38M. The cybersecurity giant confirmed its agreement to acquire the Israeli company, whose AI agents simulate real-world cyberattacks and continuously test corporate defenses.",
    "via": "Techmeme"
   },
   {
@@ -78,8 +78,8 @@
    "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
    "source": "Hacker News",
    "published_at": "2026-12-23T17:46:50Z",
-   "text": "93 points and 42 comments on Hacker News.",
-   "points": 93,
+   "text": "130 points and 52 comments on Hacker News.",
+   "points": 130,
    "discussion": "https://news.ycombinator.com/item?id=51026332"
   },
   {
@@ -102,17 +102,9 @@
    "url": "https://github.com/erfanzar/inferrex",
    "source": "Hacker News",
    "published_at": "2026-12-23T13:43:24Z",
-   "text": "248 points and 69 comments on Hacker News.",
-   "points": 248,
+   "text": "261 points and 71 comments on Hacker News.",
+   "points": 261,
    "discussion": "https://news.ycombinator.com/item?id=51022963"
-  },
-  {
-   "title": "Some Silicon Valley technologists and AI executives are turning to occult and metaphysical practiti…",
-   "url": "https://www.businessinsider.com/silicon-valley-tech-elite-hiring-witches-astrologers-2026-12",
-   "source": "Arielle Pardes / Business I…",
-   "published_at": "2026-12-23T12:21:09Z",
-   "text": "Some Silicon Valley technologists and AI executives are turning to occult and metaphysical practitioners like witches, psychics, and astrologers for guidance. Witches, psychics, and astrologers are finding lucrative and anxious clients among tech's elite.",
-   "via": "Techmeme"
   },
   {
    "title": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostea…",
@@ -120,6 +112,14 @@
    "source": "JFrog Security Research",
    "published_at": "2026-12-23T05:41:02Z",
    "text": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's “Hot” list. Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Some Silicon Valley technologists and AI executives are turning to occult and metaphysical practiti…",
+   "url": "https://www.businessinsider.com/silicon-valley-tech-elite-hiring-witches-astrologers-2026-12",
+   "source": "Arielle Pardes / Business I…",
+   "published_at": "2026-12-23T12:21:09Z",
+   "text": "Some Silicon Valley technologists and AI executives are turning to occult and metaphysical practitioners like witches, psychics, and astrologers for guidance. Witches, psychics, and astrologers are finding lucrative and anxious clients among tech's elite.",
    "via": "Techmeme"
   }
  ],
