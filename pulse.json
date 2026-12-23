@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T10:54:12Z",
+ "generated_at": "2026-12-23T11:25:42Z",
  "items": [
   {
    "title": "Analysis: Anthropic's frontier internal models could plausibly have sabotaged its oversight and mod…",
@@ -11,11 +11,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Piloting a speed limit on AI self-improvement",
-   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
-   "source": "Anthropic",
-   "published_at": "2026-12-22T00:51:34Z",
-   "text": "What we learned from holding a new frontier model back from capabilities research for 14 days."
+   "title": "Claude Code 2.1.357 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
+   "source": "Claude Code releases",
+   "published_at": "2026-12-23T03:05:04Z",
+   "text": "Bug fixes and reliability improvements"
   },
   {
    "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
@@ -30,16 +30,16 @@
    "url": "https://news.ycombinator.com/item?id=51019938",
    "source": "Hacker News",
    "published_at": "2026-12-23T08:07:08Z",
-   "text": "185 points and 51 comments on Hacker News.",
-   "points": 185,
+   "text": "253 points and 80 comments on Hacker News.",
+   "points": 253,
    "discussion": "https://news.ycombinator.com/item?id=51019938"
   },
   {
-   "title": "Updating Claude’s constitution",
-   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "title": "Piloting a speed limit on AI self-improvement",
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
    "source": "Anthropic",
-   "published_at": "2026-12-21T18:40:56Z",
-   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
+   "published_at": "2026-12-22T00:51:34Z",
+   "text": "What we learned from holding a new frontier model back from capabilities research for 14 days."
   },
   {
    "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
@@ -61,8 +61,8 @@
    "url": "https://mistral.ai/news/mistral-discovery/",
    "source": "Hacker News",
    "published_at": "2026-12-22T15:58:09Z",
-   "text": "1509 points and 309 comments on Hacker News.",
-   "points": 1509,
+   "text": "1511 points and 310 comments on Hacker News.",
+   "points": 1511,
    "discussion": "https://news.ycombinator.com/item?id=51008586"
   },
   {
@@ -74,12 +74,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "An interview with Jensen Huang about his return to Nvidia, the company's plans to retain ownership…",
-   "url": "https://www.youtube.com/watch?v=RW2ExRs1U3o",
-   "source": "No Priors on YouTube",
-   "published_at": "2026-12-22T17:50:49Z",
-   "text": "An interview with Jensen Huang about his return to Nvidia, the company's plans to retain ownership of computing infrastructure, his personal lessons, and more. NVIDIA's next chapter could reshape not just AI, but America's economy, national security, and the future of the company itself.",
-   "via": "Techmeme"
+   "title": "Updating Claude’s constitution",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T18:40:56Z",
+   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
    "title": "How AI researcher Andrew Gritsevskiy stumbled upon public open-source files with disguised referenc…",
@@ -106,19 +105,19 @@
    "via": "Techmeme"
   },
   {
+   "title": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other cust…",
+   "url": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html?unlocked_article_code=1.aFE.47TW.6K9VZkj_FUt7&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-23T10:46:49Z",
+   "text": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other customers combined; SpaceX is set to buy ~$250B of chips in 2027. The two tech titans have fostered a mutually beneficial friendship, but tensions have surfaced in private.",
+   "via": "Techmeme"
+  },
+  {
    "title": "Sources: US intelligence agencies found Nvidia Jetson chips in Iranian-made drones used to attack U…",
    "url": "https://www.nytimes.com/2026/12/22/technology/us-chips-iranian-drones.html?unlocked_article_code=1.Z1E.pjxd.PHkSRjLzJNZd&smid=nytcore-ios-share",
    "source": "New York Times",
    "published_at": "2026-12-22T21:40:52Z",
    "text": "Sources: US intelligence agencies found Nvidia Jetson chips in Iranian-made drones used to attack US forces; Iran got the chips through Southeast Asia and China",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Analysis: since January 2024, the most capable open-weight AI models that fit on a laptop matched f…",
-   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-   "source": "Avery Yen / Epoch AI",
-   "published_at": "2026-12-23T09:05:53Z",
-   "text": "Analysis: since January 2024, the most capable open-weight AI models that fit on a laptop matched frontier models' capabilities 11.2 months later on average. Since January 2024, the most capable open-weight models small enough to fit on a 48GB MacBook Pro took 11.2 months on average …",
    "via": "Techmeme"
   }
  ],
