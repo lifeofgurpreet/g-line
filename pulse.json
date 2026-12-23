@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T23:04:54Z",
+ "generated_at": "2026-12-23T23:36:09Z",
  "items": [
   {
    "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
@@ -30,8 +30,8 @@
    "url": "https://news.ycombinator.com/item?id=51027707",
    "source": "Hacker News",
    "published_at": "2026-12-23T19:26:21Z",
-   "text": "247 points and 108 comments on Hacker News.",
-   "points": 247,
+   "text": "297 points and 131 comments on Hacker News.",
+   "points": 297,
    "discussion": "https://news.ycombinator.com/item?id=51027707"
   },
   {
@@ -49,11 +49,11 @@
    "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
   },
   {
-   "title": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other cust…",
-   "url": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html?unlocked_article_code=1.aFE.47TW.6K9VZkj_FUt7&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-23T10:46:49Z",
-   "text": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other customers combined; SpaceX is set to buy ~$250B of chips in 2027. The two tech titans have fostered a mutually beneficial friendship, but tensions have surfaced in private.",
+   "title": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hack…",
+   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+   "source": "Sarah Perez / TechCrunch",
+   "published_at": "2026-12-23T21:06:18Z",
+   "text": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hackers increasingly use autonomous AI tools to carry out attacks. Internet infrastructure provider Cloudflare says that calls to its cyberattack response team have increased by 3,000% since December 1 …",
    "via": "Techmeme"
   },
   {
@@ -61,16 +61,16 @@
    "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
    "source": "Hacker News",
    "published_at": "2026-12-23T17:46:50Z",
-   "text": "289 points and 142 comments on Hacker News.",
-   "points": 289,
+   "text": "302 points and 149 comments on Hacker News.",
+   "points": 302,
    "discussion": "https://news.ycombinator.com/item?id=51026332"
   },
   {
-   "title": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hack…",
-   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-   "source": "Sarah Perez / TechCrunch",
-   "published_at": "2026-12-23T21:06:18Z",
-   "text": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hackers increasingly use autonomous AI tools to carry out attacks. Internet infrastructure provider Cloudflare says that calls to its cyberattack response team have increased by 3,000% since December 1 …",
+   "title": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other cust…",
+   "url": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html?unlocked_article_code=1.aFE.47TW.6K9VZkj_FUt7&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-23T10:46:49Z",
+   "text": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other customers combined; SpaceX is set to buy ~$250B of chips in 2027. The two tech titans have fostered a mutually beneficial friendship, but tensions have surfaced in private.",
    "via": "Techmeme"
   },
   {
@@ -90,19 +90,19 @@
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
-   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
-   "source": "Bloomberg",
-   "published_at": "2026-12-23T00:40:50Z",
-   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin. Bitcoin rallied after Anthropic published research on GitHub, a popular collaboration platform for software developers …",
-   "via": "Techmeme"
-  },
-  {
    "title": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks…",
    "url": "https://www.calcalistech.com/ctechnews/article/cn64e4wv6",
    "source": "Meir Orbach / CTech",
    "published_at": "2026-12-23T19:25:59Z",
    "text": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks to find flaws, sources say for ~$550M; Terra has raised $38M. The cybersecurity giant confirmed its agreement to acquire the Israeli company, whose AI agents simulate real-world cyberattacks and continuously test corporate defenses.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
+   "source": "Bloomberg",
+   "published_at": "2026-12-23T00:40:50Z",
+   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin",
    "via": "Techmeme"
   },
   {
@@ -114,11 +114,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostea…",
-   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
-   "source": "JFrog Security Research",
-   "published_at": "2026-12-23T05:41:02Z",
-   "text": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's “Hot” list. Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says.",
+   "title": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still…",
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/brian-armstrong-s-hard-truth-about-crypto-doesn-t-go-down-easy",
+   "source": "Muyao Shen / Bloomberg",
+   "published_at": "2026-12-22T22:25:52Z",
+   "text": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still lists hundreds of tokens and say his realization came late",
    "via": "Techmeme"
   }
  ],
