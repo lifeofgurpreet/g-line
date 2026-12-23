@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T23:40:46Z",
+ "generated_at": "2026-12-23T00:12:16Z",
  "items": [
   {
    "title": "Report: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model…",
@@ -11,18 +11,18 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Code 2.1.356 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
-   "source": "Claude Code releases",
-   "published_at": "2026-12-22T18:45:18Z",
-   "text": "Bug fixes and reliability improvements"
-  },
-  {
-   "title": "Anthropic says it finished training Model 8 on December 3 and details the results of its first 14-d…",
+   "title": "Piloting a speed limit on AI self-improvement",
    "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
    "source": "Anthropic",
-   "published_at": "2026-12-22T09:05:13Z",
-   "text": "Anthropic says it finished training Model 8 on December 3 and details the results of its first 14-day “speed limit” waiting period aimed at slowing RSI. On November 30, we announced a small step toward a “speed limit” on using AI to build more advanced AI.",
+   "published_at": "2026-12-22T00:51:34Z",
+   "text": "What we learned from holding a new frontier model back from capabilities research for 14 days."
+  },
+  {
+   "title": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce…",
+   "url": "https://www.ft.com/content/ae669e4b-efb0-4e74-b0c5-8660ae4796b7?accessToken=zwAAAaM1Hb2QkdOuZp5L77BOdNOwxYZgrkeWtwE.MEUCIQD17_tgRw_YYKHD27bd8rEnk3jcDmUVZV075H5ShTs9VgIgGBA8J9uZFTs-Kz2M5C-RJ_E0VRTdIdlgNp73vkniRRY&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
+   "source": "Financial Times",
+   "published_at": "2026-12-22T05:46:11Z",
+   "text": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce models capable of doing the most economically valuable work. Please use the sharing tools found via the share button at the top or side of articles. Copying articles to share with others …",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://mistral.ai/news/mistral-discovery/",
    "source": "Hacker News",
    "published_at": "2026-12-22T15:58:09Z",
-   "text": "1211 points and 247 comments on Hacker News.",
-   "points": 1211,
+   "text": "1236 points and 251 comments on Hacker News.",
+   "points": 1236,
    "discussion": "https://news.ycombinator.com/item?id=51008586"
   },
   {
@@ -49,11 +49,11 @@
    "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
   },
   {
-   "title": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security…",
-   "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
-   "source": "Justin Papp / CNBC",
-   "published_at": "2026-12-21T22:02:42Z",
-   "text": "The House votes 331-0 to pass a chip export package with the AI Overwatch, MATCH, and Chip Security Acts, sending it to Trump after unanimous Senate approval",
+   "title": "OpenAI says every research job involving inference now needs an approved safety case, enforced via…",
+   "url": "https://openai.com/index/openai-safety-cases-update",
+   "source": "OpenAI",
+   "published_at": "2026-12-22T20:40:51Z",
+   "text": "OpenAI says every research job involving inference now needs an approved safety case, enforced via its Control Room system, following the Hugging Face incident. Since the Hugging Face incident, we have started requiring safety cases for novel research workloads.",
    "via": "Techmeme"
   },
   {
@@ -61,26 +61,9 @@
    "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
    "source": "Hacker News",
    "published_at": "2026-12-22T17:21:32Z",
-   "text": "608 points and 266 comments on Hacker News.",
-   "points": 608,
+   "text": "614 points and 266 comments on Hacker News.",
+   "points": 614,
    "discussion": "https://news.ycombinator.com/item?id=51009951"
-  },
-  {
-   "title": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce…",
-   "url": "https://www.ft.com/content/ae669e4b-efb0-4e74-b0c5-8660ae4796b7?accessToken=zwAAAaM1Hb2QkdOuZp5L77BOdNOwxYZgrkeWtwE.MEUCIQD17_tgRw_YYKHD27bd8rEnk3jcDmUVZV075H5ShTs9VgIgGBA8J9uZFTs-Kz2M5C-RJ_E0VRTdIdlgNp73vkniRRY&segmentId=7d4bcc2e-e664-92ba-62e3-5590579f1902",
-   "source": "Financial Times",
-   "published_at": "2026-12-22T05:46:11Z",
-   "text": "Sources: Anthropic expects meaningful RSI as early as mid-2027, when RSI could technically produce models capable of doing the most economically valuable work. Please use the sharing tools found via the share button at the top or side of articles. Copying articles to share with others …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Ask HN: Are you going to stop using Claude at work?",
-   "url": "https://news.ycombinator.com/item?id=51010756",
-   "source": "Hacker News",
-   "published_at": "2026-12-22T18:13:58Z",
-   "text": "464 points and 463 comments on Hacker News.",
-   "points": 464,
-   "discussion": "https://news.ycombinator.com/item?id=51010756"
   },
   {
    "title": "An interview with Jensen Huang about his return to Nvidia, the company's plans to retain ownership…",
@@ -91,20 +74,37 @@
    "via": "Techmeme"
   },
   {
-   "title": "AI is worse for the climate than previously known",
-   "url": "https://skepticalscience.com/ai-worse-for-climate.html",
+   "title": "Ask HN: Are you going to stop using Claude at work?",
+   "url": "https://news.ycombinator.com/item?id=51010756",
    "source": "Hacker News",
-   "published_at": "2026-12-22T21:02:33Z",
-   "text": "197 points and 114 comments on Hacker News.",
-   "points": 197,
-   "discussion": "https://news.ycombinator.com/item?id=51013474"
+   "published_at": "2026-12-22T18:13:58Z",
+   "text": "470 points and 470 comments on Hacker News.",
+   "points": 470,
+   "discussion": "https://news.ycombinator.com/item?id=51010756"
   },
   {
-   "title": "OpenAI says every research job involving inference now needs an approved safety case, enforced via…",
-   "url": "https://openai.com/index/openai-safety-cases-update",
-   "source": "OpenAI",
-   "published_at": "2026-12-22T20:40:51Z",
-   "text": "OpenAI says every research job involving inference now needs an approved safety case, enforced via its Control Room system, following the Hugging Face incident. Since the Hugging Face incident, we have started requiring safety cases for novel research workloads.",
+   "title": "Artificial Analysis: Kimi K3.2 Flash improves on K3.1 Pro in physics and coding, matching MiniMax-M…",
+   "url": "https://x.com/artificialanlys/status/2135204301094150176",
+   "source": "@artificialanlys",
+   "published_at": "2026-12-22T06:21:26Z",
+   "text": "Artificial Analysis: Kimi K3.2 Flash improves on K3.1 Pro in physics and coding, matching MiniMax-M4 in intelligence and GPT-6.3 Astra in agentic knowledge work. Kimi K3.2 Flash matches Kimi K3.1 Pro's score of 43 on the Artificial Analysis Intelligence Index @Kimi_Moonshot 's Kimi K3.2 Flash is similar in Intelligence level as MiniMax-M4 (max, 43) and 5 points ahead of DeepSeek V4.1 Flash 1214 (max, 38). Key results: ➤ Strong...",
+   "via": "Techmeme"
+  },
+  {
+   "title": "I do not consent to be governed by AI corporations",
+   "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
+   "source": "Hacker News",
+   "published_at": "2026-12-22T19:28:08Z",
+   "text": "303 points and 99 comments on Hacker News.",
+   "points": 303,
+   "discussion": "https://news.ycombinator.com/item?id=51011848"
+  },
+  {
+   "title": "Sources: Google is testing changes to AI Overviews and AI Mode to boost ad click-throughs, includin…",
+   "url": "https://www.wsj.com/tech/ai/googles-ai-powered-answers-are-squeezing-its-cash-cow-ad-business-45cd1bc1?st=wFYd59&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-22T11:03:38Z",
+   "text": "Sources: Google is testing changes to AI Overviews and AI Mode to boost ad click-throughs, including experimenting with ad placement within AI Overviews answers. The company is testing new ad products as it tries to monetize the AI overhaul of its core search function",
    "via": "Techmeme"
   },
   {
@@ -116,11 +116,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Artificial Analysis: Kimi K3.2 Flash improves on K3.1 Pro in physics and coding, matching MiniMax-M…",
-   "url": "https://x.com/artificialanlys/status/2135204301094150176",
-   "source": "@artificialanlys",
-   "published_at": "2026-12-22T06:21:26Z",
-   "text": "Artificial Analysis: Kimi K3.2 Flash improves on K3.1 Pro in physics and coding, matching MiniMax-M4 in intelligence and GPT-6.3 Astra in agentic knowledge work. Kimi K3.2 Flash matches Kimi K3.1 Pro's score of 43 on the Artificial Analysis Intelligence Index @Kimi_Moonshot 's Kimi K3.2 Flash is similar in Intelligence level as MiniMax-M4 (max, 43) and 5 points ahead of DeepSeek V4.1 Flash 1214 (max, 38). Key results: ➤ Strong...",
+   "title": "Sources: US intelligence agencies found Nvidia Jetson chips in Iranian-made drones used to attack U…",
+   "url": "https://www.nytimes.com/2026/12/22/technology/us-chips-iranian-drones.html?unlocked_article_code=1.Z1E.pjxd.PHkSRjLzJNZd&smid=nytcore-ios-share",
+   "source": "New York Times",
+   "published_at": "2026-12-22T21:40:52Z",
+   "text": "Sources: US intelligence agencies found Nvidia Jetson chips in Iranian-made drones used to attack US forces; Iran got the chips through Southeast Asia and China. Nvidia chips were found this year in Iranian drones that were used to attack U.S. forces in the Middle East, as concerns over chip smuggling rise.",
    "via": "Techmeme"
   }
  ],
