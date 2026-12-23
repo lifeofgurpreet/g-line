@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T06:38:14Z",
+ "generated_at": "2026-12-23T07:10:52Z",
  "items": [
   {
-   "title": "Congress' AI policy feels like bringing a chainsaw to surgery, as it unanimously passes chip curbs…",
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/it-s-hard-to-see-where-congress-is-going-with-ai-policy",
-   "source": "Bloomberg",
-   "published_at": "2026-12-22T18:30:55Z",
-   "text": "Congress' AI policy feels like bringing a chainsaw to surgery, as it unanimously passes chip curbs and Democrats seek DOJ scrutiny of Nvidia's Hugging Face deal. Like bringing a chainsaw to a surgery. … Hello and welcome to the newsletter, a grab bag of daily content from the Odd Lots universe.",
+   "title": "Report: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model…",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "source": "METR",
+   "published_at": "2026-12-22T19:35:56Z",
+   "text": "Report: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model development pipeline undetected, if motivated to do so. Primary assessment window: Mid-October - early December … Executive summary — Overview — Between October 8 and December 11 …",
    "via": "Techmeme"
   },
   {
@@ -18,11 +18,11 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "Report: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model…",
-   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
-   "source": "METR",
-   "published_at": "2026-12-22T19:35:56Z",
-   "text": "Report: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model development pipeline undetected, if motivated to do so. Primary assessment window: Mid-October - early December … Executive summary — Overview — Between October 8 and December 11 …",
+   "title": "Congress' AI policy feels like bringing a chainsaw to surgery, as it unanimously passes chip curbs…",
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/it-s-hard-to-see-where-congress-is-going-with-ai-policy",
+   "source": "Bloomberg",
+   "published_at": "2026-12-22T18:30:55Z",
+   "text": "Congress' AI policy feels like bringing a chainsaw to surgery, as it unanimously passes chip curbs and Democrats seek DOJ scrutiny of Nvidia's Hugging Face deal. Like bringing a chainsaw to a surgery. … Hello and welcome to the newsletter, a grab bag of daily content from the Odd Lots universe.",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://mistral.ai/news/mistral-discovery/",
    "source": "Hacker News",
    "published_at": "2026-12-22T15:58:09Z",
-   "text": "1431 points and 285 comments on Hacker News.",
-   "points": 1431,
+   "text": "1445 points and 294 comments on Hacker News.",
+   "points": 1445,
    "discussion": "https://news.ycombinator.com/item?id=51008586"
   },
   {
@@ -61,33 +61,9 @@
    "url": "https://news.ycombinator.com/item?id=51016411",
    "source": "Hacker News",
    "published_at": "2026-12-23T00:28:03Z",
-   "text": "367 points and 36 comments on Hacker News.",
-   "points": 367,
+   "text": "391 points and 42 comments on Hacker News.",
+   "points": 391,
    "discussion": "https://news.ycombinator.com/item?id=51016411"
-  },
-  {
-   "title": "OpenAI says every research job involving inference now needs an approved safety case, enforced via…",
-   "url": "https://openai.com/index/openai-safety-cases-update",
-   "source": "OpenAI",
-   "published_at": "2026-12-22T20:40:51Z",
-   "text": "OpenAI says every research job involving inference now needs an approved safety case, enforced via its Control Room system, following the Hugging Face incident. Since the Hugging Face incident, we have started requiring safety cases for novel research workloads.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Claude Opus 5.6 requires data retention by default",
-   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
-   "source": "Hacker News",
-   "published_at": "2026-12-22T17:21:32Z",
-   "text": "644 points and 272 comments on Hacker News.",
-   "points": 644,
-   "discussion": "https://news.ycombinator.com/item?id=51009951"
-  },
-  {
-   "title": "Updating Claude’s constitution",
-   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-   "source": "Anthropic",
-   "published_at": "2026-12-21T18:40:56Z",
-   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
    "title": "An interview with Jensen Huang about his return to Nvidia, the company's plans to retain ownership…",
@@ -102,9 +78,33 @@
    "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
    "source": "Hacker News",
    "published_at": "2026-12-22T06:05:14Z",
-   "text": "1702 points and 514 comments on Hacker News.",
-   "points": 1702,
+   "text": "1704 points and 515 comments on Hacker News.",
+   "points": 1704,
    "discussion": "https://news.ycombinator.com/item?id=51002442"
+  },
+  {
+   "title": "Updating Claude’s constitution",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T18:40:56Z",
+   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
+  },
+  {
+   "title": "OpenAI says every research job involving inference now needs an approved safety case, enforced via…",
+   "url": "https://openai.com/index/openai-safety-cases-update",
+   "source": "OpenAI",
+   "published_at": "2026-12-22T20:40:51Z",
+   "text": "OpenAI says every research job involving inference now needs an approved safety case, enforced via its Control Room system, following the Hugging Face incident. Since the Hugging Face incident, we have started requiring safety cases for novel research workloads.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Claude Opus 5.6 requires data retention by default",
+   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+   "source": "Hacker News",
+   "published_at": "2026-12-22T17:21:32Z",
+   "text": "645 points and 273 comments on Hacker News.",
+   "points": 645,
+   "discussion": "https://news.ycombinator.com/item?id=51009951"
   },
   {
    "title": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostea…",
@@ -115,11 +115,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still…",
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/brian-armstrong-s-hard-truth-about-crypto-doesn-t-go-down-easy",
-   "source": "Muyao Shen / Bloomberg",
-   "published_at": "2026-12-22T22:25:52Z",
-   "text": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still lists hundreds of tokens and say his realization came late. For years, Coinbase helped turn up the volume. … Muyao Shen writes about the backlash triggered by Brian Armstrong declaring …",
+   "title": "Sources: US intelligence agencies found Nvidia Jetson chips in Iranian-made drones used to attack U…",
+   "url": "https://www.nytimes.com/2026/12/22/technology/us-chips-iranian-drones.html?unlocked_article_code=1.Z1E.pjxd.PHkSRjLzJNZd&smid=nytcore-ios-share",
+   "source": "New York Times",
+   "published_at": "2026-12-22T21:40:52Z",
+   "text": "Sources: US intelligence agencies found Nvidia Jetson chips in Iranian-made drones used to attack US forces; Iran got the chips through Southeast Asia and China. Nvidia chips were found this year in Iranian drones that were used to attack U.S. forces in the Middle East, as concerns over chip smuggling rise.",
    "via": "Techmeme"
   }
  ],
