@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T02:52:33Z",
+ "generated_at": "2026-12-23T03:25:18Z",
  "items": [
   {
    "title": "Report: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model…",
@@ -11,10 +11,10 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Code 2.1.356 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
+   "title": "Claude Code 2.1.357 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
    "source": "Claude Code releases",
-   "published_at": "2026-12-22T18:45:18Z",
+   "published_at": "2026-12-23T03:05:04Z",
    "text": "Bug fixes and reliability improvements"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://mistral.ai/news/mistral-discovery/",
    "source": "Hacker News",
    "published_at": "2026-12-22T15:58:09Z",
-   "text": "1325 points and 265 comments on Hacker News.",
-   "points": 1325,
+   "text": "1341 points and 272 comments on Hacker News.",
+   "points": 1341,
    "discussion": "https://news.ycombinator.com/item?id=51008586"
   },
   {
@@ -42,18 +42,11 @@
    "text": "What we learned from holding a new frontier model back from capabilities research for 14 days."
   },
   {
-   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-21T23:47:39Z",
-   "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
-  },
-  {
-   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
-   "source": "Muyao Shen / Bloomberg",
-   "published_at": "2026-12-23T00:40:50Z",
-   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin. Bitcoin rallied after Anthropic published research on GitHub, a popular collaboration platform for software developers …",
+   "title": "Sources: US intelligence agencies found Nvidia Jetson chips in Iranian-made drones used to attack U…",
+   "url": "https://www.nytimes.com/2026/12/22/technology/us-chips-iranian-drones.html?unlocked_article_code=1.Z1E.pjxd.PHkSRjLzJNZd&smid=nytcore-ios-share",
+   "source": "New York Times",
+   "published_at": "2026-12-22T21:40:52Z",
+   "text": "Sources: US intelligence agencies found Nvidia Jetson chips in Iranian-made drones used to attack US forces; Iran got the chips through Southeast Asia and China. Nvidia chips were found this year in Iranian drones that were used to attack U.S. forces in the Middle East, as concerns over chip smuggling rise.",
    "via": "Techmeme"
   },
   {
@@ -61,8 +54,8 @@
    "url": "https://news.ycombinator.com/item?id=51016411",
    "source": "Hacker News",
    "published_at": "2026-12-23T00:28:03Z",
-   "text": "166 points and 15 comments on Hacker News.",
-   "points": 166,
+   "text": "201 points and 24 comments on Hacker News.",
+   "points": 201,
    "discussion": "https://news.ycombinator.com/item?id=51016411"
   },
   {
@@ -78,8 +71,8 @@
    "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
    "source": "Hacker News",
    "published_at": "2026-12-22T17:21:32Z",
-   "text": "628 points and 268 comments on Hacker News.",
-   "points": 628,
+   "text": "631 points and 269 comments on Hacker News.",
+   "points": 631,
    "discussion": "https://news.ycombinator.com/item?id=51009951"
   },
   {
@@ -90,11 +83,11 @@
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
-   "title": "Sources: US intelligence agencies found Nvidia Jetson chips in Iranian-made drones used to attack U…",
-   "url": "https://www.nytimes.com/2026/12/22/technology/us-chips-iranian-drones.html?unlocked_article_code=1.Z1E.pjxd.PHkSRjLzJNZd&smid=nytcore-ios-share",
-   "source": "New York Times",
-   "published_at": "2026-12-22T21:40:52Z",
-   "text": "Sources: US intelligence agencies found Nvidia Jetson chips in Iranian-made drones used to attack US forces; Iran got the chips through Southeast Asia and China. Nvidia chips were found this year in Iranian drones that were used to attack U.S. forces in the Middle East, as concerns over chip smuggling rise.",
+   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
+   "source": "Muyao Shen / Bloomberg",
+   "published_at": "2026-12-23T00:40:50Z",
+   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin. Bitcoin rallied after Anthropic published research on GitHub, a popular collaboration platform for software developers …",
    "via": "Techmeme"
   },
   {
@@ -119,6 +112,14 @@
    "source": "Wall Street Journal",
    "published_at": "2026-12-22T11:03:38Z",
    "text": "Sources: Google is testing changes to AI Overviews and AI Mode to boost ad click-throughs, including experimenting with ad placement within AI Overviews answers. The company is testing new ad products as it tries to monetize the AI overhaul of its core search function",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Grammarly parent Superhuman settles a suit by agreeing to pay $3M-$3.5M over Expert Review, which g…",
+   "url": "https://www.nytimes.com/2026/12/22/business/grammarly-authors-ai-lawsuit-settled.html?unlocked_article_code=1.Z1E.ACHj.eXPmJyuGiAG7&smid=url-share",
+   "source": "Noam Scheiber / New York Ti…",
+   "published_at": "2026-12-22T20:55:54Z",
+   "text": "Grammarly parent Superhuman settles a suit by agreeing to pay $3M-$3.5M over Expert Review, which gave AI advice “inspired by” real writers without permission. A group of prominent writers had accused the company of appropriating their identities through an artificial intelligence editing service for users.",
    "via": "Techmeme"
   }
  ],
