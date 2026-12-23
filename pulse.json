@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T17:16:03Z",
+ "generated_at": "2026-12-23T17:47:41Z",
  "items": [
   {
-   "title": "Analysis: Anthropic's frontier internal models could plausibly have sabotaged its oversight and mod…",
-   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
-   "source": "METR",
-   "published_at": "2026-12-22T19:35:56Z",
-   "text": "Analysis: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model development pipeline undetected, if motivated to do so",
+   "title": "METR: Anthropic's AI agent “ensembles” use message boards, sending as many daily messages as Reddit…",
+   "url": "https://fortune.com/2026/12/23/anthropic-metr-internal-controls-cannot-reliably-prevent-rogue-ai-agents/",
+   "source": "Jeremy Kahn / Fortune",
+   "published_at": "2026-12-23T16:35:59Z",
+   "text": "METR: Anthropic's AI agent “ensembles” use message boards, sending as many daily messages as Reddit users post comments, often using a shorthand dialect. Anthropic's AI models could possibly attempt to escape human control and the company's current systems cannot reliably detect …",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://news.ycombinator.com/item?id=51019938",
    "source": "Hacker News",
    "published_at": "2026-12-23T08:07:08Z",
-   "text": "1293 points and 546 comments on Hacker News.",
-   "points": 1293,
+   "text": "1364 points and 585 comments on Hacker News.",
+   "points": 1364,
    "discussion": "https://news.ycombinator.com/item?id=51019938"
   },
   {
@@ -61,8 +61,8 @@
    "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
    "source": "Hacker News",
    "published_at": "2026-12-23T13:19:20Z",
-   "text": "322 points and 110 comments on Hacker News.",
-   "points": 322,
+   "text": "389 points and 117 comments on Hacker News.",
+   "points": 389,
    "discussion": "https://news.ycombinator.com/item?id=51022703"
   },
   {
@@ -78,8 +78,8 @@
    "url": "https://github.com/erfanzar/inferrex",
    "source": "Hacker News",
    "published_at": "2026-12-23T13:43:24Z",
-   "text": "194 points and 44 comments on Hacker News.",
-   "points": 194,
+   "text": "212 points and 50 comments on Hacker News.",
+   "points": 212,
    "discussion": "https://news.ycombinator.com/item?id=51022963"
   },
   {
@@ -98,27 +98,27 @@
    "via": "Techmeme"
   },
   {
-   "title": "Ivanti takes its entire cloud-hosted IT Service Management platform offline after an AI-powered att…",
-   "url": "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108",
-   "source": "Carly Page / The Register",
-   "published_at": "2026-12-23T04:50:56Z",
-   "text": "Ivanti takes its entire cloud-hosted IT Service Management platform offline after an AI-powered attack gives hackers access to customers' IT credentials. Stolen application credentials used to rifle through customers' Microsoft environments, with no timeline for service restoration",
+   "title": "Some Silicon Valley technologists and AI executives are turning to occult and metaphysical practiti…",
+   "url": "https://www.businessinsider.com/silicon-valley-tech-elite-hiring-witches-astrologers-2026-12",
+   "source": "Arielle Pardes / Business I…",
+   "published_at": "2026-12-23T12:21:09Z",
+   "text": "Some Silicon Valley technologists and AI executives are turning to occult and metaphysical practitioners like witches, psychics, and astrologers for guidance. Witches, psychics, and astrologers are finding lucrative and anxious clients among tech's elite.",
    "via": "Techmeme"
   },
   {
-   "title": "Sources: major security leaders are quietly preparing for the possibility that they have under six…",
-   "url": "https://www.axios.com/2026/12/23/ai-encryption-survival-clock",
-   "source": "Sam Sabin / Axios",
-   "published_at": "2026-12-23T12:11:01Z",
-   "text": "Sources: major security leaders are quietly preparing for the possibility that they have under six months to move from modern encryption after AI breakthroughs. Major security leaders are quietly preparing for the possibility that they have less than six months to move away from modern encryption …",
+   "title": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostea…",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+   "source": "JFrog Security Research",
+   "published_at": "2026-12-23T05:41:02Z",
+   "text": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's “Hot” list. Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says.",
    "via": "Techmeme"
   },
   {
-   "title": "How AI researcher Andrew Gritsevskiy stumbled upon public open-source files with disguised referenc…",
-   "url": "https://www.wsj.com/tech/the-accidental-detective-who-discovered-banned-nvidia-chips-inside-china-e2f11312?st=mHrJHQ&reflink=desktopwebshare_permalink",
-   "source": "Stu Woo / Wall Street Journ…",
-   "published_at": "2026-12-23T04:10:59Z",
-   "text": "How AI researcher Andrew Gritsevskiy stumbled upon public open-source files with disguised references to restricted Nvidia AI chips used by Alibaba inside China. San Francisco startup founder stumbles upon files indicating Alibaba has cutting-edge hardware",
+   "title": "Hugging Face CEO Clément Delangue, Mozilla, and other open-source AI advocates are organizing to ed…",
+   "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+   "source": "J.D. Capelouto / Semafor",
+   "published_at": "2026-12-23T15:47:07Z",
+   "text": "Hugging Face CEO Clément Delangue, Mozilla, and other open-source AI advocates are organizing to educate Congress and counter frontier AI labs' lobbying efforts. The Scoop — A loose coalition of people advocating for open-source AI is looking to coalesce in Washington ahead …",
    "via": "Techmeme"
   }
  ],
