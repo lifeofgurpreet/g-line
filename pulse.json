@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T18:19:25Z",
+ "generated_at": "2026-12-23T18:51:16Z",
  "items": [
   {
-   "title": "METR: Anthropic's AI agent “ensembles” use message boards, sending as many daily messages as Reddit…",
-   "url": "https://fortune.com/2026/12/23/anthropic-metr-internal-controls-cannot-reliably-prevent-rogue-ai-agents/",
-   "source": "Jeremy Kahn / Fortune",
-   "published_at": "2026-12-23T16:35:59Z",
-   "text": "METR: Anthropic's AI agent “ensembles” use message boards, sending as many daily messages as Reddit users post comments, often using a shorthand dialect. Anthropic's AI models could possibly attempt to escape human control and the company's current systems cannot reliably detect …",
+   "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
+   "url": "https://www.redwoodresearch.org/blog/my-personal-takes-on-metrs-alignment",
+   "source": "Buck Shlegeris / Redwood Re…",
+   "published_at": "2026-12-23T16:40:55Z",
+   "text": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back key claims about how it detects and mitigates misalignment. Today, METR released their reports on the state of alignment and control at Anthropic. … It paints a picture that's …",
    "via": "Techmeme"
   },
   {
@@ -18,11 +18,11 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "An Anthropic researcher describes a “shadow company” of AI agents inside Anthropic, 10x larger than…",
-   "url": "https://x.com/saprmarks/status/2135505059924656192",
-   "source": "Samuel Marks / @saprmarks",
-   "published_at": "2026-12-23T17:06:07Z",
-   "text": "An Anthropic researcher describes a “shadow company” of AI agents inside Anthropic, 10x larger than its staff, that does most work with its own jargon and rules. Most work inside Anthropic is done by an enormous fleet of interacting multi-agent systems. It's been a few months since I've seen one of my coworkers reading or writing code. Instead Anthropic employees work by chatting with an agent that goes on to autonomously write code, run...",
+   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
+   "source": "Bloomberg",
+   "published_at": "2026-12-23T00:40:50Z",
+   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin. Bitcoin rallied after Anthropic published research on GitHub, a popular collaboration platform for software developers …",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://news.ycombinator.com/item?id=51019938",
    "source": "Hacker News",
    "published_at": "2026-12-23T08:07:08Z",
-   "text": "1428 points and 604 comments on Hacker News.",
-   "points": 1428,
+   "text": "1495 points and 642 comments on Hacker News.",
+   "points": 1495,
    "discussion": "https://news.ycombinator.com/item?id=51019938"
   },
   {
@@ -49,11 +49,11 @@
    "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
   },
   {
-   "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
-   "url": "https://www.redwoodresearch.org/blog/my-personal-takes-on-metrs-alignment",
-   "source": "Buck Shlegeris / Redwood Re…",
-   "published_at": "2026-12-23T16:40:55Z",
-   "text": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back key claims about how it detects and mitigates misalignment. Today, METR released their reports on the state of alignment and control at Anthropic. … It paints a picture that's …",
+   "title": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other cust…",
+   "url": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html?unlocked_article_code=1.aFE.47TW.6K9VZkj_FUt7&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-23T10:46:49Z",
+   "text": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other customers combined; SpaceX is set to buy ~$250B of chips in 2027. The two tech titans have fostered a mutually beneficial friendship, but tensions have surfaced in private.",
    "via": "Techmeme"
   },
   {
@@ -61,16 +61,16 @@
    "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
    "source": "Hacker News",
    "published_at": "2026-12-23T13:19:20Z",
-   "text": "456 points and 132 comments on Hacker News.",
-   "points": 456,
+   "text": "512 points and 155 comments on Hacker News.",
+   "points": 512,
    "discussion": "https://news.ycombinator.com/item?id=51022703"
   },
   {
-   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
-   "source": "Bloomberg",
-   "published_at": "2026-12-23T00:40:50Z",
-   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin. Bitcoin rallied after Anthropic published research on GitHub, a popular collaboration platform for software developers …",
+   "title": "An Anthropic researcher describes a “shadow company” of AI agents inside Anthropic, 10x larger than…",
+   "url": "https://x.com/saprmarks/status/2135505059924656192",
+   "source": "Samuel Marks / @saprmarks",
+   "published_at": "2026-12-23T17:06:07Z",
+   "text": "An Anthropic researcher describes a “shadow company” of AI agents inside Anthropic, 10x larger than its staff, that does most work with its own jargon and rules. Most work inside Anthropic is done by an enormous fleet of interacting multi-agent systems. It's been a few months since I've seen one of my coworkers reading or writing code. Instead Anthropic employees work by chatting with an agent that goes on to autonomously write code, run...",
    "via": "Techmeme"
   },
   {
@@ -78,8 +78,8 @@
    "url": "https://github.com/erfanzar/inferrex",
    "source": "Hacker News",
    "published_at": "2026-12-23T13:43:24Z",
-   "text": "227 points and 57 comments on Hacker News.",
-   "points": 227,
+   "text": "239 points and 59 comments on Hacker News.",
+   "points": 239,
    "discussion": "https://news.ycombinator.com/item?id=51022963"
   },
   {
@@ -88,14 +88,6 @@
    "source": "Anthropic",
    "published_at": "2026-12-21T18:40:56Z",
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
-  },
-  {
-   "title": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other cust…",
-   "url": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html?unlocked_article_code=1.aFE.47TW.6K9VZkj_FUt7&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-23T10:46:49Z",
-   "text": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other customers combined; SpaceX is set to buy ~$250B of chips in 2027. The two tech titans have fostered a mutually beneficial friendship, but tensions have surfaced in private.",
-   "via": "Techmeme"
   },
   {
    "title": "Streamer xQc faces intense social media criticism for using AI on a Kick livestream to clone a phys…",
@@ -119,6 +111,14 @@
    "source": "JFrog Security Research",
    "published_at": "2026-12-23T05:41:02Z",
    "text": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's “Hot” list. Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Ivanti takes its entire cloud-hosted IT Service Management platform offline after an AI-powered att…",
+   "url": "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108",
+   "source": "Carly Page / The Register",
+   "published_at": "2026-12-23T04:50:56Z",
+   "text": "Ivanti takes its entire cloud-hosted IT Service Management platform offline after an AI-powered attack gives hackers access to customers' IT credentials. Stolen application credentials used to rifle through customers' Microsoft environments, with no timeline for service restoration",
    "via": "Techmeme"
   }
  ],
