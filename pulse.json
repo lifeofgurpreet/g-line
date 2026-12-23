@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T07:10:52Z",
+ "generated_at": "2026-12-23T07:42:28Z",
  "items": [
   {
    "title": "Report: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model…",
@@ -30,8 +30,8 @@
    "url": "https://mistral.ai/news/mistral-discovery/",
    "source": "Hacker News",
    "published_at": "2026-12-22T15:58:09Z",
-   "text": "1445 points and 294 comments on Hacker News.",
-   "points": 1445,
+   "text": "1458 points and 299 comments on Hacker News.",
+   "points": 1458,
    "discussion": "https://news.ycombinator.com/item?id=51008586"
   },
   {
@@ -61,9 +61,33 @@
    "url": "https://news.ycombinator.com/item?id=51016411",
    "source": "Hacker News",
    "published_at": "2026-12-23T00:28:03Z",
-   "text": "391 points and 42 comments on Hacker News.",
-   "points": 391,
+   "text": "421 points and 47 comments on Hacker News.",
+   "points": 421,
    "discussion": "https://news.ycombinator.com/item?id=51016411"
+  },
+  {
+   "title": "OpenAI says every research job involving inference now needs an approved safety case, enforced via…",
+   "url": "https://openai.com/index/openai-safety-cases-update",
+   "source": "OpenAI",
+   "published_at": "2026-12-22T20:40:51Z",
+   "text": "OpenAI says every research job involving inference now needs an approved safety case, enforced via its Control Room system, following the Hugging Face incident. Since the Hugging Face incident, we have started requiring safety cases for novel research workloads.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Andreessen Horowitz has invested in 'nudify' apps and sex chatbots",
+   "url": "https://www.ft.com/content/0efebbc8-b889-4637-b25b-957761dfde03",
+   "source": "Hacker News",
+   "published_at": "2026-12-23T05:33:56Z",
+   "text": "78 points and 21 comments on Hacker News.",
+   "points": 78,
+   "discussion": "https://news.ycombinator.com/item?id=51018766"
+  },
+  {
+   "title": "Updating Claude’s constitution",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T18:40:56Z",
+   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
    "title": "An interview with Jensen Huang about his return to Nvidia, the company's plans to retain ownership…",
@@ -78,33 +102,9 @@
    "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
    "source": "Hacker News",
    "published_at": "2026-12-22T06:05:14Z",
-   "text": "1704 points and 515 comments on Hacker News.",
-   "points": 1704,
+   "text": "1705 points and 515 comments on Hacker News.",
+   "points": 1705,
    "discussion": "https://news.ycombinator.com/item?id=51002442"
-  },
-  {
-   "title": "Updating Claude’s constitution",
-   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-   "source": "Anthropic",
-   "published_at": "2026-12-21T18:40:56Z",
-   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
-  },
-  {
-   "title": "OpenAI says every research job involving inference now needs an approved safety case, enforced via…",
-   "url": "https://openai.com/index/openai-safety-cases-update",
-   "source": "OpenAI",
-   "published_at": "2026-12-22T20:40:51Z",
-   "text": "OpenAI says every research job involving inference now needs an approved safety case, enforced via its Control Room system, following the Hugging Face incident. Since the Hugging Face incident, we have started requiring safety cases for novel research workloads.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Claude Opus 5.6 requires data retention by default",
-   "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
-   "source": "Hacker News",
-   "published_at": "2026-12-22T17:21:32Z",
-   "text": "645 points and 273 comments on Hacker News.",
-   "points": 645,
-   "discussion": "https://news.ycombinator.com/item?id=51009951"
   },
   {
    "title": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostea…",
