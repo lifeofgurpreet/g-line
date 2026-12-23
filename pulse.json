@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T07:42:28Z",
+ "generated_at": "2026-12-23T08:14:27Z",
  "items": [
   {
    "title": "Report: Anthropic's frontier internal models could plausibly have sabotaged its oversight and model…",
@@ -30,8 +30,8 @@
    "url": "https://mistral.ai/news/mistral-discovery/",
    "source": "Hacker News",
    "published_at": "2026-12-22T15:58:09Z",
-   "text": "1458 points and 299 comments on Hacker News.",
-   "points": 1458,
+   "text": "1469 points and 303 comments on Hacker News.",
+   "points": 1469,
    "discussion": "https://news.ycombinator.com/item?id=51008586"
   },
   {
@@ -61,8 +61,8 @@
    "url": "https://news.ycombinator.com/item?id=51016411",
    "source": "Hacker News",
    "published_at": "2026-12-23T00:28:03Z",
-   "text": "421 points and 47 comments on Hacker News.",
-   "points": 421,
+   "text": "441 points and 49 comments on Hacker News.",
+   "points": 441,
    "discussion": "https://news.ycombinator.com/item?id=51016411"
   },
   {
@@ -78,8 +78,8 @@
    "url": "https://www.ft.com/content/0efebbc8-b889-4637-b25b-957761dfde03",
    "source": "Hacker News",
    "published_at": "2026-12-23T05:33:56Z",
-   "text": "78 points and 21 comments on Hacker News.",
-   "points": 78,
+   "text": "98 points and 27 comments on Hacker News.",
+   "points": 98,
    "discussion": "https://news.ycombinator.com/item?id=51018766"
   },
   {
@@ -98,15 +98,6 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
-   "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
-   "source": "Hacker News",
-   "published_at": "2026-12-22T06:05:14Z",
-   "text": "1705 points and 515 comments on Hacker News.",
-   "points": 1705,
-   "discussion": "https://news.ycombinator.com/item?id=51002442"
-  },
-  {
    "title": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostea…",
    "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
    "source": "JFrog Security Research",
@@ -120,6 +111,14 @@
    "source": "New York Times",
    "published_at": "2026-12-22T21:40:52Z",
    "text": "Sources: US intelligence agencies found Nvidia Jetson chips in Iranian-made drones used to attack US forces; Iran got the chips through Southeast Asia and China. Nvidia chips were found this year in Iranian drones that were used to attack U.S. forces in the Middle East, as concerns over chip smuggling rise.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Ivanti takes its entire cloud-hosted IT Service Management (ITSM) platform offline after an AI-powe…",
+   "url": "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108",
+   "source": "Carly Page / The Register",
+   "published_at": "2026-12-23T04:50:56Z",
+   "text": "Ivanti takes its entire cloud-hosted IT Service Management (ITSM) platform offline after an AI-powered attack gives hackers access to customers' IT credentials. Stolen application credentials used to rifle through customers' Microsoft environments, with no timeline for service restoration",
    "via": "Techmeme"
   }
  ],
