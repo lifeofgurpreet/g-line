@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T09:50:11Z",
+ "generated_at": "2026-12-23T10:22:32Z",
  "items": [
   {
    "title": "Analysis: Anthropic's frontier internal models could plausibly have sabotaged its oversight and mod…",
@@ -11,11 +11,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Piloting a speed limit on AI self-improvement",
-   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
-   "source": "Anthropic",
-   "published_at": "2026-12-22T00:51:34Z",
-   "text": "What we learned from holding a new frontier model back from capabilities research for 14 days."
+   "title": "Claude Code 2.1.357 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
+   "source": "Claude Code releases",
+   "published_at": "2026-12-23T03:05:04Z",
+   "text": "Bug fixes and reliability improvements"
   },
   {
    "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
@@ -26,20 +26,20 @@
    "via": "Techmeme"
   },
   {
-   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-   "url": "https://mistral.ai/news/mistral-discovery/",
+   "title": "Tell HN: Claude Is Stopping My Everything",
+   "url": "https://news.ycombinator.com/item?id=51019938",
    "source": "Hacker News",
-   "published_at": "2026-12-22T15:58:09Z",
-   "text": "1497 points and 308 comments on Hacker News.",
-   "points": 1497,
-   "discussion": "https://news.ycombinator.com/item?id=51008586"
+   "published_at": "2026-12-23T08:07:08Z",
+   "text": "118 points and 25 comments on Hacker News.",
+   "points": 118,
+   "discussion": "https://news.ycombinator.com/item?id=51019938"
   },
   {
-   "title": "Updating Claude’s constitution",
-   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "title": "Piloting a speed limit on AI self-improvement",
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
    "source": "Anthropic",
-   "published_at": "2026-12-21T18:40:56Z",
-   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
+   "published_at": "2026-12-22T00:51:34Z",
+   "text": "What we learned from holding a new frontier model back from capabilities research for 14 days."
   },
   {
    "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
@@ -57,13 +57,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
-   "url": "https://news.ycombinator.com/item?id=51016411",
+   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+   "url": "https://mistral.ai/news/mistral-discovery/",
    "source": "Hacker News",
-   "published_at": "2026-12-23T00:28:03Z",
-   "text": "509 points and 54 comments on Hacker News.",
-   "points": 509,
-   "discussion": "https://news.ycombinator.com/item?id=51016411"
+   "published_at": "2026-12-22T15:58:09Z",
+   "text": "1503 points and 308 comments on Hacker News.",
+   "points": 1503,
+   "discussion": "https://news.ycombinator.com/item?id=51008586"
   },
   {
    "title": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still…",
@@ -74,21 +74,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
-   "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
-   "source": "Hacker News",
-   "published_at": "2026-12-22T06:05:14Z",
-   "text": "1710 points and 515 comments on Hacker News.",
-   "points": 1710,
-   "discussion": "https://news.ycombinator.com/item?id=51002442"
-  },
-  {
-   "title": "How AI researcher Andrew Gritsevskiy stumbled upon public open-source files with disguised referenc…",
-   "url": "https://www.wsj.com/tech/the-accidental-detective-who-discovered-banned-nvidia-chips-inside-china-e2f11312?st=mHrJHQ&reflink=desktopwebshare_permalink",
-   "source": "Stu Woo / Wall Street Journ…",
-   "published_at": "2026-12-23T04:10:59Z",
-   "text": "How AI researcher Andrew Gritsevskiy stumbled upon public open-source files with disguised references to restricted Nvidia AI chips used by Alibaba inside China. San Francisco startup founder stumbles upon files indicating Alibaba has cutting-edge hardware",
-   "via": "Techmeme"
+   "title": "Updating Claude’s constitution",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T18:40:56Z",
+   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
    "title": "An interview with Jensen Huang about his return to Nvidia, the company's plans to retain ownership…",
@@ -107,6 +97,14 @@
    "via": "Techmeme"
   },
   {
+   "title": "How AI researcher Andrew Gritsevskiy stumbled upon public open-source files with disguised referenc…",
+   "url": "https://www.wsj.com/tech/the-accidental-detective-who-discovered-banned-nvidia-chips-inside-china-e2f11312?st=mHrJHQ&reflink=desktopwebshare_permalink",
+   "source": "Stu Woo / Wall Street Journ…",
+   "published_at": "2026-12-23T04:10:59Z",
+   "text": "How AI researcher Andrew Gritsevskiy stumbled upon public open-source files with disguised references to restricted Nvidia AI chips used by Alibaba inside China. San Francisco startup founder stumbles upon files indicating Alibaba has cutting-edge hardware",
+   "via": "Techmeme"
+  },
+  {
    "title": "OpenAI says every research job involving inference now needs an approved safety case, enforced via…",
    "url": "https://openai.com/index/openai-safety-cases-update",
    "source": "OpenAI",
@@ -115,11 +113,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Grammarly parent Superhuman settles a suit by agreeing to pay $3M-$3.5M over Expert Review, which g…",
-   "url": "https://www.nytimes.com/2026/12/22/business/grammarly-authors-ai-lawsuit-settled.html?unlocked_article_code=1.Z1E.ACHj.eXPmJyuGiAG7&smid=url-share",
-   "source": "Noam Scheiber / New York Ti…",
-   "published_at": "2026-12-22T20:55:54Z",
-   "text": "Grammarly parent Superhuman settles a suit by agreeing to pay $3M-$3.5M over Expert Review, which gave AI advice “inspired by” real writers without permission. A group of prominent writers had accused the company of appropriating their identities through an artificial intelligence editing service for users.",
+   "title": "Sources: US intelligence agencies found Nvidia Jetson chips in Iranian-made drones used to attack U…",
+   "url": "https://www.nytimes.com/2026/12/22/technology/us-chips-iranian-drones.html?unlocked_article_code=1.Z1E.pjxd.PHkSRjLzJNZd&smid=nytcore-ios-share",
+   "source": "New York Times",
+   "published_at": "2026-12-22T21:40:52Z",
+   "text": "Sources: US intelligence agencies found Nvidia Jetson chips in Iranian-made drones used to attack US forces; Iran got the chips through Southeast Asia and China",
    "via": "Techmeme"
   }
  ],
