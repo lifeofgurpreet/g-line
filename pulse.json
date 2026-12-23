@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T20:25:33Z",
+ "generated_at": "2026-12-23T20:57:56Z",
  "items": [
   {
    "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
@@ -18,11 +18,11 @@
    "text": "Bug fixes and reliability improvements"
   },
   {
-   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
-   "source": "Bloomberg",
-   "published_at": "2026-12-23T00:40:50Z",
-   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin. Bitcoin rallied after Anthropic published research on GitHub, a popular collaboration platform for software developers …",
+   "title": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other cust…",
+   "url": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html?unlocked_article_code=1.aFE.47TW.6K9VZkj_FUt7&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-23T10:46:49Z",
+   "text": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other customers combined; SpaceX is set to buy ~$250B of chips in 2027. The two tech titans have fostered a mutually beneficial friendship, but tensions have surfaced in private.",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://news.ycombinator.com/item?id=51019938",
    "source": "Hacker News",
    "published_at": "2026-12-23T08:07:08Z",
-   "text": "1545 points and 680 comments on Hacker News.",
-   "points": 1545,
+   "text": "1555 points and 687 comments on Hacker News.",
+   "points": 1555,
    "discussion": "https://news.ycombinator.com/item?id=51019938"
   },
   {
@@ -49,21 +49,21 @@
    "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
   },
   {
-   "title": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other cust…",
-   "url": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html?unlocked_article_code=1.aFE.47TW.6K9VZkj_FUt7&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-23T10:46:49Z",
-   "text": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other customers combined; SpaceX is set to buy ~$250B of chips in 2027. The two tech titans have fostered a mutually beneficial friendship, but tensions have surfaced in private.",
+   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
+   "source": "Bloomberg",
+   "published_at": "2026-12-23T00:40:50Z",
+   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin. Bitcoin rallied after Anthropic published research on GitHub, a popular collaboration platform for software developers …",
    "via": "Techmeme"
   },
   {
-   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
-   "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
    "source": "Hacker News",
-   "published_at": "2026-12-23T13:19:20Z",
-   "text": "556 points and 175 comments on Hacker News.",
-   "points": 556,
-   "discussion": "https://news.ycombinator.com/item?id=51022703"
+   "published_at": "2026-12-23T17:46:50Z",
+   "text": "194 points and 91 comments on Hacker News.",
+   "points": 194,
+   "discussion": "https://news.ycombinator.com/item?id=51026332"
   },
   {
    "title": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks…",
@@ -74,13 +74,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Auditors Got a Peek Inside Anthropic. They Came Away Spooked",
-   "url": "https://www.theatlantic.com/technology/2026/12/metr-anthropic-audit/689943/",
+   "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+   "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
    "source": "Hacker News",
-   "published_at": "2026-12-23T19:02:35Z",
-   "text": "93 points and 63 comments on Hacker News.",
-   "points": 93,
-   "discussion": "https://news.ycombinator.com/item?id=51027369"
+   "published_at": "2026-12-23T13:19:20Z",
+   "text": "561 points and 177 comments on Hacker News.",
+   "points": 561,
+   "discussion": "https://news.ycombinator.com/item?id=51022703"
   },
   {
    "title": "Updating Claude’s constitution",
@@ -88,6 +88,23 @@
    "source": "Anthropic",
    "published_at": "2026-12-21T18:40:56Z",
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
+  },
+  {
+   "title": "Analysis: since January 2024, the most capable open-weight AI models that fit on a laptop matched f…",
+   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+   "source": "Avery Yen / Epoch AI",
+   "published_at": "2026-12-23T09:05:53Z",
+   "text": "Analysis: since January 2024, the most capable open-weight AI models that fit on a laptop matched frontier models' capabilities 11.2 months later on average. Since January 2024, the most capable open-weight models small enough to fit on a 48GB MacBook Pro took 11.2 months on average …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+   "url": "https://github.com/erfanzar/inferrex",
+   "source": "Hacker News",
+   "published_at": "2026-12-23T13:43:24Z",
+   "text": "271 points and 75 comments on Hacker News.",
+   "points": 271,
+   "discussion": "https://news.ycombinator.com/item?id=51022963"
   },
   {
    "title": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostea…",
@@ -98,28 +115,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
-   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
-   "source": "Hacker News",
-   "published_at": "2026-12-23T17:46:50Z",
-   "text": "164 points and 77 comments on Hacker News.",
-   "points": 164,
-   "discussion": "https://news.ycombinator.com/item?id=51026332"
-  },
-  {
    "title": "Some Silicon Valley technologists and AI executives are turning to occult and metaphysical practiti…",
    "url": "https://www.businessinsider.com/silicon-valley-tech-elite-hiring-witches-astrologers-2026-12",
    "source": "Arielle Pardes / Business I…",
    "published_at": "2026-12-23T12:21:09Z",
    "text": "Some Silicon Valley technologists and AI executives are turning to occult and metaphysical practitioners like witches, psychics, and astrologers for guidance. Witches, psychics, and astrologers are finding lucrative and anxious clients among tech's elite.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Ivanti takes its entire cloud-hosted IT Service Management platform offline after an AI-powered att…",
-   "url": "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108",
-   "source": "Carly Page / The Register",
-   "published_at": "2026-12-23T04:50:56Z",
-   "text": "Ivanti takes its entire cloud-hosted IT Service Management platform offline after an AI-powered attack gives hackers access to customers' IT credentials. Stolen application credentials used to rifle through customers' Microsoft environments, with no timeline for service restoration",
    "via": "Techmeme"
   }
  ],
