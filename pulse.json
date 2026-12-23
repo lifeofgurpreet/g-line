@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T18:51:16Z",
+ "generated_at": "2026-12-23T19:22:20Z",
  "items": [
   {
    "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
@@ -26,12 +26,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "Tell HN: Claude Is Stopping My Everything",
+   "title": "Tell HN: Claude is stopping my everything",
    "url": "https://news.ycombinator.com/item?id=51019938",
    "source": "Hacker News",
    "published_at": "2026-12-23T08:07:08Z",
-   "text": "1495 points and 642 comments on Hacker News.",
-   "points": 1495,
+   "text": "1531 points and 672 comments on Hacker News.",
+   "points": 1531,
    "discussion": "https://news.ycombinator.com/item?id=51019938"
   },
   {
@@ -61,8 +61,8 @@
    "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
    "source": "Hacker News",
    "published_at": "2026-12-23T13:19:20Z",
-   "text": "512 points and 155 comments on Hacker News.",
-   "points": 512,
+   "text": "551 points and 169 comments on Hacker News.",
+   "points": 551,
    "discussion": "https://news.ycombinator.com/item?id=51022703"
   },
   {
@@ -74,13 +74,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
-   "url": "https://github.com/erfanzar/inferrex",
+   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
    "source": "Hacker News",
-   "published_at": "2026-12-23T13:43:24Z",
-   "text": "239 points and 59 comments on Hacker News.",
-   "points": 239,
-   "discussion": "https://news.ycombinator.com/item?id=51022963"
+   "published_at": "2026-12-23T17:46:50Z",
+   "text": "93 points and 42 comments on Hacker News.",
+   "points": 93,
+   "discussion": "https://news.ycombinator.com/item?id=51026332"
   },
   {
    "title": "Updating Claude’s constitution",
@@ -98,6 +98,15 @@
    "via": "Techmeme"
   },
   {
+   "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+   "url": "https://github.com/erfanzar/inferrex",
+   "source": "Hacker News",
+   "published_at": "2026-12-23T13:43:24Z",
+   "text": "248 points and 69 comments on Hacker News.",
+   "points": 248,
+   "discussion": "https://news.ycombinator.com/item?id=51022963"
+  },
+  {
    "title": "Some Silicon Valley technologists and AI executives are turning to occult and metaphysical practiti…",
    "url": "https://www.businessinsider.com/silicon-valley-tech-elite-hiring-witches-astrologers-2026-12",
    "source": "Arielle Pardes / Business I…",
@@ -111,14 +120,6 @@
    "source": "JFrog Security Research",
    "published_at": "2026-12-23T05:41:02Z",
    "text": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's “Hot” list. Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Ivanti takes its entire cloud-hosted IT Service Management platform offline after an AI-powered att…",
-   "url": "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108",
-   "source": "Carly Page / The Register",
-   "published_at": "2026-12-23T04:50:56Z",
-   "text": "Ivanti takes its entire cloud-hosted IT Service Management platform offline after an AI-powered attack gives hackers access to customers' IT credentials. Stolen application credentials used to rifle through customers' Microsoft environments, with no timeline for service restoration",
    "via": "Techmeme"
   }
  ],
