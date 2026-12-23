@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T06:06:07Z",
+ "generated_at": "2026-12-23T06:38:14Z",
  "items": [
   {
    "title": "Congress' AI policy feels like bringing a chainsaw to surgery, as it unanimously passes chip curbs…",
@@ -30,8 +30,8 @@
    "url": "https://mistral.ai/news/mistral-discovery/",
    "source": "Hacker News",
    "published_at": "2026-12-22T15:58:09Z",
-   "text": "1421 points and 277 comments on Hacker News.",
-   "points": 1421,
+   "text": "1431 points and 285 comments on Hacker News.",
+   "points": 1431,
    "discussion": "https://news.ycombinator.com/item?id=51008586"
   },
   {
@@ -61,8 +61,8 @@
    "url": "https://news.ycombinator.com/item?id=51016411",
    "source": "Hacker News",
    "published_at": "2026-12-23T00:28:03Z",
-   "text": "340 points and 31 comments on Hacker News.",
-   "points": 340,
+   "text": "367 points and 36 comments on Hacker News.",
+   "points": 367,
    "discussion": "https://news.ycombinator.com/item?id=51016411"
   },
   {
@@ -102,17 +102,9 @@
    "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
    "source": "Hacker News",
    "published_at": "2026-12-22T06:05:14Z",
-   "text": "1701 points and 514 comments on Hacker News.",
-   "points": 1701,
+   "text": "1702 points and 514 comments on Hacker News.",
+   "points": 1702,
    "discussion": "https://news.ycombinator.com/item?id=51002442"
-  },
-  {
-   "title": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still…",
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/brian-armstrong-s-hard-truth-about-crypto-doesn-t-go-down-easy",
-   "source": "Muyao Shen / Bloomberg",
-   "published_at": "2026-12-22T22:25:52Z",
-   "text": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still lists hundreds of tokens and say his realization came late. For years, Coinbase helped turn up the volume. … Muyao Shen writes about the backlash triggered by Brian Armstrong declaring …",
-   "via": "Techmeme"
   },
   {
    "title": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostea…",
@@ -120,6 +112,14 @@
    "source": "JFrog Security Research",
    "published_at": "2026-12-23T05:41:02Z",
    "text": "Researchers detail a campaign using 8,000+ malicious AI coding skills to deliver a Windows infostealer, with some pushed to the top of skills.sh's “Hot” list. Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still…",
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/brian-armstrong-s-hard-truth-about-crypto-doesn-t-go-down-easy",
+   "source": "Muyao Shen / Bloomberg",
+   "published_at": "2026-12-22T22:25:52Z",
+   "text": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still lists hundreds of tokens and say his realization came late. For years, Coinbase helped turn up the volume. … Muyao Shen writes about the backlash triggered by Brian Armstrong declaring …",
    "via": "Techmeme"
   }
  ],
