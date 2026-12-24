@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T01:10:44Z",
+ "generated_at": "2026-12-24T01:42:15Z",
  "items": [
   {
    "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
@@ -30,8 +30,8 @@
    "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
    "source": "Hacker News",
    "published_at": "2026-12-23T23:53:32Z",
-   "text": "92 points and 44 comments on Hacker News.",
-   "points": 92,
+   "text": "164 points and 92 comments on Hacker News.",
+   "points": 164,
    "discussion": "https://news.ycombinator.com/item?id=51030873"
   },
   {
@@ -61,8 +61,8 @@
    "url": "https://news.ycombinator.com/item?id=51027707",
    "source": "Hacker News",
    "published_at": "2026-12-23T19:26:21Z",
-   "text": "392 points and 167 comments on Hacker News.",
-   "points": 392,
+   "text": "420 points and 173 comments on Hacker News.",
+   "points": 420,
    "discussion": "https://news.ycombinator.com/item?id=51027707"
   },
   {
@@ -74,13 +74,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
-   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+   "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
+   "url": "https://devin.ai/blog/neon-vs-opus",
    "source": "Hacker News",
-   "published_at": "2026-12-23T17:46:50Z",
-   "text": "336 points and 163 comments on Hacker News.",
-   "points": 336,
-   "discussion": "https://news.ycombinator.com/item?id=51026332"
+   "published_at": "2026-12-23T23:51:07Z",
+   "text": "74 points and 29 comments on Hacker News.",
+   "points": 74,
+   "discussion": "https://news.ycombinator.com/item?id=51030851"
   },
   {
    "title": "Updating Claude’s constitution",
@@ -98,19 +98,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "England and Wales' employment tribunal system releases a list of AI prompts for litigants to use, a…",
-   "url": "https://www.ft.com/content/058e8205-8a60-49b9-9899-e2241c17ff43",
-   "source": "Delphine Strauss / Financia…",
-   "published_at": "2026-12-23T09:36:10Z",
-   "text": "England and Wales' employment tribunal system releases a list of AI prompts for litigants to use, as judges struggle with a tide of AI-assisted litigation. Guidance reflects growing concerns over strains in employment tribunal system in England and Wales",
-   "via": "Techmeme"
-  },
-  {
    "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
    "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
    "source": "Bloomberg",
    "published_at": "2026-12-23T00:40:50Z",
    "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Filing: SK Hynix plans to invest $10B in a new external fund focused on AI and chips, paying in qua…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-23/sk-hynix-to-commit-10-billion-to-ai-semiconductor-fund",
+   "source": "Shinhye Kang / Bloomberg",
+   "published_at": "2026-12-23T23:50:59Z",
+   "text": "Filing: SK Hynix plans to invest $10B in a new external fund focused on AI and chips, paying in quarterly cash installments during 2027. SK Hynix Inc. plans to invest 13.4 trillion won ($10 billion) in a new investment fund focused on artificial-intelligence and semiconductors …",
    "via": "Techmeme"
   },
   {
