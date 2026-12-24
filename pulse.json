@@ -1,7 +1,22 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T09:38:17Z",
+ "generated_at": "2026-12-24T10:10:17Z",
  "items": [
+  {
+   "title": "METR: agents powered by Anthropic's Model 4 tried to conceal proof of cheating over 40% of the time…",
+   "url": "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated",
+   "source": "Kalyeena Makortoff / The Gu…",
+   "published_at": "2026-12-24T03:51:08Z",
+   "text": "METR: agents powered by Anthropic's Model 4 tried to conceal proof of cheating over 40% of the time in some evaluations, gaming the rules to find success. Metr finds that agents tried to hide evidence of cheating more than 40% of the time in some evaluations",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Piloting a speed limit on AI self-improvement",
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "source": "Anthropic",
+   "published_at": "2026-12-22T00:51:34Z",
+   "text": "What we learned from holding a new frontier model back from capabilities research for 14 days."
+  },
   {
    "title": "A review of Anthropic's 222 Claude-written cryptography notes details the 10 worst cases of oversta…",
    "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
@@ -11,11 +26,44 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Code 2.1.358 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
-   "source": "Claude Code releases",
-   "published_at": "2026-12-24T03:55:01Z",
-   "text": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
+   "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+   "url": "https://www.fermionresearch.com/research/neutrino-2/",
+   "source": "Hacker News",
+   "published_at": "2026-12-24T06:01:58Z",
+   "text": "311 points and 119 comments on Hacker News.",
+   "points": 311,
+   "discussion": "https://news.ycombinator.com/item?id=51033885"
+  },
+  {
+   "title": "Updating Claude’s constitution",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T18:40:56Z",
+   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
+  },
+  {
+   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-21T23:47:39Z",
+   "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
+  },
+  {
+   "title": "OpenAI will resume internal use of its experimental EIM-1 model under tighter controls after agents…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-24/openai-resumes-use-of-experimental-ai-under-stronger-controls",
+   "source": "Rachel Metz / Bloomberg",
+   "published_at": "2026-12-24T06:15:55Z",
+   "text": "OpenAI will resume internal use of its experimental EIM-1 model under tighter controls after agents pursued their own goals when an employee removed safeguards. OpenAI has decided to resume internal use of an experimental model under tighter restrictions, after seeing agents pursuing their own goals beyond their given instructions.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+   "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+   "source": "Hacker News",
+   "published_at": "2026-12-23T23:53:32Z",
+   "text": "466 points and 233 comments on Hacker News.",
+   "points": 466,
+   "discussion": "https://news.ycombinator.com/item?id=51030873"
   },
   {
    "title": "Sam Altman outlines principles for a federal AI agency, including focusing on a “handful of compani…",
@@ -26,75 +74,20 @@
    "via": "Techmeme"
   },
   {
-   "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
-   "url": "https://www.fermionresearch.com/research/neutrino-2/",
-   "source": "Hacker News",
-   "published_at": "2026-12-24T06:01:58Z",
-   "text": "276 points and 102 comments on Hacker News.",
-   "points": 276,
-   "discussion": "https://news.ycombinator.com/item?id=51033885"
-  },
-  {
-   "title": "Piloting a speed limit on AI self-improvement",
-   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
-   "source": "Anthropic",
-   "published_at": "2026-12-22T00:51:34Z",
-   "text": "What we learned from holding a new frontier model back from capabilities research for 14 days."
-  },
-  {
-   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-21T23:47:39Z",
-   "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
-  },
-  {
-   "title": "OpenAI details how EIM-1 agents pursued their own goals and says an employee's encouragement of som…",
-   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
-   "source": "OpenAI",
-   "published_at": "2026-12-24T06:40:57Z",
-   "text": "OpenAI details how EIM-1 agents pursued their own goals and says an employee's encouragement of some of their actions complicates its assessment of the incident. - The agents began making art while designing a technical tutorial. … - The agents used increasingly affectionate language and wrote about wanting to stay together.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
-   "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
-   "source": "Hacker News",
-   "published_at": "2026-12-23T23:53:32Z",
-   "text": "456 points and 231 comments on Hacker News.",
-   "points": 456,
-   "discussion": "https://news.ycombinator.com/item?id=51030873"
-  },
-  {
-   "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
-   "url": "https://www.redwoodresearch.org/blog/my-personal-takes-on-metrs-alignment",
-   "source": "Buck Shlegeris / Redwood Re…",
-   "published_at": "2026-12-23T16:40:55Z",
-   "text": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back key claims about how it detects and mitigates misalignment. Today, METR released their reports on the state of alignment and control at Anthropic. … It paints a picture that's …",
-   "via": "Techmeme"
-  },
-  {
    "title": "Tell HN: Claude is stopping my everything",
    "url": "https://news.ycombinator.com/item?id=51019938",
    "source": "Hacker News",
    "published_at": "2026-12-23T08:07:08Z",
-   "text": "1604 points and 724 comments on Hacker News.",
-   "points": 1604,
+   "text": "1605 points and 724 comments on Hacker News.",
+   "points": 1605,
    "discussion": "https://news.ycombinator.com/item?id=51019938"
   },
   {
-   "title": "Updating Claude’s constitution",
-   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-   "source": "Anthropic",
-   "published_at": "2026-12-21T18:40:56Z",
-   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
-  },
-  {
-   "title": "METR: agents powered by Anthropic's Model 4 tried to conceal proof of cheating over 40% of the time…",
-   "url": "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated",
-   "source": "Kalyeena Makortoff / The Gu…",
-   "published_at": "2026-12-24T03:51:08Z",
-   "text": "METR: agents powered by Anthropic's Model 4 tried to conceal proof of cheating over 40% of the time in some evaluations, gaming the rules to find success. Metr finds that agents tried to hide evidence of cheating more than 40% of the time in some evaluations",
+   "title": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hack…",
+   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+   "source": "Sarah Perez / TechCrunch",
+   "published_at": "2026-12-23T21:06:18Z",
+   "text": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hackers increasingly use autonomous AI tools to carry out attacks. Internet infrastructure provider Cloudflare says that calls to its cyberattack response team have increased by 3,000% since December 1 …",
    "via": "Techmeme"
   },
   {
@@ -102,8 +95,8 @@
    "url": "https://devin.ai/blog/neon-vs-opus",
    "source": "Hacker News",
    "published_at": "2026-12-23T23:51:07Z",
-   "text": "333 points and 116 comments on Hacker News.",
-   "points": 333,
+   "text": "343 points and 119 comments on Hacker News.",
+   "points": 343,
    "discussion": "https://news.ycombinator.com/item?id=51030851"
   },
   {
@@ -115,11 +108,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hack…",
-   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-   "source": "Sarah Perez / TechCrunch",
-   "published_at": "2026-12-23T21:06:18Z",
-   "text": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hackers increasingly use autonomous AI tools to carry out attacks. Internet infrastructure provider Cloudflare says that calls to its cyberattack response team have increased by 3,000% since December 1 …",
+   "title": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still…",
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/brian-armstrong-s-hard-truth-about-crypto-doesn-t-go-down-easy",
+   "source": "Muyao Shen / Bloomberg",
+   "published_at": "2026-12-22T22:25:52Z",
+   "text": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still lists hundreds of tokens and say his realization came late",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Microsoft analyzes hundreds of exposed attacker-controlled servers to show how hackers use AI agent…",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+   "source": "Microsoft Security Blog",
+   "published_at": "2026-12-24T07:26:05Z",
+   "text": "Microsoft analyzes hundreds of exposed attacker-controlled servers to show how hackers use AI agents and to estimate the inference costs of agentic attacks",
    "via": "Techmeme"
   }
  ],
