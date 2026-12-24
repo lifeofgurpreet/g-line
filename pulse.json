@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T03:17:36Z",
+ "generated_at": "2026-12-24T03:49:12Z",
  "items": [
   {
    "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
@@ -30,8 +30,8 @@
    "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
    "source": "Hacker News",
    "published_at": "2026-12-23T23:53:32Z",
-   "text": "274 points and 162 comments on Hacker News.",
-   "points": 274,
+   "text": "296 points and 173 comments on Hacker News.",
+   "points": 296,
    "discussion": "https://news.ycombinator.com/item?id=51030873"
   },
   {
@@ -61,8 +61,8 @@
    "url": "https://news.ycombinator.com/item?id=51027707",
    "source": "Hacker News",
    "published_at": "2026-12-23T19:26:21Z",
-   "text": "475 points and 188 comments on Hacker News.",
-   "points": 475,
+   "text": "490 points and 193 comments on Hacker News.",
+   "points": 490,
    "discussion": "https://news.ycombinator.com/item?id=51027707"
   },
   {
@@ -78,8 +78,8 @@
    "url": "https://devin.ai/blog/neon-vs-opus",
    "source": "Hacker News",
    "published_at": "2026-12-23T23:51:07Z",
-   "text": "132 points and 47 comments on Hacker News.",
-   "points": 132,
+   "text": "151 points and 50 comments on Hacker News.",
+   "points": 151,
    "discussion": "https://news.ycombinator.com/item?id=51030851"
   },
   {
@@ -88,14 +88,6 @@
    "source": "Anthropic",
    "published_at": "2026-12-21T18:40:56Z",
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
-  },
-  {
-   "title": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other cust…",
-   "url": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html?unlocked_article_code=1.aFE.47TW.6K9VZkj_FUt7&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-23T10:46:49Z",
-   "text": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other customers combined; SpaceX is set to buy ~$250B of chips in 2027. The two tech titans have fostered a mutually beneficial friendship, but tensions have surfaced in private.",
-   "via": "Techmeme"
   },
   {
    "title": "Filing: SK Hynix plans to invest $10B in a new external fund focused on AI and chips, paying in qua…",
@@ -111,6 +103,14 @@
    "source": "Bloomberg",
    "published_at": "2026-12-23T00:40:50Z",
    "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still…",
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/brian-armstrong-s-hard-truth-about-crypto-doesn-t-go-down-easy",
+   "source": "Muyao Shen / Bloomberg",
+   "published_at": "2026-12-22T22:25:52Z",
+   "text": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still lists hundreds of tokens and say his realization came late",
    "via": "Techmeme"
   },
   {
