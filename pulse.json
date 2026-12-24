@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T00:07:29Z",
+ "generated_at": "2026-12-24T00:38:54Z",
  "items": [
   {
    "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
@@ -30,8 +30,8 @@
    "url": "https://news.ycombinator.com/item?id=51027707",
    "source": "Hacker News",
    "published_at": "2026-12-23T19:26:21Z",
-   "text": "336 points and 149 comments on Hacker News.",
-   "points": 336,
+   "text": "374 points and 163 comments on Hacker News.",
+   "points": 374,
    "discussion": "https://news.ycombinator.com/item?id=51027707"
   },
   {
@@ -61,16 +61,16 @@
    "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
    "source": "Hacker News",
    "published_at": "2026-12-23T17:46:50Z",
-   "text": "312 points and 153 comments on Hacker News.",
-   "points": 312,
+   "text": "329 points and 159 comments on Hacker News.",
+   "points": 329,
    "discussion": "https://news.ycombinator.com/item?id=51026332"
   },
   {
-   "title": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other cust…",
-   "url": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html?unlocked_article_code=1.aFE.47TW.6K9VZkj_FUt7&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-23T10:46:49Z",
-   "text": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other customers combined; SpaceX is set to buy ~$250B of chips in 2027. The two tech titans have fostered a mutually beneficial friendship, but tensions have surfaced in private.",
+   "title": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks…",
+   "url": "https://www.calcalistech.com/ctechnews/article/cn64e4wv6",
+   "source": "Meir Orbach / CTech",
+   "published_at": "2026-12-23T19:25:59Z",
+   "text": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks to find flaws, sources say for ~$550M; Terra has raised $38M. The cybersecurity giant confirmed its agreement to acquire the Israeli company, whose AI agents simulate real-world cyberattacks and continuously test corporate defenses.",
    "via": "Techmeme"
   },
   {
@@ -78,8 +78,8 @@
    "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
    "source": "Hacker News",
    "published_at": "2026-12-23T13:19:20Z",
-   "text": "565 points and 185 comments on Hacker News.",
-   "points": 565,
+   "text": "566 points and 185 comments on Hacker News.",
+   "points": 566,
    "discussion": "https://news.ycombinator.com/item?id=51022703"
   },
   {
@@ -90,11 +90,11 @@
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
-   "title": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks…",
-   "url": "https://www.calcalistech.com/ctechnews/article/cn64e4wv6",
-   "source": "Meir Orbach / CTech",
-   "published_at": "2026-12-23T19:25:59Z",
-   "text": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks to find flaws, sources say for ~$550M; Terra has raised $38M. The cybersecurity giant confirmed its agreement to acquire the Israeli company, whose AI agents simulate real-world cyberattacks and continuously test corporate defenses.",
+   "title": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other cust…",
+   "url": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html?unlocked_article_code=1.aFE.47TW.6K9VZkj_FUt7&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-23T10:46:49Z",
+   "text": "Sources: Nvidia gave SpaceX discounts, expedited delivery, and rebates that eclipsed all other customers combined; SpaceX is set to buy ~$250B of chips in 2027. The two tech titans have fostered a mutually beneficial friendship, but tensions have surfaced in private.",
    "via": "Techmeme"
   },
   {
