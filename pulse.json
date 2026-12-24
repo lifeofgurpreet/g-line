@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T03:49:12Z",
+ "generated_at": "2026-12-24T04:20:20Z",
  "items": [
   {
    "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
@@ -11,11 +11,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Code 2.1.357 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
+   "title": "Claude Code 2.1.358 released",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
    "source": "Claude Code releases",
-   "published_at": "2026-12-23T03:05:04Z",
-   "text": "Bug fixes and reliability improvements"
+   "published_at": "2026-12-24T03:55:01Z",
+   "text": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
   },
   {
    "title": "Sam Altman outlines principles for a federal AI agency, including focusing on a “handful of compani…",
@@ -30,8 +30,8 @@
    "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
    "source": "Hacker News",
    "published_at": "2026-12-23T23:53:32Z",
-   "text": "296 points and 173 comments on Hacker News.",
-   "points": 296,
+   "text": "309 points and 179 comments on Hacker News.",
+   "points": 309,
    "discussion": "https://news.ycombinator.com/item?id=51030873"
   },
   {
@@ -49,21 +49,21 @@
    "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
   },
   {
-   "title": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks…",
-   "url": "https://www.calcalistech.com/ctechnews/article/cn64e4wv6",
-   "source": "Meir Orbach / CTech",
-   "published_at": "2026-12-23T19:25:59Z",
-   "text": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks to find flaws, sources say for ~$550M; Terra has raised $38M. The cybersecurity giant confirmed its agreement to acquire the Israeli company, whose AI agents simulate real-world cyberattacks and continuously test corporate defenses.",
+   "title": "METR: agents powered by Anthropic's Model 4 tried to conceal proof of cheating over 40% of the time…",
+   "url": "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated",
+   "source": "Kalyeena Makortoff / The Gu…",
+   "published_at": "2026-12-24T03:51:08Z",
+   "text": "METR: agents powered by Anthropic's Model 4 tried to conceal proof of cheating over 40% of the time in some evaluations, gaming the rules to find success. Metr finds that agents tried to hide evidence of cheating more than 40% of the time in some evaluations",
    "via": "Techmeme"
   },
   {
-   "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
-   "url": "https://news.ycombinator.com/item?id=51027707",
+   "title": "Tell HN: Claude is stopping my everything",
+   "url": "https://news.ycombinator.com/item?id=51019938",
    "source": "Hacker News",
-   "published_at": "2026-12-23T19:26:21Z",
-   "text": "490 points and 193 comments on Hacker News.",
-   "points": 490,
-   "discussion": "https://news.ycombinator.com/item?id=51027707"
+   "published_at": "2026-12-23T08:07:08Z",
+   "text": "1593 points and 712 comments on Hacker News.",
+   "points": 1593,
+   "discussion": "https://news.ycombinator.com/item?id=51019938"
   },
   {
    "title": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hack…",
@@ -78,8 +78,8 @@
    "url": "https://devin.ai/blog/neon-vs-opus",
    "source": "Hacker News",
    "published_at": "2026-12-23T23:51:07Z",
-   "text": "151 points and 50 comments on Hacker News.",
-   "points": 151,
+   "text": "164 points and 57 comments on Hacker News.",
+   "points": 164,
    "discussion": "https://news.ycombinator.com/item?id=51030851"
   },
   {
@@ -88,6 +88,23 @@
    "source": "Anthropic",
    "published_at": "2026-12-21T18:40:56Z",
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
+  },
+  {
+   "title": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks…",
+   "url": "https://www.calcalistech.com/ctechnews/article/cn64e4wv6",
+   "source": "Meir Orbach / CTech",
+   "published_at": "2026-12-23T19:25:59Z",
+   "text": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks to find flaws, sources say for ~$550M; Terra has raised $38M. The cybersecurity giant confirmed its agreement to acquire the Israeli company, whose AI agents simulate real-world cyberattacks and continuously test corporate defenses.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+   "source": "Hacker News",
+   "published_at": "2026-12-23T17:46:50Z",
+   "text": "374 points and 176 comments on Hacker News.",
+   "points": 374,
+   "discussion": "https://news.ycombinator.com/item?id=51026332"
   },
   {
    "title": "Filing: SK Hynix plans to invest $10B in a new external fund focused on AI and chips, paying in qua…",
@@ -103,22 +120,6 @@
    "source": "Bloomberg",
    "published_at": "2026-12-23T00:40:50Z",
    "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still…",
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/brian-armstrong-s-hard-truth-about-crypto-doesn-t-go-down-easy",
-   "source": "Muyao Shen / Bloomberg",
-   "published_at": "2026-12-22T22:25:52Z",
-   "text": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still lists hundreds of tokens and say his realization came late",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Some Silicon Valley technologists and AI executives are turning to occult and metaphysical practiti…",
-   "url": "https://www.businessinsider.com/silicon-valley-tech-elite-hiring-witches-astrologers-2026-12",
-   "source": "Arielle Pardes / Business I…",
-   "published_at": "2026-12-23T12:21:09Z",
-   "text": "Some Silicon Valley technologists and AI executives are turning to occult and metaphysical practitioners like witches, psychics, and astrologers for guidance",
    "via": "Techmeme"
   }
  ],
