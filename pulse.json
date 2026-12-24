@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T04:20:20Z",
+ "generated_at": "2026-12-24T04:52:02Z",
  "items": [
   {
-   "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
-   "url": "https://www.redwoodresearch.org/blog/my-personal-takes-on-metrs-alignment",
-   "source": "Buck Shlegeris / Redwood Re…",
-   "published_at": "2026-12-23T16:40:55Z",
-   "text": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back key claims about how it detects and mitigates misalignment. Today, METR released their reports on the state of alignment and control at Anthropic. … It paints a picture that's …",
+   "title": "Sam Altman outlines principles for a federal AI agency, including focusing on a “handful of compani…",
+   "url": "https://x.com/sama/status/2135841878721589325",
+   "source": "Sam Altman / @sama",
+   "published_at": "2026-12-23T21:30:53Z",
+   "text": "Sam Altman outlines principles for a federal AI agency, including focusing on a “handful of companies” and limiting “how smart AI can be relative to people”. This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government. To be clear, OpenAI's commitment to safety does not depend on whether or how governments regulate AI....",
    "via": "Techmeme"
   },
   {
@@ -18,11 +18,11 @@
    "text": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
   },
   {
-   "title": "Sam Altman outlines principles for a federal AI agency, including focusing on a “handful of compani…",
-   "url": "https://x.com/sama/status/2135841878721589325",
-   "source": "Sam Altman / @sama",
-   "published_at": "2026-12-23T21:30:53Z",
-   "text": "Sam Altman outlines principles for a federal AI agency, including focusing on a “handful of companies” and limiting “how smart AI can be relative to people”. This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government. To be clear, OpenAI's commitment to safety does not depend on whether or how governments regulate AI....",
+   "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
+   "url": "https://www.redwoodresearch.org/blog/my-personal-takes-on-metrs-alignment",
+   "source": "Buck Shlegeris / Redwood Re…",
+   "published_at": "2026-12-23T16:40:55Z",
+   "text": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back key claims about how it detects and mitigates misalignment. Today, METR released their reports on the state of alignment and control at Anthropic. … It paints a picture that's …",
    "via": "Techmeme"
   },
   {
@@ -30,8 +30,8 @@
    "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
    "source": "Hacker News",
    "published_at": "2026-12-23T23:53:32Z",
-   "text": "309 points and 179 comments on Hacker News.",
-   "points": 309,
+   "text": "326 points and 183 comments on Hacker News.",
+   "points": 326,
    "discussion": "https://news.ycombinator.com/item?id=51030873"
   },
   {
@@ -78,8 +78,8 @@
    "url": "https://devin.ai/blog/neon-vs-opus",
    "source": "Hacker News",
    "published_at": "2026-12-23T23:51:07Z",
-   "text": "164 points and 57 comments on Hacker News.",
-   "points": 164,
+   "text": "180 points and 57 comments on Hacker News.",
+   "points": 180,
    "discussion": "https://news.ycombinator.com/item?id=51030851"
   },
   {
@@ -102,17 +102,9 @@
    "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
    "source": "Hacker News",
    "published_at": "2026-12-23T17:46:50Z",
-   "text": "374 points and 176 comments on Hacker News.",
-   "points": 374,
+   "text": "380 points and 176 comments on Hacker News.",
+   "points": 380,
    "discussion": "https://news.ycombinator.com/item?id=51026332"
-  },
-  {
-   "title": "Filing: SK Hynix plans to invest $10B in a new external fund focused on AI and chips, paying in qua…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-23/sk-hynix-to-commit-10-billion-to-ai-semiconductor-fund",
-   "source": "Shinhye Kang / Bloomberg",
-   "published_at": "2026-12-23T23:50:59Z",
-   "text": "Filing: SK Hynix plans to invest $10B in a new external fund focused on AI and chips, paying in quarterly cash installments during 2027. SK Hynix Inc. plans to invest 13.4 trillion won ($10 billion) in a new investment fund focused on artificial-intelligence and semiconductors …",
-   "via": "Techmeme"
   },
   {
    "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
@@ -120,6 +112,14 @@
    "source": "Bloomberg",
    "published_at": "2026-12-23T00:40:50Z",
    "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still…",
+   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/brian-armstrong-s-hard-truth-about-crypto-doesn-t-go-down-easy",
+   "source": "Muyao Shen / Bloomberg",
+   "published_at": "2026-12-22T22:25:52Z",
+   "text": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still lists hundreds of tokens and say his realization came late",
    "via": "Techmeme"
   }
  ],
