@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T06:59:28Z",
+ "generated_at": "2026-12-24T07:31:00Z",
  "items": [
   {
-   "title": "Sam Altman outlines principles for a federal AI agency, including focusing on a “handful of compani…",
-   "url": "https://x.com/sama/status/2135841878721589325",
-   "source": "Sam Altman / @sama",
-   "published_at": "2026-12-23T21:30:53Z",
-   "text": "Sam Altman outlines principles for a federal AI agency, including focusing on a “handful of companies” and limiting “how smart AI can be relative to people”. This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government. To be clear, OpenAI's commitment to safety does not depend on whether or how governments regulate AI....",
+   "title": "A review of Anthropic's 222 Claude-written cryptography notes details the 10 worst cases of oversta…",
+   "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
+   "source": "Symbolic Software",
+   "published_at": "2026-12-24T07:20:56Z",
+   "text": "A review of Anthropic's 222 Claude-written cryptography notes details the 10 worst cases of overstated claims and argues “proved in Lean” labels mask major gaps. - 1. Note 000007: A quantum ML-DSA proof slower than just breaking ML-DSA — 2. Note 000005 …",
    "via": "Techmeme"
   },
   {
@@ -18,21 +18,21 @@
    "text": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
   },
   {
-   "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
-   "url": "https://www.redwoodresearch.org/blog/my-personal-takes-on-metrs-alignment",
-   "source": "Buck Shlegeris / Redwood Re…",
-   "published_at": "2026-12-23T16:40:55Z",
-   "text": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back key claims about how it detects and mitigates misalignment. Today, METR released their reports on the state of alignment and control at Anthropic. … It paints a picture that's …",
+   "title": "Sam Altman outlines principles for a federal AI agency, including focusing on a “handful of compani…",
+   "url": "https://x.com/sama/status/2135841878721589325",
+   "source": "Sam Altman / @sama",
+   "published_at": "2026-12-23T21:30:53Z",
+   "text": "Sam Altman outlines principles for a federal AI agency, including focusing on a “handful of companies” and limiting “how smart AI can be relative to people”. This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government. To be clear, OpenAI's commitment to safety does not depend on whether or how governments regulate AI....",
    "via": "Techmeme"
   },
   {
-   "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
-   "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+   "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+   "url": "https://www.fermionresearch.com/research/neutrino-2/",
    "source": "Hacker News",
-   "published_at": "2026-12-23T23:53:32Z",
-   "text": "386 points and 203 comments on Hacker News.",
-   "points": 386,
-   "discussion": "https://news.ycombinator.com/item?id=51030873"
+   "published_at": "2026-12-24T06:01:58Z",
+   "text": "101 points and 11 comments on Hacker News.",
+   "points": 101,
+   "discussion": "https://news.ycombinator.com/item?id=51033885"
   },
   {
    "title": "Piloting a speed limit on AI self-improvement",
@@ -57,13 +57,37 @@
    "via": "Techmeme"
   },
   {
-   "title": "Tell HN: Claude is stopping my everything",
-   "url": "https://news.ycombinator.com/item?id=51019938",
+   "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+   "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
    "source": "Hacker News",
-   "published_at": "2026-12-23T08:07:08Z",
-   "text": "1599 points and 722 comments on Hacker News.",
-   "points": 1599,
-   "discussion": "https://news.ycombinator.com/item?id=51019938"
+   "published_at": "2026-12-23T23:53:32Z",
+   "text": "409 points and 208 comments on Hacker News.",
+   "points": 409,
+   "discussion": "https://news.ycombinator.com/item?id=51030873"
+  },
+  {
+   "title": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back k…",
+   "url": "https://www.redwoodresearch.org/blog/my-personal-takes-on-metrs-alignment",
+   "source": "Buck Shlegeris / Redwood Re…",
+   "published_at": "2026-12-23T16:40:55Z",
+   "text": "METR's alignment assessment shows Model 7 is strong at no-CoT reasoning and Anthropic walked back key claims about how it detects and mitigates misalignment. Today, METR released their reports on the state of alignment and control at Anthropic. … It paints a picture that's …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Did OpenAI just ban Codex from composing music through code?",
+   "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/",
+   "source": "Hacker News",
+   "published_at": "2026-12-24T05:23:39Z",
+   "text": "73 points and 36 comments on Hacker News.",
+   "points": 73,
+   "discussion": "https://news.ycombinator.com/item?id=51033607"
+  },
+  {
+   "title": "Updating Claude’s constitution",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "source": "Anthropic",
+   "published_at": "2026-12-21T18:40:56Z",
+   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
    "title": "METR: agents powered by Anthropic's Model 4 tried to conceal proof of cheating over 40% of the time…",
@@ -74,37 +98,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
-   "url": "https://devin.ai/blog/neon-vs-opus",
+   "title": "Tell HN: Claude is stopping my everything",
+   "url": "https://news.ycombinator.com/item?id=51019938",
    "source": "Hacker News",
-   "published_at": "2026-12-23T23:51:07Z",
-   "text": "253 points and 88 comments on Hacker News.",
-   "points": 253,
-   "discussion": "https://news.ycombinator.com/item?id=51030851"
-  },
-  {
-   "title": "Updating Claude’s constitution",
-   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
-   "source": "Anthropic",
-   "published_at": "2026-12-21T18:40:56Z",
-   "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
-  },
-  {
-   "title": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hack…",
-   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-   "source": "Sarah Perez / TechCrunch",
-   "published_at": "2026-12-23T21:06:18Z",
-   "text": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hackers increasingly use autonomous AI tools to carry out attacks. Internet infrastructure provider Cloudflare says that calls to its cyberattack response team have increased by 3,000% since December 1 …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
-   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
-   "source": "Hacker News",
-   "published_at": "2026-12-23T17:46:50Z",
-   "text": "406 points and 191 comments on Hacker News.",
-   "points": 406,
-   "discussion": "https://news.ycombinator.com/item?id=51026332"
+   "published_at": "2026-12-23T08:07:08Z",
+   "text": "1599 points and 722 comments on Hacker News.",
+   "points": 1599,
+   "discussion": "https://news.ycombinator.com/item?id=51019938"
   },
   {
    "title": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks…",
@@ -115,11 +115,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Filing: Singapore prosecutors are set to file criminal charges on December 28 against Megaspeed, th…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-24/singapore-to-bring-criminal-charges-in-megaspeed-probe",
-   "source": "Yuan Gao / Bloomberg",
-   "published_at": "2026-12-24T05:30:56Z",
-   "text": "Filing: Singapore prosecutors are set to file criminal charges on December 28 against Megaspeed, the company at the center of the Nvidia chip-smuggling scandal. Singapore is bringing criminal charges against Megaspeed International Pte, the company at the center of a chip-smuggling scandal …",
+   "title": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hack…",
+   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+   "source": "Sarah Perez / TechCrunch",
+   "published_at": "2026-12-23T21:06:18Z",
+   "text": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hackers increasingly use autonomous AI tools to carry out attacks. Internet infrastructure provider Cloudflare says that calls to its cyberattack response team have increased by 3,000% since December 1 …",
    "via": "Techmeme"
   }
  ],
