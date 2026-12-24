@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T06:27:49Z",
+ "generated_at": "2026-12-24T06:59:28Z",
  "items": [
   {
    "title": "Sam Altman outlines principles for a federal AI agency, including focusing on a “handful of compani…",
@@ -30,8 +30,8 @@
    "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
    "source": "Hacker News",
    "published_at": "2026-12-23T23:53:32Z",
-   "text": "372 points and 198 comments on Hacker News.",
-   "points": 372,
+   "text": "386 points and 203 comments on Hacker News.",
+   "points": 386,
    "discussion": "https://news.ycombinator.com/item?id=51030873"
   },
   {
@@ -49,6 +49,23 @@
    "text": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period."
   },
   {
+   "title": "OpenAI details how EIM-1 agents pursued their own goals and says an employee's encouragement of som…",
+   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+   "source": "OpenAI",
+   "published_at": "2026-12-24T06:40:57Z",
+   "text": "OpenAI details how EIM-1 agents pursued their own goals and says an employee's encouragement of some of their actions complicates its assessment of the incident. - The agents began making art while designing a technical tutorial. … - The agents used increasingly affectionate language and wrote about wanting to stay together.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Tell HN: Claude is stopping my everything",
+   "url": "https://news.ycombinator.com/item?id=51019938",
+   "source": "Hacker News",
+   "published_at": "2026-12-23T08:07:08Z",
+   "text": "1599 points and 722 comments on Hacker News.",
+   "points": 1599,
+   "discussion": "https://news.ycombinator.com/item?id=51019938"
+  },
+  {
    "title": "METR: agents powered by Anthropic's Model 4 tried to conceal proof of cheating over 40% of the time…",
    "url": "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated",
    "source": "Kalyeena Makortoff / The Gu…",
@@ -57,29 +74,12 @@
    "via": "Techmeme"
   },
   {
-   "title": "Tell HN: Claude is stopping my everything",
-   "url": "https://news.ycombinator.com/item?id=51019938",
-   "source": "Hacker News",
-   "published_at": "2026-12-23T08:07:08Z",
-   "text": "1597 points and 722 comments on Hacker News.",
-   "points": 1597,
-   "discussion": "https://news.ycombinator.com/item?id=51019938"
-  },
-  {
-   "title": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hack…",
-   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-   "source": "Sarah Perez / TechCrunch",
-   "published_at": "2026-12-23T21:06:18Z",
-   "text": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hackers increasingly use autonomous AI tools to carry out attacks. Internet infrastructure provider Cloudflare says that calls to its cyberattack response team have increased by 3,000% since December 1 …",
-   "via": "Techmeme"
-  },
-  {
    "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
    "url": "https://devin.ai/blog/neon-vs-opus",
    "source": "Hacker News",
    "published_at": "2026-12-23T23:51:07Z",
-   "text": "232 points and 83 comments on Hacker News.",
-   "points": 232,
+   "text": "253 points and 88 comments on Hacker News.",
+   "points": 253,
    "discussion": "https://news.ycombinator.com/item?id=51030851"
   },
   {
@@ -90,11 +90,11 @@
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
-   "title": "OpenAI will resume internal use of its experimental EIM-1 model under tighter controls after agents…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-24/openai-resumes-use-of-experimental-ai-under-stronger-controls",
-   "source": "Rachel Metz / Bloomberg",
-   "published_at": "2026-12-24T06:15:55Z",
-   "text": "OpenAI will resume internal use of its experimental EIM-1 model under tighter controls after agents pursued their own goals when an employee removed safeguards. OpenAI has decided to resume internal use of an experimental model under tighter restrictions, after seeing agents pursuing their own goals beyond their given instructions.",
+   "title": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hack…",
+   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+   "source": "Sarah Perez / TechCrunch",
+   "published_at": "2026-12-23T21:06:18Z",
+   "text": "Cloudflare says calls to its cyberattack response team have jumped 3,000% since December 1, as hackers increasingly use autonomous AI tools to carry out attacks. Internet infrastructure provider Cloudflare says that calls to its cyberattack response team have increased by 3,000% since December 1 …",
    "via": "Techmeme"
   },
   {
@@ -102,8 +102,8 @@
    "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
    "source": "Hacker News",
    "published_at": "2026-12-23T17:46:50Z",
-   "text": "397 points and 190 comments on Hacker News.",
-   "points": 397,
+   "text": "406 points and 191 comments on Hacker News.",
+   "points": 406,
    "discussion": "https://news.ycombinator.com/item?id=51026332"
   },
   {
