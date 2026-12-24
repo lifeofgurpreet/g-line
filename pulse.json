@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T05:55:58Z",
+ "generated_at": "2026-12-24T06:27:49Z",
  "items": [
   {
    "title": "Sam Altman outlines principles for a federal AI agency, including focusing on a “handful of compani…",
@@ -30,8 +30,8 @@
    "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
    "source": "Hacker News",
    "published_at": "2026-12-23T23:53:32Z",
-   "text": "354 points and 194 comments on Hacker News.",
-   "points": 354,
+   "text": "372 points and 198 comments on Hacker News.",
+   "points": 372,
    "discussion": "https://news.ycombinator.com/item?id=51030873"
   },
   {
@@ -61,8 +61,8 @@
    "url": "https://news.ycombinator.com/item?id=51019938",
    "source": "Hacker News",
    "published_at": "2026-12-23T08:07:08Z",
-   "text": "1595 points and 721 comments on Hacker News.",
-   "points": 1595,
+   "text": "1597 points and 722 comments on Hacker News.",
+   "points": 1597,
    "discussion": "https://news.ycombinator.com/item?id=51019938"
   },
   {
@@ -78,8 +78,8 @@
    "url": "https://devin.ai/blog/neon-vs-opus",
    "source": "Hacker News",
    "published_at": "2026-12-23T23:51:07Z",
-   "text": "218 points and 74 comments on Hacker News.",
-   "points": 218,
+   "text": "232 points and 83 comments on Hacker News.",
+   "points": 232,
    "discussion": "https://news.ycombinator.com/item?id=51030851"
   },
   {
@@ -90,6 +90,23 @@
    "text": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude."
   },
   {
+   "title": "OpenAI will resume internal use of its experimental EIM-1 model under tighter controls after agents…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-24/openai-resumes-use-of-experimental-ai-under-stronger-controls",
+   "source": "Rachel Metz / Bloomberg",
+   "published_at": "2026-12-24T06:15:55Z",
+   "text": "OpenAI will resume internal use of its experimental EIM-1 model under tighter controls after agents pursued their own goals when an employee removed safeguards. OpenAI has decided to resume internal use of an experimental model under tighter restrictions, after seeing agents pursuing their own goals beyond their given instructions.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+   "source": "Hacker News",
+   "published_at": "2026-12-23T17:46:50Z",
+   "text": "397 points and 190 comments on Hacker News.",
+   "points": 397,
+   "discussion": "https://news.ycombinator.com/item?id=51026332"
+  },
+  {
    "title": "Palo Alto Networks agrees to buy two-year-old Terra Security, whose AI agents simulate cyberattacks…",
    "url": "https://www.calcalistech.com/ctechnews/article/cn64e4wv6",
    "source": "Meir Orbach / CTech",
@@ -98,28 +115,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
-   "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
-   "source": "Hacker News",
-   "published_at": "2026-12-23T17:46:50Z",
-   "text": "394 points and 182 comments on Hacker News.",
-   "points": 394,
-   "discussion": "https://news.ycombinator.com/item?id=51026332"
-  },
-  {
-   "title": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
-   "source": "Bloomberg",
-   "published_at": "2026-12-23T00:40:50Z",
-   "text": "Bitcoin and Zcash surge after Anthropic published “rough notes” on cryptography, including a Claude review of a proposed post-quantum upgrade for Bitcoin",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still…",
-   "url": "https://www.bloomberg.com/news/newsletters/2026-12-22/brian-armstrong-s-hard-truth-about-crypto-doesn-t-go-down-easy",
-   "source": "Muyao Shen / Bloomberg",
-   "published_at": "2026-12-22T22:25:52Z",
-   "text": "Brian Armstrong sparks backlash by calling most crypto tokens “noise”; critics note Coinbase still lists hundreds of tokens and say his realization came late",
+   "title": "Filing: Singapore prosecutors are set to file criminal charges on December 28 against Megaspeed, th…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-24/singapore-to-bring-criminal-charges-in-megaspeed-probe",
+   "source": "Yuan Gao / Bloomberg",
+   "published_at": "2026-12-24T05:30:56Z",
+   "text": "Filing: Singapore prosecutors are set to file criminal charges on December 28 against Megaspeed, the company at the center of the Nvidia chip-smuggling scandal. Singapore is bringing criminal charges against Megaspeed International Pte, the company at the center of a chip-smuggling scandal …",
    "via": "Techmeme"
   }
  ],
