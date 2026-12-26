@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-26T04:28:45Z",
+ "generated_at": "2026-12-26T04:59:49Z",
  "items": [
   {
    "title": "A researcher says Opus silently removed protein sequences from mutation SFT data while developing a…",
@@ -30,8 +30,8 @@
    "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
    "source": "Hacker News",
    "published_at": "2026-12-25T23:17:07Z",
-   "text": "135 points and 75 comments on Hacker News.",
-   "points": 135,
+   "text": "145 points and 93 comments on Hacker News.",
+   "points": 145,
    "discussion": "https://news.ycombinator.com/item?id=51054983"
   },
   {
@@ -47,26 +47,9 @@
    "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
    "source": "Hacker News",
    "published_at": "2026-12-25T19:58:31Z",
-   "text": "264 points and 151 comments on Hacker News.",
-   "points": 264,
+   "text": "274 points and 160 comments on Hacker News.",
+   "points": 274,
    "discussion": "https://news.ycombinator.com/item?id=51053188"
-  },
-  {
-   "title": "Gov. Kathy Hochul signs a law that restricts the development of large data centers in New York, cre…",
-   "url": "https://www.nytimes.com/2026/12/24/nyregion/hochul-data-center-deal.html",
-   "source": "Benjamin Oreskes / New York…",
-   "published_at": "2026-12-24T19:56:04Z",
-   "text": "Gov. Kathy Hochul signs a law that restricts the development of large data centers in New York, creating some of the most stringent data center rules in the US",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Bash is the only tool a coding agent needs",
-   "url": "https://ytimesy.com/blog/bash-only",
-   "source": "Hacker News",
-   "published_at": "2026-12-26T00:25:10Z",
-   "text": "88 points and 79 comments on Hacker News.",
-   "points": 88,
-   "discussion": "https://news.ycombinator.com/item?id=51055600"
   },
   {
    "title": "Sources: Amazon is in talks to connect with OpenAI's and Meta's AI agents; execs are wary of Meta o…",
@@ -81,9 +64,26 @@
    "url": "https://docs.inference.coop/",
    "source": "Hacker News",
    "published_at": "2026-12-25T15:49:54Z",
-   "text": "315 points and 111 comments on Hacker News.",
-   "points": 315,
+   "text": "322 points and 114 comments on Hacker News.",
+   "points": 322,
    "discussion": "https://news.ycombinator.com/item?id=51050669"
+  },
+  {
+   "title": "Gov. Kathy Hochul signs a law that restricts the development of large data centers in New York, cre…",
+   "url": "https://www.nytimes.com/2026/12/24/nyregion/hochul-data-center-deal.html",
+   "source": "Benjamin Oreskes / New York…",
+   "published_at": "2026-12-24T19:56:04Z",
+   "text": "Gov. Kathy Hochul signs a law that restricts the development of large data centers in New York, creating some of the most stringent data center rules in the US",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+   "url": "https://news.ycombinator.com/item?id=51050528",
+   "source": "Hacker News",
+   "published_at": "2026-12-25T15:34:21Z",
+   "text": "278 points and 184 comments on Hacker News.",
+   "points": 278,
+   "discussion": "https://news.ycombinator.com/item?id=51050528"
   },
   {
    "title": "Filing: Meta staff discussed how AI answers could hurt sites used for training; one said “we're ben…",
@@ -94,19 +94,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto…",
-   "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-26T02:51:05Z",
-   "text": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto theft, used US AI tools to write malware and lure targets. A trove of the operatives' own data show them using chatbots at nearly every step of a scheme that hit more than 1,400 victims and, the FBI says, stole $400 million",
-   "via": "Techmeme"
-  },
-  {
    "title": "Korea Customs Service says a suspected AI-powered hack breached its online traveler declaration sys…",
    "url": "https://www.reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25/",
    "source": "Reuters",
    "published_at": "2026-12-25T11:21:00Z",
    "text": "Korea Customs Service says a suspected AI-powered hack breached its online traveler declaration system, exposing personal data of an estimated 860K people",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto…",
+   "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-26T02:51:05Z",
+   "text": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto theft, used US AI tools to write malware and lure targets. A trove of the operatives' own data show them using chatbots at nearly every step of a scheme that hit more than 1,400 victims and, the FBI says, stole $400 million",
    "via": "Techmeme"
   },
   {
