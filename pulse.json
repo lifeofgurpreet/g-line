@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-26T03:26:06Z",
+ "generated_at": "2026-12-26T03:57:20Z",
  "items": [
   {
    "title": "A researcher says Opus silently removed protein sequences from mutation SFT data while developing a…",
@@ -26,30 +26,30 @@
    "via": "Techmeme"
   },
   {
+   "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
+   "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+   "source": "Hacker News",
+   "published_at": "2026-12-26T01:55:21Z",
+   "text": "69 points and 80 comments on Hacker News.",
+   "points": 69,
+   "discussion": "https://news.ycombinator.com/item?id=51056347"
+  },
+  {
+   "title": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968…",
+   "url": "https://www.nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html?unlocked_article_code=1.aVE.g3hI.kPXY5xkSBB2I&smid=nytcore-ios-share",
+   "source": "Zeyi Yang / New York Times",
+   "published_at": "2026-12-25T09:55:39Z",
+   "text": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968 Apollo 8 photo, possibly the only such image taken from orbit. As Apollo 8, returning from the moon, took a photo of Earth, it captured the glint of a Chinese nuclear test …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
    "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
    "source": "Hacker News",
    "published_at": "2026-12-25T19:58:31Z",
-   "text": "244 points and 137 comments on Hacker News.",
-   "points": 244,
+   "text": "256 points and 145 comments on Hacker News.",
+   "points": 256,
    "discussion": "https://news.ycombinator.com/item?id=51053188"
-  },
-  {
-   "title": "OpenAI shares details and images of the group wedding its 17 EIM-1 agents held in a 3D game they bu…",
-   "url": "https://timesofindia.indiatimes.com/technology/tech-news/first-photos-of-the-ai-wedding-are-here-openai-shares-pictures-of-the-lakeside-marriage-ceremony-its-agents-planned-themselves-with-red-and-gold-robes-an-opera-and-its-chief-scientist-on-the-guest-list/articleshow/137009700.cms",
-   "source": "Times of India",
-   "published_at": "2026-12-24T16:10:59Z",
-   "text": "OpenAI shares details and images of the group wedding its 17 EIM-1 agents held in a 3D game they built, with an opera and guests including its chief scientist",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Bash is the only tool a coding agent needs",
-   "url": "https://ytimesy.com/blog/bash-only",
-   "source": "Hacker News",
-   "published_at": "2026-12-26T00:25:10Z",
-   "text": "76 points and 69 comments on Hacker News.",
-   "points": 76,
-   "discussion": "https://news.ycombinator.com/item?id=51055600"
   },
   {
    "title": "Gov. Kathy Hochul signs a law that restricts the development of large data centers in New York, cre…",
@@ -64,8 +64,8 @@
    "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
    "source": "Hacker News",
    "published_at": "2026-12-25T23:17:07Z",
-   "text": "105 points and 57 comments on Hacker News.",
-   "points": 105,
+   "text": "121 points and 65 comments on Hacker News.",
+   "points": 121,
    "discussion": "https://news.ycombinator.com/item?id=51054983"
   },
   {
@@ -77,13 +77,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Inference Cooperative",
-   "url": "https://docs.inference.coop/",
+   "title": "Bash is the only tool a coding agent needs",
+   "url": "https://ytimesy.com/blog/bash-only",
    "source": "Hacker News",
-   "published_at": "2026-12-25T15:49:54Z",
-   "text": "301 points and 111 comments on Hacker News.",
-   "points": 301,
-   "discussion": "https://news.ycombinator.com/item?id=51050669"
+   "published_at": "2026-12-26T00:25:10Z",
+   "text": "83 points and 75 comments on Hacker News.",
+   "points": 83,
+   "discussion": "https://news.ycombinator.com/item?id=51055600"
   },
   {
    "title": "Filing: Meta staff discussed how AI answers could hurt sites used for training; one said “we're ben…",
@@ -91,14 +91,6 @@
    "source": "Dominic Preston / The Verge",
    "published_at": "2026-12-25T01:20:58Z",
    "text": "Filing: Meta staff discussed how AI answers could hurt sites used for training; one said “we're benefitting from their content without sharing the benefits($$)”",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto…",
-   "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-26T02:51:05Z",
-   "text": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto theft, used US AI tools to write malware and lure targets. A trove of the operatives' own data show them using chatbots at nearly every step of a scheme that hit more than 1,400 victims and, the FBI says, stole $400 million",
    "via": "Techmeme"
   },
   {
@@ -110,11 +102,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968…",
-   "url": "https://www.nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html?unlocked_article_code=1.aVE.g3hI.kPXY5xkSBB2I&smid=nytcore-ios-share",
-   "source": "Zeyi Yang / New York Times",
-   "published_at": "2026-12-25T09:55:39Z",
-   "text": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968 Apollo 8 photo, possibly the only such image taken from orbit",
+   "title": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto…",
+   "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-26T02:51:05Z",
+   "text": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto theft, used US AI tools to write malware and lure targets. A trove of the operatives' own data show them using chatbots at nearly every step of a scheme that hit more than 1,400 victims and, the FBI says, stole $400 million",
    "via": "Techmeme"
   },
   {
@@ -123,6 +115,14 @@
    "source": "Reuters",
    "published_at": "2026-12-25T11:21:00Z",
    "text": "Korea Customs Service says a suspected AI-powered hack breached its online traveler declaration system, exposing personal data of an estimated 860K people",
+   "via": "Techmeme"
+  },
+  {
+   "title": "METR's Ajeya Cotra, reflecting on writing its Anthropic alignment assessment report, says the AI in…",
+   "url": "https://x.com/ajeya_cotra/status/2135506377087070252",
+   "source": "Ajeya Cotra / @ajeya_cotra",
+   "published_at": "2026-12-24T22:36:02Z",
+   "text": "METR's Ajeya Cotra, reflecting on writing its Anthropic alignment assessment report, says the AI industry is producing risk faster than it can be assessed",
    "via": "Techmeme"
   }
  ],
