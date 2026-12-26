@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-26T07:05:48Z",
+ "generated_at": "2026-12-26T07:37:26Z",
  "items": [
   {
    "title": "A researcher says Opus silently removed protein sequences from mutation SFT data while developing a…",
@@ -30,8 +30,8 @@
    "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
    "source": "Hacker News",
    "published_at": "2026-12-25T19:58:31Z",
-   "text": "316 points and 194 comments on Hacker News.",
-   "points": 316,
+   "text": "333 points and 211 comments on Hacker News.",
+   "points": 333,
    "discussion": "https://news.ycombinator.com/item?id=51053188"
   },
   {
@@ -47,8 +47,8 @@
    "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
    "source": "Hacker News",
    "published_at": "2026-12-25T23:17:07Z",
-   "text": "164 points and 103 comments on Hacker News.",
-   "points": 164,
+   "text": "168 points and 105 comments on Hacker News.",
+   "points": 168,
    "discussion": "https://news.ycombinator.com/item?id=51054983"
   },
   {
@@ -60,30 +60,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Inference Cooperative",
-   "url": "https://docs.inference.coop/",
+   "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
+   "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
    "source": "Hacker News",
-   "published_at": "2026-12-25T15:49:54Z",
-   "text": "343 points and 118 comments on Hacker News.",
-   "points": 343,
-   "discussion": "https://news.ycombinator.com/item?id=51050669"
-  },
-  {
-   "title": "Chinese state media: China's National Data Administration plans to fast-track rules supporting the…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports",
-   "source": "Bloomberg",
-   "published_at": "2026-12-26T06:06:02Z",
-   "text": "Chinese state media: China's National Data Administration plans to fast-track rules supporting the use of legally obtained data for AI training and inference. China plans to accelerate the introduction of rules to support the use of legally obtained data for artificial intelligence training and inference …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
-   "url": "https://news.ycombinator.com/item?id=51050528",
-   "source": "Hacker News",
-   "published_at": "2026-12-25T15:34:21Z",
-   "text": "288 points and 198 comments on Hacker News.",
-   "points": 288,
-   "discussion": "https://news.ycombinator.com/item?id=51050528"
+   "published_at": "2026-12-26T01:55:21Z",
+   "text": "83 points and 93 comments on Hacker News.",
+   "points": 83,
+   "discussion": "https://news.ycombinator.com/item?id=51056347"
   },
   {
    "title": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968…",
@@ -92,6 +75,15 @@
    "published_at": "2026-12-25T09:55:39Z",
    "text": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968 Apollo 8 photo, possibly the only such image taken from orbit",
    "via": "Techmeme"
+  },
+  {
+   "title": "Inference Cooperative",
+   "url": "https://docs.inference.coop/",
+   "source": "Hacker News",
+   "published_at": "2026-12-25T15:49:54Z",
+   "text": "353 points and 119 comments on Hacker News.",
+   "points": 353,
+   "discussion": "https://news.ycombinator.com/item?id=51050669"
   },
   {
    "title": "Sources: Amazon is in talks to connect with OpenAI's and Meta's AI agents; execs are wary of Meta o…",
@@ -110,19 +102,27 @@
    "via": "Techmeme"
   },
   {
+   "title": "Chinese state media: China's National Data Administration plans to fast-track rules supporting the…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports",
+   "source": "Bloomberg",
+   "published_at": "2026-12-26T06:06:02Z",
+   "text": "Chinese state media: China's National Data Administration plans to fast-track rules supporting the use of legally obtained data for AI training and inference. China plans to accelerate the introduction of rules to support the use of legally obtained data for artificial intelligence training and inference …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "METR's Ajeya Cotra, reflecting on writing its Anthropic alignment assessment report, says the AI in…",
+   "url": "https://x.com/ajeya_cotra/status/2135506377087070252",
+   "source": "Ajeya Cotra / @ajeya_cotra",
+   "published_at": "2026-12-24T22:36:02Z",
+   "text": "METR's Ajeya Cotra, reflecting on writing its Anthropic alignment assessment report, says the AI industry is producing risk faster than it can be assessed",
+   "via": "Techmeme"
+  },
+  {
    "title": "How Supermicro, one of Nvidia's oldest and largest customers, became one of its biggest liabilities…",
    "url": "https://www.nytimes.com/2026/12/24/technology/nvidia-supermicro-chip-smuggling.html?unlocked_article_code=1.aVE.ps1j.rsuSLUT0jPVo&smid=url-share",
    "source": "New York Times",
    "published_at": "2026-12-25T05:02:31Z",
    "text": "How Supermicro, one of Nvidia's oldest and largest customers, became one of its biggest liabilities, accused by the US of facilitating China chip smuggling",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Sources: SoftBank has paused its plans to list SB Energy; executives are exploring backup plans in…",
-   "url": "https://www.bloomberg.com/news/features/2026-12-25/masayoshi-son-s-500-billion-ohio-data-center-bet-tested-by-sb-energy-ipo-pause",
-   "source": "Bloomberg",
-   "published_at": "2026-12-25T03:50:58Z",
-   "text": "Sources: SoftBank has paused its plans to list SB Energy; executives are exploring backup plans in case SB Energy's $500B Ohio data center falls behind schedule",
    "via": "Techmeme"
   }
  ],
