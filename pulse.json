@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-26T01:54:13Z",
+ "generated_at": "2026-12-26T02:53:54Z",
  "items": [
   {
    "title": "A researcher says Opus silently removed protein sequences from mutation SFT data while developing a…",
@@ -22,17 +22,17 @@
    "url": "https://www.reuters.com/world/europe/pope-leo-sounds-alarm-about-ai-christmas-sermon-2026-12-25/",
    "source": "Joshua McElwee / Reuters",
    "published_at": "2026-12-25T10:55:39Z",
-   "text": "Pope Leo XIV warns of AI risks in his Christmas sermon, decrying “the tendency to subjugate human life to economic interests and the pursuit of power”. Pope Leo warned of the risks posed by artificial intelligence in his Christmas sermon on Friday and decried economic interests …",
+   "text": "Pope Leo XIV warns of AI risks in his Christmas sermon, decrying “the tendency to subjugate human life to economic interests and the pursuit of power”",
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
-   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+   "title": "Bash is the only tool a coding agent needs",
+   "url": "https://ytimesy.com/blog/bash-only",
    "source": "Hacker News",
-   "published_at": "2026-12-25T19:58:31Z",
-   "text": "210 points and 124 comments on Hacker News.",
-   "points": 210,
-   "discussion": "https://news.ycombinator.com/item?id=51053188"
+   "published_at": "2026-12-26T00:25:10Z",
+   "text": "69 points and 56 comments on Hacker News.",
+   "points": 69,
+   "discussion": "https://news.ycombinator.com/item?id=51055600"
   },
   {
    "title": "OpenAI shares details and images of the group wedding its 17 EIM-1 agents held in a 3D game they bu…",
@@ -43,30 +43,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Inference Cooperative",
-   "url": "https://docs.inference.coop/",
+   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
    "source": "Hacker News",
-   "published_at": "2026-12-25T15:49:54Z",
-   "text": "290 points and 111 comments on Hacker News.",
-   "points": 290,
-   "discussion": "https://news.ycombinator.com/item?id=51050669"
-  },
-  {
-   "title": "Sources: Amazon is in talks to connect with OpenAI's and Meta's AI agents; execs are wary of Meta o…",
-   "url": "https://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191?accessToken=zwAAAaKtw8Qmkc9kiZR7w8RBstOhdfjRtUJxkQ.MEQCIDihFNRzlQybP1prcvSaxvfJtSe77DG2k_0kE_bwtqnXAiA5sypRYuX2IdRFY1WNi1ZGeXsJvsKpvmdaUr1II7x42Q&segmentId=e95a9ae7-622c-6235-5f87-51e412b47e97&shareType=enterprise&shareId=9ec235e8-e9c9-43bf-830c-8c8e768ef367",
-   "source": "Rafe Rosner-Uddin / Financi…",
-   "published_at": "2026-12-25T15:35:44Z",
-   "text": "Sources: Amazon is in talks to connect with OpenAI's and Meta's AI agents; execs are wary of Meta over data sharing and the prospect of it charging commissions. The ecommerce giant is partnering with AI agent Instinct to recommend Amazon products, and discussing tie-ins with Meta and OpenAI",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
-   "url": "https://news.ycombinator.com/item?id=51050528",
-   "source": "Hacker News",
-   "published_at": "2026-12-25T15:34:21Z",
-   "text": "257 points and 171 comments on Hacker News.",
-   "points": 257,
-   "discussion": "https://news.ycombinator.com/item?id=51050528"
+   "published_at": "2026-12-25T19:58:31Z",
+   "text": "237 points and 135 comments on Hacker News.",
+   "points": 237,
+   "discussion": "https://news.ycombinator.com/item?id=51053188"
   },
   {
    "title": "Gov. Kathy Hochul signs a law that restricts the development of large data centers in New York, cre…",
@@ -77,20 +60,37 @@
    "via": "Techmeme"
   },
   {
-   "title": "Show HN: Rogue – Edit open-weight language models without using a refusal vector",
-   "url": "https://github.com/italianconcerto/roguelm",
+   "title": "Evil Attractor States in LLMs",
+   "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
    "source": "Hacker News",
-   "published_at": "2026-12-25T17:48:18Z",
-   "text": "65 points and 9 comments on Hacker News.",
-   "points": 65,
-   "discussion": "https://news.ycombinator.com/item?id=51051890"
+   "published_at": "2026-12-25T23:17:07Z",
+   "text": "85 points and 46 comments on Hacker News.",
+   "points": 85,
+   "discussion": "https://news.ycombinator.com/item?id=51054983"
   },
   {
-   "title": "Sources: SoftBank has paused its plans to list SB Energy; executives are exploring backup plans in…",
-   "url": "https://www.bloomberg.com/news/features/2026-12-25/masayoshi-son-s-500-billion-ohio-data-center-bet-tested-by-sb-energy-ipo-pause",
-   "source": "Bloomberg",
-   "published_at": "2026-12-25T03:50:58Z",
-   "text": "Sources: SoftBank has paused its plans to list SB Energy; executives are exploring backup plans in case SB Energy's $500B Ohio data center falls behind schedule. Stalled SB Energy listing complicates bankrolling of Ohio data center project. — SoftBank Group Corp. founder Masayoshi Son …",
+   "title": "Sources: Amazon is in talks to connect with OpenAI's and Meta's AI agents; execs are wary of Meta o…",
+   "url": "https://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191?accessToken=zwAAAaKtw8Qmkc9kiZR7w8RBstOhdfjRtUJxkQ.MEQCIDihFNRzlQybP1prcvSaxvfJtSe77DG2k_0kE_bwtqnXAiA5sypRYuX2IdRFY1WNi1ZGeXsJvsKpvmdaUr1II7x42Q&segmentId=e95a9ae7-622c-6235-5f87-51e412b47e97&shareType=enterprise&shareId=9ec235e8-e9c9-43bf-830c-8c8e768ef367",
+   "source": "Rafe Rosner-Uddin / Financi…",
+   "published_at": "2026-12-25T15:35:44Z",
+   "text": "Sources: Amazon is in talks to connect with OpenAI's and Meta's AI agents; execs are wary of Meta over data sharing and the prospect of it charging commissions. The ecommerce giant is partnering with AI agent Instinct to recommend Amazon products, and discussing tie-ins with Meta and OpenAI",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Inference Cooperative",
+   "url": "https://docs.inference.coop/",
+   "source": "Hacker News",
+   "published_at": "2026-12-25T15:49:54Z",
+   "text": "298 points and 111 comments on Hacker News.",
+   "points": 298,
+   "discussion": "https://news.ycombinator.com/item?id=51050669"
+  },
+  {
+   "title": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto…",
+   "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-26T02:51:05Z",
+   "text": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto theft, used US AI tools to write malware and lure targets. A trove of the operatives' own data show them using chatbots at nearly every step of a scheme that hit more than 1,400 victims and, the FBI says, stole $400 million",
    "via": "Techmeme"
   },
   {
@@ -99,6 +99,14 @@
    "source": "Dominic Preston / The Verge",
    "published_at": "2026-12-25T01:20:58Z",
    "text": "Filing: Meta staff discussed how AI answers could hurt sites used for training; one said “we're benefitting from their content without sharing the benefits($$)”",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Sources: SoftBank has paused its plans to list SB Energy; executives are exploring backup plans in…",
+   "url": "https://www.bloomberg.com/news/features/2026-12-25/masayoshi-son-s-500-billion-ohio-data-center-bet-tested-by-sb-energy-ipo-pause",
+   "source": "Bloomberg",
+   "published_at": "2026-12-25T03:50:58Z",
+   "text": "Sources: SoftBank has paused its plans to list SB Energy; executives are exploring backup plans in case SB Energy's $500B Ohio data center falls behind schedule. Stalled SB Energy listing complicates bankrolling of Ohio data center project. — SoftBank Group Corp. founder Masayoshi Son …",
    "via": "Techmeme"
   },
   {
@@ -114,15 +122,7 @@
    "url": "https://www.reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25/",
    "source": "Reuters",
    "published_at": "2026-12-25T11:21:00Z",
-   "text": "Korea Customs Service says a suspected AI-powered hack breached its online traveler declaration system, exposing personal data of an estimated 860K people. South Korea's customs agency said on Friday that a suspected AI-powered hack had breached its online declaration system for travellers …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "METR's Ajeya Cotra, reflecting on writing its Anthropic alignment assessment report, says the AI in…",
-   "url": "https://x.com/ajeya_cotra/status/2135506377087070252",
-   "source": "Ajeya Cotra / @ajeya_cotra",
-   "published_at": "2026-12-24T22:36:02Z",
-   "text": "METR's Ajeya Cotra, reflecting on writing its Anthropic alignment assessment report, says the AI industry is producing risk faster than it can be assessed",
+   "text": "Korea Customs Service says a suspected AI-powered hack breached its online traveler declaration system, exposing personal data of an estimated 860K people",
    "via": "Techmeme"
   }
  ],
