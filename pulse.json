@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-26T02:53:54Z",
+ "generated_at": "2026-12-26T03:26:06Z",
  "items": [
   {
    "title": "A researcher says Opus silently removed protein sequences from mutation SFT data while developing a…",
@@ -26,13 +26,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Bash is the only tool a coding agent needs",
-   "url": "https://ytimesy.com/blog/bash-only",
+   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
    "source": "Hacker News",
-   "published_at": "2026-12-26T00:25:10Z",
-   "text": "69 points and 56 comments on Hacker News.",
-   "points": 69,
-   "discussion": "https://news.ycombinator.com/item?id=51055600"
+   "published_at": "2026-12-25T19:58:31Z",
+   "text": "244 points and 137 comments on Hacker News.",
+   "points": 244,
+   "discussion": "https://news.ycombinator.com/item?id=51053188"
   },
   {
    "title": "OpenAI shares details and images of the group wedding its 17 EIM-1 agents held in a 3D game they bu…",
@@ -43,13 +43,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
-   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+   "title": "Bash is the only tool a coding agent needs",
+   "url": "https://ytimesy.com/blog/bash-only",
    "source": "Hacker News",
-   "published_at": "2026-12-25T19:58:31Z",
-   "text": "237 points and 135 comments on Hacker News.",
-   "points": 237,
-   "discussion": "https://news.ycombinator.com/item?id=51053188"
+   "published_at": "2026-12-26T00:25:10Z",
+   "text": "76 points and 69 comments on Hacker News.",
+   "points": 76,
+   "discussion": "https://news.ycombinator.com/item?id=51055600"
   },
   {
    "title": "Gov. Kathy Hochul signs a law that restricts the development of large data centers in New York, cre…",
@@ -64,8 +64,8 @@
    "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
    "source": "Hacker News",
    "published_at": "2026-12-25T23:17:07Z",
-   "text": "85 points and 46 comments on Hacker News.",
-   "points": 85,
+   "text": "105 points and 57 comments on Hacker News.",
+   "points": 105,
    "discussion": "https://news.ycombinator.com/item?id=51054983"
   },
   {
@@ -81,17 +81,9 @@
    "url": "https://docs.inference.coop/",
    "source": "Hacker News",
    "published_at": "2026-12-25T15:49:54Z",
-   "text": "298 points and 111 comments on Hacker News.",
-   "points": 298,
+   "text": "301 points and 111 comments on Hacker News.",
+   "points": 301,
    "discussion": "https://news.ycombinator.com/item?id=51050669"
-  },
-  {
-   "title": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto…",
-   "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-26T02:51:05Z",
-   "text": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto theft, used US AI tools to write malware and lure targets. A trove of the operatives' own data show them using chatbots at nearly every step of a scheme that hit more than 1,400 victims and, the FBI says, stole $400 million",
-   "via": "Techmeme"
   },
   {
    "title": "Filing: Meta staff discussed how AI answers could hurt sites used for training; one said “we're ben…",
@@ -99,6 +91,14 @@
    "source": "Dominic Preston / The Verge",
    "published_at": "2026-12-25T01:20:58Z",
    "text": "Filing: Meta staff discussed how AI answers could hurt sites used for training; one said “we're benefitting from their content without sharing the benefits($$)”",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto…",
+   "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-26T02:51:05Z",
+   "text": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto theft, used US AI tools to write malware and lure targets. A trove of the operatives' own data show them using chatbots at nearly every step of a scheme that hit more than 1,400 victims and, the FBI says, stole $400 million",
    "via": "Techmeme"
   },
   {
