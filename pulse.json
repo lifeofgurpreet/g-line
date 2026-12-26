@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-26T06:34:32Z",
+ "generated_at": "2026-12-26T07:05:48Z",
  "items": [
   {
    "title": "A researcher says Opus silently removed protein sequences from mutation SFT data while developing a…",
@@ -18,6 +18,23 @@
    "text": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
   },
   {
+   "title": "Filing: Meta spends “somewhere north of $100M in an annual run rate” for news content, including an…",
+   "url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
+   "source": "Lara O'Reilly / Business In…",
+   "published_at": "2026-12-26T06:40:59Z",
+   "text": "Filing: Meta spends “somewhere north of $100M in an annual run rate” for news content, including an October 2024 deal worth $11.2M/year for “real-time AI use”. What's a publisher's journalism worth to an AI company? A new court filing just offered a rare peek behind the curtain.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+   "source": "Hacker News",
+   "published_at": "2026-12-25T19:58:31Z",
+   "text": "316 points and 194 comments on Hacker News.",
+   "points": 316,
+   "discussion": "https://news.ycombinator.com/item?id=51053188"
+  },
+  {
    "title": "Pope Leo XIV warns of AI risks in his Christmas sermon, decrying “the tendency to subjugate human l…",
    "url": "https://www.reuters.com/world/europe/pope-leo-sounds-alarm-about-ai-christmas-sermon-2026-12-25/",
    "source": "Joshua McElwee / Reuters",
@@ -26,37 +43,20 @@
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
-   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
-   "source": "Hacker News",
-   "published_at": "2026-12-25T19:58:31Z",
-   "text": "308 points and 191 comments on Hacker News.",
-   "points": 308,
-   "discussion": "https://news.ycombinator.com/item?id=51053188"
-  },
-  {
-   "title": "Gov. Kathy Hochul signs a law that restricts the development of large data centers in New York, cre…",
-   "url": "https://www.nytimes.com/2026/12/24/nyregion/hochul-data-center-deal.html",
-   "source": "Benjamin Oreskes / New York…",
-   "published_at": "2026-12-24T19:56:04Z",
-   "text": "Gov. Kathy Hochul signs a law that restricts the development of large data centers in New York, creating some of the most stringent data center rules in the US",
-   "via": "Techmeme"
-  },
-  {
    "title": "Evil Attractor States in LLMs",
    "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
    "source": "Hacker News",
    "published_at": "2026-12-25T23:17:07Z",
-   "text": "163 points and 102 comments on Hacker News.",
-   "points": 163,
+   "text": "164 points and 103 comments on Hacker News.",
+   "points": 164,
    "discussion": "https://news.ycombinator.com/item?id=51054983"
   },
   {
-   "title": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968…",
-   "url": "https://www.nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html?unlocked_article_code=1.aVE.g3hI.kPXY5xkSBB2I&smid=nytcore-ios-share",
-   "source": "Zeyi Yang / New York Times",
-   "published_at": "2026-12-25T09:55:39Z",
-   "text": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968 Apollo 8 photo, possibly the only such image taken from orbit. As Apollo 8, returning from the moon, took a photo of Earth, it captured the glint of a Chinese nuclear test …",
+   "title": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto…",
+   "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-26T02:51:05Z",
+   "text": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto theft, used US AI tools to write malware and lure targets. A trove of the operatives' own data show them using chatbots at nearly every step of a scheme that hit more than 1,400 victims and, the FBI says, stole $400 million",
    "via": "Techmeme"
   },
   {
@@ -64,8 +64,8 @@
    "url": "https://docs.inference.coop/",
    "source": "Hacker News",
    "published_at": "2026-12-25T15:49:54Z",
-   "text": "336 points and 118 comments on Hacker News.",
-   "points": 336,
+   "text": "343 points and 118 comments on Hacker News.",
+   "points": 343,
    "discussion": "https://news.ycombinator.com/item?id=51050669"
   },
   {
@@ -81,9 +81,17 @@
    "url": "https://news.ycombinator.com/item?id=51050528",
    "source": "Hacker News",
    "published_at": "2026-12-25T15:34:21Z",
-   "text": "288 points and 196 comments on Hacker News.",
+   "text": "288 points and 198 comments on Hacker News.",
    "points": 288,
    "discussion": "https://news.ycombinator.com/item?id=51050528"
+  },
+  {
+   "title": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968…",
+   "url": "https://www.nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html?unlocked_article_code=1.aVE.g3hI.kPXY5xkSBB2I&smid=nytcore-ios-share",
+   "source": "Zeyi Yang / New York Times",
+   "published_at": "2026-12-25T09:55:39Z",
+   "text": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968 Apollo 8 photo, possibly the only such image taken from orbit",
+   "via": "Techmeme"
   },
   {
    "title": "Sources: Amazon is in talks to connect with OpenAI's and Meta's AI agents; execs are wary of Meta o…",
@@ -91,22 +99,6 @@
    "source": "Rafe Rosner-Uddin / Financi…",
    "published_at": "2026-12-25T15:35:44Z",
    "text": "Sources: Amazon is in talks to connect with OpenAI's and Meta's AI agents; execs are wary of Meta over data sharing and the prospect of it charging commissions. The ecommerce giant is partnering with AI agent Instinct to recommend Amazon products, and discussing tie-ins with Meta and OpenAI",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Filing: Meta staff discussed how AI answers could hurt sites used for training; one said “we're ben…",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
-   "source": "Dominic Preston / The Verge",
-   "published_at": "2026-12-25T01:20:58Z",
-   "text": "Filing: Meta staff discussed how AI answers could hurt sites used for training; one said “we're benefitting from their content without sharing the benefits($$)”",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Sources: the Frontier Model Forum is coordinating AI firms' compliance with Trump's voluntary safet…",
-   "url": "https://www.theinformation.com/articles/anthropic-rivals-building-quasi-safety-regulator-white-house",
-   "source": "The Information",
-   "published_at": "2026-12-25T13:05:39Z",
-   "text": "Sources: the Frontier Model Forum is coordinating AI firms' compliance with Trump's voluntary safety accord, retaining outside counsel to formalize its work. Months after the White House abandoned an effort to create a self-regulatory organization for the AI industry to develop safety standards …",
    "via": "Techmeme"
   },
   {
@@ -118,11 +110,19 @@
    "via": "Techmeme"
   },
   {
-   "title": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto…",
-   "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-26T02:51:05Z",
-   "text": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto theft, used US AI tools to write malware and lure targets. A trove of the operatives' own data show them using chatbots at nearly every step of a scheme that hit more than 1,400 victims and, the FBI says, stole $400 million",
+   "title": "How Supermicro, one of Nvidia's oldest and largest customers, became one of its biggest liabilities…",
+   "url": "https://www.nytimes.com/2026/12/24/technology/nvidia-supermicro-chip-smuggling.html?unlocked_article_code=1.aVE.ps1j.rsuSLUT0jPVo&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-25T05:02:31Z",
+   "text": "How Supermicro, one of Nvidia's oldest and largest customers, became one of its biggest liabilities, accused by the US of facilitating China chip smuggling",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Sources: SoftBank has paused its plans to list SB Energy; executives are exploring backup plans in…",
+   "url": "https://www.bloomberg.com/news/features/2026-12-25/masayoshi-son-s-500-billion-ohio-data-center-bet-tested-by-sb-energy-ipo-pause",
+   "source": "Bloomberg",
+   "published_at": "2026-12-25T03:50:58Z",
+   "text": "Sources: SoftBank has paused its plans to list SB Energy; executives are exploring backup plans in case SB Energy's $500B Ohio data center falls behind schedule",
    "via": "Techmeme"
   }
  ],
