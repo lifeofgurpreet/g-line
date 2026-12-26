@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-26T03:57:20Z",
+ "generated_at": "2026-12-26T04:28:45Z",
  "items": [
   {
    "title": "A researcher says Opus silently removed protein sequences from mutation SFT data while developing a…",
@@ -18,23 +18,6 @@
    "text": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
   },
   {
-   "title": "Pope Leo XIV warns of AI risks in his Christmas sermon, decrying “the tendency to subjugate human l…",
-   "url": "https://www.reuters.com/world/europe/pope-leo-sounds-alarm-about-ai-christmas-sermon-2026-12-25/",
-   "source": "Joshua McElwee / Reuters",
-   "published_at": "2026-12-25T10:55:39Z",
-   "text": "Pope Leo XIV warns of AI risks in his Christmas sermon, decrying “the tendency to subjugate human life to economic interests and the pursuit of power”",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
-   "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
-   "source": "Hacker News",
-   "published_at": "2026-12-26T01:55:21Z",
-   "text": "69 points and 80 comments on Hacker News.",
-   "points": 69,
-   "discussion": "https://news.ycombinator.com/item?id=51056347"
-  },
-  {
    "title": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968…",
    "url": "https://www.nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html?unlocked_article_code=1.aVE.g3hI.kPXY5xkSBB2I&smid=nytcore-ios-share",
    "source": "Zeyi Yang / New York Times",
@@ -43,12 +26,29 @@
    "via": "Techmeme"
   },
   {
+   "title": "Evil Attractor States in LLMs",
+   "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+   "source": "Hacker News",
+   "published_at": "2026-12-25T23:17:07Z",
+   "text": "135 points and 75 comments on Hacker News.",
+   "points": 135,
+   "discussion": "https://news.ycombinator.com/item?id=51054983"
+  },
+  {
+   "title": "Pope Leo XIV warns of AI risks in his Christmas sermon, decrying “the tendency to subjugate human l…",
+   "url": "https://www.reuters.com/world/europe/pope-leo-sounds-alarm-about-ai-christmas-sermon-2026-12-25/",
+   "source": "Joshua McElwee / Reuters",
+   "published_at": "2026-12-25T10:55:39Z",
+   "text": "Pope Leo XIV warns of AI risks in his Christmas sermon, decrying “the tendency to subjugate human life to economic interests and the pursuit of power”",
+   "via": "Techmeme"
+  },
+  {
    "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
    "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
    "source": "Hacker News",
    "published_at": "2026-12-25T19:58:31Z",
-   "text": "256 points and 145 comments on Hacker News.",
-   "points": 256,
+   "text": "264 points and 151 comments on Hacker News.",
+   "points": 264,
    "discussion": "https://news.ycombinator.com/item?id=51053188"
   },
   {
@@ -60,13 +60,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Evil Attractor States in LLMs",
-   "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+   "title": "Bash is the only tool a coding agent needs",
+   "url": "https://ytimesy.com/blog/bash-only",
    "source": "Hacker News",
-   "published_at": "2026-12-25T23:17:07Z",
-   "text": "121 points and 65 comments on Hacker News.",
-   "points": 121,
-   "discussion": "https://news.ycombinator.com/item?id=51054983"
+   "published_at": "2026-12-26T00:25:10Z",
+   "text": "88 points and 79 comments on Hacker News.",
+   "points": 88,
+   "discussion": "https://news.ycombinator.com/item?id=51055600"
   },
   {
    "title": "Sources: Amazon is in talks to connect with OpenAI's and Meta's AI agents; execs are wary of Meta o…",
@@ -77,13 +77,13 @@
    "via": "Techmeme"
   },
   {
-   "title": "Bash is the only tool a coding agent needs",
-   "url": "https://ytimesy.com/blog/bash-only",
+   "title": "Inference Cooperative",
+   "url": "https://docs.inference.coop/",
    "source": "Hacker News",
-   "published_at": "2026-12-26T00:25:10Z",
-   "text": "83 points and 75 comments on Hacker News.",
-   "points": 83,
-   "discussion": "https://news.ycombinator.com/item?id=51055600"
+   "published_at": "2026-12-25T15:49:54Z",
+   "text": "315 points and 111 comments on Hacker News.",
+   "points": 315,
+   "discussion": "https://news.ycombinator.com/item?id=51050669"
   },
   {
    "title": "Filing: Meta staff discussed how AI answers could hurt sites used for training; one said “we're ben…",
@@ -91,14 +91,6 @@
    "source": "Dominic Preston / The Verge",
    "published_at": "2026-12-25T01:20:58Z",
    "text": "Filing: Meta staff discussed how AI answers could hurt sites used for training; one said “we're benefitting from their content without sharing the benefits($$)”",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Sources: SoftBank has paused its plans to list SB Energy; executives are exploring backup plans in…",
-   "url": "https://www.bloomberg.com/news/features/2026-12-25/masayoshi-son-s-500-billion-ohio-data-center-bet-tested-by-sb-energy-ipo-pause",
-   "source": "Bloomberg",
-   "published_at": "2026-12-25T03:50:58Z",
-   "text": "Sources: SoftBank has paused its plans to list SB Energy; executives are exploring backup plans in case SB Energy's $500B Ohio data center falls behind schedule. Stalled SB Energy listing complicates bankrolling of Ohio data center project. — SoftBank Group Corp. founder Masayoshi Son …",
    "via": "Techmeme"
   },
   {
@@ -115,6 +107,14 @@
    "source": "Reuters",
    "published_at": "2026-12-25T11:21:00Z",
    "text": "Korea Customs Service says a suspected AI-powered hack breached its online traveler declaration system, exposing personal data of an estimated 860K people",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Sources: SoftBank has paused its plans to list SB Energy; executives are exploring backup plans in…",
+   "url": "https://www.bloomberg.com/news/features/2026-12-25/masayoshi-son-s-500-billion-ohio-data-center-bet-tested-by-sb-energy-ipo-pause",
+   "source": "Bloomberg",
+   "published_at": "2026-12-25T03:50:58Z",
+   "text": "Sources: SoftBank has paused its plans to list SB Energy; executives are exploring backup plans in case SB Energy's $500B Ohio data center falls behind schedule. Stalled SB Energy listing complicates bankrolling of Ohio data center project. — SoftBank Group Corp. founder Masayoshi Son …",
    "via": "Techmeme"
   },
   {
