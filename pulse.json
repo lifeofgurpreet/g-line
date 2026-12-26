@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-26T05:31:35Z",
+ "generated_at": "2026-12-26T06:02:46Z",
  "items": [
   {
    "title": "A researcher says Opus silently removed protein sequences from mutation SFT data while developing a…",
@@ -30,26 +30,9 @@
    "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
    "source": "Hacker News",
    "published_at": "2026-12-25T19:58:31Z",
-   "text": "286 points and 169 comments on Hacker News.",
-   "points": 286,
+   "text": "299 points and 180 comments on Hacker News.",
+   "points": 299,
    "discussion": "https://news.ycombinator.com/item?id=51053188"
-  },
-  {
-   "title": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968…",
-   "url": "https://www.nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html?unlocked_article_code=1.aVE.g3hI.kPXY5xkSBB2I&smid=nytcore-ios-share",
-   "source": "Zeyi Yang / New York Times",
-   "published_at": "2026-12-25T09:55:39Z",
-   "text": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968 Apollo 8 photo, possibly the only such image taken from orbit. As Apollo 8, returning from the moon, took a photo of Earth, it captured the glint of a Chinese nuclear test …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Evil Attractor States in LLMs",
-   "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
-   "source": "Hacker News",
-   "published_at": "2026-12-25T23:17:07Z",
-   "text": "150 points and 97 comments on Hacker News.",
-   "points": 150,
-   "discussion": "https://news.ycombinator.com/item?id=51054983"
   },
   {
    "title": "Gov. Kathy Hochul signs a law that restricts the development of large data centers in New York, cre…",
@@ -60,12 +43,29 @@
    "via": "Techmeme"
   },
   {
+   "title": "Evil Attractor States in LLMs",
+   "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+   "source": "Hacker News",
+   "published_at": "2026-12-25T23:17:07Z",
+   "text": "156 points and 100 comments on Hacker News.",
+   "points": 156,
+   "discussion": "https://news.ycombinator.com/item?id=51054983"
+  },
+  {
+   "title": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968…",
+   "url": "https://www.nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html?unlocked_article_code=1.aVE.g3hI.kPXY5xkSBB2I&smid=nytcore-ios-share",
+   "source": "Zeyi Yang / New York Times",
+   "published_at": "2026-12-25T09:55:39Z",
+   "text": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968 Apollo 8 photo, possibly the only such image taken from orbit. As Apollo 8, returning from the moon, took a photo of Earth, it captured the glint of a Chinese nuclear test …",
+   "via": "Techmeme"
+  },
+  {
    "title": "Inference Cooperative",
    "url": "https://docs.inference.coop/",
    "source": "Hacker News",
    "published_at": "2026-12-25T15:49:54Z",
-   "text": "329 points and 117 comments on Hacker News.",
-   "points": 329,
+   "text": "334 points and 118 comments on Hacker News.",
+   "points": 334,
    "discussion": "https://news.ycombinator.com/item?id=51050669"
   },
   {
@@ -81,8 +81,8 @@
    "url": "https://news.ycombinator.com/item?id=51050528",
    "source": "Hacker News",
    "published_at": "2026-12-25T15:34:21Z",
-   "text": "280 points and 186 comments on Hacker News.",
-   "points": 280,
+   "text": "283 points and 191 comments on Hacker News.",
+   "points": 283,
    "discussion": "https://news.ycombinator.com/item?id=51050528"
   },
   {
@@ -118,11 +118,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Sources: SoftBank has paused its plans to list SB Energy; executives are exploring backup plans in…",
-   "url": "https://www.bloomberg.com/news/features/2026-12-25/masayoshi-son-s-500-billion-ohio-data-center-bet-tested-by-sb-energy-ipo-pause",
-   "source": "Bloomberg",
-   "published_at": "2026-12-25T03:50:58Z",
-   "text": "Sources: SoftBank has paused its plans to list SB Energy; executives are exploring backup plans in case SB Energy's $500B Ohio data center falls behind schedule. Stalled SB Energy listing complicates bankrolling of Ohio data center project. — SoftBank Group Corp. founder Masayoshi Son …",
+   "title": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto…",
+   "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-26T02:51:05Z",
+   "text": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto theft, used US AI tools to write malware and lure targets. A trove of the operatives' own data show them using chatbots at nearly every step of a scheme that hit more than 1,400 victims and, the FBI says, stole $400 million",
    "via": "Techmeme"
   }
  ],
