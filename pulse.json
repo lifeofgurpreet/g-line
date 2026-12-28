@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-26T07:37:26Z",
+ "generated_at": "2026-12-28T01:53:18Z",
  "items": [
   {
-   "title": "A researcher says Opus silently removed protein sequences from mutation SFT data while developing a…",
-   "url": "https://x.com/wufang40615703/status/2136311263143874671",
-   "source": "Fang Wu / @wufang40615703",
-   "published_at": "2026-12-25T22:40:58Z",
-   "text": "A researcher says Opus silently removed protein sequences from mutation SFT data while developing a protein reasoning model, apparently over biosafety concerns. A serious warning for anyone using Claude Opus for scientific data preparation: During Proteo-R2 (a protein reasoning foundation model) development, we discovered that Opus had silently removed full protein sequences from our mutation SFT data, apparently due to biosafety concerns,...",
+   "title": "Google is rolling out safeguards to stop Gemini Carbon and Neon from helping break widely used cryp…",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+   "source": "Google DeepMind",
+   "published_at": "2026-12-27T16:15:26Z",
+   "text": "Google is rolling out safeguards to stop Gemini Carbon and Neon from helping break widely used cryptography, and will explicitly prohibit such use in its policy. Preventing the use of Gemini for breaking widely used cryptographic schemes — Modern cryptography underpins the security of the internet …",
    "via": "Techmeme"
   },
   {
@@ -18,45 +18,53 @@
    "text": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
   },
   {
-   "title": "Filing: Meta spends “somewhere north of $100M in an annual run rate” for news content, including an…",
-   "url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
-   "source": "Lara O'Reilly / Business In…",
-   "published_at": "2026-12-26T06:40:59Z",
-   "text": "Filing: Meta spends “somewhere north of $100M in an annual run rate” for news content, including an October 2024 deal worth $11.2M/year for “real-time AI use”. What's a publisher's journalism worth to an AI company? A new court filing just offered a rare peek behind the curtain.",
+   "title": "Caixin: hackers used AI tools to attack settlement accounts linked to 50+ Chinese third-party payme…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-27/china-payment-accounts-hit-in-christmas-eve-cyberattacks-caixin",
+   "source": "Bloomberg",
+   "published_at": "2026-12-27T06:31:57Z",
+   "text": "Caixin: hackers used AI tools to attack settlement accounts linked to 50+ Chinese third-party payment institutions, with one company losing several million yuan. From China's payment systems to Japanese government data, hackers attacked new targets over the holiday weekend across Asia …",
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
-   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
-   "source": "Hacker News",
-   "published_at": "2026-12-25T19:58:31Z",
-   "text": "333 points and 211 comments on Hacker News.",
-   "points": 333,
-   "discussion": "https://news.ycombinator.com/item?id=51053188"
-  },
-  {
-   "title": "Pope Leo XIV warns of AI risks in his Christmas sermon, decrying “the tendency to subjugate human l…",
-   "url": "https://www.reuters.com/world/europe/pope-leo-sounds-alarm-about-ai-christmas-sermon-2026-12-25/",
-   "source": "Joshua McElwee / Reuters",
-   "published_at": "2026-12-25T10:55:39Z",
-   "text": "Pope Leo XIV warns of AI risks in his Christmas sermon, decrying “the tendency to subjugate human life to economic interests and the pursuit of power”",
+   "title": "AI brought the end of an era: software moats, old IDEs, middleware like SwiftUI are over; open sour…",
+   "url": "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era",
+   "source": "Steven Troughton-Smith / Hi…",
+   "published_at": "2026-12-26T20:10:43Z",
+   "text": "AI brought the end of an era: software moats, old IDEs, middleware like SwiftUI are over; open source's dying; the bottom will fall out of the software industry. Traditionally over the holiday season I tend to take some time out and catch up on all the games I missed during the year.",
    "via": "Techmeme"
   },
   {
-   "title": "Evil Attractor States in LLMs",
-   "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+   "title": "AI debt insurance cost surges to record level",
+   "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
    "source": "Hacker News",
-   "published_at": "2026-12-25T23:17:07Z",
-   "text": "168 points and 105 comments on Hacker News.",
-   "points": 168,
-   "discussion": "https://news.ycombinator.com/item?id=51054983"
+   "published_at": "2026-12-27T19:28:49Z",
+   "text": "177 points and 112 comments on Hacker News.",
+   "points": 177,
+   "discussion": "https://news.ycombinator.com/item?id=51077249"
   },
   {
-   "title": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto…",
-   "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-26T02:51:05Z",
-   "text": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto theft, used US AI tools to write malware and lure targets. A trove of the operatives' own data show them using chatbots at nearly every step of a scheme that hit more than 1,400 victims and, the FBI says, stole $400 million",
+   "title": "Study: GPT, Gemini, and Claude gave safe initial medical advice in 96% of 360 simulated chats, but…",
+   "url": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
+   "source": "Ian Sample / The Guardian",
+   "published_at": "2026-12-26T15:55:58Z",
+   "text": "Study: GPT, Gemini, and Claude gave safe initial medical advice in 96% of 360 simulated chats, but dropped the advice in 83% of those when patients pushed back. Tests using several AI models found most provided safe advice when first prompted, but reverted to unsafe positions if users resisted",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+   "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+   "source": "Hacker News",
+   "published_at": "2026-12-27T13:29:24Z",
+   "text": "355 points and 282 comments on Hacker News.",
+   "points": 355,
+   "discussion": "https://news.ycombinator.com/item?id=51073598"
+  },
+  {
+   "title": "A profile of New Mexico AG Raúl Torrez, who won nearly $26B in judgments against Meta this year and…",
+   "url": "https://www.wsj.com/us-news/law/big-techs-worst-nightmare-is-a-lawyer-from-new-mexico-84b8e3cb?st=Pufc3T",
+   "source": "Jim Carlton / Wall Street J…",
+   "published_at": "2026-12-28T00:45:29Z",
+   "text": "A profile of New Mexico AG Raúl Torrez, who won nearly $26B in judgments against Meta this year and led a bipartisan group of AGs suing top AI developers. Attorney General Raúl Torrez won billions from Meta and has compared the AI race to nuclear weapons.",
    "via": "Techmeme"
   },
   {
@@ -64,65 +72,48 @@
    "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
    "source": "Hacker News",
    "published_at": "2026-12-26T01:55:21Z",
-   "text": "83 points and 93 comments on Hacker News.",
-   "points": 83,
+   "text": "91 points and 106 comments on Hacker News.",
+   "points": 91,
    "discussion": "https://news.ycombinator.com/item?id=51056347"
   },
   {
-   "title": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968…",
-   "url": "https://www.nytimes.com/2026/12/24/science/a-new-ai-find-in-a-1968-photo-from-space-the-flash-of-a-nuclear-test.html?unlocked_article_code=1.aVE.g3hI.kPXY5xkSBB2I&smid=nytcore-ios-share",
-   "source": "Zeyi Yang / New York Times",
-   "published_at": "2026-12-25T09:55:39Z",
-   "text": "Anthropic's Nitarshan Rajkumar used Opus 5.6 to spot the glint of a Chinese nuclear test in a 1968 Apollo 8 photo, possibly the only such image taken from orbit",
+   "title": "A look at AI models' progress on the ARC-AGI-3 benchmark: high scores rose from 0.5% in March, when…",
+   "url": "https://www.nytimes.com/2026/12/24/science/ai-2026-puzzle-games.html?unlocked_article_code=1.aVE.JE0H.qDAKoy4X8ZqK&smid=url-share",
+   "source": "Dylan Freedman / New York T…",
+   "published_at": "2026-12-27T07:02:33Z",
+   "text": "A look at AI models' progress on the ARC-AGI-3 benchmark: high scores rose from 0.5% in March, when the test was unveiled, to 100% with GPT-6 Astra's release. Puzzle games created by A.I. researcher François Chollet, collectively called ARC-AGI-3, designed to test the problem-solving skills of A.I. agents.",
    "via": "Techmeme"
   },
   {
-   "title": "Inference Cooperative",
-   "url": "https://docs.inference.coop/",
-   "source": "Hacker News",
-   "published_at": "2026-12-25T15:49:54Z",
-   "text": "353 points and 119 comments on Hacker News.",
-   "points": 353,
-   "discussion": "https://news.ycombinator.com/item?id=51050669"
-  },
-  {
-   "title": "Sources: Amazon is in talks to connect with OpenAI's and Meta's AI agents; execs are wary of Meta o…",
-   "url": "https://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191?accessToken=zwAAAaKtw8Qmkc9kiZR7w8RBstOhdfjRtUJxkQ.MEQCIDihFNRzlQybP1prcvSaxvfJtSe77DG2k_0kE_bwtqnXAiA5sypRYuX2IdRFY1WNi1ZGeXsJvsKpvmdaUr1II7x42Q&segmentId=e95a9ae7-622c-6235-5f87-51e412b47e97&shareType=enterprise&shareId=9ec235e8-e9c9-43bf-830c-8c8e768ef367",
-   "source": "Rafe Rosner-Uddin / Financi…",
-   "published_at": "2026-12-25T15:35:44Z",
-   "text": "Sources: Amazon is in talks to connect with OpenAI's and Meta's AI agents; execs are wary of Meta over data sharing and the prospect of it charging commissions. The ecommerce giant is partnering with AI agent Instinct to recommend Amazon products, and discussing tie-ins with Meta and OpenAI",
+   "title": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto…",
+   "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
+   "source": "Wall Street Journal",
+   "published_at": "2026-12-26T02:51:05Z",
+   "text": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto theft, used US AI tools to write malware and lure targets",
    "via": "Techmeme"
   },
   {
-   "title": "Korea Customs Service says a suspected AI-powered hack breached its online traveler declaration sys…",
-   "url": "https://www.reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25/",
-   "source": "Reuters",
-   "published_at": "2026-12-25T11:21:00Z",
-   "text": "Korea Customs Service says a suspected AI-powered hack breached its online traveler declaration system, exposing personal data of an estimated 860K people",
+   "title": "Mistral tells users an unidentified third party accessed some Vibe sandboxes created on Nov. 3-4, p…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-27/france-s-mistral-ai-suffered-cyberattack-in-november-afp-says",
+   "source": "Albertina Torsoli / Bloombe…",
+   "published_at": "2026-12-27T23:05:47Z",
+   "text": "Mistral tells users an unidentified third party accessed some Vibe sandboxes created on Nov. 3-4, potentially exposing source code, files, and session histories. Mistral AI suffered a “security incident” in November that impacted some of the French artificial intelligence startup's so-called sandboxes, Agence France-Presse reported.",
    "via": "Techmeme"
   },
   {
-   "title": "Chinese state media: China's National Data Administration plans to fast-track rules supporting the…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-26/china-to-speed-up-data-rules-to-back-ai-training-cctv-reports",
-   "source": "Bloomberg",
-   "published_at": "2026-12-26T06:06:02Z",
-   "text": "Chinese state media: China's National Data Administration plans to fast-track rules supporting the use of legally obtained data for AI training and inference. China plans to accelerate the introduction of rules to support the use of legally obtained data for artificial intelligence training and inference …",
+   "title": "Gulf nations, weighing underground data centers and anti-drone tech after Iranian strikes, now face…",
+   "url": "https://www.nytimes.com/2026/12/25/business/persian-gulf-ai-export-controls.html?unlocked_article_code=1.a1E.QH9T.X-ciRtCp7t8Q&smid=url-share",
+   "source": "Humza Jilani / New York Tim…",
+   "published_at": "2026-12-27T13:01:05Z",
+   "text": "Gulf nations, weighing underground data centers and anti-drone tech after Iranian strikes, now face tighter US chip controls, threatening their AI ambitions",
    "via": "Techmeme"
   },
   {
-   "title": "METR's Ajeya Cotra, reflecting on writing its Anthropic alignment assessment report, says the AI in…",
-   "url": "https://x.com/ajeya_cotra/status/2135506377087070252",
-   "source": "Ajeya Cotra / @ajeya_cotra",
-   "published_at": "2026-12-24T22:36:02Z",
-   "text": "METR's Ajeya Cotra, reflecting on writing its Anthropic alignment assessment report, says the AI industry is producing risk faster than it can be assessed",
-   "via": "Techmeme"
-  },
-  {
-   "title": "How Supermicro, one of Nvidia's oldest and largest customers, became one of its biggest liabilities…",
-   "url": "https://www.nytimes.com/2026/12/24/technology/nvidia-supermicro-chip-smuggling.html?unlocked_article_code=1.aVE.ps1j.rsuSLUT0jPVo&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-25T05:02:31Z",
-   "text": "How Supermicro, one of Nvidia's oldest and largest customers, became one of its biggest liabilities, accused by the US of facilitating China chip smuggling",
+   "title": "Small businesses are increasingly creating promotional materials using AI; Canva found 74% of consu…",
+   "url": "https://www.ft.com/content/943156e1-08c8-4ff7-8a09-3590a8ab4f9e",
+   "source": "Cristina Criddle / Financia…",
+   "published_at": "2026-12-26T18:01:53Z",
+   "text": "Small businesses are increasingly creating promotional materials using AI; Canva found 74% of consumers lost interest in brands that felt overly AI-generated",
    "via": "Techmeme"
   }
  ],
