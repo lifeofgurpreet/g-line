@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-28T07:52:51Z",
+ "generated_at": "2026-12-28T08:25:06Z",
  "items": [
   {
    "title": "Google is rolling out safeguards to stop Gemini Carbon and Neon from helping break widely used cryp…",
@@ -18,23 +18,6 @@
    "text": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
   },
   {
-   "title": "AppMagic estimates players have spent $1B+ on Chinese “otome” romance game Love and Deepspace, as s…",
-   "url": "https://www.bloomberg.com/news/features/2026-12-23/ai-chatbot-boyfriends-offer-women-an-alternative-to-real-life-romance?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODE4OTI0NSwiZXhwIjoxNzk4Nzk0MDQ1LCJhcnRpY2xlSWQiOiJUUUg0NFRLR1pBSk0wMCIsImJjb25uZWN0SWQiOiJEMzU0MUJFQjhBQUY0QkUwQkFBOUQzNkI3QjlCRjI4OCJ9.DxPZhQgHiIbc8SmE1bAlDFDQKTrgJO2oCcEj_P1MvSE&utm_source=reddit&utm_medium=social&utm_content=business&utm_campaign=giftlink",
-   "source": "K. Oanh Ha / Bloomberg",
-   "published_at": "2026-12-28T06:10:44Z",
-   "text": "AppMagic estimates players have spent $1B+ on Chinese “otome” romance game Love and Deepspace, as some women turn such games' characters into custom AI chatbots. From scripted romance games to customized chatbots, virtual lovers are offering women emotional connection without the friction of human relationships.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-   "url": "https://twitter.com/addyosmani/status/2137276318526148657",
-   "source": "Hacker News",
-   "published_at": "2026-12-28T02:32:15Z",
-   "text": "1067 points and 300 comments on Hacker News.",
-   "points": 1067,
-   "discussion": "https://news.ycombinator.com/item?id=51080837"
-  },
-  {
    "title": "YouGov poll: Western Europeans and Americans are overwhelmingly skeptical of AI; 49% in France and…",
    "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
    "source": "Jon Henley / The Guardian",
@@ -43,12 +26,29 @@
    "via": "Techmeme"
   },
   {
+   "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+   "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+   "source": "Hacker News",
+   "published_at": "2026-12-28T02:32:15Z",
+   "text": "1258 points and 348 comments on Hacker News.",
+   "points": 1258,
+   "discussion": "https://news.ycombinator.com/item?id=51080837"
+  },
+  {
+   "title": "AppMagic estimates players have spent $1B+ on Chinese “otome” romance game Love and Deepspace, as s…",
+   "url": "https://www.bloomberg.com/news/features/2026-12-23/ai-chatbot-boyfriends-offer-women-an-alternative-to-real-life-romance?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODE4OTI0NSwiZXhwIjoxNzk4Nzk0MDQ1LCJhcnRpY2xlSWQiOiJUUUg0NFRLR1pBSk0wMCIsImJjb25uZWN0SWQiOiJEMzU0MUJFQjhBQUY0QkUwQkFBOUQzNkI3QjlCRjI4OCJ9.DxPZhQgHiIbc8SmE1bAlDFDQKTrgJO2oCcEj_P1MvSE&utm_source=reddit&utm_medium=social&utm_content=business&utm_campaign=giftlink",
+   "source": "K. Oanh Ha / Bloomberg",
+   "published_at": "2026-12-28T06:10:44Z",
+   "text": "AppMagic estimates players have spent $1B+ on Chinese “otome” romance game Love and Deepspace, as some women turn such games' characters into custom AI chatbots. From scripted romance games to customized chatbots, virtual lovers are offering women emotional connection without the friction of human relationships.",
+   "via": "Techmeme"
+  },
+  {
    "title": "Anthropic trying to hide submissions on HN wrt kill authority for Claude",
    "url": "https://news.ycombinator.com/item?id=51080871",
    "source": "Hacker News",
    "published_at": "2026-12-28T02:37:09Z",
-   "text": "291 points and 86 comments on Hacker News.",
-   "points": 291,
+   "text": "295 points and 87 comments on Hacker News.",
+   "points": 295,
    "discussion": "https://news.ycombinator.com/item?id=51080871"
   },
   {
@@ -64,17 +64,9 @@
    "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
    "source": "Hacker News",
    "published_at": "2026-12-27T23:05:55Z",
-   "text": "294 points and 252 comments on Hacker News.",
-   "points": 294,
+   "text": "343 points and 285 comments on Hacker News.",
+   "points": 343,
    "discussion": "https://news.ycombinator.com/item?id=51079241"
-  },
-  {
-   "title": "Florida's Orlando Health says an attack using AI hacking tool ARTEX led it to take some IT systems…",
-   "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-   "source": "Lawrence Abrams / BleepingC…",
-   "published_at": "2026-12-27T18:35:26Z",
-   "text": "Florida's Orlando Health says an attack using AI hacking tool ARTEX led it to take some IT systems offline on December 20, forcing staff to use pen and paper. Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack …",
-   "via": "Techmeme"
   },
   {
    "title": "A profile of New Mexico AG Raúl Torrez, who won nearly $26B in judgments against Meta this year and…",
@@ -106,6 +98,14 @@
    "source": "Financial Times",
    "published_at": "2026-12-27T20:15:27Z",
    "text": "Insurance against default on bonds from Oracle, Meta, Nvidia, and others hit record prices in Dec.; Morgan Stanley: trading in such insurance grew 6x+ in 2026. The cost of credit default swaps has risen throughout the year, reaching new highs in recent weeks",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Florida's Orlando Health says an attack using AI hacking tool ARTEX led it to take some IT systems…",
+   "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+   "source": "Lawrence Abrams / BleepingC…",
+   "published_at": "2026-12-27T18:35:26Z",
+   "text": "Florida's Orlando Health says an attack using AI hacking tool ARTEX led it to take some IT systems offline on December 20, forcing staff to use pen and paper",
    "via": "Techmeme"
   },
   {
