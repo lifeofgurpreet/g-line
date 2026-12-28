@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-28T01:53:18Z",
+ "generated_at": "2026-12-28T07:52:51Z",
  "items": [
   {
    "title": "Google is rolling out safeguards to stop Gemini Carbon and Neon from helping break widely used cryp…",
@@ -18,46 +18,63 @@
    "text": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
   },
   {
-   "title": "Caixin: hackers used AI tools to attack settlement accounts linked to 50+ Chinese third-party payme…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-27/china-payment-accounts-hit-in-christmas-eve-cyberattacks-caixin",
-   "source": "Bloomberg",
-   "published_at": "2026-12-27T06:31:57Z",
-   "text": "Caixin: hackers used AI tools to attack settlement accounts linked to 50+ Chinese third-party payment institutions, with one company losing several million yuan. From China's payment systems to Japanese government data, hackers attacked new targets over the holiday weekend across Asia …",
+   "title": "AppMagic estimates players have spent $1B+ on Chinese “otome” romance game Love and Deepspace, as s…",
+   "url": "https://www.bloomberg.com/news/features/2026-12-23/ai-chatbot-boyfriends-offer-women-an-alternative-to-real-life-romance?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODE4OTI0NSwiZXhwIjoxNzk4Nzk0MDQ1LCJhcnRpY2xlSWQiOiJUUUg0NFRLR1pBSk0wMCIsImJjb25uZWN0SWQiOiJEMzU0MUJFQjhBQUY0QkUwQkFBOUQzNkI3QjlCRjI4OCJ9.DxPZhQgHiIbc8SmE1bAlDFDQKTrgJO2oCcEj_P1MvSE&utm_source=reddit&utm_medium=social&utm_content=business&utm_campaign=giftlink",
+   "source": "K. Oanh Ha / Bloomberg",
+   "published_at": "2026-12-28T06:10:44Z",
+   "text": "AppMagic estimates players have spent $1B+ on Chinese “otome” romance game Love and Deepspace, as some women turn such games' characters into custom AI chatbots. From scripted romance games to customized chatbots, virtual lovers are offering women emotional connection without the friction of human relationships.",
    "via": "Techmeme"
   },
   {
-   "title": "AI brought the end of an era: software moats, old IDEs, middleware like SwiftUI are over; open sour…",
-   "url": "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era",
-   "source": "Steven Troughton-Smith / Hi…",
-   "published_at": "2026-12-26T20:10:43Z",
-   "text": "AI brought the end of an era: software moats, old IDEs, middleware like SwiftUI are over; open source's dying; the bottom will fall out of the software industry. Traditionally over the holiday season I tend to take some time out and catch up on all the games I missed during the year.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "AI debt insurance cost surges to record level",
-   "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+   "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+   "url": "https://twitter.com/addyosmani/status/2137276318526148657",
    "source": "Hacker News",
-   "published_at": "2026-12-27T19:28:49Z",
-   "text": "177 points and 112 comments on Hacker News.",
-   "points": 177,
-   "discussion": "https://news.ycombinator.com/item?id=51077249"
+   "published_at": "2026-12-28T02:32:15Z",
+   "text": "1067 points and 300 comments on Hacker News.",
+   "points": 1067,
+   "discussion": "https://news.ycombinator.com/item?id=51080837"
   },
   {
-   "title": "Study: GPT, Gemini, and Claude gave safe initial medical advice in 96% of 360 simulated chats, but…",
-   "url": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
-   "source": "Ian Sample / The Guardian",
-   "published_at": "2026-12-26T15:55:58Z",
-   "text": "Study: GPT, Gemini, and Claude gave safe initial medical advice in 96% of 360 simulated chats, but dropped the advice in 83% of those when patients pushed back. Tests using several AI models found most provided safe advice when first prompted, but reverted to unsafe positions if users resisted",
+   "title": "YouGov poll: Western Europeans and Americans are overwhelmingly skeptical of AI; 49% in France and…",
+   "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
+   "source": "Jon Henley / The Guardian",
+   "published_at": "2026-12-28T02:45:31Z",
+   "text": "YouGov poll: Western Europeans and Americans are overwhelmingly skeptical of AI; 49% in France and 71% in the UK say AI companies face too little regulation. Transatlantic poll reveals high demand for regulation amid pessimistic attitude towards the technology",
    "via": "Techmeme"
   },
   {
-   "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-   "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+   "title": "Anthropic trying to hide submissions on HN wrt kill authority for Claude",
+   "url": "https://news.ycombinator.com/item?id=51080871",
    "source": "Hacker News",
-   "published_at": "2026-12-27T13:29:24Z",
-   "text": "355 points and 282 comments on Hacker News.",
-   "points": 355,
-   "discussion": "https://news.ycombinator.com/item?id=51073598"
+   "published_at": "2026-12-28T02:37:09Z",
+   "text": "291 points and 86 comments on Hacker News.",
+   "points": 291,
+   "discussion": "https://news.ycombinator.com/item?id=51080871"
+  },
+  {
+   "title": "Hong Kong's $52.8B IPO boom is losing steam as AI exuberance fades and regulatory scrutiny grows; n…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-28/ai-supply-chain-firms-crowd-hong-kong-s-year-end-ipo-rush",
+   "source": "Sangmi Cha / Bloomberg",
+   "published_at": "2026-12-28T05:11:04Z",
+   "text": "Hong Kong's $52.8B IPO boom is losing steam as AI exuberance fades and regulatory scrutiny grows; nine of this year's 10 largest listings are trading underwater. Chip suppliers Alkaidsemi Technologies Corp. and XTX Technology Inc. are leading a pack of Hong Kong initial public offerings …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
+   "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
+   "source": "Hacker News",
+   "published_at": "2026-12-27T23:05:55Z",
+   "text": "294 points and 252 comments on Hacker News.",
+   "points": 294,
+   "discussion": "https://news.ycombinator.com/item?id=51079241"
+  },
+  {
+   "title": "Florida's Orlando Health says an attack using AI hacking tool ARTEX led it to take some IT systems…",
+   "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+   "source": "Lawrence Abrams / BleepingC…",
+   "published_at": "2026-12-27T18:35:26Z",
+   "text": "Florida's Orlando Health says an attack using AI hacking tool ARTEX led it to take some IT systems offline on December 20, forcing staff to use pen and paper. Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack …",
+   "via": "Techmeme"
   },
   {
    "title": "A profile of New Mexico AG Raúl Torrez, who won nearly $26B in judgments against Meta this year and…",
@@ -68,52 +85,35 @@
    "via": "Techmeme"
   },
   {
-   "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
-   "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
-   "source": "Hacker News",
-   "published_at": "2026-12-26T01:55:21Z",
-   "text": "91 points and 106 comments on Hacker News.",
-   "points": 91,
-   "discussion": "https://news.ycombinator.com/item?id=51056347"
-  },
-  {
-   "title": "A look at AI models' progress on the ARC-AGI-3 benchmark: high scores rose from 0.5% in March, when…",
-   "url": "https://www.nytimes.com/2026/12/24/science/ai-2026-puzzle-games.html?unlocked_article_code=1.aVE.JE0H.qDAKoy4X8ZqK&smid=url-share",
-   "source": "Dylan Freedman / New York T…",
-   "published_at": "2026-12-27T07:02:33Z",
-   "text": "A look at AI models' progress on the ARC-AGI-3 benchmark: high scores rose from 0.5% in March, when the test was unveiled, to 100% with GPT-6 Astra's release. Puzzle games created by A.I. researcher François Chollet, collectively called ARC-AGI-3, designed to test the problem-solving skills of A.I. agents.",
+   "title": "How China is remaking universities for tech, axing 12,000+ degrees in five years, mostly in arts an…",
+   "url": "https://www.cnn.com/2026/12/26/china/ai-killing-arts-degrees-china-intl-hnk",
+   "source": "Sylvie Zhuang / CNN",
+   "published_at": "2026-12-28T04:30:37Z",
+   "text": "How China is remaking universities for tech, axing 12,000+ degrees in five years, mostly in arts and humanities, and approving 15 new AI and tech majors in 2026. As artificial intelligence forces its way into every area of human life, many teachers and students of the humanities …",
    "via": "Techmeme"
   },
   {
-   "title": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto…",
-   "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink",
-   "source": "Wall Street Journal",
-   "published_at": "2026-12-26T02:51:05Z",
-   "text": "Investigation: hackers behind North Korea's FaceStealer scheme, tied by the FBI to $400M+ in crypto theft, used US AI tools to write malware and lure targets",
+   "title": "AI safety companies and nonprofits are facing talent constraints despite surging job applications,…",
+   "url": "https://www.businessinsider.com/metr-apollo-compete-with-openai-anthropic-safety-staff-2026-12",
+   "source": "Stephen Council / Business…",
+   "published_at": "2026-12-28T06:35:49Z",
+   "text": "AI safety companies and nonprofits are facing talent constraints despite surging job applications, as groups like METR battle frontier labs for scarce expertise. The AI talent war has a new front: star safety researchers. — Companies and non-profits that focus on making AI systems safer …",
    "via": "Techmeme"
   },
   {
-   "title": "Mistral tells users an unidentified third party accessed some Vibe sandboxes created on Nov. 3-4, p…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-27/france-s-mistral-ai-suffered-cyberattack-in-november-afp-says",
-   "source": "Albertina Torsoli / Bloombe…",
-   "published_at": "2026-12-27T23:05:47Z",
-   "text": "Mistral tells users an unidentified third party accessed some Vibe sandboxes created on Nov. 3-4, potentially exposing source code, files, and session histories. Mistral AI suffered a “security incident” in November that impacted some of the French artificial intelligence startup's so-called sandboxes, Agence France-Presse reported.",
+   "title": "Insurance against default on bonds from Oracle, Meta, Nvidia, and others hit record prices in Dec.;…",
+   "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+   "source": "Financial Times",
+   "published_at": "2026-12-27T20:15:27Z",
+   "text": "Insurance against default on bonds from Oracle, Meta, Nvidia, and others hit record prices in Dec.; Morgan Stanley: trading in such insurance grew 6x+ in 2026. The cost of credit default swaps has risen throughout the year, reaching new highs in recent weeks",
    "via": "Techmeme"
   },
   {
-   "title": "Gulf nations, weighing underground data centers and anti-drone tech after Iranian strikes, now face…",
-   "url": "https://www.nytimes.com/2026/12/25/business/persian-gulf-ai-export-controls.html?unlocked_article_code=1.a1E.QH9T.X-ciRtCp7t8Q&smid=url-share",
-   "source": "Humza Jilani / New York Tim…",
-   "published_at": "2026-12-27T13:01:05Z",
-   "text": "Gulf nations, weighing underground data centers and anti-drone tech after Iranian strikes, now face tighter US chip controls, threatening their AI ambitions",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Small businesses are increasingly creating promotional materials using AI; Canva found 74% of consu…",
-   "url": "https://www.ft.com/content/943156e1-08c8-4ff7-8a09-3590a8ab4f9e",
-   "source": "Cristina Criddle / Financia…",
-   "published_at": "2026-12-26T18:01:53Z",
-   "text": "Small businesses are increasingly creating promotional materials using AI; Canva found 74% of consumers lost interest in brands that felt overly AI-generated",
+   "title": "A look at Bitcoin pioneer Erik Voorhees' Venice AI, valued at $1B in July, which lets users access…",
+   "url": "https://www.coindesk.com/business/2026/12/25/inside-venice-bitcoin-pioneer-erik-voorhees-usd1-billion-private-ai-company",
+   "source": "Francisco Rodrigues / CoinD…",
+   "published_at": "2026-12-28T01:56:34Z",
+   "text": "A look at Bitcoin pioneer Erik Voorhees' Venice AI, valued at $1B in July, which lets users access 200+ AI models, and claims $15M-$17M in November revenue. A science fiction trailer that drew more than 35 million views on X last month opens with a fictional account of a battle in the skies over the German city of Nuremberg in 1561.",
    "via": "Techmeme"
   }
  ],
