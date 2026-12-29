@@ -7,7 +7,7 @@ it on, and within seconds a headline appears on a dim row of its own under line 
 𝕏 @NeelNanda5 · 2h: This is interesting work, but I don't think it's a significant… · /g-line news
 ```
 
-![Under the prompt, after a turn that closed with "API $0.17 · cache read 53%": the hint line ends with "ctx 4% · 5h 0% · wk 24%", line 2 reads "Opus high · cache ~57m · 5h resets 4h41m · wk resets 4d4h", and Pulse's row under it reads "𝕏 @deepseek_ai · 1d: 🚀 DeepSeek-V4.1-Flash-1017 is here! Stronger benchmark per… · /g-line news"](pulse-row.png)
+![Under the prompt, Pulse's row sits below line 2: "Hacker News · 5h: Every "rogue AI" incident was prompted to go rogue · /g-line news"](pulse-row.png)
 
 ## How the row moves
 
@@ -30,8 +30,6 @@ one until something new comes in or half an hour has passed.
 With the receipts-only layout (`lines: receipts`) there is no row, so the spinner shows the
 headlines on turns longer than 15 seconds instead, by the same rules. Only one of the two ever
 shows.
-
-![Pulse on the spinner during a long turn, in the receipts-only layout: Churning… · 1 tool · 5h 9% │ 𝕏 @claudeai · 6d: Claude Dashboards and Claude Motion are in b…](pulse.png)
 
 ## Links
 
@@ -76,7 +74,7 @@ Items posted since you last opened the reader are marked **new**. A muted source
 reader, marked **muted**, and leaves Pulse's row and the spinner. `pulse_mute` in
 `config.json` does the same from a file (see [Configuration](configuration.md)).
 
-![/g-line news: "3–6 of 8, best first · updated 43m ago" over the key row; the picked item, "Hacker News · 4h · ▲ 163", shows its full title, "163 points and 100 comments on Hacker News.", its link and a link to the comments; the items around it show one headline and their source each, such as "James Titcomb / Telegraph via Techmeme · 18h"](news.png)
+![/g-line news: "2–4 of 15, best first · updated 4h ago" over the key row; the picked item shows its full text and its link, and the items around it one headline and their source each](news.png)
 
 ## Where headlines come from
 

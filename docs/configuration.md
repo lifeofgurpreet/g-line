@@ -152,3 +152,17 @@ it when you ask, and not to change model, effort or compaction on its own.
 
 The result enters the conversation like any tool result, so it goes to your model provider with
 the rest of the conversation. The tool is deferred only where tool search is available.
+
+## Upgrading from glanceline
+
+glanceline is now g-line, at `lifeofgurpreet/g-line` (the old address redirects). Claude Code
+treats the new name as a new plugin, so an installed glanceline updates to a small stub that
+tells you, once per session, to switch:
+
+```text
+/plugin uninstall glanceline
+/plugin install g-line --marketplace lifeofgurpreet/g-line
+```
+
+Your `~/.config/glanceline/config.json` keeps working. If you used the old Python status line
+(`glanceline install`), run `glanceline uninstall` once to put your previous `statusLine` back.

@@ -499,7 +499,7 @@ no handoff file.
 When a model other than the one asked for answers a request (Claude Code fell back), the turn's
 closing line says `answered by Sonnet 5.5`, guard or not.
 
-![A real session under a simulated low window: a turn that started a background agent closes with "guard: effort low, 1 agent on a cheaper model"; the agent's report still reaches Claude; the next typed prompt is refused with "g-line guard stopped this prompt: 4% of the 5-hour window left (simulated; your rule: stop at 5%)", its reset time and the way past; line 2 reads "guard: stopped, 4% 5h left (sim)"](guard.png)
+![A real session with a simulated 4% of the 5-hour window left: a typed prompt is held with "g-line held this: 4% of the 5-hour window left (simulated), at or under your 5% stop. Lifts at 11:00, in 45m. Enter again sends it anyway."; line 2 reads "Opus 5.6 high→medium by guard" and "guard: held, 4% 5h left till 11:00 (sim)"](guard.png)
 
 ## Try your rules without spending anything
 
