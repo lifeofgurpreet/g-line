@@ -1,6 +1,46 @@
 #!/usr/bin/env bash
-# Claude Code supplies the engine for these tests. Allow 300 seconds for the full suite.
-set -eu
+# The check before a push: scripts/land-check [--base REV --head REV]
+#
+# A change that can't affect the mod gets a short check: when every file that differs between the two
+# revisions is under site/ or docs/, or is a *.md or project.yml, the plugin is validated and the page's
+# tests run. Any other file runs the full suite. So does a change this script can't work out: a revision
+# missing or unknown, or no file that differs.
+#
+# Claude Code supplies the engine for the full suite. It takes several minutes, and longer on a busy machine.
+set -euo pipefail
 cd "$(dirname "$0")/.."
+
+base= head=
+while [ $# -gt 0 ]; do
+  case $1 in
+    --base) base=${2-} ;;
+    --head) head=${2-} ;;
+  esac
+  shift
+done
+
+full() {
+  echo "land-check: the full suite, because $1"
+  claude plugin validate .
+  exec claude plugin test .
+}
+
+commit() { git rev-parse --verify --quiet --end-of-options "$1^{commit}"; }
+[ -n "$base" ] && [ -n "$head" ] || full "it wasn't told both revisions"
+base=$(commit "$base") && head=$(commit "$head") || full "it can't read both revisions"
+# A renamed file counts under its old name and its new one.
+changed=$(git -c core.quotePath=false diff --name-only --no-renames "$base" "$head") || full "git can't compare the revisions"
+[ -n "$changed" ] || full "nothing differs between the revisions"
+
+while IFS= read -r file; do
+  case $file in
+    commands/*|skills/*|agents/*) full "$file is part of the plugin" ;;
+    site/*|docs/*|*.md|project.yml) ;;
+    *) full "$file can affect the mod" ;;
+  esac
+done <<< "$changed"
+
+echo "land-check: the short check, because only the page and the documents changed"
 claude plugin validate .
-exec claude plugin test .
+cd site
+exec bun test ./test

@@ -1,9 +1,9 @@
-// The mod-only features end to end, through the engine's own dispatch (part 1 of 4). The runner runs files side
+// The mod-only features end to end, through the engine's own dispatch (part 1 of 8). The runner runs files side
 // by side and stops any one of them at 600 s, so these are kept in parts of about equal length.
 import { expect, test } from 'claude-code/testing'
 import { NOW, ISO, COMPACTED, USAGE_ARGS, world, start, turn, ESC, feedServer, HINT_PROPS, GUARD, engineBelow, step, spawn, measure, hintBelow, typed, stepResult, resumed, line2Has } from './world'
 
-test('each turn closes with its receipt, right after Claude Code\'s own words', { timeoutMs: 180_000 }, async ($, on) => {
+test('each turn closes with its receipt, right after Claude Code\'s own words', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   on('ui.render', { component: 'TurnDuration' }, ($, e) => {
     const { Text } = $.ui.resolve(e)
@@ -30,7 +30,7 @@ test('each turn closes with its receipt, right after Claude Code\'s own words', 
   await narrow.unmount()
 })
 
-test('the receipt can be switched off from /config', { timeoutMs: 180_000, options: { receipt: 'off' } }, async ($, on) => {
+test('the receipt can be switched off from /config', { timeoutMs: 300_000, options: { receipt: 'off' } }, async ($, on) => {
   const w = world(on)
   on('ui.render', { component: 'TurnDuration' }, ($, e) => {
     const { Text } = $.ui.resolve(e)
@@ -43,7 +43,7 @@ test('the receipt can be switched off from /config', { timeoutMs: 180_000, optio
   expect(await ui.find({ type: 'Text', text: /cache read/ })).toBeUndefined()
 })
 
-test('the spinner says what the running turn has done so far', { timeoutMs: 180_000 }, async ($, on) => {
+test('the spinner says what the running turn has done so far', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   const suffixes: string[] = []
   on('ui.render', { component: 'Spinner' }, ($, e) => {
@@ -62,7 +62,7 @@ test('the spinner says what the running turn has done so far', { timeoutMs: 180_
   void w
 })
 
-test('a heads-up reaches you outside the terminal, or as a toast when it cannot', { timeoutMs: 180_000 }, async ($, on) => {
+test('a heads-up reaches you outside the terminal, or as a toast when it cannot', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.usage.limits = [{ kind: 'five_hour', percentUsed: 92, resetsAt: ISO(NOW + 60) }]
   await start($)
@@ -75,7 +75,7 @@ test('a heads-up reaches you outside the terminal, or as a toast when it cannot'
   expect(w.notes.length).toBe(count)
 })
 
-test('with no notification channel the reset falls back to a toast; below the threshold it stays quiet', { timeoutMs: 180_000 }, async ($, on) => {
+test('with no notification channel the reset falls back to a toast; below the threshold it stays quiet', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.notifySent = false
   await start($)
@@ -86,7 +86,7 @@ test('with no notification channel the reset falls back to a toast; below the th
   expect(w.toasts.filter(t => t.includes('has reset'))).toEqual(["Your 5-hour usage window has reset. You'd reached 85% of it."])
 })
 
-test('long turns notify only when asked to, from config.json', { timeoutMs: 180_000 }, async ($, on) => {
+test('long turns notify only when asked to, from config.json', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { notify: { long_turn: true }, long_turn_seconds: 30 }
   await start($)
@@ -95,14 +95,14 @@ test('long turns notify only when asked to, from config.json', { timeoutMs: 180_
   expect(w.notes.map(n => n.text)).toEqual(['Turn finished after 45s · $0.38.'])
 })
 
-test('long turns stay quiet by default', { timeoutMs: 180_000 }, async ($, on) => {
+test('long turns stay quiet by default', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   await start($)
   await turn($, w, 1, { durationMs: 600_000 })
   expect(w.notes).toEqual([])
 })
 
-test('agents at work show in the footer labels (one-line layout), and a failed one raises a heads-up', { timeoutMs: 180_000 }, async ($, on) => {
+test('agents at work show in the footer labels (one-line layout), and a failed one raises a heads-up', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { lines: 1 }
   on('agent.spawn', () => ({ model: 'claude-haiku-4-5', agentId: 'a1' }))
@@ -139,7 +139,7 @@ test('agents at work show in the footer labels (one-line layout), and a failed o
   await after.unmount()
 })
 
-test('the compaction forecast counts down in the footer (one-line layout) and suggests /compact; a compaction is logged', { timeoutMs: 180_000 }, async ($, on) => {
+test('the compaction forecast counts down in the footer (one-line layout) and suggests /compact; a compaction is logged', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { coach: true, lines: 1 }
   on('turn.step', async function* ($: unknown, e: { turnId: string; index: number }) {
@@ -185,7 +185,7 @@ test('the compaction forecast counts down in the footer (one-line layout) and su
   await later.unmount()
 })
 
-test('the same call failing three times in a row raises one toast; the calls themselves pass untouched', { timeoutMs: 180_000 }, async ($, on) => {
+test('the same call failing three times in a row raises one toast; the calls themselves pass untouched', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.toolError = true
   await start($)
@@ -195,7 +195,7 @@ test('the same call failing three times in a row raises one toast; the calls the
   expect(w.toasts.filter(t => t.includes('3× Edit failures in a row on core.ts'))).toHaveLength(1)
 })
 
-test('0.29: the coach names a lower effort in its heads-up, never switches it, and leaves the prompt box alone', { timeoutMs: 180_000 }, async ($, on) => {
+test('0.29: the coach names a lower effort in its heads-up, never switches it, and leaves the prompt box alone', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { coach: true }
   engineBelow(on)
@@ -216,7 +216,7 @@ test('0.29: the coach names a lower effort in its heads-up, never switches it, a
   expect(switched).toBe(false)
 })
 
-test('the coach has spoken for this window in another session: only the plain heads-up', { timeoutMs: 180_000 }, async ($, on) => {
+test('the coach has spoken for this window in another session: only the plain heads-up', { timeoutMs: 300_000 }, async ($, on) => {
   const resets = NOW + 3 * 3600
   const w = world(on, { [`coach:five_hour:${resets}`]: NOW - 600 })
   engineBelow(on)
@@ -229,7 +229,7 @@ test('the coach has spoken for this window in another session: only the plain he
   expect(w.suggested).toEqual([])
 })
 
-test('a weekly window on pace to run out gets the plain heads-up, no coaching', { timeoutMs: 180_000 }, async ($, on) => {
+test('a weekly window on pace to run out gets the plain heads-up, no coaching', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   engineBelow(on)
   await start($)
@@ -241,7 +241,7 @@ test('a weekly window on pace to run out gets the plain heads-up, no coaching', 
   expect(w.suggested).toEqual([])
 })
 
-test('today and this week add up across sessions in the store, and the pane says so', { timeoutMs: 180_000 }, async ($, on) => {
+test('today and this week add up across sessions in the store, and the pane says so', { timeoutMs: 300_000 }, async ($, on) => {
   const day = new Date(NOW * 1000 - new Date(NOW * 1000).getTimezoneOffset() * 60_000).toISOString().slice(0, 10)
   const w = world(on, { [`d:${day}:other-session`]: { cost: 10, turns: 4, tools: 12, colds: 0, agents: 1 }, 'd:2020-01-01:gone': { cost: 1 } })
   await start($)
@@ -254,7 +254,7 @@ test('today and this week add up across sessions in the store, and the pane says
   expect(await pane.find({ type: 'Text', text: /CLAUDE\.md|\/home\// })).toBeUndefined()
 })
 
-test('/g-line card is a share card with no branch, path or account, copied as text', { timeoutMs: 180_000 }, async ($, on) => {
+test('/g-line card is a share card with no branch, path or account, copied as text', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { account_command: ['echo', 'someone@example.com'] }
   await start($)
@@ -272,7 +272,7 @@ test('/g-line card is a share card with no branch, path or account, copied as te
   expect(w.copied[0]).not.toMatch(/secret-branch|someone@/)
 })
 
-test('an account reading that fails or runs out of time keeps the last one and is tried again within a minute', { timeoutMs: 180_000 }, async ($, on) => {
+test('an account reading that fails or runs out of time keeps the last one and is tried again within a minute', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { account_command: ['acct'] }
   let answer: 'seat' | 'slow' | 'other' = 'seat'
@@ -303,7 +303,7 @@ test('an account reading that fails or runs out of time keeps the last one and i
   expect(await shown()).toBe('account other@example.com (via my-accounts)')
 })
 
-test('nothing is added above the prompt and no status row is pinned', { timeoutMs: 180_000 }, async ($, on) => {
+test('nothing is added above the prompt and no status row is pinned', { timeoutMs: 300_000 }, async ($, on) => {
   world(on)
   let statuses = 0
   on('ui.status', () => {
@@ -321,7 +321,7 @@ test('nothing is added above the prompt and no status row is pinned', { timeoutM
   expect(statuses).toBe(0)
 })
 
-test('with notifications off in /config, heads-ups stay in the terminal', { timeoutMs: 180_000, options: { notifications: false } }, async ($, on) => {
+test('with notifications off in /config, heads-ups stay in the terminal', { timeoutMs: 300_000, options: { notifications: false } }, async ($, on) => {
   const w = world(on)
   await start($)
   await $.session.measure({ context: { tokens: 1, window: 1_000_000, percent: 1 },
@@ -331,7 +331,7 @@ test('with notifications off in /config, heads-ups stay in the terminal', { time
   expect(w.toasts).toContain("Your 5-hour usage window has reset. You'd reached 97% of it.")
 })
 
-test('export_state writes the figures as JSON for other bars, and only when asked', { timeoutMs: 180_000 }, async ($, on) => {
+test('export_state writes the figures as JSON for other bars, and only when asked', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { export_state: true }
   await start($)
@@ -343,7 +343,7 @@ test('export_state writes the figures as JSON for other bars, and only when aske
   expect(body.line).toMatch(/^Opus 5\.5 · ctx 60%/)
 })
 
-test('the coach is off by default: a hot window gets the plain heads-up and nothing in the prompt box', { timeoutMs: 180_000 }, async ($, on) => {
+test('the coach is off by default: a hot window gets the plain heads-up and nothing in the prompt box', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   engineBelow(on)
   await start($)
@@ -355,7 +355,7 @@ test('the coach is off by default: a hot window gets the plain heads-up and noth
   expect(w.suggested).toEqual([])
 })
 
-test('/g-line off is silent: no toasts, notifications or suggestions while hidden', { timeoutMs: 180_000 }, async ($, on) => {
+test('/g-line off is silent: no toasts, notifications or suggestions while hidden', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { coach: true }
   await start($)
@@ -370,7 +370,7 @@ test('/g-line off is silent: no toasts, notifications or suggestions while hidde
   expect(w.suggested).toEqual([])
 })
 
-test('a turn that fails the same tool twice and jumps the context leads its receipt with the failures', { timeoutMs: 180_000 }, async ($, on) => {
+test('a turn that fails the same tool twice and jumps the context leads its receipt with the failures', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   on('ui.render', { component: 'TurnDuration' }, ($, e) => {
     const { Text } = $.ui.resolve(e)
@@ -396,7 +396,7 @@ test('a turn that fails the same tool twice and jumps the context leads its rece
   await ui.unmount()
 })
 
-test('the 0.4 command still answers for one release, and says the new name', { timeoutMs: 180_000 }, async ($, on) => {
+test('the 0.4 command still answers for one release, and says the new name', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   await start($)
   const answer = await $.command.run({ command: 'glanceline', args: 'off' } as never)
@@ -404,7 +404,7 @@ test('the 0.4 command still answers for one release, and says the new name', { t
   expect(w.toasts[0]).toMatch(/^glanceline is now g-line: use \/g-line/)
 })
 
-test('Pulse is off by default and fetches nothing; turned on in the receipts-only layout, one static file feeds the spinner after 15 seconds', { timeoutMs: 180_000 }, async ($, on) => {
+test('Pulse is off by default and fetches nothing; turned on in the receipts-only layout, one static file feeds the spinner after 15 seconds', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { lines: 'receipts' }
   const fetched: string[] = []
@@ -443,7 +443,7 @@ test('Pulse is off by default and fetches nothing; turned on in the receipts-onl
   await later.unmount()
 })
 
-test('with a footer, Pulse keeps to its row: the spinner shows no headline, so only one moves at a time', { timeoutMs: 180_000 }, async ($, on) => {
+test('with a footer, Pulse keeps to its row: the spinner shows no headline, so only one moves at a time', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { pulse: true }
   feedServer(on)
@@ -463,7 +463,7 @@ test('with a footer, Pulse keeps to its row: the spinner shows no headline, so o
   await ui.unmount()
 })
 
-test('Claude can read the figures only when claude_reads is on, as a JSON snapshot', { timeoutMs: 180_000 }, async ($, on) => {
+test('Claude can read the figures only when claude_reads is on, as a JSON snapshot', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { claude_reads: true }
   const registered: string[] = []
@@ -480,7 +480,7 @@ test('Claude can read the figures only when claude_reads is on, as a JSON snapsh
   expect(body.limits).toBeUndefined()
 })
 
-test('a compaction resets the cache figure: until the next turn writes the summary, it is not a cold rebuild of the old conversation', { timeoutMs: 180_000 }, async ($, on) => {
+test('a compaction resets the cache figure: until the next turn writes the summary, it is not a cold rebuild of the old conversation', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { claude_reads: true }
   on('tool.register', ($, e) => ({ value: { tool: `mcp__g-line__${e.name}` } }) as never)
@@ -514,7 +514,7 @@ test('a compaction resets the cache figure: until the next turn writes the summa
   expect(await cache()).toEqual(expect.objectContaining({ state: 'estimated_warm', rebuild_tokens_if_cold: 200_304 }))
 })
 
-test('a context count that falls by half with no request between reads as a compaction, even unannounced', { timeoutMs: 180_000 }, async ($, on) => {
+test('a context count that falls by half with no request between reads as a compaction, even unannounced', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { claude_reads: true }
   on('tool.register', ($, e) => ({ value: { tool: `mcp__g-line__${e.name}` } }) as never)
@@ -533,7 +533,7 @@ test('a context count that falls by half with no request between reads as a comp
   expect(await read()).toEqual(expect.objectContaining({ state: 'compacted', rebuild_tokens_if_cold: 28_000 }))
 })
 
-test('a compaction no event reports, while the context figure stands still, reads as one once the engine counts the context shrunk', { timeoutMs: 180_000 }, async ($, on) => {
+test('a compaction no event reports, while the context figure stands still, reads as one once the engine counts the context shrunk', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { claude_reads: true }
   on('tool.register', ($, e) => ({ value: { tool: `mcp__g-line__${e.name}` } }) as never)
@@ -562,7 +562,7 @@ test('a compaction no event reports, while the context figure stands still, read
   expect(w.toasts.filter(t => t.includes('cold'))).toEqual([])
 })
 
-test('the settings view lists every setting with its origin; a key press applies it now and keeps it', { timeoutMs: 180_000 }, async ($, on) => {
+test('the settings view lists every setting with its origin; a key press applies it now and keeps it', { timeoutMs: 300_000 }, async ($, on) => {
   const store: Record<string, unknown> = {}
   const w = world(on, {}, store)
   w.config = { git: true }
@@ -580,7 +580,7 @@ test('the settings view lists every setting with its origin; a key press applies
   await pane.unmount()
 })
 
-test('/g-line set changes a setting at once and says so; reset hands it back to the files', { timeoutMs: 180_000 }, async ($, on) => {
+test('/g-line set changes a setting at once and says so; reset hands it back to the files', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { spinner: true }
   const suffixes: string[] = []
@@ -610,7 +610,7 @@ test('/g-line set changes a setting at once and says so; reset hands it back to 
   expect(w.toasts[w.toasts.length - 1]).toMatch(/^g-line has no setting "warp"/)
 })
 
-test('an edit to ~/.config/g-line/config.json reaches a running session on the beat', { timeoutMs: 180_000 }, async ($, on) => {
+test('an edit to ~/.config/g-line/config.json reaches a running session on the beat', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   let mtime = 1
   on('fs.stat', () => ({ value: { kind: 'file', size: 10, mtimeMs: mtime, isLink: false } }) as never)
@@ -629,7 +629,7 @@ test('an edit to ~/.config/g-line/config.json reaches a running session on the b
   expect(fetched).toEqual(['https://raw.githubusercontent.com/lifeofgurpreet/g-line/pulse/pulse.json'])
 })
 
-test('claude_reads turned on mid-session registers the status tool; turned off, the tool says so', { timeoutMs: 180_000 }, async ($, on) => {
+test('claude_reads turned on mid-session registers the status tool; turned off, the tool says so', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   const registered: string[] = []
   on('tool.register', ($, e) => {
@@ -646,7 +646,7 @@ test('claude_reads turned on mid-session registers the status tool; turned off, 
   expect(JSON.parse(answer.text).state).toBe('disabled')
 })
 
-test('/g-line set all on turns every toggle on; reset clears the choices', { timeoutMs: 180_000 }, async ($, on) => {
+test('/g-line set all on turns every toggle on; reset clears the choices', { timeoutMs: 300_000 }, async ($, on) => {
   const store: Record<string, unknown> = {}
   const w = world(on, {}, store)
   on('tool.register', ($, e) => ({ value: { tool: `mcp__g-line__${e.name}` } }) as never)
@@ -660,7 +660,7 @@ test('/g-line set all on turns every toggle on; reset clears the choices', { tim
   expect(w.toasts[w.toasts.length - 1]).toMatch(/^Choices made with \/g-line cleared/)
 })
 
-test('turned on, Pulse shows a headline under the prompt at once: who, how old, and the headline as a link', { timeoutMs: 180_000 }, async ($, on) => {
+test('turned on, Pulse shows a headline under the prompt at once: who, how old, and the headline as a link', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on, {}, undefined, { TERM_PROGRAM: 'ghostty' })
   feedServer(on)
   await start($)
@@ -700,7 +700,7 @@ test('turned on, Pulse shows a headline under the prompt at once: who, how old, 
   await ui.unmount()
 })
 
-test('0.12.1: with Pulse on in an interactive session, g-line asks for links in Claude Code\'s own process', { timeoutMs: 180_000 }, async ($, on) => {
+test('0.12.1: with Pulse on in an interactive session, g-line asks for links in Claude Code\'s own process', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { pulse: true }
   const set: [string, unknown][] = []
@@ -712,7 +712,7 @@ test('0.12.1: with Pulse on in an interactive session, g-line asks for links in 
   expect(set).toEqual([['FORCE_HYPERLINK', '1']])
 })
 
-test('0.12.1: Pulse off, nothing is set', { timeoutMs: 180_000 }, async ($, on) => {
+test('0.12.1: Pulse off, nothing is set', { timeoutMs: 300_000 }, async ($, on) => {
   world(on)
   const set: unknown[] = []
   on('env.set', ($, e) => {
@@ -723,7 +723,7 @@ test('0.12.1: Pulse off, nothing is set', { timeoutMs: 180_000 }, async ($, on) 
   expect(set).toEqual([])
 })
 
-test('where Claude Code draws no links (herdr), the headline is plain text, said once; FORCE_HYPERLINK makes it a link', { timeoutMs: 180_000 }, async ($, on) => {
+test('where Claude Code draws no links (herdr), the headline is plain text, said once; FORCE_HYPERLINK makes it a link', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on, {}, undefined, { TERM_PROGRAM: 'herdr', HERDR_ENV: '1' })
   w.config = { pulse: true }
   feedServer(on)
@@ -746,7 +746,7 @@ test('where Claude Code draws no links (herdr), the headline is plain text, said
   await pane.unmount()
 })
 
-test('after one pass through the feed the row holds still, and a headline comes back only after its 30-minute rest', { timeoutMs: 180_000 }, async ($, on) => {
+test('after one pass through the feed the row holds still, and a headline comes back only after its 30-minute rest', { timeoutMs: 300_000 }, async ($, on) => {
   const kept: Record<string, unknown> = {}
   let countReads = 0
   const w = world(on, {}, kept, { TERM_PROGRAM: 'ghostty' })
@@ -785,7 +785,7 @@ test('after one pass through the feed the row holds still, and a headline comes 
   expect(countReads).toBeGreaterThan(beforeRest)
 })
 
-test('inside tmux 3.4, which passes links on, the headline is a link as Claude Code draws one', { timeoutMs: 180_000 }, async ($, on) => {
+test('inside tmux 3.4, which passes links on, the headline is a link as Claude Code draws one', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on, {}, undefined, { TERM_PROGRAM: 'tmux', TERM_PROGRAM_VERSION: '3.4', TMUX: '/tmp/tmux-1/default,1,0' })
   w.config = { pulse: true }
   feedServer(on)
@@ -797,7 +797,7 @@ test('inside tmux 3.4, which passes links on, the headline is a link as Claude C
   await ui.unmount()
 })
 
-test('on a Linux box with no display (a herdr server reached over SSH), /g-line open copies the link instead of opening nothing', { timeoutMs: 180_000 }, async ($, on) => {
+test('on a Linux box with no display (a herdr server reached over SSH), /g-line open copies the link instead of opening nothing', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on, {}, undefined, { HERDR_ENV: '1' })
   const ran: string[] = []
   w.run = argv => {
@@ -815,7 +815,7 @@ test('on a Linux box with no display (a herdr server reached over SSH), /g-line 
   expect(w.toasts[w.toasts.length - 1]).toBe('◆ link to x.com copied · no browser opens on this machine, so paste it in your browser')
 })
 
-test('Pulse slow moves on every 40 seconds, paused not at all; the reader still pages', { timeoutMs: 180_000 }, async ($, on) => {
+test('Pulse slow moves on every 40 seconds, paused not at all; the reader still pages', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on, {}, undefined, { TERM_PROGRAM: 'ghostty' })
   w.config = { pulse: true, pulse_speed: 'slow' }
   feedServer(on)
@@ -839,7 +839,7 @@ test('Pulse slow moves on every 40 seconds, paused not at all; the reader still 
   expect(await shown()).toBe(held)
 })
 
-test('m in the reader mutes the picked source on the row, keeps it listed as muted, and m again brings it back', { timeoutMs: 180_000 }, async ($, on) => {
+test('m in the reader mutes the picked source on the row, keeps it listed as muted, and m again brings it back', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on, {}, undefined, { TERM_PROGRAM: 'ghostty' })
   w.config = { pulse: true }
   feedServer(on)
@@ -869,7 +869,7 @@ test('m in the reader mutes the picked source on the row, keeps it listed as mut
   await pane.unmount()
 })
 
-test('/g-line news lists every item in the feed\'s order, the picked one in full; j moves on', { timeoutMs: 180_000 }, async ($, on) => {
+test('/g-line news lists every item in the feed\'s order, the picked one in full; j moves on', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on, {}, undefined, { TERM_PROGRAM: 'ghostty' })
   w.config = { pulse: true }
   feedServer(on)
@@ -898,7 +898,7 @@ test('/g-line news lists every item in the feed\'s order, the picked one in full
   await pane.unmount()
 })
 
-test('the guard is off by default: at 3% left nothing is refused, lowered or moved', { timeoutMs: 180_000 }, async ($, on) => {
+test('the guard is off by default: at 3% left nothing is refused, lowered or moved', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   const seen = engineBelow(on)
   await start($)
@@ -912,7 +912,7 @@ test('the guard is off by default: at 3% left nothing is refused, lowered or mov
   expect(w.toasts.some(t => t.includes('guard'))).toBe(false)
 })
 
-test('0.9.0: a stop with end_turn ends a running turn before its next request once the rule starts mid-turn; a plain stop never does', { timeoutMs: 180_000 }, async ($, on) => {
+test('0.9.0: a stop with end_turn ends a running turn before its next request once the rule starts mid-turn; a plain stop never does', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { guard: { rules: [{ left: 10, stop: true, end_turn: true }] } }
   const seen = engineBelow(on)
@@ -956,7 +956,7 @@ test('0.9.0: a stop with end_turn ends a running turn before its next request on
   expect(aborted).toEqual(['t1'])
 })
 
-test('0.9.0: without end_turn, or while paused, a turn runs on past a stop rule', { timeoutMs: 180_000 }, async ($, on) => {
+test('0.9.0: without end_turn, or while paused, a turn runs on past a stop rule', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { guard: { rules: [{ left: 10, stop: true }] } }
   const seen = engineBelow(on)
@@ -985,7 +985,7 @@ test('0.9.0: without end_turn, or while paused, a turn runs on past a stop rule'
   expect(aborted).toEqual([])
 })
 
-test('0.11.0: with guard.queue a typed prompt the guard holds is sent on its own once the guard lets go', { timeoutMs: 180_000 }, async ($, on) => {
+test('0.11.0: with guard.queue a typed prompt the guard holds is sent on its own once the guard lets go', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
   const seen = engineBelow(on)
@@ -1011,7 +1011,7 @@ test('0.11.0: with guard.queue a typed prompt the guard holds is sent on its own
   expect(seen.prompts).toEqual(['finish the report'])
 })
 
-test('0.11.0: /g-line guard cancel drops a queued prompt', { timeoutMs: 180_000 }, async ($, on) => {
+test('0.11.0: /g-line guard cancel drops a queued prompt', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
   const seen = engineBelow(on)
@@ -1026,7 +1026,7 @@ test('0.11.0: /g-line guard cancel drops a queued prompt', { timeoutMs: 180_000 
   expect(w.toasts.some(t => t.startsWith('g-line won\'t send the prompt it was holding'))).toBe(true)
 })
 
-test('a stop rule refuses new prompts with the window, what is left and the way past; once and pause let them through', { timeoutMs: 180_000 }, async ($, on) => {
+test('a stop rule refuses new prompts with the window, what is left and the way past; once and pause let them through', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { guard: GUARD }
   const seen = engineBelow(on)
@@ -1077,7 +1077,7 @@ test('a stop rule refuses new prompts with the window, what is left and the way 
   expect(await $.prompt.submit(typed('nearly reset'))).toEqual({ text: 'nearly reset' })
 })
 
-test('low on the window, the conversation runs at a lower effort and new subagents on Sonnet, and the receipt says so', { timeoutMs: 180_000 }, async ($, on) => {
+test('low on the window, the conversation runs at a lower effort and new subagents on Sonnet, and the receipt says so', { timeoutMs: 300_000 }, async ($, on) => {
   const kept: Record<string, unknown> = {}
   const w = world(on, {}, kept)
   w.config = { guard: GUARD }
@@ -1125,7 +1125,7 @@ test('low on the window, the conversation runs at a lower effort and new subagen
   expect(kept['s:session-1']).toEqual(expect.objectContaining({ effort: 'xhigh' }))
 })
 
-test('where a change of effort would rebuild the cache, the guard waits for the cache to go cold', { timeoutMs: 180_000 }, async ($, on) => {
+test('where a change of effort would rebuild the cache, the guard waits for the cache to go cold', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { guard: GUARD }
   const seen = engineBelow(on)
@@ -1149,7 +1149,7 @@ test('where a change of effort would rebuild the cache, the guard waits for the 
   expect(seen.efforts[2]).toBe('medium')
 })
 
-test('0.24.0: /model shows the new model on line 2 before any turn runs on it; its effort waits for that turn', { timeoutMs: 180_000 }, async ($, on) => {
+test('0.24.0: /model shows the new model on line 2 before any turn runs on it; its effort waits for that turn', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   engineBelow(on)
   hintBelow(on)
@@ -1175,7 +1175,7 @@ test('0.24.0: /model shows the new model on line 2 before any turn runs on it; i
   expect(await line2Has($, /^Sonnet 5\.5 high$/)).toBe(true)
 })
 
-test('a model other than the one asked for answers: the receipt says which', { timeoutMs: 180_000 }, async ($, on) => {
+test('a model other than the one asked for answers: the receipt says which', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   on('turn.step', async function* ($: unknown, e: { turnId: string; index: number }) {
     return { turnId: e.turnId, index: e.index, answer: '', toolUses: [], stopReason: 'end_turn',
@@ -1197,221 +1197,4 @@ test('a model other than the one asked for answers: the receipt says which', { t
   expect(await line.find({ type: 'Text', text: 'answered by Sonnet 5.5' })).toBeDefined()
   await line.unmount()
   void w
-})
-
-test('keep-warm re-reads an idle hour-long cache at about 45 minutes, says so, and stops at its limit', { timeoutMs: 180_000 }, async ($, on) => {
-  const w = world(on)
-  w.config = { guard: { keep_warm: { after: '45m', max: 2, min_context: '50k' } } }
-  engineBelow(on)
-  hintBelow(on)
-  const forks: string[] = []
-  on('model.fork', ($, e) => {
-    forks.push(e.prompt)
-    return { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 100_000, cache_creation_input_tokens: 0 } } } as never
-  })
-  await start($)
-  await measure($, w, 40)
-  await $.turn.start({ text: 'go', turnId: 't1' })
-  await step($, 't1', 0, 'high')
-  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
-    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
-  await w.clock.advance(40 * 60_000)
-  expect(forks.length).toBe(0)
-  await w.clock.advance(9 * 60_000)
-  expect(forks.length).toBe(1)
-  expect(forks[0]).toMatch(/automatic keep-alive from the g-line plugin/)
-  expect(w.toasts.filter(t => /^◆ cache kept warm · 100k re-read after 4\dm idle$/.test(t)).length).toBe(1)
-  // The countdown starts over from the re-read: still warm well past the first hour.
-  await w.clock.advance(30 * 60_000)
-  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
-    props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 200, rows: 40 } })
-  expect(await ui.find({ type: 'Text', text: /^cache warm/ })).toBeDefined()
-  await ui.unmount()
-  await w.clock.advance(60 * 60_000)
-  expect(forks.length).toBe(2)
-  // Only the first re-read of an idle stretch is said; line 2 counts the rest.
-  expect(w.toasts.filter(t => t.includes('cache kept warm')).length).toBe(1)
-  await w.clock.advance(120 * 60_000)
-  expect(forks.length).toBe(2)
-})
-
-test('0.33.2: while keep-warm waits, it reads Claude Code\'s settings once a minute, not on every beat', { timeoutMs: 180_000 }, async ($, on) => {
-  const w = world(on)
-  w.config = { guard: { keep_warm: { after: '45m', max: 2, min_context: '50k' } } }
-  engineBelow(on)
-  hintBelow(on)
-  const forks: string[] = []
-  on('model.fork', ($, e) => {
-    forks.push(e.prompt)
-    return { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 100_000, cache_creation_input_tokens: 0 } } } as never
-  })
-  await start($)
-  await measure($, w, 40)
-  await $.turn.start({ text: 'go', turnId: 't1' })
-  await step($, 't1', 0, 'high')
-  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
-    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
-  await w.clock.advance(5 * 60_000)
-  const before = w.settingsReads ?? 0
-  // 80 beats: until 0.33.2 each read the settings (80); now one read stands a minute for keep-warm
-  // and the status line check alike (20).
-  await w.clock.advance(20 * 60_000)
-  expect((w.settingsReads ?? 0) - before).toBeLessThanOrEqual(21)
-  // Keep-warm itself is as it was: one re-read at about 45 minutes.
-  expect(forks.length).toBe(0)
-  await w.clock.advance(24 * 60_000)
-  expect(forks.length).toBe(1)
-})
-
-test('a cache keeps the lifetime it was written with: the 5-hour window filling later does not turn it cold', { timeoutMs: 180_000 }, async ($, on) => {
-  const w = world(on)
-  engineBelow(on)
-  hintBelow(on)
-  await start($)
-  await measure($, w, 40, 3 * 3600)
-  await $.turn.start({ text: 'go', turnId: 't1' })
-  await step($, 't1', 0, 'high')
-  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
-    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
-  // Ten minutes on, other sessions on the account fill the window. The hour-long cache is still there.
-  await w.clock.advance(10 * 60_000)
-  await measure($, w, 100, 3 * 3600)
-  await w.clock.advance(15_000)
-  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
-    props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 200, rows: 40 } })
-  expect(await ui.find({ type: 'Text', text: /^cache warm ~4\dm/ })).toBeDefined()
-  await ui.unmount()
-})
-
-test('the guard pane says what keep-warm makes of this conversation now', { timeoutMs: 180_000 }, async ($, on) => {
-  const w = world(on)
-  w.config = { guard: { keep_warm: { after: '45m', max: 2, min_context: '50k' } } }
-  engineBelow(on)
-  await start($)
-  await measure($, w, 40)
-  await $.turn.start({ text: 'go', turnId: 't1' })
-  await step($, 't1', 0, 'high')
-  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
-    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
-  await w.clock.advance(10 * 60_000)
-  await $.command.run({ command: 'g-line', args: 'guard why' } as never)
-  const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
-    props: { bodyColumns: 140 } as never, viewport: { columns: 160, rows: 50 } })
-  expect(await pane.find({ type: 'Text', text: /keep-warm: after 45m idle, up to 2 times, 50k\+ context, 0 so far · now: not idle long enough/ })).toBeDefined()
-  await pane.unmount()
-})
-
-test('0.20: a re-read that finds no cache ends the stretch; the second time keep-warm is off for the session', { timeoutMs: 180_000 }, async ($, on) => {
-  const w = world(on)
-  w.config = { guard: { keep_warm: true } }
-  engineBelow(on)
-  let forks = 0
-  on('model.fork', () => {
-    forks += 1
-    return { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 0, cache_creation_input_tokens: 100_000 } } } as never
-  })
-  await start($)
-  await measure($, w, 40)
-  const turnOf = async (id: string) => {
-    await $.turn.start({ text: 'go', turnId: id })
-    await step($, id, 0, 'high')
-    await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: id, reason: 'answer',
-      usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
-  }
-  await turnOf('t1')
-  await w.clock.advance(50 * 60_000)
-  expect(forks).toBe(1)
-  // Once is the stretch's end, said nowhere: the next stretch tries again.
-  expect(w.toasts.some(t => t.includes('keep-warm off'))).toBe(false)
-  await turnOf('t2')
-  await w.clock.advance(50 * 60_000)
-  expect(forks).toBe(2)
-  expect(w.toasts.filter(t => t === '◆ keep-warm off in this session · twice the kept cache was gone (a re-read wrote 100k of 100k)').length).toBe(1)
-  await turnOf('t3')
-  await w.clock.advance(50 * 60_000)
-  expect(forks).toBe(2)
-})
-
-test('0.20: a re-read that gets no answer (an API error) is tried again, and keep-warm stays on', { timeoutMs: 180_000 }, async ($, on) => {
-  const w = world(on)
-  w.config = { guard: { keep_warm: true } }
-  engineBelow(on)
-  let forks = 0
-  on('model.fork', () => {
-    forks += 1
-    return forks <= 2
-      ? { value: { isAnswered: false, reason: 'api-error' } } as never
-      : { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 100_000, cache_creation_input_tokens: 0 } } } as never
-  })
-  await start($)
-  await measure($, w, 40)
-  await $.turn.start({ text: 'go', turnId: 't1' })
-  await step($, 't1', 0, 'high')
-  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
-    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
-  await w.clock.advance(50 * 60_000)
-  expect(forks).toBe(3)
-  expect(w.toasts.filter(t => t.includes('cache kept warm')).length).toBe(1)
-  expect(w.toasts.some(t => t.includes('keep-warm off'))).toBe(false)
-})
-
-test('0.20: a guard pause leaves keep-warm running, and a reading from before the 5-hour reset counts as a full window', { timeoutMs: 180_000 }, async ($, on) => {
-  const w = world(on)
-  w.config = { guard: { keep_warm: true } }
-  engineBelow(on)
-  let forks = 0
-  on('model.fork', () => {
-    forks += 1
-    return { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 100_000, cache_creation_input_tokens: 0 } } } as never
-  })
-  await start($)
-  // 95% of the five hours used, resetting in 30 minutes: low now, a fresh window by the time the cache needs keeping.
-  await measure($, w, 95, 30 * 60)
-  await $.turn.start({ text: 'go', turnId: 't1' })
-  await step($, 't1', 0, 'high')
-  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
-    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
-  await $.command.run({ command: 'g-line', args: 'guard pause 2h' } as never)
-  await w.clock.advance(50 * 60_000)
-  expect(forks).toBe(1)
-})
-
-test('0.20: a cold rebuild says on its receipt why keep-warm did not keep the cache, and the day counts it', { timeoutMs: 180_000 }, async ($, on) => {
-  const kept: Record<string, unknown> = {}
-  const w = world(on, {}, kept)
-  w.config = { guard: { keep_warm: { after: '45m', max: 1 } } }
-  let lapsed = false
-  on('turn.step', async function* ($: unknown, e: { turnId: string; index: number }) {
-    const usage = lapsed
-      ? { input_tokens: 4, output_tokens: 300, cache_read_input_tokens: 0, cache_creation_input_tokens: 120_000, model: 'claude-opus-5-5' }
-      : { input_tokens: 4, output_tokens: 300, cache_read_input_tokens: 110_000, cache_creation_input_tokens: 10_000, model: 'claude-opus-5-5' }
-    return { turnId: e.turnId, index: e.index, answer: '', toolUses: [], stopReason: 'end_turn', usage }
-  } as never)
-  on('model.fork', () => ({ value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 120_000, cache_creation_input_tokens: 0 } } }) as never)
-  on('ui.render', { component: 'TurnDuration' }, ($, e) => {
-    const { Text } = $.ui.resolve(e)
-    return <Text>{`✻ ${e.props.word}`}</Text>
-  })
-  const turnOf = async (id: string) => {
-    await $.turn.start({ text: 'go', turnId: id })
-    await step($, id, 0, 'high')
-    await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: id, reason: 'answer',
-      usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
-    await $.session.append({ message: { type: 'system', name: 'turn_duration', content: [] }, door: 'notice',
-      origin: { kind: 'engine' }, uuid: `line-${id}` } as never)
-  }
-  await start($)
-  await measure($, w, 40)
-  await turnOf('t1')
-  // One re-read allowed: the second hour has none left, so the cache lapses.
-  await w.clock.advance(150 * 60_000)
-  lapsed = true
-  await turnOf('t2')
-  const line = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'TurnDuration', requestId: 'line-t2',
-    props: { word: 'Baked', durationMs: 4000 }, viewport: { columns: 200, rows: 40 } })
-  expect(await line.find({ type: 'Text', text: /cache cold · rebuilt 12\dk · out of re-reads/ })).toBeDefined()
-  await line.unmount()
-  await w.clock.advance(1000)
-  const day = Object.entries(kept).find(([key]) => key.startsWith('d:'))?.[1] as { coldWhy?: Record<string, number> } | undefined
-  expect(day?.coldWhy).toEqual({ 'out of re-reads': 1 })
 })

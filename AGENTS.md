@@ -97,7 +97,9 @@ coding agents and for people.
 | `hooks/roster.ts` | Pure: the other sessions on this machine from their heartbeats in the store (`rosterOf`), line 2's `2 others · 1 waiting`, the pane's rows |
 | `hooks/pulse.ts` | Pure: Pulse feed parsing, cleaning (escapes, controls, https only), the spinner ticker, the row under the prompt, the reader's paging, the cycle's rules (`pickNext`), and Claude Code's own rule for drawing links (`linksDrawn`) |
 | `tools/pulse/build_pulse.py` | Maintainer tooling, not the mod: builds the Pulse feed and pushes it to the `pulse` branch |
-| `docs/*.md` | The user guide beyond the README: `guard.md`, `pulse.md`, `notices.md`, `configuration.md`, `dashboard.md` |
+| `docs/*.md` | The user guide beyond the README: `reading.md` (every figure and the pane), `guard.md`, `pulse.md`, `notices.md`, `configuration.md`, `dashboard.md`, `privacy.md` |
+| `site/` | The public page, gline.lifeofgurpreet.com. Its terminal, receipts and dashboard are drawn by `hooks/`, so a change there can change the page: run `bun test ./test` in `site/` and deploy it again (`site/README.md`) |
+| `project.yml` | What the project is, where it lives and what it depends on |
 | `types/index.d.ts` | The `$.state` contract (`PluginState['g-line']`); self-contained, no imports |
 | `tests/*.test.ts(x)` | `claude plugin test .` runs them; `tests/cases.ts` is the golden file for `core.ts` |
 | `scripts/golden.ts` | Regenerates `tests/cases.ts` (`bun scripts/golden.ts`) |
@@ -110,7 +112,12 @@ claude --plugin-dir .             # a session with your working copy; saving a f
 claude plugin validate .          # what the engine reads, the hooks and calls it sees, what it would refuse
 claude plugin test .              # every *.test.ts(x); 5 s per test
 bun scripts/golden.ts             # after changing hooks/core.ts on purpose, then read the diff of tests/cases.ts
+scripts/land-check --base REV --head REV   # what a landing runs: the full suite, or a short check (below)
 ```
+
+`scripts/land-check` runs the full suite unless every changed file is under `site/` or `docs/`, or is a `*.md` or
+`project.yml`. Those can't affect the mod, so they get `claude plugin validate .` and the page's tests.
+`site/test/land-check.spec.ts` holds that rule in place.
 
 To type-check against this build's API, load a session with `--plugin-dir .` once: the engine
 writes its declarations to `.claude-plugin/types/` (git-ignored). Then run
