@@ -54,7 +54,7 @@ def emoji(face, ch):
 
 
 GLYPHS = {}
-STANDINS = {"\u23fa": "\u25cf", "\u23f5": "\u25b8", "\u23f8": "\u2016"}  # record, play and pause symbols: no common font has them; stand-ins read the same
+STANDINS = {"\u23fa": "\u25cf", "\u23f5": "\u25b8", "\u23f8": "\u2016", "\u23bf": "\u2514"}  # record, play and pause symbols, and the corner under a tool call: few fonts have them; stand-ins read the same
 
 
 def ink(face, ch):
