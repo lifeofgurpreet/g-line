@@ -26,8 +26,8 @@ export type Options = {
   /** Nothing of its own: no turns yet, as a session just opened. */
   bare?: boolean
   history?: boolean
-  /** One turn of its own on the screen when it opens. */
-  shown?: boolean
+  /** A turn of its own on the screen when it opens: an ordinary one, or the one after a long lunch. */
+  shown?: boolean | 'cold'
   breathe?: () => Promise<void>
   /** Words on closing lines and times come from here, so the build prints the same ones everywhere. */
   locale?: string
@@ -110,7 +110,7 @@ export class Tape {
   told: Told = { say: '' }
   engine: Engine
   /** The running turn's spinner, when one runs. */
-  live?: { word: string; at: number; from: number; out: number; fails: number; inTime: boolean; compacted?: { before: number; after: number } }
+  live?: { word: string; at: number; from: number; out: number; fails: number; inTime: boolean; big?: string; compacted?: { before: number; after: number } }
   asking?: { tool: string; text: string; answer: (yes: boolean) => void }
   running?: Act | 'typed'
   peers: Peer[] = []
@@ -125,6 +125,11 @@ export class Tape {
   private script = 0
   private tail: Promise<void> = Promise.resolve()
   private heard = 0
+  private opening = false
+  /** What the last turn cost, when it rebuilt a cold cache. */
+  private dear = 0
+  /** The last turn's receipt, whole. */
+  receipt = ''
   toast?: string
   private hold: (ms: number) => Promise<void>
   private readonly changed: () => void
@@ -132,7 +137,8 @@ export class Tape {
   constructor(readonly options: Options) {
     this.hold = options.hold ?? (async () => {})
     this.changed = options.changed ?? (() => {})
-    const host: Host = { ...options.host, notify: (text, title) => { this.warnedAt = this.engine.now; options.host?.notify?.(text, title) } }
+    // What went on before the visitor came raises nothing on their screen.
+    const host: Host = { ...options.host, notify: (text, title) => { this.warnedAt = this.engine.now; if (!this.opening) options.host?.notify?.(text, title) } }
     this.engine = new Engine(options.mod, options.now, options.zone, options.machine, host, options.id)
     const e = this.engine
     if (options.folder) e.folder = options.folder
@@ -146,9 +152,11 @@ export class Tape {
   /** Opens the session, with a turn or two behind it unless it is `bare`. */
   async open(): Promise<this> {
     const e = this.engine
+    const away = this.options.shown === 'cold' ? 71 * 60_000 : 0
+    this.opening = true
     if (this.options.history) this.past()
     if (!this.options.bare) {
-      e.now -= 31 * 60_000
+      e.now -= 31 * 60_000 + away
       e.hear(); e.cacheAt = e.now - 40_000; e.prefix = e.ctx = 126_000; e.cost = 0
       await e.start()
       // Five of them: g-line compares a turn with the last few only once it has that many.
@@ -159,16 +167,23 @@ export class Tape {
         await e.turnEnd('done')
         await this.pass(minutes * 60 - 28)
       }
-      e.now = this.options.now
+      e.now = this.options.now - away
     } else { e.hear(); await e.start() }
     await this.pass(1)
     if (this.options.shown) {
       const { hold } = this
       this.hold = async () => {}
       await this.turn()
+      if (away) {
+        await this.pass(70 * 60)
+        await this.turn()
+        // Far from the next whole percent, so that the ordinary turn after it doesn't seem to move the limit more.
+        e.five = Math.floor(e.five) + 0.15
+      }
       this.hold = hold
       for (const entry of this.entries) if (entry.kind === 'close') entry.fresh = false
     }
+    this.opening = false
     this.toast = undefined
     this.changed()
     return this
@@ -258,7 +273,9 @@ export class Tape {
       if (said.startsWith('/')) return this.command(said)
       const known = KNOWN.find(([asks]) => asks.test(said))?.[1]
       await this.round({ ask: said, doing: 'Pondering', done: 'Pondered', tools: [['Read(README.md)', 'Read 62 lines', 700]],
-        say: known ?? 'There is no model behind this page, so I can only answer questions about g-line. In a real session, saying even this much re-reads the whole conversation: see the line below.' })
+        say: known ?? 'There is no model behind this page, but it can answer questions about g-line. Try `what is a prompt cache?`' })
+      // On the paper as well: a narrow screen has room for only the end of an answer.
+      if (known && this.told.line !== undefined) this.told = { line: `❯ ${said}`, say: known }
     }))
   }
 
@@ -303,7 +320,7 @@ export class Tape {
   }
 
   /** Sends a prompt. False when a guard rule held it. */
-  private async begin(ask: string, word: string, say = 'Running. The spinner counts its tools, its context and your 5-hour limit.'): Promise<boolean> {
+  private async begin(ask: string, word: string, say = 'Running. The spinner counts its tools, its context and your 5-hour limit.', line?: string): Promise<boolean> {
     const e = this.engine
     this.toast = undefined
     const sent = await e.submit(ask)
@@ -315,7 +332,7 @@ export class Tape {
       this.told = { say: 'The guard sent your prompt back before it cost anything. Enter it again and it goes through: your rule, your call.' }
       return false
     }
-    this.told = { say }
+    this.told = { line, say }
     this.live = { word, at: e.now, from: e.ctx, out: 0, fails: 0, inTime: this.warnedAt > e.cacheAt && !e.cold }
     await e.turnStart(ask)
     if (e.ctx >= COMPACTS_AT * 0.97) {
@@ -332,8 +349,11 @@ export class Tape {
     const e = this.engine
     const [, name = 'Bash', on = ''] = /^(\w+)\((.*)\)$/.exec(text) ?? []
     this.settle()
+    const last = this.entries.at(-1)
     const went = await e.request(adds, o.output ?? 420, this.served)
     if (!went) return false
+    // A request carries what the tool before it printed.
+    if (adds >= 10_000 && last?.kind === 'tool') this.live!.big = last.text
     this.live!.out += o.output ?? 420
     this.entries.push({ kind: 'tool', text, out, bad: o.bad, live: true })
     await e.tool(name, name === 'Bash' ? { command: on } : { file_path: `/home/you/tide/${on}` }, o.bad)
@@ -360,6 +380,8 @@ export class Tape {
     const receipt = whole.slice(waits ? WAITING.length : whole.indexOf(done) + done.length).replace(/ {2,}/g, ' ').trim().replace(/^· /, '')
     const filling = e.ctx > COMPACTS_AT * 0.6 && e.ctx - live.from >= 20_000
     this.told = { line: receipt, say: this.tell(receipt, live, turn, model) + (filling ? await this.sees('compact') ? ' The row under the prompt now counts the turns left before Claude Code sums it up.' : ' In a wider terminal the row under the prompt counts the turns left before Claude Code sums it up.' : '') }
+    this.receipt = receipt
+    this.dear = /cache cold/.test(receipt) ? Number(/\$([\d.]+)/.exec(receipt)?.[1] ?? 0) : 0
   }
 
   /** Work of a background agent still going when the turn ended. */
@@ -373,14 +395,16 @@ export class Tape {
     if (/guard: effort/.test(receipt)) return 'Your own rule lowered the effort for this turn, and the receipt says so. Nothing else about it changed.'
     if (turn.why === 'summary') return `The first turn after a compaction writes the summary into the cache, ${k(turn.usage.write)} tokens of it. From here on it is read again at a fraction of that.`
     if (turn.why === 'new') return 'The first turn of a conversation has no cache to read, so it writes one. The next turns read it.'
-    if (turn.cold) return `${turn.why === 'model' ? 'Each model keeps a cache of its own' : 'Claude keeps a conversation in its prompt cache for an hour. Yours had gone cold'}, so all ${/rebuilt (\d+k)/.exec(receipt)?.[1] ?? k(turn.usage.write)} tokens were written again. Warm, that turn costs about ${warm < 1 ? `${Math.max(1, Math.round(warm * 100))} cents` : usd(warm)}.`
-    if (live.inTime) return `You replied in time. After the hour, the same turn would have cost ${usd(dollars({ read: 0, write: live.from + turn.usage.write, output: turn.usage.output }, model))}, with the whole conversation written again.`
+    const size = /rebuilt (\d+k)/.exec(receipt)?.[1] ?? k(turn.usage.write), little = warm < 1 ? `${Math.max(1, Math.round(warm * 100))} cents` : usd(warm)
+    if (turn.cold && turn.why === 'model') return `Each model keeps a cache of its own, so all ${size} tokens were written again. From a warm cache, that turn costs about ${little}.`
+    if (turn.cold) return `This small turn cost ${/\$[\d.]+/.exec(receipt)?.[0] ?? 'this much'}, because it came after ${this.opening ? '70 minutes away' : 'the cache had gone cold'}. Claude keeps your conversation in a prompt cache for an hour. After that, the next turn writes all of it again, here ${size} tokens. From a warm cache it costs about ${little}.`
     if (live.fails > 1) return `${live.fails === 3 ? 'Three' : live.fails} edits failed in a row. The spinner said so while it happened, and the receipt still does when you scroll back.`
+    if (live.inTime) return `You replied in time. After the hour, the same turn would have cost ${usd(dollars({ read: 0, write: live.from + turn.usage.write, output: turn.usage.output }, model))}, with the whole conversation written again.`
     const grew = this.engine.ctx - live.from
-    if (grew >= 20_000) return `One log file put ${k(grew)} tokens into the conversation, and the receipt marks the turn that read it.`
+    if (grew >= 20_000) return `${live.big ? `${live.big} put` : 'This turn put'} ${k(grew)} tokens into the conversation, and every later turn reads them again. The receipt marks the turn that did it.${/acct Δ/.test(receipt) ? ' "acct Δ" is how far your account\'s limits moved meanwhile.' : ''}`
     if (this.waiting) return 'An agent is still at work in the background. Its cost can\'t be told apart from this turn\'s, so g-line gives no price rather than a guess.'
     if (/agent/.test(receipt)) return 'The agents this turn started are on its receipt, beside what it cost.'
-    if (this.turns <= 2) return 'An ordinary turn. On a flat plan nobody bills you this: it\'s the price at API rates, so that a big turn stands out. Most of it was re-read from the prompt cache, where Claude keeps your conversation for an hour at a fortieth of the price.'
+    if (this.dear) return `The same kind of turn, with the cache warm again: ${/\$[\d.]+/.exec(receipt)?.[0] ?? 'far less'} after ${usd(this.dear)}. On a flat plan nobody bills you these dollars. They are the price at API rates, so that a turn that eats into your limits stands out.`
     return 'An ordinary turn: what it cost at API prices, and how much of its reading came from the prompt cache.'
   }
 
@@ -493,8 +517,8 @@ export class Tape {
     }
     while (this.warnedAt <= e.cacheAt && !e.cold) { await this.beat(90, 10); if (this.back) return }
     if (!e.cold) {
-      this.told = { say: `Five minutes left, so g-line raises a notification. A reply now saves the cache. After that, the next turn writes all ${k(e.ctx)} tokens again.`, sum: 'reply' }
-      for (let i = 0; i < 24; i++) { await this.beat(150, 3); if (this.back) return }
+      this.told = { say: `Only minutes left, so g-line raises a notification. A reply now saves the cache. After that, the next turn writes all ${k(e.ctx)} tokens again.`, sum: 'reply' }
+      for (let i = 0; i < 24; i++) { await this.beat(150, 1); if (this.back) return }
       while (!e.cold) { await this.beat(80, 12); if (this.back) return }
     }
     this.told = { say: 'The cache has gone cold, and the row under the prompt says what your next turn will write again. Run one and read its receipt.' }
@@ -513,11 +537,12 @@ export class Tape {
     const gaps = [6, 11, 4, 18, 7, 72, 5, 9, 14, 6, 65, 8, 12, 5, 21, 7, 10, 62, 6, 9]
     for (const [i, gap] of gaps.entries()) {
       if (this.rush) break
-      const t = TURNS[i % TURNS.length]!
-      if (!(await this.begin(t.ask, t.doing, this.told.say))) break
-      for (const [text, out, adds] of t.tools) { await this.tool(text, out, adds * (i % 4 === 2 ? 9 : 3)); await this.beat(90, 40 + i * 4) }
-      if (e.turn?.cold) colds += 1
+      const t = i % 4 === 2 ? LOG : TURNS[i % TURNS.length]!
+      if (!(await this.begin(t.ask, t.doing, this.told.say, this.told.line))) break
+      for (const [text, out, adds] of t.tools) { await this.tool(text, out, t === LOG ? adds : adds * 3); await this.beat(90, 40 + i * 4) }
       await this.end(t.done, t.say, 1_100)
+      if (this.dear) colds += 1
+      this.told = { line: this.receipt, say: `Turn ${i + 1} of ${gaps.length}. ${this.dear ? 'It came after more than an hour away, so it wrote the whole conversation again.' : 'Eight hours in half a minute: watch the windows fill, and the 5-hour one come back.'}` }
       // The account's other sessions spend too.
       for (let m = 0; m < gap && !this.rush; m += 2) { e.five = Math.min(99, e.five + 0.36); e.week = Math.min(99, e.week + 0.05); await this.beat(34, 120) }
     }
@@ -684,6 +709,11 @@ const KNOWN: readonly [RegExp, string][] = [
 export const TTL = CACHE_SECONDS
 
 type Script = { ask: string; doing: string; done: string; tools: [string, string, number][]; say: string }
+
+/** In the long day, a turn that reads something large. */
+const LOG: Script = { ask: 'Read last night\'s log. Anything odd?', doing: 'Perusing', done: 'Perused',
+  tools: [['Read(logs/gauge.ndjson)', 'Read 3,106 lines', 1_200], ['Grep(retry)', 'Found 2 lines', 26_000]],
+  say: 'Two retries at 02:14, both answered. Nothing else.' }
 
 export const TURNS: Script[] = [
   { ask: 'A flat high tide counts twice. Fix turns().', doing: 'Baking', done: 'Baked',

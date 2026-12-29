@@ -58,8 +58,17 @@ test('the adaptive receipt stays quiet on an ordinary turn and leads with what w
   expect(texts({ ...jump, overlap: true })).toEqual(['+84k context'])
   expect(texts({ ...quiet, overlap: true })).toEqual(['cache read 94%'])
   // A cost several times the recent median says so, after the cost.
-  expect(adaptiveParts({ ...quiet, cost: 1.42, ratio: 4.1 })).toEqual([{ text: 'API $1.42', least: '$1.42' }, { tone: 'accent', text: '4x recent' }])
+  expect(adaptiveParts({ ...quiet, cost: 1.42, ratio: 4.1 })).toEqual([{ tone: 'accent', text: 'API $1.42', least: '$1.42' }, { tone: 'accent', text: '4x recent' }])
   expect(texts({ ...jump, ratio: 4.1 })).toEqual(['+84k context', 'API $1.42', '4x recent'])
+})
+
+test('another model writes the conversation to a cache of its own: the receipt names that, not a bare cache write', async () => {
+  const swapped: Receipt = { ...RECEIPT, window: 200_000, warmBefore: true, modelChanged: true, cacheWrite: 147_000, context: 2000, cost: 0.66, ratio: 5.2, plan: undefined }
+  expect(receiptText(swapped, 'adaptive')).toBe(' · model changed · rebuilt 147k · API $0.66 · 5x recent')
+  expect(receiptText(swapped, 'adaptive', 30)).toBe(' · model changed · API $0.66')
+  // A small conversation rewritten is nothing to speak of, and a cold cache says its own reason.
+  expect(receiptText({ ...swapped, cacheWrite: 9000, ratio: undefined }, 'adaptive')).not.toContain('model changed')
+  expect(receiptText({ ...swapped, cold: true, coldWhy: undefined }, 'adaptive')).toContain('cache cold · rebuilt 147k')
 })
 
 test('an unusual turn keeps its price at every width too: the fact takes a shorter name before the price goes', async () => {

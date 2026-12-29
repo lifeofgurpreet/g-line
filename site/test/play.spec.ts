@@ -5,7 +5,7 @@ import { buildMod } from '../mod'
 import { DRAWS, GUARD, bill, billRows } from '../src/draws'
 import { COMPACTS_AT, Machine, dollars, plain } from '../src/engine'
 import type { Mod } from '../src/engine'
-import { crib } from '../src/crib'
+import { crib, receiptCrib } from '../src/crib'
 import { PARTS, flip, put, standing, written } from '../src/parts'
 import { CASES, guarded, main, news, notice, openTrio, receipt, trio, warm } from '../src/scenes'
 import { Fragment, h } from '../src/screen'
@@ -65,7 +65,7 @@ test('the buttons end in any order, and nothing g-line does in them fails', asyn
 
 test('a press while something plays finishes it first and is never lost', async () => {
   const tape = await open({ hold: () => new Promise(done => setTimeout(done, 1)) })
-  await Promise.all([tape.play('turn'), tape.play('lunch'), tape.play('turn'), tape.enter('hello')])
+  await Promise.all([tape.play('turn'), tape.play('lunch'), tape.play('turn'), tape.enter('Tidy up.')])
   expect(tape.entries.filter(entry => entry.kind === 'close').length).toBe(3)
   expect(tape.told.line).toContain('API $')
 })
@@ -199,7 +199,7 @@ test('every switch turns its part on and off again, and all that shows is on the
   await tape.wait(60)
   expect(await footer(tape)).toContain('flat-tides*')
   expect(await footer(tape)).toContain('you@example.com')
-  expect(await footer(tape)).toMatch(/today \$0\.\d\d of \$50/)
+  expect(await footer(tape)).toMatch(/today \$\d\.\d\d of \$50/)
   expect(JSON.parse(written(standing(e).config))).toEqual(standing(e).config as never)
   for (const part of PARTS) await tape.change(engine => flip(engine, part.key, SETTINGS.some(one => one.key === part.key && ['spinner', 'footer_labels', 'short_hints', 'roster', 'toasts', 'notify.cache', 'notify.reset'].includes(one.key))))
   await tape.wait(60)
@@ -275,7 +275,7 @@ test('keep-warm re-reads an idle conversation before its hour is up, and only wh
 })
 
 test('a receipt for every reason the page prints', async () => {
-  const says: Record<(typeof CASES)[number], RegExp> = { plain: /cache read 99%/, log: /\+92k context/, fails: /3 failed Edit calls/, model: /cache write 1\d\dk/, served: /answered by Sonnet 5\.6/, compact: /compacted 4\d\dk → 31k/,
+  const says: Record<(typeof CASES)[number], RegExp> = { plain: /cache read 99%/, log: /\+92k context/, fails: /3 failed Edit calls/, model: /model changed · rebuilt 1\d\dk/, served: /answered by Sonnet 5\.6/, compact: /compacted 4\d\dk → 31k/,
     agents: /Waiting for 1 background agent/, guard: /guard: effort medium/ }
   for (const what of CASES) {
     const { line, told } = await receipt(stage(), what)
@@ -361,10 +361,10 @@ test('the key reads right in every layout and state: no half sentences, and the 
     const tape = await main(stage()).open()
     const means = async () => (await crib(tape, 120)).map(row => `${row.shown} | ${row.means}`).join('\n')
     await tape.run(`/g-line set lines ${lines}`)
-    expect(await means()).toMatch(/Reply within 59 minutes .*\n.*32% of your 5-hour limit is used\. It starts again (at 17:07|in 2 hours 46 minutes)\.\n.*comes back Fri 16:00\./)
+    expect(await means()).toMatch(/Reply within 59 minutes .*\n.*33% of your 5-hour limit is used\. It starts again (at 17:07|in 2 hours 4\d minutes)\.\n.*comes back Fri 16:00\./)
     await tape.wait(56 * 60)
     expect(await means()).toMatch(/Reply within 3 minutes/)
-    expect(await means()).toMatch(/32% of your 5-hour limit was used at the last response/)
+    expect(await means()).toMatch(/33% of your 5-hour limit was used at the last response/)
     await tape.wait(20 * 60)
     expect(await means()).toMatch(/You were away too long\. The next turn writes all 15\dk tokens again, for \$1\.\d\d\./)
     await tape.play('turn')
@@ -403,4 +403,49 @@ test('a turn that leaves an agent at work closes the way Claude Code closes it',
   await tape.play('agents')
   expect(seen.join('\n')).toMatch(/^✻ Waiting for 1 background agent to finish/m)
   expect(seen.join('\n')).not.toMatch(/done .*Waiting for/)
+})
+
+test('the page opens on the turn after lunch: what it cost and why, and the next one shows what it costs warm', async () => {
+  const notes: string[] = []
+  const tape = await main(stage(), { notify: note => notes.push(note) }).open()
+  expect(tape.told.line).toMatch(/^cache cold · rebuilt 15\dk · keep-warm not set · API \$1\.\d\d · \d+x recent$/)
+  expect(tape.told.say).toMatch(/70 minutes away.*for an hour.*15\dk tokens.*about \d\d cents/)
+  expect(await text(tape, 56, 12)).toMatch(/cache cold · \$1\.\d\d/)
+  // What happened before the visitor came is over: no notification, no toast.
+  expect(notes).toEqual([])
+  expect(tape.toast).toBeUndefined()
+  await tape.play('turn')
+  expect(tape.told.say).toMatch(/with the cache warm again: \$0\.1\d after \$1\.\d\d\. On a flat plan nobody bills you/)
+  expect(receiptCrib('cache cold · rebuilt 153k · keep-warm not set · API $1.37 · 10x recent · acct Δ 5h ~+1%').map(row => row.shown)).toHaveLength(6)
+})
+
+test('the long day counts what its receipts say, and the card never has fewer', async () => {
+  const tape = await main(stage()).open()
+  await tape.play('day')
+  const colds = Number(/(\d+) of them rebuilt/.exec(tape.told.say)?.[1])
+  const closes = tape.entries.filter(entry => entry.kind === 'close').length
+  expect(colds).toBe(3)
+  await tape.run('/g-line card')
+  const card = (await tape.pane(70))!.lines.map(plain).join('\n')
+  expect(card).toMatch(new RegExp(`${colds + 1} cold-cache rebuilds`))
+  expect(card).toMatch(new RegExp(`8h \\d+m · ${closes + 5} turns`))
+  // A turn that only ran tests never claims to have read a log.
+  expect(tape.entries.some(entry => entry.kind === 'tool' && entry.text.startsWith('Read(logs/'))).toBe(true)
+})
+
+test('every part of every receipt the page can print has its plain words', async () => {
+  for (const what of CASES) {
+    const { told } = await receipt(stage(), what)
+    for (const part of told.line!.split(' · ')) expect([part, receiptCrib(part).length]).toEqual([part, 1])
+  }
+})
+
+test('on a phone the lines under the prompt hold still while a turn runs', async () => {
+  const seen = new Set<string>()
+  // Which figure stands on which row, whatever its number: the engine's own hint words aside.
+  const shape = (rows: string) => rows.replace(/ \(shift\+tab to cycle\)| · esc to interrupt/, '').replace(/\d+/g, 'N')
+  const tape = await watched(async one => { if (one.running) seen.add(shape(await footer(one, 56))) })
+  await tape.play('turn')
+  seen.add(shape(await footer(tape, 56)))
+  expect([...seen]).toHaveLength(1)
 })

@@ -2,7 +2,7 @@ import { width } from '../../hooks/core'
 import { parseGuard, ruleText } from '../../hooks/guard'
 import { auditRows } from '../../hooks/audit'
 import type { AuditLog } from '../../types'
-import { crib, cribHtml } from './crib'
+import { crib, cribHtml, receiptCrib, receiptMeans } from './crib'
 import { MODELS, dollars } from './engine'
 import type { Effort, Host, Model } from './engine'
 import { DRAWS, bill, billRows, week, weekSvg } from './draws'
@@ -144,6 +144,7 @@ function label(lines: readonly Line[]): void {
 // The figures in plain words, as they stand. Pointing at one lights it up on the screen.
 const key = $('[data-crib]')
 let cribbed = ''
+let receipted = ''
 let cribbing = false
 function read(): void {
   if (cribbing || !columns) return
@@ -151,18 +152,23 @@ function read(): void {
   void crib(tape, tape.columns).then(rows => {
     const html = cribHtml(rows, esc)
     if (html !== cribbed) { cribbed = html; key.innerHTML = html }
+    if (tape.receipt !== receipted) { receipted = tape.receipt; $('[data-receipt]').innerHTML = cribHtml(receiptCrib(receipted), esc) }
   }).finally(() => { cribbing = false })
 }
 const light = (from?: Element | null) => { box.dataset.lit = from?.closest<HTMLElement>('[data-fig]')?.dataset.fig ?? '' }
-key.addEventListener('pointerover', event => light(event.target as Element))
-key.addEventListener('pointerleave', () => light())
-key.addEventListener('click', event => light(event.target as Element))
+for (const list of [key, $('[data-receipt]')]) {
+  list.addEventListener('pointerover', event => light(event.target as Element))
+  list.addEventListener('pointerleave', () => light())
+  list.addEventListener('click', event => light(event.target as Element))
+}
 
 /** The paper under the screen: a receipt, whole, and what it means. */
 function print(text: string, line = ''): void {
   const paper = said.parentElement!
   $('.line', paper).textContent = line
   said.textContent = text
+  // A day prints a receipt every second: the paper would still be feeding when the next one came.
+  if (tape.running === 'day') return
   paper.classList.remove('feed')
   void paper.offsetWidth
   paper.classList.add('feed')
@@ -215,7 +221,7 @@ function follow(): void {
 
 const keys = $$<HTMLButtonElement>('[data-act]')
 const ORDER: Act[] = ['lunch', 'turn', 'fails', 'reads', 'agents', 'day']
-let upNext: Act = 'lunch'
+let upNext: Act = 'turn'
 
 function suggest(): void {
   const reply = tape.told.sum === 'reply' && tape.running === 'lunch'
@@ -278,7 +284,7 @@ for (const one of $$('[data-say]')) one.addEventListener('click', async () => {
 const SAYS: Record<string, (value: string) => string> = {
   model: value => `${MODELS[value as Model].name} from your next turn. Each model keeps a cache of its own, so that turn writes all ${k(e.ctx)} tokens again: about ${usd(dollars({ read: 0, write: e.ctx, output: 1500 }, value as Model))} at this model's prices.`,
   effort: value => `Effort ${value} from your next turn. The row under the prompt shows it beside the model, and the same work writes ${{ low: 'about half the tokens', medium: 'fewer tokens', high: 'the usual tokens', xhigh: 'half as many tokens again', max: 'about twice the tokens' }[value as Effort]}.`,
-  lines: value => ({ 2: 'Two lines: the end of Claude Code\'s own hint line, and one row of g-line\'s under it.', 1: 'One line: everything is at the end of Claude Code\'s own hint line, and nothing is added under it.', receipts: 'Receipts only: nothing under the prompt. The closing lines and the spinner stay.' })[value]!,
+  lines: value => ({ 2: `Two lines: the end of Claude Code's own hint line, and one row of g-line's under it.${columns < 90 ? ' In a terminal as narrow as this one that row takes another or two, so that no figure is cut.' : ''}`, 1: `One line: everything is at the end of Claude Code's own hint line, and nothing is added under it.${columns < 90 ? ` ${columns} columns have room for only the most urgent figure.` : ''}`, receipts: 'Receipts only: nothing under the prompt. The closing lines and the spinner stay.' })[value]!,
   receipt: value => ({ adaptive: 'Adaptive: a quiet turn gets a short receipt, and one that went wrong says what.', short: 'Short: what it cost, and the cache.', full: 'Full: every figure on every turn.', off: 'No receipts. The lines under the prompt stay.' })[value]!,
   theme: value => `Claude Code's ${value} theme. g-line has no colours of its own: it asks for "warning" or "success" and your theme decides.`,
   colours: value => `${value === '' ? 'Claude Code\'s usual colours' : value === '-daltonized' ? 'The colourblind-friendly theme' : 'Your terminal\'s own 16 colours'}. g-line has no colours of its own: it asks for "warning" or "success" and your theme decides.`,
@@ -286,7 +292,7 @@ const SAYS: Record<string, (value: string) => string> = {
   width: value => `${value} columns. ${wider()}`,
 }
 /** What a narrower or wider terminal changes, in the layout that is on. */
-const wider = () => ({ 2: 'What doesn\'t fit beside Claude Code\'s own hint moves to the row below, which becomes two or three when it must. A receipt that doesn\'t fit gets shorter. Here it\'s always printed whole.',
+const wider = () => ({ 2: 'What doesn\'t fit beside Claude Code\'s own hint moves to the row below, which becomes two or three when it must. A receipt that doesn\'t fit gets shorter. This paper always has the whole of it.',
   1: 'One line has only the room Claude Code\'s own hint leaves, so the figures you need least go first. A receipt that doesn\'t fit gets shorter.',
   receipts: 'Receipts only: one that doesn\'t fit gets shorter, and its price goes last.' })[standing(e).choice('lines')] ?? ''
 const picked = (name: string) => $<HTMLInputElement>(`[name=${name}]:checked`).value
@@ -332,6 +338,19 @@ for (const tab of $$<HTMLButtonElement>('[data-tab]')) tab.addEventListener('cli
   const by = top < under ? top - under - 8 : Math.max(0, Math.min(bottom + 12 - innerHeight, tab.getBoundingClientRect().top - stop))
   if (by) scrollBy({ top: by, behavior: still ? 'auto' : 'smooth' })
 })
+
+// On a phone a long section opens with its question and its answer, and the rest is a press away.
+function unroll(section: Element | null | undefined): void { section?.classList.add('open') }
+for (const section of $$('.paper > [data-more]')) {
+  const more = document.createElement('button')
+  Object.assign(more, { type: 'button', className: 'unfold', textContent: section.dataset.more })
+  $('h2 + p', section).after(more)
+  more.addEventListener('click', () => unroll(section))
+}
+const named = (hash: string) => (/^#[\w-]+$/.test(hash) ? document.querySelector(hash)?.closest('.paper > section') : undefined)
+document.addEventListener('click', event => unroll(named((event.target as Element).closest?.('a')?.getAttribute('href') ?? '')), true)
+addEventListener('hashchange', () => unroll(named(location.hash)))
+unroll(named(location.hash))
 
 // The clock on the plate runs while nothing else does.
 let ticking = false
@@ -385,7 +404,7 @@ const MEANS: Record<string, string | ((shown: string) => string)> = {
   notices: 'A warning from a tool of your own.',
 }
 function explain(name: string, text: string): void {
-  const means = MEANS[name]
+  const means = (name === 'receipt' && receiptMeans(text)) || MEANS[name]
   light([...key.children].find(one => (one as HTMLElement).dataset.fig!.split(' ').includes(name)))
   if (means) answer(typeof means === 'string' ? means : means(text), text.trim())
 }
@@ -434,7 +453,7 @@ $('[data-snap]').addEventListener('click', async () => {
     const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name })
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 4_000)
-    print('Saved as g-line.png, with the figures as they stand.')
+    answer('Saved as g-line.png, with the figures as they stand.')
   }, 'image/png')
 })
 
@@ -550,7 +569,7 @@ near($('[data-mini=warm]'), async () => {
       : c.warmFor <= 300 ? 'Less than five minutes left, and a notification has gone out. A reply now still saves it.'
       : `Still warm. A reply now costs about ${usual}.`)
   }
-  press1(mini, 'wait', async () => { const { warms } = c; for (let i = 0; i < 20; i++) { await one.wait(60); if (!still) await rest(28) } tell(warms) })
+  press1(mini, 'wait', async () => { const { warms } = c; for (let i = 0; i < 20; i++) { await one.wait(60); tell(warms); if (!still) await rest(28) } })
   press1(mini, 'reply', async () => { const cold = c.cold; await one.play('turn'); word(mini, cold ? 'That turn rebuilt the cache. Its receipt says what it cost.' : 'The cache was warm, so that was an ordinary turn. The hour starts again.') })
   press1(mini, 'keep', async box => { const on = (box as HTMLInputElement).checked; await one.change(engine => flip(engine, 'keep', on)); word(mini, on ? 'On. Now wait: before the hour is up, g-line has Claude Code read the conversation once more.' : 'Off. The cache runs out after an hour, as it does without g-line.') })
 })
@@ -775,7 +794,8 @@ void tape.open().then(() => {
   if (!still) new IntersectionObserver((seen, watch) => {
     if (!seen.some(one => one.isIntersecting)) return
     watch.disconnect()
-    setTimeout(() => { if (!touched && !tape.running) play('turn') }, 900)
+    // Long enough to have read what the turn on it cost.
+    setTimeout(() => { if (!touched && !tape.running) play('turn') }, 6_000)
   }, { threshold: 0.4 }).observe(box)
 })
 

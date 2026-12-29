@@ -67,3 +67,28 @@ export async function crib(tape: Tape, columns: number): Promise<Crib[]> {
 
 export const cribHtml = (rows: readonly Crib[], escape: (text: string) => string) => rows.map(row =>
   `<div data-fig="${row.keys.join(' ')}"${row.seen ? '' : ' class="off"'}><dt${row.c && row.c !== 'dim' ? ` class="c-${row.c}"` : ''}>${escape(row.shown)}</dt><dd>${row.seen ? '' : '<b>Needs a wider terminal.</b> '}${escape(row.means)}</dd></div>`).join('')
+
+/** What each part of a receipt means. The first that matches. */
+const PARTS: readonly [RegExp, (part: string) => string][] = [
+  [/^(API )?\$/, () => 'The turn at API prices. On a flat plan nobody bills you this: it shows which turns are the big ones.'],
+  [/^cache read/, part => `${/\d+%/.exec(part)?.[0]} of what Claude read came from the prompt cache, at a fortieth of the price.`],
+  [/^cache cold/, () => 'Your last turn was over an hour before, so the prompt cache had run out.'],
+  [/^rebuilt/, part => `All ${/\d+k/.exec(part)?.[0]} tokens of the conversation were written again, which is most of the price.`],
+  [/^keep-warm/, () => 'g-line can keep the cache warm while you are away, if you ask it to. Here nobody had.'],
+  [/recent$/, part => `${/\d+/.exec(part)?.[0]} times what your last few turns cost.`],
+  [/^acct Δ/, () => 'About how far your account\'s limits moved while this turn ran.'],
+  [/context$|ctx$/, () => 'What this turn added to the conversation. Every later turn reads it again.'],
+  [/^model changed/, () => 'Each model keeps a prompt cache of its own, so this one started from nothing.'],
+  [/^cache write|^wrote/, () => 'Tokens this turn wrote to the cache. Writing costs forty times what reading does.'],
+  [/failed/, () => 'Calls that failed in this turn, and which tool they were.'],
+  [/^compacted/, () => 'Claude Code summed the conversation up in this turn: its size before and after.'],
+  [/^answered by/, () => 'Claude Code fell back to another model than the one you asked for.'],
+  [/^guard|effort/, () => 'What a rule of yours changed about this turn.'],
+  [/agents?$/, () => 'The agents this turn started.'],
+  [/tools?$/, () => 'The tool calls this turn made.'],
+  [/^(out|↓)|tokens$/, () => 'What Claude wrote in this turn, in tokens.'],
+]
+export const receiptMeans = (part: string): string | undefined => PARTS.find(([is]) => is.test(part.trim()))?.[1](part)
+
+/** A receipt in plain words, a row for each of its parts. */
+export const receiptCrib = (receipt: string): Crib[] => receipt.split(' · ').flatMap(part => { const means = receiptMeans(part); return means ? [{ keys: ['receipt'], shown: part, means, seen: true }] : [] })

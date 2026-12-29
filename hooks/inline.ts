@@ -45,6 +45,17 @@ export function tailRoom(columns: number | undefined, hint: string, shown = hint
 }
 
 /**
+ * Line 1's room, held still while a turn runs. `esc to interrupt` is shorter than `(shift+tab to cycle)`,
+ * so in a narrow terminal a window's percent hopped up from beside its reset for the length of every turn.
+ * `standing` is the hint this session showed before the turn; the narrower of the two rooms is used.
+ */
+export function steadyRoom(columns: number | undefined, hint: string, working: boolean, standing?: string): number | undefined {
+  const own = tailRoom(columns, hint)
+  if (own === undefined || !working || standing === undefined) return own
+  return Math.min(own, tailRoom(columns, standing) ?? own)
+}
+
+/**
  * Claude Code's two standing hints, shortened. Any other hint (`esc to
  * interrupt`, a background shell's pill, a key to press twice) is left whole.
  */

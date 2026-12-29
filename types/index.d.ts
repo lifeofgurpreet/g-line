@@ -151,6 +151,8 @@ export type Receipt = {
   guardEnded?: { left: number; window: string; pace?: { used: number; allowed: number } }
   /** The account changed since the cache this turn found was written. */
   accountChanged?: boolean
+  /** Another model than the last request's: the turn wrote the conversation to a cache of its own. */
+  modelChanged?: boolean
   /** The model that answered, when it wasn't the one the request asked for (a fallback). */
   servedBy?: string
   /**
@@ -187,6 +189,7 @@ export type TurnLive = {
   guardEnded?: { left: number; window: string; pace?: { used: number; allowed: number } }
   servedBy?: string
   accountChanged?: boolean
+  modelChanged?: boolean
   /** This session's own engine readings of the plan windows as the turn began, and the account they were for. */
   planAt?: { five_hour?: { percentUsed: number; resetsAt?: number; at?: number }; seven_day?: { percentUsed: number; resetsAt?: number; at?: number } }
   planAccount?: string

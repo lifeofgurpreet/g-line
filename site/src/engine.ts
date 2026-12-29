@@ -142,10 +142,12 @@ export class Engine {
   private pending = new Set<Promise<unknown>>()
   readonly $: Record<string, any>
 
+  private readonly began: number
   constructor(mod: Mod, public now: number, readonly zone: string, readonly machine = new Machine(), readonly host: Host = {}, id = 'tide') {
     this.id = id
     this.ctx = 148_200
     this.env = { HOME: machine.home, TERM: 'xterm-256color', TERM_PROGRAM: 'iTerm.app', TERM_PROGRAM_VERSION: '3.5.0', LC_TERMINAL: 'iTerm2' }
+    this.began = now - 3_600_000
     this.fiveResets = now + (2 * 3600 + 47 * 60) * 1000
     this.weekResets = now + 3 * 86_400_000
     this.$ = this.calls()
@@ -403,7 +405,7 @@ export class Engine {
         id: async () => this.id,
         model: async () => MODELS[this.model].id,
         usage: async (ask?: { breakdown?: string }) => ({
-          startedAt: this.now - 3_600_000, cost: { usd: this.cost }, rateLimits: this.told,
+          startedAt: this.began, cost: { usd: this.cost }, rateLimits: this.told,
           context: { ...this.context(), ...(ask?.breakdown ? { breakdown: { categories: [], totalTokens: this.ctx, maxTokens: WINDOW, rawMaxTokens: WINDOW,
             percentage: this.context().percent, autoCompactThreshold: COMPACTS_AT, isAutoCompactEnabled: true, autocompactSource: 'auto', gridRows: [], memoryFiles: [], mcpTools: [], agents: [], model: MODELS[this.model].id, apiUsage: null } } : {}) },
         }),

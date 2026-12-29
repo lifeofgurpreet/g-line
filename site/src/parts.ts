@@ -11,16 +11,16 @@ export type Part = { key: string; label: string; help: string; file?: Json }
 
 /** Written in config.json by hand, so the page writes them there too. */
 const FILE: Part[] = [
-  { key: 'account', label: 'Account', help: 'The account on line 2, from a command of your own.', file: { account_command: ['my-account-tool', '--label'] } },
-  { key: 'budget', label: 'Budget', help: 'Today\'s spend on line 2, against a budget of $50.', file: { today_budget: 50 } },
+  { key: 'account', label: 'Account', help: 'The account, under the prompt, from a command of your own.', file: { account_command: ['my-account-tool', '--label'] } },
+  { key: 'budget', label: 'Budget', help: 'Today\'s spend under the prompt, against a budget of $50.', file: { today_budget: 50 } },
   { key: 'guard', label: 'Guard rules', help: 'Three rules: lower the effort at 20% left, cheaper agents at 10%, hold prompts at 5%.', file: { guard: GUARD } },
   { key: 'keep', label: 'Keep-warm', help: 'Re-reads an idle conversation before its cache goes cold. Switch it on and go to lunch.', file: { guard: { keep_warm: true } } },
 ]
 const LABELS: Record<string, string> = { spinner: 'Spinner', footer_labels: 'Footer labels', short_hints: 'Short hints', git: 'Git branch', roster: 'Other sessions', 'notify.cache': 'Cold cache',
   'notify.reset': 'Window reset', 'notify.long_turn': 'Long turn', 'notify.agents': 'Agents done', claude_reads: 'Claude reads', export_state: 'Export' }
 const HELP: Record<string, string> = {
-  spinner: 'The running turn\'s tools, context and 5-hour window, beside the spinner.', footer_labels: 'Agents and compaction beside the mode, in the one-line layout.',
-  short_hints: 'Claude Code\'s own "(shift+tab to cycle)" drawn as ⇧⇥, in the one-line layout.', git: 'The branch on line 2.',
+  spinner: 'The running turn\'s tools, context and 5-hour window, beside the spinner.', footer_labels: 'For the one-line layout: agents and compaction beside the mode.',
+  short_hints: 'For the one-line layout: Claude Code\'s own "(shift+tab to cycle)" drawn as ⇧⇥.', git: 'Your branch, under the prompt.',
   roster: 'How many other sessions run on this machine, and which wait for you.', toasts: 'Heads-ups in a box at the top right of the terminal.',
   'notify.cache': 'A notification five minutes before the cache goes cold.', 'notify.reset': 'A notification when a usage window comes back.',
   'notify.long_turn': 'A notification when a long turn ends.', 'notify.agents': 'A notification when a background agent ends.',
