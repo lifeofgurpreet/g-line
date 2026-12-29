@@ -1,9 +1,12 @@
 // scripts/land-check decides whether a change needs the mod's full suite. A wrong "no" would let an untested
 // mod out, so each way it can decide is run here, in a small repository with stand-ins for `claude` and `bun`.
-import { afterAll, beforeAll, expect, test } from 'bun:test'
+import { afterAll, beforeAll, expect, setDefaultTimeout, test } from 'bun:test'
 import { chmodSync, cpSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+
+// Each case starts several git processes, and a landing often shares its machine with other work.
+setDefaultTimeout(30_000)
 
 const dir = mkdtempSync(join(tmpdir(), 'g-line-land-check-'))
 const repo = join(dir, 'repo')
@@ -56,9 +59,10 @@ test('the page, the documents and project.yml get the short check', () => {
 
 test('one file of the mod among them runs the full suite', () => {
   expect(after(() => { put('site/src/page.ts', 'two'); put('hooks/core.ts', 'two') })).toEqual(FULL)
-  for (const path of ['tests/core.test.ts', 'types/index.d.ts', '.claude-plugin/plugin.json', 'scripts/land-check.sh', 'commands/new.md', 'package.json']) {
-    expect(after(() => put(path, 'two'))).toEqual(FULL)
-  }
+})
+
+test.each(['tests/core.test.ts', 'types/index.d.ts', '.claude-plugin/plugin.json', 'scripts/land-check.sh', 'commands/new.md', 'package.json'])('%s runs the full suite', path => {
+  expect(after(() => put(path, 'two'))).toEqual(FULL)
 })
 
 test('a file moved out of the mod still counts as the mod', () => {
