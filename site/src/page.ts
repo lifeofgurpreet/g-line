@@ -30,12 +30,13 @@ let rows = 19
 let most = 132
 let chosen = 0
 
-/** A cold receipt needs 60 columns to say why, and line 1 needs 63 to end on a whole figure. */
-const FIT = 63
+/** On a phone: a cold receipt needs 80 columns to say why. A strip needs 63 for line 1 to end on a whole figure. */
+const FIT = 80
+const STRIP = 63
 const fits = (room: number, wide: number, most = 16) => Math.min(most, Math.floor((room / wide) * 200) / 100)
 
 function measure(): void {
-  const room = $('.machine').clientWidth - (phone.matches ? 16 : 52)
+  const room = $('.machine').clientWidth - (phone.matches ? 8 : 52)
   const size = phone.matches ? fits(room, FIT) : 16
   const cell = size / 2
   most = Math.min(132, Math.floor(room / cell))
@@ -52,7 +53,7 @@ function measure(): void {
   const marks = [44, 60, 80, 100, 120].filter(n => n <= most && Math.abs(n - columns) > 5)
   ruler.replaceChildren(...[...marks, columns].map((n, i) => {
     const mark = document.createElement('b')
-    mark.textContent = String(n)
+    mark.textContent = i === marks.length ? `< ${n} >` : String(n)
     mark.style.left = `${n * cell + 10}px`
     if (i === marks.length) mark.className = 'at'
     return mark
@@ -60,6 +61,7 @@ function measure(): void {
 }
 
 let drawn: string[] = []
+let told = s.told
 let toasted = ''
 function paint(): void {
   const { lines, toast } = s.screen(columns, rows, time)
@@ -82,14 +84,17 @@ function paint(): void {
     if (next) glass.insertAdjacentHTML('beforeend', `<div class="toast">${next}</div>`)
   }
   clock.textContent = time(s.now * 1000)
-  if (s.told.say && s.told.say !== said.textContent) print(s.told.say)
+  if (s.told.say && s.told !== told) { told = s.told; print(told.say, told.line) }
 }
 
-function print(text: string): void {
+/** The paper under the screen: a receipt, whole, and what it means. */
+function print(text: string, line = ''): void {
+  const paper = said.parentElement!
+  $('.line', paper).textContent = line
   said.textContent = text
-  said.classList.remove('feed')
-  void said.offsetWidth
-  said.classList.add('feed')
+  paper.classList.remove('feed')
+  void paper.offsetWidth
+  paper.classList.add('feed')
 }
 
 // ------------------------------------------------------------- the buttons
@@ -120,7 +125,7 @@ function one(): boolean {
 }
 
 function done(): void {
-  const cold = act === 'turn' && s.told.say.includes('gone cold')
+  const cold = act === 'turn' && s.told.line?.startsWith('cache cold')
   upNext = act === 'lunch' ? 'turn' : act === 'turn' ? (cold ? 'fails' : 'lunch') : act === 'fails' ? 'reads' : s.ctx > 385_000 ? 'turn' : 'reads'
   script = undefined
   act = undefined
@@ -151,12 +156,20 @@ function play(name: Act): void {
   step()
 }
 
+/** Brings the screen, its buttons and the caption that explains them into view together. */
+function frame(): void {
+  const below = $('.slip').getBoundingClientRect().bottom - innerHeight
+  const above = $('.machine').getBoundingClientRect().top
+  if (below > 0 && above > 0) scrollBy({ top: Math.min(below, above), behavior: still ? 'auto' : 'smooth' })
+}
+
 let touched = false
-for (const key of keys) key.addEventListener('click', () => { touched = true; play(key.dataset.act as Act) })
+const press = (key: HTMLButtonElement) => { touched = true; play(key.dataset.act as Act); frame() }
+for (const key of keys) key.addEventListener('click', () => press(key))
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || (e.target as Element).closest('input, [role=slider]')) return
   const key = keys[Number(e.key) - 1]
-  if (key) { touched = true; play(key.dataset.act as Act) }
+  if (key) press(key)
 })
 
 // ------------------------------------------------------------ the width
@@ -189,7 +202,7 @@ const MEANS: Record<string, string> = {
   five_hour_next: 'When the 5-hour window resets, on your clock.',
   seven_day_next: 'When the week fills at the rate so far, and when it comes back.',
   compact: 'How many more turns like the last few before Claude Code compacts the conversation.',
-  receipt: 'The receipt: what this turn cost, and anything unusual that made it cost that.',
+  receipt: 'The receipt: what this turn cost, and anything unusual that made it cost that. "7x recent" compares it with your last few turns.',
   spinner: 'While a turn runs, the spinner counts its tools, its context and your 5-hour window.',
 }
 screen.addEventListener('click', e => {
@@ -208,7 +221,7 @@ const out = (name: string, text: string) => { $(`[data-out=${name}]`).textConten
 function strip(name: string, make: (columns: number) => Parameters<typeof rowsHtml>[0]): void {
   const box = $(`[data-line="${name}"]`)
   const inner = box.clientWidth - (phone.matches ? 16 : 28)
-  let lines = make(Math.floor(inner / (fits(inner, FIT) / 2)))
+  let lines = make(Math.floor(inner / (fits(inner, STRIP) / 2)))
   // Set as large as the longest line allows.
   const longest = Math.max(...lines.map(line => line.reduce((n, span) => n + width(span.t), 0)))
   box.style.setProperty('--ds', `${fits(inner, longest)}px`)
@@ -219,7 +232,7 @@ function sums(): void {
   out('minutes', String(val(till, 'minutes')))
   out('context', `${val(till, 'context')}k`)
   $('.bill').innerHTML = billRows(b)
-  strip('bill', b.line)
+  $('[data-line=bill]').innerHTML = rowsHtml(b.line)
 }
 function weeks(): void {
   const w = week(val(weekly, 'used'), at)
@@ -292,7 +305,7 @@ new IntersectionObserver((seen, watch) => {
     const files = [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')] as PerformanceResourceTiming[]
     const kb = Math.round(files.reduce((n, f) => n + (f.encodedBodySize || 0), 0) / 1024)
     const others = files.filter(f => new URL(f.name).origin !== location.origin).length
-    total.textContent = `✻ Read for ${clockless(performance.now())} · ${kb} kB in ${files.length} files · ${others} from anyone else · ${document.cookie ? 'cookies' : 'no cookies'}`
+    total.textContent = `✻ Read for ${clockless(performance.now())} · ${kb} kB in ${files.length} files, ${others ? `${others} from other sites` : 'all from this site'} · ${document.cookie ? 'cookies' : 'no cookies'}`
   }
   total.hidden = false
   tally()

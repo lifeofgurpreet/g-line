@@ -25,6 +25,9 @@ body {
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
 a:hover { text-decoration-thickness: 2px }
 :focus-visible { outline: 3px solid #ffc107; outline-offset: 2px }
+.paper :focus-visible { outline-color: var(--ink) }
+.cmd button:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px }
+.cmd.ink button:focus-visible { outline-color: #fff }
 code, kbd, pre { font-family: var(--mono); font-size: inherit }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
 .skip { position: absolute; left: -999px }
@@ -100,8 +103,12 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 .paper::before { content: ""; position: absolute; inset: 0 0 auto; height: 14px; background: linear-gradient(#0008, #0000) }
 .paper::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px;
   background: linear-gradient(135deg, var(--paper) 50%, #0000 50%) 0 0 / 10px 10px, linear-gradient(225deg, var(--paper) 50%, #0000 50%) 0 0 / 10px 10px }
-.slip { min-height: 148px; padding: 34px 0 20px; overflow: hidden; font-size: 20px; line-height: 29px }
-.slip p.feed { animation: feed .42s steps(7) }
+.slip { min-height: 180px; padding: 34px 0 20px; overflow: hidden; font-size: 20px; line-height: 29px }
+.slip .line { font-weight: 700; font-size: 18px }
+.slip .line:empty { display: none }
+.slip .line + p { margin-top: 8px }
+.hint { margin-bottom: 22px }
+.slip .feed { animation: feed .42s steps(7) }
 @keyframes feed { from { transform: translateY(-110%) } }
 .paper > section { padding: 44px 0 26px; border-top: 2px dashed var(--hair) }
 .paper h2 { margin-bottom: 18px }
@@ -110,6 +117,8 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 .paper .fine { color: var(--soft) }
 .paper code { font-weight: 700 }
 .drawn { background: var(--screen); color: var(--text); border-radius: 3px; margin: 18px 0; padding: 12px 14px; font-size: var(--ds, 16px); line-height: 23px; white-space: pre; overflow-x: auto }
+
+.drawn.whole { white-space: pre-wrap }
 
 .till { margin: 24px 0 0 }
 .till label { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin-bottom: 14px }
@@ -185,29 +194,32 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
   .top nav { margin-right: -12px }
   h1 span { font-size: 58.667px; line-height: 58.667px }
   h2 span { font-size: 44px; line-height: 44px }
-  .lede { font-size: 18px; margin: 12px 0 14px }
-  .hero { padding: 0 0 16px }
+  .lede { font-size: 18px; margin: 8px 0 12px }
+  .hero { padding: 0 0 13px }
   .cmd { width: 100% }
   .cmd code { flex: 1; font-size: 14px; line-height: 21px; padding: 10px 12px }
   .cmd button { padding: 0 10px; min-width: 76px }
   .json { font-size: 15px; padding-left: 10px }
   .get { gap: 8px }
-  .long, .hero .fine { display: none }
+  .long { display: none }
+  .hero .fine { font-size: 15px; line-height: 20px }
   .machine { width: 100%; border-radius: 0; padding: 0 }
   .plate { padding: 0 10px; height: 36px; gap: 10px; font-size: 15px }
   .ruler, .edge { display: none }
   .glass { width: 100%; border-radius: 0 }
-  .screen { padding: 6px 8px }
-  .screen .you { margin: 0 -8px; padding: 0 8px }
+  .screen { padding: 6px 4px }
+  .screen .you { margin: 0 -4px; padding: 0 4px }
   .toast { right: 8px; top: 24px }
   .screen.wide { display: none }
   .js .screen.wide { display: block }
-  .screen.thin { display: block }
+  /* The size the script sets for 80 columns, so nothing moves when it takes over. */
+  .screen.thin { display: block; font-size: calc((100vw - 8px) / 40) }
+  .screen.thin > div { height: 1.42em; line-height: 1.42 }
   .keys { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px }
   .keys kbd { display: none }
   .slot { margin: 0 }
   .paper { width: calc(100% - 16px); padding: 0 16px 32px }
-  .slip { min-height: 156px; padding: 28px 0 14px; font-size: 18px }
+  .slip { min-height: 214px; padding: 28px 0 14px; font-size: 18px }
   .paper > section { padding: 36px 0 18px }
   .drawn { margin-inline: -8px; padding: 10px 8px }
   .states div { grid-template-columns: 1fr }
@@ -222,11 +234,13 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
 }
 .js .screen.thin { display: none }
 @media (hover: none) { .keys kbd { display: none } }
+/* Without JavaScript the page is a document: nothing on it looks pressable. */
+@media (scripting: none) { .keys, .ruler, .edge, .hint, .cmd button, .till input { display: none } .week svg { width: 100%; height: auto } }
 @media (prefers-color-scheme: dark) {
   :root { --mat: #0f3a2d; --grid: #144636; --line: #1b5644; --paper: #d9dddb; --hair: #9ea7a3; --soft: #454d51 }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
-  .fresh, .toast, .slip p.feed { animation: none }
+  .fresh, .toast, .slip .feed { animation: none }
 }
 @media print { .machine, .hero .cmd button { display: none } }

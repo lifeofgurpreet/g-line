@@ -8,8 +8,9 @@ import type { Payload, Placed, Segment, Tone, Window } from '../../hooks/core'
 import { deck, nextRoom, nextRows } from '../../hooks/deck'
 import {
   adaptiveParts, cacheHit, costRatio, fitParts, forecast, forecastSegment, loopWarning,
-  nearCompactSegment, spinnerParts, turnLength, turnLineWidth,
+  nearCompactSegment, receiptText, spinnerParts, turnLength, turnLineWidth,
 } from '../../hooks/extras'
+import { WARM_MISS } from '../../hooks/guard'
 import { joined, tailRoom } from '../../hooks/inline'
 import type { Receipt } from '../../types'
 
@@ -40,7 +41,7 @@ export type Entry =
   | { kind: 'close'; word: string; ms: number; receipt: Receipt; fresh?: boolean }
 
 type Live = {
-  word: string; tools: number; agents: number; failures: number; failedTool?: string; failedTarget?: string
+  word: string; tools: number; agents: number; failures: number; failedTool?: string; failedTarget?: string; inTime: boolean
   startedAt: number; from: number; usage: Usage; out: number; cold: boolean; cacheWrite: number
   compacted?: { before: number; after: number }
 }
@@ -130,7 +131,8 @@ export function weekEnd(now: number, zone: Zone): number {
 const PLAN = { five: 0.75, week: 9 }
 
 export type Beat = { wait: number; secs?: number; run?: () => void }
-export type Told = { say: string; sum?: string }
+/** What the paper under the screen prints: a turn's whole receipt, and a sentence about it. */
+export type Told = { say: string; line?: string; sum?: string }
 
 export class Session {
   entries: Entry[] = []
@@ -209,13 +211,14 @@ export class Session {
     this.week += usd / PLAN.week
   }
 
-  private begin(prompt: string, word: string): void {
+  private begin(prompt: string, word: string, say = 'Running. The spinner counts its tools, its context and your 5-hour window.'): void {
+    this.told = { say }
     this.typed = ''
     this.toast = undefined
     this.extra = 0
     for (const e of this.entries) if (e.kind === 'close') e.fresh = false
     this.entries.push({ kind: 'you', text: prompt })
-    this.live = { word, tools: 0, agents: 0, failures: 0, startedAt: this.now, from: this.ctx, usage: { read: 0, write: 0, output: 0 }, out: 0, cold: false, cacheWrite: 0 }
+    this.live = { word, tools: 0, agents: 0, failures: 0, inTime: this.warned && !this.cold, startedAt: this.now, from: this.ctx, usage: { read: 0, write: 0, output: 0 }, out: 0, cold: false, cacheWrite: 0 }
     if (this.ctx >= COMPACTS_AT * 0.97) {
       const before = this.ctx
       this.bill(dollars({ read: this.ctx, write: 0, output: 5_200 }))
@@ -252,7 +255,7 @@ export class Session {
       cost, context: this.ctx - live.from, window: WINDOW, tools: live.tools, agents: live.agents, output: live.out,
       cacheHit: cacheHit({ input_tokens: 0, cache_read_input_tokens: u.read, cache_creation_input_tokens: u.write }),
       endAt: this.now * 1000, durationMs: (this.now - live.startedAt) * 1000, background: false, overlap: false,
-      cacheWrite: live.cacheWrite, warmBefore: !live.cold, cold: live.cold, failures: live.failures, failedTool: live.failedTool,
+      cacheWrite: live.cacheWrite, warmBefore: !live.cold, cold: live.cold, coldWhy: live.cold ? WARM_MISS.off : undefined, failures: live.failures, failedTool: live.failedTool,
       compacted: live.compacted, ratio: costRatio(cost, false, this.costs),
     } as Receipt
     this.entries.push({ kind: 'say', text })
@@ -262,7 +265,12 @@ export class Session {
     this.turns += 1
     this.spent += cost
     this.live = undefined
-    this.told = tell(receipt)
+    const late = cost + (live.from * (PRICE.write - PRICE.read)) / 1e6
+    this.told = {
+      line: receiptText(receipt, 'adaptive').slice(SEP.length),
+      say: live.inTime ? `You replied in time. After the hour, the same turn would have cost ${usd(late)}, with the whole conversation written again.`
+        : tell(receipt, this.extras().length > 0),
+    }
     return receipt
   }
 
@@ -277,7 +285,7 @@ export class Session {
     const t = TURNS[this.script++ % TURNS.length]!
     yield* s.type(t.ask)
     yield { wait: 80, run: () => s.begin(t.ask, t.doing) }
-    yield { wait: 420, secs: 1 }
+    yield { wait: 420 }
     for (const [text, out, adds] of t.tools) {
       yield { wait: 300, secs: 1, run: () => s.tool(text, out, { adds }) }
       for (let i = 0; i < 2; i++) yield { wait: 260, secs: 1 }
@@ -289,7 +297,7 @@ export class Session {
     const s = this
     const ask = 'Rename the hour column to time.'
     yield* s.type(ask)
-    yield { wait: 80, run: () => s.begin(ask, 'Tinkering') }
+    yield { wait: 80, run: () => s.begin(ask, 'Tinkering', 'Running. Watch the spinner count the edits that miss.') }
     yield { wait: 380, secs: 1 }
     for (let i = 1; i <= 3; i++) {
       yield { wait: 420, secs: 1, run: () => {
@@ -302,18 +310,18 @@ export class Session {
     yield { wait: 420, secs: 1, run: () => s.tool('Read(src/table.ts)', 'Read 48 lines', { adds: 900 }) }
     yield { wait: 420, secs: 1, run: () => { s.toast = undefined; s.tool('Edit(src/table.ts)', 'Updated 1 line', { adds: 500 }) } }
     yield { wait: 420, secs: 1 }
-    yield { wait: 120, run: () => { s.end('Tinkered', 'Renamed. The file had changed since I last read it, so my first three edits missed.') } }
+    yield { wait: 120, run: () => { s.end('Cooked', 'Renamed. The file had changed since I last read it, so my first three edits missed.') } }
   }
 
   *reads(): Generator<Beat> {
     const s = this
     const ask = 'Why did last night\'s replay drift? Read the log.'
     yield* s.type(ask)
-    yield { wait: 80, run: () => s.begin(ask, 'Perusing') }
+    yield { wait: 80, run: () => s.begin(ask, 'Perusing', 'Running. Claude is reading 9,214 lines, and the spinner shows what they add to the context.') }
     yield { wait: 420, secs: 1 }
     yield { wait: 500, secs: 2, run: () => s.tool('Read(logs/replay.ndjson)', 'Read 9,214 lines', { adds: 88_000 }) }
     for (let i = 0; i < 4; i++) yield { wait: 260, secs: 1 }
-    yield { wait: 120, run: () => { s.end('Read', 'The replay fell behind at 02:14, when the gauge sent the same hour twice.', 900) } }
+    yield { wait: 120, run: () => { s.end('Crunched', 'The replay fell behind at 02:14, when the gauge sent the same hour twice.', 900) } }
   }
 
   /** An hour and ten minutes away. The clock runs; the cache runs out. */
@@ -323,7 +331,7 @@ export class Session {
     s.told = { say: 'You left for lunch. The cache countdown is running.' }
     while (s.warmFor > 330) yield { wait: 70, secs: Math.min(75, s.warmFor - 299) }
     while (!s.toast) yield { wait: 90, secs: 10 }
-    yield { wait: 200, run: () => { s.told = { say: 'Five minutes left. g-line sends a notification while a reply can still save the cache.', sum: 'reply' } } }
+    yield { wait: 200, run: () => { s.told = { say: `Five minutes left, so g-line raises a notification. A reply now saves the cache. After that, the next turn writes all ${k(s.ctx)} tokens again.`, sum: 'reply' } } }
     for (let i = 0; i < 22; i++) yield { wait: 150, secs: 3 }
     yield { wait: 80, run: () => { s.toast = undefined } }
     while (!s.cold) yield { wait: 80, secs: 12 }
@@ -387,14 +395,13 @@ export function toastBox(text: string, columns: number): Line[] {
 const usd = (n: number) => `$${n.toFixed(2)}`
 const k = (n: number) => `${Math.round(n / 1000)}k`
 
-/** What just happened, in a sentence or two for someone who has never seen the lines. */
-export function tell(r: Receipt): Told {
-  const cost = usd(r.cost ?? 0)
-  if (r.cold) return { say: `That turn cost ${cost}, and the receipt says why: the cache had gone cold, so all ${k(r.cacheWrite ?? 0)} tokens of the conversation were written again. Warm, it would have been about 20 cents.` }
-  if (r.compacted) return { say: `Claude Code compacted the conversation on its way into this turn. The receipt keeps the before and after: ${k(r.compacted.before ?? 0)} down to ${k(r.compacted.after ?? 0)}.` }
-  if ((r.failures ?? 0) > 1) return { say: `Three edits failed in a row. The spinner said so while it happened, and the turn's line still says so when you scroll back.` }
-  if ((r.context ?? 0) >= 20_000) return { say: `One log file put ${k(r.context ?? 0)} tokens into the conversation. The receipt marks the turn that did it. Do it again and line 2 starts counting down to a compaction.` }
-  return { say: `An ordinary turn: ${cost} at API prices, with ${Math.floor(r.cacheHit ?? 0)}% of what it read coming from the prompt cache.` }
+/** What a receipt means, in a sentence or two for someone who has never seen one. */
+export function tell(r: Receipt, soon = false): string {
+  if (r.cold) return `An hour away let the cache go cold, so all ${k(r.cacheWrite ?? 0)} tokens were written again. Warm, that turn costs about 20 cents.`
+  if (r.compacted) return 'Claude Code compacted the conversation on its way into this turn. The receipt keeps the size before and after.'
+  if ((r.failures ?? 0) > 1) return 'Three edits failed in a row. The spinner said so while it happened, and the receipt still does when you scroll back.'
+  if ((r.context ?? 0) >= 20_000) return `One log file put ${k(r.context ?? 0)} tokens into the conversation${soon ? '. Line 2 now counts the turns left before Claude Code compacts it' : ', and the receipt marks the turn that read it'}.`
+  return 'An ordinary turn: what it cost at API prices, and how much of its reading came from the prompt cache.'
 }
 
 type Script = { ask: string; doing: string; done: string; tools: [string, string, number][]; say: string }

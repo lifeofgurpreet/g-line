@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { width } from '../../hooks/core'
-import { DRAWS } from '../src/draws'
+import { DRAWS, bill, billRows } from '../src/draws'
 import { COMPACTS_AT, Session, dollars } from '../src/session'
 import type { Beat, Line } from '../src/session'
 
@@ -27,9 +27,12 @@ test('lunch raises the heads-up, goes cold, and the next receipt says what it re
   expect(heads).toMatch(/^Claude cache goes cold in (4|5)m \(15\dk of context at risk\)\. Reply before then/)
   expect(shown(s)).toMatch(/cache cold(, next turn rebuilds)? 15\dk/)
   play(s, s.turn())
-  expect(shown(s)).toMatch(/cache cold · rebuilt 15\dk · API \$1\.\d\d · \dx recent/)
-  // The fact that matters has to survive a phone's width, too.
-  expect(shown(s, 60)).toMatch(/cache cold · rebuilt 15\dk/)
+  const receipt = /cache cold · rebuilt 15\dk · keep-warm not set · API \$1\.\d\d · \dx recent/
+  expect(shown(s, 120)).toMatch(receipt)
+  // The paper has the whole receipt at any width, and a phone's screen has the reason, whatever the hour.
+  expect(s.told.line).toMatch(receipt)
+  const late = s.screen(80, 26, () => '12:44 PM').lines.map(text).join('\n')
+  expect(late).toMatch(/cache cold · rebuilt 15\dk · keep-warm not set/)
 })
 
 test('a reply before the cache lapses keeps the turn cheap', () => {
@@ -38,6 +41,15 @@ test('a reply before the cache lapses keeps the turn cheap', () => {
   for (const beat of s.lunch()) { s.pass(beat.secs ?? 0); beat.run?.(); if (s.told.sum === 'reply') break }
   play(s, s.turn())
   expect(shown(s)).not.toContain('cache cold')
+  expect(s.told.say).toMatch(/^You replied in time\. After the hour, the same turn would have cost \$1\.\d\d,/)
+})
+
+test('the lines of the bill add up to its total', () => {
+  const at = { now: NOW, zone: () => 0, time }
+  for (const minutes of [12, 70]) for (let k = 20; k <= 200; k++) {
+    const [total, ...lines] = [...billRows(bill(minutes, k * 1000, at)).matchAll(/\$(\d+)\.(\d\d)/g)].map(m => Number(m[1]) * 100 + Number(m[2])).reverse()
+    expect(lines.reduce((sum, cents) => sum + cents, 0)).toBe(total!)
+  }
 })
 
 test('failed edits show on the spinner, in a toast and on the receipt', () => {

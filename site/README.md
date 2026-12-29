@@ -28,5 +28,16 @@ Fonts come from npm at build time (Iosevka and Departure Mono, both under the SI
 License), so `/plugin install` doesn't carry them. Keep pictures out of this folder for the same reason: an
 install copies the whole repository.
 
+To deploy a commit that is on `main`:
+
+```sh
+COMMIT=$(git rev-parse HEAD) KEEP=1 bun build.ts
+bunx wrangler@4.177.0 deploy
+```
+
+`KEEP=1` ships the live page's stylesheet, script and fonts once more, because some places go on serving the old
+HTML for a minute or two. `src/_headers` says `no-transform` for the HTML; without it Cloudflare adds its analytics
+script to the pages for visitors outside the EU.
+
 Hosted as static files on Cloudflare Workers (`wrangler.jsonc`). `/version.json` names the commit
 the page was built from, and `/health` answers when it is up.

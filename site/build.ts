@@ -61,8 +61,8 @@ const values: Record<string, string> = {
   'command.html': COMMAND.split(' ').map(word => `<span class="nb">${word}</span>`).join(' '),
   js: await put('page', 'js', await js.outputs[0]!.text()),
   css: await put('style', 'css', fill(css, fonts)),
-  'screen.wide': rowsHtml(s.screen(120, 15, at.time).lines), 'screen.thin': rowsHtml(s.screen(PHONE, 13, at.time).lines),
-  said: esc(s.told.say), bill: billRows(bills), 'line.bill': rowsHtml(bills.line(PHONE)),
+  'screen.wide': rowsHtml(s.screen(120, 15, at.time).lines), 'screen.thin': rowsHtml(s.screen(80, 13, at.time).lines),
+  said: esc(s.told.say), printed: esc(s.told.line!), bill: billRows(bills), 'line.bill': rowsHtml(bills.line),
   week: weekSvg(wk, 330, at), 'line.week': rowsHtml(wk.line(PHONE)),
   'guard.json': esc(`"guard": {\n  "rules": [\n${GUARD.rules.map(r => `    ${JSON.stringify(r).replace(/([:,])/g, '$1 ').replace('{', '{ ').replace('}', ' }').replace(', "unless', ',\n      "unless')}`).join(',\n')}\n  ]\n}`),
   'guard.reads': guardReads().map(line => `<li>${esc(line)}</li>`).join(''),
@@ -95,6 +95,21 @@ await Bun.write(here('dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?
 await Bun.write(here('dist/_headers'), await read('src/_headers'))
 await Bun.write(here('dist/icon.svg'), await read('src/icon.svg'))
 if (await Bun.file(here('src/og.png')).exists()) await Bun.write(here('dist/og.png'), Bun.file(here('src/og.png')))
+
+// ---- with KEEP set, the files of the page that is live now as well. For a minute or two after a deploy some
+// places still serve the old HTML, and without its stylesheet that page falls apart.
+if (process.env.KEEP) {
+  const named = (text: string) => [...text.matchAll(/\/a\/[\w.-]+/g)].map(m => m[0])
+  const old = new Set(named(await (await fetch(ORIGIN)).text()))
+  for (const path of old) {
+    const got = await fetch(ORIGIN + path)
+    if (!got.ok) { console.log(`not kept: ${path} answers ${got.status}`); continue }
+    const data = await got.bytes()
+    // The set grows while it is read: a stylesheet names the fonts.
+    if (path.endsWith('.css')) for (const font of named(new TextDecoder().decode(data))) old.add(font)
+    if (!(await Bun.file(here(`dist${path}`)).exists())) await Bun.write(here(`dist${path}`), data)
+  }
+}
 
 const sizes = await Promise.all([...new Bun.Glob('**/*').scanSync(here('dist'))].map(async f => [f, Bun.file(here(`dist/${f}`)).size] as const))
 for (const [name, size] of sizes.sort((a, b) => b[1] - a[1])) console.log(String(size).padStart(8), name)

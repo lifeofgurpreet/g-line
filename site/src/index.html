@@ -13,7 +13,7 @@
 <meta property="og:image" content="{{origin}}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A Claude Code session in which a turn closes with: cache cold, rebuilt 155k, API $1.39, 7x recent">
+<meta property="og:image:alt" content="A Claude Code session in which a turn closes with: cache cold, rebuilt 155k, keep-warm not set, API $1.39, 7x recent">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17523f">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -39,7 +39,7 @@
       <code>{{command.html}}</code>
       <button type="button" data-copy>Copy</button>
     </div>
-    <p class="fine">For Claude Code 2.1.293 or later. Free, MIT.</p>
+    <p class="fine">A free plugin for Claude Code 2.1.293 or later.</p>
   </div>
 </section>
 
@@ -49,7 +49,7 @@
   <div class="glass">
     <div class="screen wide" aria-hidden="true">{{screen.wide}}</div>
     <div class="screen thin" aria-hidden="true">{{screen.thin}}</div>
-    <div class="edge" role="slider" tabindex="0" aria-label="Terminal width in columns" aria-valuemin="44" aria-valuemax="132" aria-valuenow="120"></div>
+    <div class="edge" role="slider" tabindex="0" title="Drag to change the width" aria-label="Terminal width in columns" aria-valuemin="44" aria-valuemax="132" aria-valuenow="120"></div>
   </div>
   <div class="keys">
     <button type="button" data-act="turn"><kbd>1</kbd><span>Run a turn</span></button>
@@ -61,33 +61,35 @@
 </section>
 
 <div class="paper">
-  <div class="slip" role="status" aria-live="polite"><p id="said">{{said}}</p></div>
+  <div class="slip" role="status" aria-live="polite"><div class="print"><p class="line">{{printed}}</p><p id="said">{{said}}</p></div></div>
+  <p class="fine hint">Press a figure on the screen and it's explained here.</p>
 
   <section id="why">
     <h2><span>Why did that turn cost so much?</span></h2>
-    <p>Usually because you went away. Every request sends the whole conversation again. While Claude's prompt cache is warm, re-reading it on Opus 5.6 costs $0.20 per million tokens. Once the cache has gone cold, the same tokens are written again at $8.00.</p>
+    <p>Perhaps because you went away. Every request sends the whole conversation again. While Claude's prompt cache is warm, re-reading it on Opus 5.6 costs $0.20 per million tokens. Once the cache has gone cold, the same tokens are written again at $8.00.</p>
     <form class="till" data-till>
       <label><span>Minutes since your last turn</span><output data-out="minutes">12</output>
-        <input type="range" name="minutes" min="0" max="120" value="12"></label>
+        <input type="range" name="minutes" aria-label="Minutes since your last turn" min="0" max="120" value="12"></label>
       <label><span>Size of the conversation</span><output data-out="context">148k</output>
-        <input type="range" name="context" min="20" max="200" value="148"></label>
+        <input type="range" name="context" aria-label="Size of the conversation, in thousands of tokens" min="20" max="200" value="148"></label>
       <div class="bill" aria-live="polite">{{bill}}</div>
     </form>
-    <div class="drawn" data-line="bill">{{line.bill}}</div>
+    <div class="drawn whole" data-line="bill">{{line.bill}}</div>
     <p>g-line prints that on the turn's own closing line, so you can scroll back an hour later and see which one did it. It also marks the turn that added 88k of context, the three edits that failed in a row, the compaction, and the answer that came from a different model than you asked for. An ordinary turn gets its cost and its cache share, in grey.</p>
-    <p class="fine">One request at Anthropic's API prices, checked {{checked}}. On a subscription nobody bills you this amount. It tells you which turns used up your limits.</p>
+    <p class="fine">One request at Anthropic's API prices, checked {{checked}}. On a subscription nobody bills you this amount, but it still shows you which turns were the big ones.</p>
   </section>
 
   <section id="warm">
     <h2><span>Is my cache still warm?</span></h2>
-    <p>Line 2 counts it down under your prompt, with the tokens you'd pay to write again.</p>
+    <p>g-line keeps two lines under your prompt. The second one, line 2, counts the cache down, with the tokens you'd pay to write again.</p>
     <dl class="states">
       <div><dt>12 minutes idle</dt><dd class="drawn" data-line="cache-12">{{line.cache-12}}</dd></div>
       <div><dt>56 minutes</dt><dd class="drawn" data-line="cache-56">{{line.cache-56}}</dd></div>
       <div><dt>70 minutes</dt><dd class="drawn" data-line="cache-70">{{line.cache-70}}</dd></div>
     </dl>
     <p>You get a notification with five minutes left, while a reply can still save it. The hour is what a Claude subscription gets. With an API key it's five minutes by default. g-line reads the lifetime from each response and counts down the one you have.</p>
-    <p>If you resume an old conversation, line 2 says how its cache stands before you spend anything. Past 200k tokens Claude Code may compact an idle conversation on its own shortly before the hour is up. Once g-line has seen that happen on your account, the warning says so.</p>
+    <p>If you resume an old conversation, line 2 says how its cache stands before you spend anything. Past 200k tokens Claude Code may also compact an idle conversation on its own, shortly before the hour is up. g-line's warning mentions that once it has seen it happen on your account.</p>
+    <p>An option called keep-warm can refresh the cache while you're out. With it off, a cold turn's receipt says "keep-warm not set".</p>
   </section>
 
   <section id="friday" class="lastroll">
@@ -95,7 +97,7 @@
     <p>Drag how much of the week you've used. Line 2 takes your rate so far and says when the window fills, next to when it comes back. The <code>~</code> means it's a projection.</p>
     <form class="till" data-week>
       <label><span>Used so far this week</span><output data-out="used">68%</output>
-        <input type="range" name="used" min="10" max="99" value="68"></label>
+        <input type="range" name="used" aria-label="Used so far this week, in percent" min="10" max="99" value="68"></label>
     </form>
     <div class="week" data-chart>{{week}}</div>
     <div class="drawn" data-line="week">{{line.week}}</div>
@@ -134,9 +136,9 @@
     <h2><span>What leaves my machine?</span></h2>
     <p>Nothing, as installed. g-line makes no network request of its own unless you turn on Pulse, its headline row, which fetches one static file from GitHub at most every 45 minutes.</p>
     <dl class="facts">
-      <div><dt>Reads</dt><dd>The figures Claude Code hands every mod: usage, turns, tool calls and whether they failed, subagents, compactions. Never the transcript file.</dd></div>
+      <div><dt>Reads</dt><dd>The figures Claude Code hands its mods, the plugins that run inside it: usage, turns, tool calls and whether they failed, subagents, compactions. Never the transcript file.</dd></div>
       <div><dt>Keeps</dt><dd>Numbers per session per day, in Claude Code's own plugin store, deleted after 35 days. Your settings, and a heartbeat from each running session.</dd></div>
-      <div><dt>Shows</dt><dd>No account, branch, path or repository name unless you ask for it.</dd></div>
+      <div><dt>Shows</dt><dd>No account, branch, path or repository name on your lines unless you turn it on. The pane that <code>/g-line</code> opens does show the branch.</dd></div>
       <div><dt>Changes</dt><dd>Nothing, unless you write a guard rule.</dd></div>
     </dl>
     <p>Three other options reach further if you turn them on. Keep-warm has Claude Code send your conversation to Claude again, so the cache doesn't lapse. <code>claude_reads</code> lets Claude see g-line's figures. And you can give g-line commands of your own to run, which do whatever you wrote.</p>
@@ -148,7 +150,7 @@
     <p>Maybe not. Claude Code's own <code>/usage</code> shows your limits and how your prompt cache is doing, including the likely cause of a miss. If you look there often enough, you're covered. g-line is for seeing it while you work and finding it again by scrolling back.</p>
     <p>One of these may be all you want:</p>
     {{picks}}
-    <p>You can also keep your status line and add only g-line's receipts: set <code>lines</code> to <code>receipts</code>.</p>
+    <p>If you have a status line already, it stays, and g-line's lines go under it. To add only the receipts, set <code>lines</code> to <code>receipts</code>.</p>
     <details class="rows" open>
       <summary><span>Compare them row by row</span></summary>
       {{compare}}
@@ -173,7 +175,7 @@
       <div><dt>From a shell</dt><dd><code>claude plugin marketplace add lifeofgurpreet/g-line</code> and then <code>claude plugin install g-line@g-line</code></dd></div>
       <div><dt>Settings</dt><dd><code>/g-line settings</code></dd></div>
       <div><dt>Remove</dt><dd><code>/plugin uninstall g-line</code></dd></div>
-      <div><dt>Costs</dt><dd>Nothing. MIT licence.</dd></div>
+      <div><dt>Costs</dt><dd>Nothing. MIT licence. It spends none of your tokens unless you turn on an option that does, such as keep-warm.</dd></div>
     </dl>
   </section>
 

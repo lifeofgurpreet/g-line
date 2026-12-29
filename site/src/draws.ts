@@ -3,7 +3,7 @@
 import { duration, pace } from '../../hooks/core'
 import type { Payload, Placed, Segment } from '../../hooks/core'
 import { agentsSegment } from '../../hooks/extras'
-import { evaluate, parseGuard, ruleText, stopText } from '../../hooks/guard'
+import { WARM_MISS, evaluate, parseGuard, ruleText, stopText } from '../../hooks/guard'
 import { othersSegment, rosterRow } from '../../hooks/roster'
 import type { RosterEntry } from '../../hooks/roster'
 import type { AgentRow, Receipt } from '../../types'
@@ -32,15 +32,22 @@ export function bill(minutes: number, context: number, at: At) {
   const cost = dollars(usage)
   const usual = dollars({ read: context, write: NEW, output: ANSWER })
   const receipt = {
-    cost, context: NEW + ANSWER, window: WINDOW, tools: 0, agents: 0, output: ANSWER, endAt: at.now * 1000, durationMs: 23_000, background: false,
-    cacheHit: (100 * usage.read) / (usage.read + usage.write), cacheWrite: usage.write, warmBefore: !cold, cold,
+    cost, context: NEW + ANSWER, window: WINDOW, tools: 0, agents: 0, output: ANSWER, endAt: at.now * 1000, durationMs: 9_000, background: false,
+    cacheHit: (100 * usage.read) / (usage.read + usage.write), cacheWrite: usage.write, warmBefore: !cold, cold, coldWhy: cold ? WARM_MISS.off : undefined,
     ratio: cost - usual >= 0.2 && cost / usual >= 3 ? cost / usual : undefined,
   } as Receipt
-  return { cold, items, cost, line: (columns: number) => [closing('Baked', 23_000, receipt, columns, at.time)] }
+  // Wide enough for all of it. The page wraps it.
+  return { cold, items, cost, line: [closing('Baked', 9_000, receipt, 120, at.time)] }
 }
 
-export const billRows = (b: ReturnType<typeof bill>) => b.items.map(([what, usd], i) =>
-  `<div${i === 0 && b.cold ? ' class="hot"' : ''}><span>${what}</span><span>$${usd.toFixed(2)}</span></div>`).join('')
+/** The lines in whole cents, the first one taking up the rounding, so they add up to the total. */
+const cents = (b: ReturnType<typeof bill>) => {
+  const [, ...rest] = b.items.map(([, usd]) => Math.round(usd * 100))
+  return [Math.round(Number(b.cost.toFixed(2)) * 100) - rest.reduce((n, c) => n + c, 0), ...rest]
+}
+
+export const billRows = (b: ReturnType<typeof bill>) => b.items.map(([what], i) =>
+  `<div${i === 0 && b.cold ? ' class="hot"' : ''}><span>${what}</span><span>$${(cents(b)[i]! / 100).toFixed(2)}</span></div>`).join('')
   + `<div class="sum"><span>${b.cold ? 'cache cold' : 'cache warm'}</span><span>$${b.cost.toFixed(2)}</span></div>`
 
 // --------------------------------------------------------------- the cache
