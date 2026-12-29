@@ -54,7 +54,7 @@ const bills = bill(12, 148_000, at)
 
 const js = await Bun.build({ entrypoints: [here('src/page.ts')], target: 'browser', minify: true })
 if (!js.success) throw new AggregateError(js.logs)
-const css = (await read('src/style.css')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, ' ')
+const styles = fill((await read('src/style.css')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, ' ').trim(), fonts)
 
 const sample = sampleDashboard({ ...at, now: Math.floor(Date.now() / 1000) }, version)
 const cut = (what: RegExp) => {
@@ -67,7 +67,8 @@ const values: Record<string, string> = {
   ...fonts, 'days.svg': cut(/(<svg class="chart"[^]*?<\/svg>)/), 'days.total': cut(/>(This week [^<]+)</), origin: ORIGIN, version, checked: CHECKED, commit: commit.slice(0, 7), command: COMMAND,
   'command.html': COMMAND.split(' ').map(word => `<span class="nb">${word}</span>`).join(' '),
   js: await put('page', 'js', await js.outputs[0]!.text()),
-  css: await put('style', 'css', fill(css, fonts)),
+  // Inside the HTML, so that a page can't arrive without its looks while a deploy spreads.
+  css: styles, 'css.hash': new Bun.CryptoHasher('sha256').update(styles).digest('base64'),
   'screen.wide': rowsHtml(s.screen(120, 15, at.time).lines), 'screen.thin': rowsHtml(s.screen(80, 13, at.time).lines),
   said: esc(s.told.say), printed: esc(s.told.line!), bill: billRows(bills), 'line.bill': rowsHtml(bills.line),
   week: weekSvg(wk, 330, at), 'line.week': rowsHtml(wk.line(PHONE)),
@@ -98,12 +99,12 @@ await Bun.write(here('dist/version.json'), facts)
 await Bun.write(here('dist/health'), JSON.stringify({ ok: true, commit }))
 await Bun.write(here('dist/robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`)
 await Bun.write(here('dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${ORIGIN}/</loc></url><url><loc>${ORIGIN}/dashboard</loc></url></urlset>\n`)
-await Bun.write(here('dist/_headers'), await read('src/_headers'))
+await Bun.write(here('dist/_headers'), fill(await read('src/_headers'), values))
 await Bun.write(here('dist/icon.svg'), await read('src/icon.svg'))
 if (await Bun.file(here('src/og.png')).exists()) await Bun.write(here('dist/og.png'), Bun.file(here('src/og.png')))
 
 // ---- with KEEP set, the files of the page that is live now as well. For a minute or two after a deploy some
-// places still serve the old HTML, and without its stylesheet that page falls apart.
+// places still serve the old HTML, which asks for them.
 if (process.env.KEEP) {
   const named = (text: string) => [...text.matchAll(/\/a\/[\w.-]+/g)].map(m => m[0])
   const old = new Set(named(await (await fetch(ORIGIN)).text()))

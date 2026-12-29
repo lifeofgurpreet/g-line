@@ -94,8 +94,8 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 .c-mode, .c-warn { color: #ffc107 } .c-ok { color: #4eba65 } .c-bad { color: #ff6b80 } .c-accent { color: #d77757 }
 .b { font-weight: 700 }
 .caret { background: var(--text) }
-.fresh { animation: fresh 1.6s steps(5) }
-@keyframes fresh { 0%, 60% { background: #ffc107; color: #000 } }
+.fresh { animation: fresh 1.5s }
+@keyframes fresh { from, to { background: #ffc107; color: #000 } }
 @keyframes drop { from { transform: translateY(-20px) } }
 
 /* The paper */

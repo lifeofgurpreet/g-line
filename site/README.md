@@ -35,8 +35,8 @@ COMMIT=$(git rev-parse HEAD) KEEP=1 bun build.ts
 bunx wrangler@4.177.0 deploy
 ```
 
-`KEEP=1` ships the live page's stylesheet, script and fonts once more, because some places go on serving the old
-HTML for a minute or two. `src/_headers` says `no-transform` for the HTML; without it Cloudflare adds its analytics
+`KEEP=1` ships the live page's script and fonts once more, because some places go on serving the old HTML for a
+minute or two. To go back, `bunx wrangler@4.177.0 rollback`. `src/_headers` says `no-transform` for the HTML; without it Cloudflare adds its analytics
 script to the pages for visitors outside the EU.
 
 Hosted as static files on Cloudflare Workers (`wrangler.jsonc`). `/version.json` names the commit
