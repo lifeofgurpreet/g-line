@@ -3,11 +3,11 @@
 import { duration, pace } from '../../hooks/core'
 import type { Payload, Placed, Segment } from '../../hooks/core'
 import { agentsSegment } from '../../hooks/extras'
-import { parseGuard, ruleText } from '../../hooks/guard'
+import { evaluate, parseGuard, ruleText, stopText } from '../../hooks/guard'
 import { othersSegment, rosterRow } from '../../hooks/roster'
 import type { RosterEntry } from '../../hooks/roster'
 import type { AgentRow, Receipt } from '../../types'
-import { CACHE_SECONDS, PRICE, Session, WINDOW, closing, dollars, footer, painted } from './session'
+import { CACHE_SECONDS, PRICE, Session, WINDOW, closing, dollars, footer, painted, wrap } from './session'
 import type { Line, Zone } from './session'
 
 export type At = { now: number; zone: Zone; time: (ms: number) => string }
@@ -109,6 +109,7 @@ export const DRAWS: Record<string, (columns: number, at: At) => Line[]> = {
   'cache-12': (_, at) => cacheLine(12, at),
   'cache-56': (_, at) => cacheLine(56, at),
   'cache-70': (_, at) => cacheLine(70, at),
+  held: (columns, at) => held(columns, at),
 }
 
 // --------------------------------------------------------------- the guard
@@ -120,8 +121,17 @@ export const GUARD = {
     { left: 5, stop: true, unless_reset_within: '1h' },
   ],
 }
-export const guardReads = () => {
+const parsed = () => {
   const guard = parseGuard(GUARD)
   if (guard.errors.length) throw new Error(guard.errors.join('; '))
-  return guard.rules.map(ruleText)
+  return guard
+}
+export const guardReads = () => parsed().rules.map(ruleText)
+
+/** What comes back for a prompt sent with 4% of the 5-hour window left and two hours to its reset. */
+function held(columns: number, at: At): Line[] {
+  const offsetMinutes = at.zone(at.now), nowMs = at.now * 1000
+  const stop = evaluate(parsed(), { nowMs, offsetMinutes, windows: { '5h': { left: 4, resetsAt: at.now + 7200 } } }).stop
+  if (!stop) throw new Error('the sample rule did not hold')
+  return wrap(stopText(stop, nowMs, offsetMinutes), Math.min(columns, 92))
 }

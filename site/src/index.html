@@ -118,6 +118,8 @@
     <pre class="json"><code>{{guard.json}}</code></pre>
     <p>g-line reads those three back to you like this:</p>
     <ul class="rules">{{guard.reads}}</ul>
+    <p>At 4% left, a prompt you send comes back with this:</p>
+    <div class="drawn" data-line="held">{{line.held}}</div>
     <p>A rule can lower the effort, start new subagents on a cheaper model, or hold your next prompt. It never raises effort, switches your main model or touches a tool call. <code>/g-line guard simulate</code> tries your rules without spending anything. <a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/guard.md">All the rules</a></p>
   </section>
 
@@ -138,15 +140,20 @@
       <div><dt>Changes</dt><dd>Nothing, unless you write a guard rule.</dd></div>
     </dl>
     <p>Three other options reach further if you turn them on. Keep-warm has Claude Code send your conversation to Claude again, so the cache doesn't lapse. <code>claude_reads</code> lets Claude see g-line's figures. And you can give g-line commands of your own to run, which do whatever you wrote.</p>
-    <p><code>/g-line audit</code> lists everything g-line did in the session. <a href="https://github.com/lifeofgurpreet/g-line#privacy-and-what-it-runs">Every file and command it uses</a></p>
+    <p><code>/g-line audit</code> lists everything g-line did in the session. <a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/privacy.md">Every file and command it uses</a></p>
   </section>
 
   <section id="compare">
     <h2><span>Do I need it?</span></h2>
     <p>Maybe not. Claude Code's own <code>/usage</code> shows your limits and how your prompt cache is doing, including the likely cause of a miss. If you look there often enough, you're covered. g-line is for seeing it while you work and finding it again by scrolling back.</p>
-    <p>A good status line may also be all you want. Here are three, and a usage reporter:</p>
-    {{compare}}
-    <p class="fine">From each project's own documentation on {{checked}}. "Not documented" means we didn't find it there. You can keep your status line and add only g-line's receipts: set <code>lines</code> to <code>receipts</code>.</p>
+    <p>One of these may be all you want:</p>
+    {{picks}}
+    <p>You can also keep your status line and add only g-line's receipts: set <code>lines</code> to <code>receipts</code>.</p>
+    <details class="rows" open>
+      <summary><span>Compare them row by row</span></summary>
+      {{compare}}
+      <p class="fine">From each project's own documentation on {{checked}}. "Not documented" means we didn't find it there.</p>
+    </details>
   </section>
 
   <section id="install">

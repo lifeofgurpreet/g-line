@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { width } from '../../hooks/core'
+import { DRAWS } from '../src/draws'
 import { COMPACTS_AT, Session, dollars } from '../src/session'
 import type { Beat, Line } from '../src/session'
 
@@ -83,6 +84,12 @@ test('the week is always on pace to run out before its reset, on any day', () =>
       expect(s.screen(100, 26, time).lines.map(text).join('\n')).toMatch(/wk \d+%!.*\n.*wk full in ~.*back \w{3} 16:00/)
     }
   }
+})
+
+test('the held prompt says what is left, when it lifts and the way past', () => {
+  const rows = DRAWS.held!(56, { now: NOW, zone: () => 0, time }).map(text)
+  expect(rows.join(' ').replace(/ +/g, ' ')).toBe('g-line held this: 4% of the 5-hour window left, at or under your 5% stop. Lifts at 15:20, in 1h. Enter again sends it anyway.')
+  for (const row of rows) expect(width(row)).toBeLessThanOrEqual(56)
 })
 
 test('prices: forty times more to write a token than to read it', () => {

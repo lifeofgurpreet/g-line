@@ -244,6 +244,9 @@ suggest()
 let wide = innerWidth
 addEventListener('resize', () => { if (innerWidth !== wide || !phone.matches) { wide = innerWidth; all() } })
 
+// On a phone the table is a long list, so it starts folded.
+if (phone.matches) $('.rows').removeAttribute('open')
+
 // ------------------------------------------------------------------- copy
 
 for (const button of $$<HTMLButtonElement>('[data-copy]')) button.addEventListener('click', async () => {

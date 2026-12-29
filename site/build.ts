@@ -1,7 +1,7 @@
 // Builds the page into dist/. Everything drawn in it comes from ../hooks, at this commit.
 import { mkdir, readdir, rm } from 'node:fs/promises'
 import subset from 'subset-font'
-import { CHECKED, compareHtml } from './src/compare'
+import { CHECKED, compareHtml, picksHtml } from './src/compare'
 import { DRAWS, GUARD, bill, billRows, guardReads, week, weekSvg } from './src/draws'
 import type { At } from './src/draws'
 import { sampleDashboard } from './src/sample'
@@ -66,7 +66,7 @@ const values: Record<string, string> = {
   week: weekSvg(wk, 330, at), 'line.week': rowsHtml(wk.line(PHONE)),
   'guard.json': esc(`"guard": {\n  "rules": [\n${GUARD.rules.map(r => `    ${JSON.stringify(r).replace(/([:,])/g, '$1 ').replace('{', '{ ').replace('}', ' }').replace(', "unless', ',\n      "unless')}`).join(',\n')}\n  ]\n}`),
   'guard.reads': guardReads().map(line => `<li>${esc(line)}</li>`).join(''),
-  compare: compareHtml(),
+  compare: compareHtml(), picks: picksHtml(),
 }
 for (const [name, draw] of Object.entries(DRAWS)) values[`line.${name}`] = rowsHtml(draw(PHONE, at))
 // The name never breaks at its hyphen. Only text between tags is touched, and commands are left as they are.
