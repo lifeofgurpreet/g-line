@@ -43,7 +43,9 @@ coding agents and for people.
    a network, but that is their command's doing, never the mod's. Its readings merge with
    `mergeLimits`, stamped with the command's `observed_at` (without one, its age is unknown: never the
    time it ran). Every reading keeps its source (`engine`, `shared`, `command`) and observation time
-   wherever it travels, and every surface says when a figure is old (`standing` in `core.ts`). The person's own `notices_command` (opt-in) is run the same way, every few minutes, and only its cleaned text is shown; g-line never acts on a notice. Keep-warm's re-read (rule 5's guard) is Claude Code's own request through
+   wherever it travels, and every surface says when a figure is old (`standing` in `core.ts`). One
+   exception: Claude Code's own figure before a session's first response has no time yet, and the lines
+   show it without a word about its age; the pane says so. The person's own `notices_command` (opt-in) is run the same way, every few minutes, and only its cleaned text is shown; g-line never acts on a notice. Keep-warm's re-read (rule 5's guard) is Claude Code's own request through
    `$.model.fork`, made only when the person configured it.
 4. **Private by default.** No account, email, branch, path or repository name shows unless
    configured (`account_command`, `git: true`). The share card leaves all of them out.

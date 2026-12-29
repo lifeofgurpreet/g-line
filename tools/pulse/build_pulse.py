@@ -53,6 +53,7 @@ import json
 import re
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -127,8 +128,21 @@ def summary(text, n=600):
     return cut[: end + 1] if end > n // 2 else clean(text, n)
 
 
+# Query parameters that carry somebody's access or track the click, never the page: `accessToken`, `gift`, `utm_source`.
+PRIVATE_PARAM = re.compile(r'token$|^gift|^share(type|_?id)?$|^utm_|^smid$|^unlocked|^sig(nature)?$|^auth(_?(key|code))?$|^session_?id$|^mc_[ce]id$|^[fg]clid$', re.I)
+
+
+def public_url(url):
+    """The link without the parameters that carry an access token or track the click. The rest stays: some pages live in their query."""
+    parts = urllib.parse.urlsplit(url or '')
+    kept = [pair for pair in parts.query.split('&') if pair and not PRIVATE_PARAM.search(urllib.parse.unquote(pair.split('=')[0]))]
+    return urllib.parse.urlunsplit(parts._replace(query='&'.join(kept)))
+
+
 def item(title, url, source, at, **extra):
-    out = {'title': clean(title), 'url': url, 'source': source, 'published_at': iso(at) if at else None}
+    out = {'title': clean(title), 'url': public_url(url), 'source': source, 'published_at': iso(at) if at else None}
+    if extra.get('links'):
+        extra['links'] = [public_url(link) for link in extra['links']]
     out.update({k: v for k, v in extra.items() if v not in (None, '', 0)})
     return out
 

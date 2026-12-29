@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import {
-  EMPTY_TOTALS, adaptiveParts, agentsSegment, cacheHit, cardLines, coach, compactionText, contextView, costRatio, dayOf, nearCompactSegment,
+  EMPTY_TOTALS, adaptiveParts, fitParts, money, agentsSegment, cacheHit, cardLines, coach, compactionText, contextView, costRatio, dayOf, nearCompactSegment,
   PLAN_BASELINE_SECONDS, forecast, forecastSegment, ledger, loopWarning, planMoves, receiptFields, receiptParts, receiptText, spark, spinnerParts,
   staleKeys, target, todaySegment, turnLength, turnLineWidth, unusedServers,
 } from '../hooks/extras'
@@ -53,7 +53,7 @@ test('the adaptive receipt stays quiet on an ordinary turn and leads with what w
   expect(texts({ ...quiet, failures: 1, failedTool: 'Bash' })).toEqual(['API $0.38', 'cache read 94%'])
   expect(texts({ ...quiet, compacted: { before: 182_000, after: 31_000 }, context: -151_000 })[0]).toBe('compacted 182k → 31k')
   // A cold cache, rebuilt by the turn's first request, is said as such.
-  expect(adaptiveParts({ ...quiet, cold: true, cacheWrite: 84_000, context: 3000, cacheHit: 12 })[0]).toEqual({ tone: 'warn', text: 'cache cold · rebuilt 84k' })
+  expect(adaptiveParts({ ...quiet, cold: true, cacheWrite: 84_000, context: 3000, cacheHit: 12 })[0]).toEqual(expect.objectContaining({ tone: 'warn', text: 'cache cold · rebuilt 84k' }))
   // Background work makes the session's growth not the turn's own: no dollars then.
   expect(texts({ ...jump, overlap: true })).toEqual(['+84k context'])
   expect(texts({ ...quiet, overlap: true })).toEqual(['cache read 94%'])
@@ -62,6 +62,41 @@ test('the adaptive receipt stays quiet on an ordinary turn and leads with what w
   expect(texts({ ...jump, ratio: 4.1 })).toEqual(['+84k context', 'API $1.42', '4x recent'])
   // Narrow rows drop the supporting facts first and keep the lead.
   expect(receiptText(jump, 'adaptive', 17)).toBe(' · +84k context')
+})
+
+test('a cold turn says what it cost at every width: the reason goes first, then the extras, then what it rebuilt', async () => {
+  const cold: Receipt = { ...RECEIPT, cost: 1.39, context: 3000, cacheWrite: 155_000, cold: true, coldWhy: 'keep-warm not set', ratio: 7,
+    plan: { five_hour: 1 } }
+  const at = (r: Receipt, room: number) => receiptText(r, 'adaptive', room)
+  expect(at(cold, 200)).toBe(' · cache cold · rebuilt 155k · keep-warm not set · API $1.39 · 7x recent · acct Δ 5h ~+1%')
+  // Each shorter form is the one before it, less its least part.
+  const said = [...new Set(Array.from({ length: 200 }, (_, i) => at(cold, 200 - i)))]
+  expect(said).toEqual([
+    ' · cache cold · rebuilt 155k · keep-warm not set · API $1.39 · 7x recent · acct Δ 5h ~+1%',
+    ' · cache cold · rebuilt 155k · API $1.39 · 7x recent · acct Δ 5h ~+1%',
+    ' · cache cold · rebuilt 155k · API $1.39 · 7x recent',
+    ' · cache cold · rebuilt 155k · API $1.39',
+    ' · cache cold · API $1.39',
+    ' · API $1.39',
+    '',
+  ])
+  // The price needs twelve columns: a 50-column terminal has them after `✻ Cooked for 9s · done 6:04 PM`.
+  expect(at(cold, 12)).toBe(' · API $1.39')
+  expect(at(cold, 50 - turnLineWidth('Cooked', 9000, '6:04 PM') - 1)).toBe(' · API $1.39')
+  expect(at(cold, 60 - turnLineWidth('Cooked', 9000, '6:04 PM') - 1)).toBe(' · cache cold · API $1.39')
+  expect(at(cold, 80 - turnLineWidth('Cooked', 9000, '6:04 PM') - 1)).toBe(' · cache cold · rebuilt 155k · API $1.39')
+  // The account it was written under is a reason too.
+  expect(at({ ...cold, coldWhy: undefined, accountChanged: true, ratio: undefined, plan: undefined }, 45)).toBe(' · cache cold · rebuilt 155k · API $1.39')
+  // A second fact goes before the cold cache's price.
+  expect(at({ ...cold, failures: 3, failedTool: 'Bash', ratio: undefined, plan: undefined }, 40)).toBe(' · 3 failed Bash calls · API $1.39')
+  // Where the cost isn't the turn's alone there's none to keep, and the cold cache stays.
+  expect(at({ ...cold, overlap: true }, 14)).toBe(' · cache cold')
+  // Any other turn keeps its lead fact, as before.
+  expect(fitParts([{ text: '+84k context' }, { text: 'API $1.42' }], 17)).toEqual([{ text: '+84k context' }])
+})
+
+test('nothing spent is $0; a cost too small to round to a cent says so', async () => {
+  expect([0, 0.001, 0.38, 250.4].map(money)).toEqual(['$0', '<$0.01', '$0.38', '$250'])
 })
 
 test('a cost is an outlier only against enough attributable history, by ratio and by dollars', async () => {

@@ -36,6 +36,14 @@ class Ranking(unittest.TestCase):
         voice = {'handle': 'NeelNanda5', 'likes': 1000 * 5 / 3, 'at': at}
         self.assertGreater(b.x_score(lab, 2), b.x_score(voice, 2))
 
+    def test_a_link_loses_its_access_token_and_keeps_its_page(self):
+        def link(url, **extra):
+            return b.item('T', url, 'FT', b.NOW, **extra)
+        self.assertEqual(link('https://www.ft.com/content/a-1?accessToken=zwAG%2Bx&sharetype=gift&token=9')['url'], 'https://www.ft.com/content/a-1')
+        self.assertEqual(link('https://news.ycombinator.com/item?id=42&utm_source=x')['url'], 'https://news.ycombinator.com/item?id=42')
+        self.assertEqual(link('https://example.com/a?b=1&c=%20d#part')['url'], 'https://example.com/a?b=1&c=%20d#part')
+        self.assertEqual(link('https://example.com/a', links=['https://e.com/p?unlocked_article_code=1'])['links'], ['https://e.com/p'])
+
     def test_same_story(self):
         self.assertTrue(b.same_story('Meta releases Muse Spark Open, an open-weight model',
                                      'Meta releases Muse Spark Open open-weight model today'))

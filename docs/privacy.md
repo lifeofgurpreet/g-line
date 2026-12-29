@@ -10,8 +10,7 @@
   running session's heartbeat (state, context, cache, model, and the `account_command` line only
   if you set one), cleared when the session ends.
 - **Runs:** your own `account_command`, `usage_command` and `notices_command`, only if you set
-  them; `git status` only with `git` on (`git: true`, or a layout that names it) or while the pane
-  is open; `readlink /etc/localtime`, every five minutes, for the machine's time zone; `uname -s`,
+  them; `git status` only with `git` on (`git: true`, or a layout that names it); `readlink /etc/localtime`, every five minutes, for the machine's time zone; `uname -s`,
   to know how to open a link; `open` (or `xdg-open`) only when you open a link or the dashboard;
   `rm -f` and `find` with `-delete` on g-line's own files under `~/.cache/g-line` and
   `~/.cache/glanceline/live`; and the three shell commands in `hooks/hooks.json`. SessionStart

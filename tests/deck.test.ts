@@ -58,9 +58,19 @@ test('after a compaction the cache says what the next turn writes, not a rebuild
 
 test('the cold-cache heads-up says Claude Code compacts first when idle compaction covers it', async () => {
   const soon = { ...P, prompt_cache: { ...P.prompt_cache, expires_at: NOW + 4 * 60 } }
-  expect(alerts(soon, O)[0]?.text).toMatch(/Reply before then to keep it cached; after, the next turn rebuilds it\.$/)
+  expect(alerts(soon, O)[0]?.text).toBe('Prompt cache (120k) goes cold in 4m. Reply before then, or the next turn rebuilds it.')
   const idle = { ...soon, prompt_cache: { ...soon.prompt_cache, idle_compacts: true } }
-  expect(alerts(idle, O)[0]?.text).toMatch(/Reply before then to keep it cached; if not, Claude Code compacts the conversation to a summary first\.$/)
+  expect(alerts(idle, O)[0]?.text).toBe('Prompt cache (120k) goes cold in 4m. Reply before then, or Claude Code compacts the conversation.')
+  // Claude Code's toast holds three lines of about 37 columns, and cuts what's past them.
+  for (const text of [alerts(soon, O)[0]?.text ?? '', alerts(idle, O)[0]?.text ?? '']) {
+    const rows = text.split(' ').reduce<string[]>((out, word) => {
+      const last = out[out.length - 1]
+      if (last !== undefined && last.length + 1 + word.length <= 37) out[out.length - 1] = last + ' ' + word
+      else out.push(word)
+      return out
+    }, [])
+    expect(rows.length).toBeLessThanOrEqual(3)
+  }
 })
 
 test('the status tool: a JSON snapshot with scope and basis; unknown stays null, never advice', async () => {
@@ -144,7 +154,8 @@ test('0.33: full, old and future readings keep their provenance instead of looki
   expect(joined(deck(old, O, {}).now)).toContain('5h last 100% · command 52m old')
   expect(joined(deck(old, O, {}).next)).not.toContain('back in')
   const untimed: Payload = { ...P, rate_limits: { five_hour: { used_percentage: 34, resets_at: NOW + 3600, source: 'engine' } } }
-  expect(joined(deck(untimed, O, {}).now)).toContain('age unknown')
+  // Claude Code's own figure before the first response has no time yet: the line says the figure, and nothing of its age.
+  expect(joined(deck(untimed, O, {}).now)).toBe('ctx 4% · 5h 34%')
   const future: Payload = { ...P, rate_limits: { five_hour: { used_percentage: 34, resets_at: NOW + 3600, ...AT(-60, 'command') } } }
   expect(joined(deck(future, O, {}).now)).toContain('age unknown')
 })

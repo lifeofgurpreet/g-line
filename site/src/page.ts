@@ -30,7 +30,7 @@ let rows = 19
 let most = 132
 let chosen = 0
 
-/** On a phone: a cold receipt needs 80 columns to say why. A strip needs 63 for line 1 to end on a whole figure. */
+/** On a phone: a cold receipt needs about 75 columns to say what it rebuilt and what that cost. A strip needs 63 for line 1 to end on a whole figure. */
 const FIT = 80
 const STRIP = 63
 const fits = (room: number, wide: number, most = 16) => Math.min(most, Math.floor((room / wide) * 200) / 100)

@@ -241,14 +241,15 @@ function joinMoved(p: Payload, o: Options, next: Segment[], moved: Segment[]): S
 
 /**
  * Both lines, each fitted to its own room. What line 1 has no room for moves
- * down to line 2 instead of vanishing. Line 2 takes up to `rooms.rows` rows
+ * down to line 2 instead of vanishing or being cut. Line 2 takes up to `rooms.rows` rows
  * (`more` holds those past its first): a figure the person needs goes onto
  * another row before it loses a part or goes, and what isn't needed goes
  * first, least important first.
  */
 export function deck(p: Payload, o: Options, rooms: { now?: number; next?: number; rows?: number }, extras: Segment[] = []): Deck {
   const now = lineNow(p, o)
-  const placed = rooms.now !== undefined && rooms.now < 4 ? [] : fit(now, rooms.now)
+  const whole = (part: Placed) => now.some(segment => segment.key === part.key && segment.forms.includes(part.text))
+  const placed = rooms.now !== undefined && rooms.now < 4 ? [] : fit(now, rooms.now).filter(whole)
   const kept = new Set(placed.map(part => part.key))
   const moved = now.filter(segment => !kept.has(segment.key))
   const next = joinMoved(p, o, lineNext(p, o, extras), moved)

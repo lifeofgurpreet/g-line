@@ -50,12 +50,17 @@ export function cacheHit(u: { input_tokens: number; cache_read_input_tokens: num
 }
 
 export function money(usd: number): string {
+  if (usd <= 0) return '$0'
   if (usd < 0.005) return '<$0.01'
   return usd < 100 ? `$${usd.toFixed(2)}` : `$${Math.round(usd)}`
 }
 
-/** One piece of a receipt: its words, and how loud it is (`accent` and up stand out). */
-export type Part = { text: string; tone?: Tone }
+/**
+ * One piece of a receipt: its words, and how loud it is (`accent` and up stand out). A narrow
+ * row says it `short` (without its reason) before another part goes, and at `least` (its name)
+ * before it goes itself. `keep`: every other part goes before this one does.
+ */
+export type Part = { text: string; tone?: Tone; short?: string; least?: string; keep?: boolean }
 
 /** The turn's cost at API prices, or nothing when background work makes it someone else's too. */
 function costPart(r: Receipt): Part | undefined {
@@ -163,6 +168,11 @@ export function costRatio(cost: number | undefined, overlap: boolean, earlier: r
   return ratio >= OUTLIER.ratio ? ratio : undefined
 }
 
+/** The turn's first request came after the cache's lifetime and rewrote most of it. */
+function rebuiltCold(r: Receipt): boolean {
+  return r.cold === true && (r.cacheWrite ?? 0) >= 10_000
+}
+
 /**
  * What about a turn is worth reading, at most two facts, most telling first:
  * failed calls, a compaction, a cold cache the turn rebuilt, a big context
@@ -189,10 +199,12 @@ export function receiptEvents(r: Receipt): Part[] {
     events.push({ tone: 'accent', text: before && after !== undefined ? `compacted ${tokens(before)} → ${tokens(after)}` : 'compacted' })
   }
   const write = r.cacheWrite ?? 0
-  // The turn's first request came after the cache's lifetime and rewrote most of it.
-  const cold = r.cold === true && write >= 10_000
+  const cold = rebuiltCold(r)
   // Keep-warm's own reason it didn't keep the cache, when it had one: what it saw, not a guess.
-  if (cold) events.push({ tone: 'warn', text: `cache cold${r.accountChanged ? ' after account change' : ''} · rebuilt ${tokens(write)}${r.coldWhy && !r.accountChanged ? ` · ${r.coldWhy}` : ''}` })
+  if (cold) {
+    events.push({ tone: 'warn', short: `cache cold · rebuilt ${tokens(write)}`, least: 'cache cold',
+      text: `cache cold${r.accountChanged ? ' after account change' : ''} · rebuilt ${tokens(write)}${r.coldWhy && !r.accountChanged ? ` · ${r.coldWhy}` : ''}` })
+  }
   if (bigJump(r)) events.push({ tone: 'accent', text: `+${tokens(r.context ?? 0)} context` })
   if (!cold && r.warmBefore && write >= 20_000 && write >= Math.max(0, r.context ?? 0) + 10_000) {
     events.push({ tone: 'warn', text: `cache write ${tokens(write)}` })
@@ -209,14 +221,15 @@ export function receiptEvent(r: Receipt): Part | undefined {
  * The adaptive receipt: an ordinary turn says what it cost and how much the
  * cache served; an unusual one leads with what was unusual (at most two
  * facts), then the cost. A cost several times the recent median says so
- * after the cost.
+ * after the cost. A cold turn's cost is what its receipt is for: it stays at
+ * every width the row has room for it.
  */
 export function adaptiveParts(r: Receipt): Part[] {
   const events = receiptEvents(r)
   const cost = costPart(r)
   const plan = planPart(r)
   const outlier = cost && r.ratio !== undefined ? { tone: 'accent' as Tone, text: `${Math.round(r.ratio)}x recent` } : undefined
-  if (events.length) return [...events, cost, outlier, plan].filter((p): p is Part => p !== undefined)
+  if (events.length) return [...events, cost && rebuiltCold(r) ? { ...cost, keep: true } : cost, outlier, plan].filter((p): p is Part => p !== undefined)
   if (outlier && cost) return [cost, outlier, plan].filter((p): p is Part => p !== undefined)
   return [cost, plan, cachePart(r)].filter((p): p is Part => p !== undefined)
 }
@@ -225,14 +238,23 @@ export function receiptSpec(r: Receipt, spec: ReceiptSpec): Part[] {
   return spec === 'adaptive' ? adaptiveParts(r) : receiptParts(r, spec)
 }
 
-/** The parts that fit `room` (with their ` · ` leads), the last dropped first, so the lead fact stays. */
+/**
+ * The parts that fit `room` (with their ` · ` leads). Reasons go first, then parts from the
+ * last, so the lead fact stays; a part with a shorter name takes it before it goes, and one
+ * marked `keep` outlasts the rest.
+ */
 export function fitParts(parts: readonly Part[], room?: number): Part[] {
-  const kept = [...parts]
-  while (kept.length) {
-    if (room === undefined || width(SEP + kept.map(p => p.text).join(SEP)) <= room) return kept
-    kept.pop()
+  const fits = (list: readonly Part[]) => room === undefined || width(SEP + list.map(p => p.text).join(SEP)) <= room
+  if (fits(parts)) return [...parts]
+  const kept = parts.map(p => (p.short === undefined ? p : { ...p, text: p.short }))
+  while (kept.length && !fits(kept)) {
+    const loose = kept.map(p => !p.keep).lastIndexOf(true)
+    const at = loose < 0 ? kept.length - 1 : loose
+    const part = kept[at] as Part
+    if (part.least !== undefined && part.text !== part.least) kept[at] = { ...part, text: part.least }
+    else kept.splice(at, 1)
   }
-  return []
+  return kept
 }
 
 /** ` · API $0.38 · cache read 94%`, the last parts dropped to fit `room`. */

@@ -25,15 +25,17 @@ test('lunch raises the heads-up, goes cold, and the next receipt says what it re
   play(s, s.turn())
   let heads = ''
   play(s, s.lunch(), () => { heads ||= s.toast ?? '' })
-  expect(heads).toMatch(/^Claude cache goes cold in (4|5)m \(15\dk of context at risk\)\. Reply before then/)
+  expect(heads).toMatch(/^Prompt cache \(15\dk\) goes cold in (4|5)m\. Reply before then, or the next turn rebuilds it\.$/)
   expect(shown(s)).toMatch(/cache cold(, next turn rebuilds)? 15\dk/)
   play(s, s.turn())
   const receipt = /cache cold · rebuilt 15\dk · keep-warm not set · API \$1\.\d\d · \dx recent/
   expect(shown(s, 120)).toMatch(receipt)
-  // The paper has the whole receipt at any width, and a phone's screen has the reason, whatever the hour.
+  // The paper has the whole receipt at any width, and a phone's screen has the price, whatever the hour.
   expect(s.told.line).toMatch(receipt)
   const late = s.screen(80, 26, () => '12:44 PM').lines.map(text).join('\n')
-  expect(late).toMatch(/cache cold · rebuilt 15\dk · keep-warm not set/)
+  expect(late).toMatch(/cache cold · rebuilt 15\dk · API \$1\.\d\d/)
+  // The narrowest screen the page has still says what a cold cache cost, when there is room for anything.
+  expect(s.screen(50, 26, () => '2:44 PM').lines.map(text).join('\n')).toMatch(/API \$1\.\d\d/)
 })
 
 test('a reply before the cache lapses keeps the turn cheap', () => {

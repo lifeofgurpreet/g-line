@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.33.8 (2026-12-29): what you meet first
+
+- **A cold turn says what it cost in any terminal.** Its receipt used to vanish under about 80
+  columns, because the cause, the size and the reason were one piece. Now the reason goes first
+  (`keep-warm not set`), then `rebuilt 155k`, and the price goes last: `cache cold · API $1.39` fits
+  60 columns, and `API $1.39` fits 50.
+- **A new session no longer opens with "age unknown".** Before Claude's first answer, line 1 read
+  `5h 9% · age unknown · wk 52% · age unknown`. It now reads `5h 9% · wk 52%`. A figure that is old
+  still says how old it is.
+- **Line 1 never cuts a figure.** Around 60 columns its last one could read `wk 68…`. It now moves
+  to line 2 whole.
+- **The warning before the cache goes cold fits its toast**, so you see what happens if you don't
+  reply: `Prompt cache (109k) goes cold in 5m. Reply before then, or the next turn rebuilds it.`
+- **The `/g-line` pane shows your branch only with `git` on**, as line 2 does, and runs `git status`
+  only then.
+- **The pane's top row wraps** where it doesn't fit, instead of drawing its last button over the
+  edge.
+- **A day that cost nothing reads `$0`** on the dashboard, not `<$0.01`.
+- Pulse's feed drops access tokens and tracking from the links it collects.
+- The plugin has an icon.
+
 ## 0.33.7 (2026-12-11): fewer writes for idle roster entries
 
 Unchanged idle roster entries are refreshed about once a minute, including in

@@ -89,6 +89,12 @@ test('history sums sessions per day and keeps 14 days', () => {
   expect(days[0]?.day).toBe('2026-10-13')
 })
 
+test('a day that cost nothing reads $0 on the chart', () => {
+  const html = dashboardHtml(FULL)
+  expect(html).toMatch(/<title>2026-10-\d\d: \$0<\/title>/)
+  expect(html).not.toContain('&lt;$0.01')
+})
+
 test('every string is escaped', () => {
   expect(esc('<script>alert("x")</script> & \'y\'')).toBe('&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#39;y&#39;')
   const evil = '<script>alert(1)</script>"&'

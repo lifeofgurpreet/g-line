@@ -18,8 +18,11 @@ What each figure means, where it shows, and what goes first when the terminal na
 
 A receipt records what happened. It says a cold cache was rebuilt and leaves the cause to you.
 When a background agent ran alongside the turn, the session's cost growth isn't the
-turn's alone, so the dollar figure is left out. A narrow terminal drops the supporting facts
-first.
+turn's alone, so the dollar figure is left out.
+
+A narrow terminal drops the supporting facts first. A cold turn keeps its price longest: why the
+cache went cold goes first, then what it rebuilt, so at 60 columns the line still says
+`cache cold · API $1.39`.
 
 `acct Δ` is the movement of the account's own counters, read by this session just before the
 turn (at most three minutes earlier) and after its last response. It's the account's, not the
@@ -87,9 +90,10 @@ own clock (`5-hour 62% used, resets 14:12 (in 2h 47m)`), warnings, agents, the l
 receipts, what fills the context, tools used and failed, the other sessions on this machine, and
 today's and this week's totals. Its top row flips common settings with one key (`l` layout,
 `r` receipt, `p` Pulse); `s` opens all settings, `n` the news reader, `b` the dashboard and `c`
-the share card. In the settings, `z` clears the choices you made with `/g-line`.
+the share card. In the settings, `z` clears the choices you made with `/g-line`. The branch is in
+the pane only when `git` is on, as on line 2.
 
-![The /g-line pane: the model, the context, the 5-hour window, the week and the cache, then the last turns and what fills the context](details-pane.png)
+![The /g-line pane: the model, the context, the 5-hour window, the week and the cache, then the agents and the last turns](details-pane.png)
 
 `/g-line settings` lists every setting with its value and where the value comes from
 (`default`, `config.json`, `/config` or `your choice`). Press a key and the setting changes at

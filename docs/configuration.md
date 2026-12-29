@@ -132,7 +132,9 @@ Each figure carries where it came from and when. While it's under half an hour o
 usual (`5h 34%`). Older, line 1 keeps the age in every form, down to the narrowest:
 `5h last 34% · command 52m old`, `5h last 34% 52m old`, `5h 34% 52m old`. A window that has reset
 since its last reading reads `5h reset, awaiting a reading`, not the old percent. An old figure
-gives no pace projection, since a rate measured then says nothing about now. The `/g-line` pane
+gives no pace projection, since a rate measured then says nothing about now. In a new session,
+Claude Code has your figures before the first response but no time for them: line 1 shows them as
+they are (`5h 34%`), and the pane says the time is unknown. The `/g-line` pane
 says for each window who read it and at what time (`read 52m ago (10:40) by your usage_command`),
 the dashboard says the same as of when the page was written, and the `status` tool (schema 2)
 gives each window its `source`, `observed_at`, `age_seconds` and `standing`, with `used_percent`

@@ -1958,7 +1958,7 @@ export const CASES: any[] = [
       {
         "id": "cache:1760000045",
         "tone": "warn",
-        "text": "Claude cache goes cold in <1m (151k of context at risk). Reply before then to keep it cached; after, the next turn rebuilds it."
+        "text": "Prompt cache (151k) goes cold in <1m. Reply before then, or the next turn rebuilds it."
       },
       {
         "id": "five_hour:1760007200",

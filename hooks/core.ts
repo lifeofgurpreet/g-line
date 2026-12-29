@@ -97,11 +97,13 @@ export const SOURCE_WORD: Record<Source, string> = { engine: '', shared: 'shared
 /**
  * An old or untimed reading's forms, widest first: `5h last 34% · command 52m old`
  * down to `5h 34% 52m old`. Every form keeps the age, so a narrow line can't
- * shrink a stale figure into one that looks current.
+ * shrink a stale figure into one that looks current. Claude Code's own figure
+ * before the session's first response is the exception: it has no time yet, and
+ * the line says nothing about its age (the pane does).
  */
 export function lastReading(name: string, used: number, w: Window | undefined, st: Standing): string[] {
   const from = w?.source ? SOURCE_WORD[w.source] : ''
-  if (st.state === 'untimed' && w?.source === 'engine') return [`${name} ${pct(used)} · age unknown`, `${name} ${pct(used)} age?`]
+  if (st.state === 'untimed' && w?.source === 'engine') return [`${name} ${pct(used)}`]
   const timed = st.state === 'old' && st.age !== undefined
   const age = timed ? `${duration(st.age ?? 0)} old` : 'age unknown'
   const brief = timed ? age : 'age?'
@@ -798,12 +800,13 @@ export function alerts(p: Payload, o: Options): Alert[] {
     const left = expires - o.now
     if (left > 0 && left <= (cache.ttl === '1h' ? 300 : 60)) {
       const recache = num(cache.recache_tokens_if_cold)
-      const stake = recache && recache > 0 ? ` (${tokens(recache)} of context at risk)` : ''
-      const after = cache.idle_compacts === true
-        ? 'if not, Claude Code compacts the conversation to a summary first.'
-        : 'after, the next turn rebuilds it.'
+      // Claude Code's toast holds three lines of about 37 columns and cuts the rest: what happens otherwise has to fit.
+      const size = recache && recache > 0 ? ` (${tokens(recache)})` : ''
+      const otherwise = cache.idle_compacts === true
+        ? 'Claude Code compacts the conversation.'
+        : 'the next turn rebuilds it.'
       found.push({ id: `cache:${Math.floor(expires)}`, tone: 'warn',
-        text: `Claude cache goes cold in ${duration(left)}${stake}. Reply before then to keep it cached; ${after}` })
+        text: `Prompt cache${size} goes cold in ${duration(left)}. Reply before then, or ${otherwise}` })
     }
   }
   for (const [kind, name] of [['five_hour', '5-hour'], ['seven_day', 'weekly']] as const) {

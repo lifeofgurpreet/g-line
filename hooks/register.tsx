@@ -1321,8 +1321,8 @@ async function measure($: EngineInterface): Promise<void> {
   })
 }
 
-async function refreshGit($: EngineInterface, force = false): Promise<void> {
-  if (!force && !layoutHas('git')) return
+async function refreshGit($: EngineInterface): Promise<void> {
+  if (!layoutHas('git')) return
   try {
     noteStarted('git status')
     const run = await $.process.run(
@@ -2093,7 +2093,8 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
   const s = await read($, snap)
   const p = payload(s, seconds, ttl, idle)
   const opts = { ...optionsAt(seconds), preset: 'full' as const, segments: undefined }
-  const rows: Row[] = segments(p, opts).flat().map(row => ({ key: row.key, text: row.forms[0] ?? '', tone: row.tone }))
+  // The branch only where the person shows it on the lines too.
+  const rows: Row[] = segments(p, opts).flat().filter(row => row.key !== 'git' || layoutHas('git')).map(row => ({ key: row.key, text: row.forms[0] ?? '', tone: row.tone }))
   // What isn't working, where the person will see it: a failing command of theirs, a figure that throws.
   for (const [name, f] of faults) {
     rows.push({ key: `fault-${name}`, tone: 'warn', text: `not working: ${name} · ${f.why}${f.count > 1 ? ` · ${f.count} times running` : ''}${f.since ? ` · since ${clock(Math.floor(f.since / 1000), seconds, zoneClock)}` : ''}` })
@@ -2242,7 +2243,7 @@ async function cardText($: EngineInterface, seconds: number): Promise<string[]> 
 
 async function openPane($: EngineInterface, mode: 'details' | 'card' | 'settings' | 'news' | 'notices' | 'audit'): Promise<Record<string, never>> {
   await update($, view, () => mode)
-  await Promise.all([pruneLedger($), refreshGit($, true)])
+  await Promise.all([pruneLedger($), refreshGit($)])
   try {
     const usage = await $.session.usage({ breakdown: 'summary' })
     const b = usage.context.breakdown
@@ -4996,7 +4997,7 @@ export const register: Register = (on, options) => {
     const { Link } = $.ui.resolve(e)
     return (
       <Box flexDirection="column">
-        <Box flexDirection="row" gap={2}>
+        <Box flexDirection="row" flexWrap="wrap" columnGap={2}>
           {QUICK.map(setting => (
             <Button key={`set-${setting.key}`} plain label={`${setting.label} ${said(setting, config)}`} hotkey={setting.hotkey}
               onPress={() => void setSetting($, setting, nextValue(setting, config))} />

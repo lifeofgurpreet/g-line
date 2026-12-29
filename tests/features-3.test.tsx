@@ -38,6 +38,11 @@ test('0.20: a cold rebuild says on its receipt why keep-warm did not keep the ca
     props: { word: 'Baked', durationMs: 4000 }, viewport: { columns: 200, rows: 40 } })
   expect(await line.find({ type: 'Text', text: /cache cold · rebuilt 12\dk · out of re-reads/ })).toBeDefined()
   await line.unmount()
+  // In a narrow terminal the reason goes, and the cold cache stays.
+  const narrow = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'TurnDuration', requestId: 'line-t2',
+    props: { word: 'Baked', durationMs: 4000 }, viewport: { columns: 60, rows: 40 } })
+  expect(await narrow.find({ type: 'Text', text: /^cache cold( · rebuilt 12\dk)?$/ })).toBeDefined()
+  await narrow.unmount()
   await w.clock.advance(1000)
   const day = Object.entries(kept).find(([key]) => key.startsWith('d:'))?.[1] as { coldWhy?: Record<string, number> } | undefined
   expect(day?.coldWhy).toEqual({ 'out of re-reads': 1 })
@@ -72,4 +77,31 @@ test('0.19.3: a sighting on another account leaves this account\'s big conversat
 
 test('0.19.3: a sighting on this account still counts when the account is read', { timeoutMs: 300_000 }, async ($, on) => {
   expect(await bigIdle($, on, { 'idle-compacts:me@example.com': (NOW - 3600) * 1000 }, 'me@example.com', { compact: false })).toBe(0)
+})
+
+test('the pane shows the branch only where the person asked for it, and runs no git until then', { timeoutMs: 300_000 }, async ($, on) => {
+  const w = world(on)
+  let gits = 0
+  w.run = argv => {
+    if (argv[0] === 'git') gits += 1
+    return undefined
+  }
+  const branch = async () => {
+    await $.command.run({ command: 'g-line', args: '' } as never)
+    const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+      props: { bodyColumns: 60 } as never, viewport: { columns: 140, rows: 50 } })
+    const found = (await pane.find({ type: 'Text', text: /secret-branch/ }))?.text
+    await pane.unmount()
+    return found
+  }
+  await start($)
+  await turn($, w, 1)
+  expect(await branch()).toBeUndefined()
+  expect(gits).toBe(0)
+  await $.command.run({ command: 'g-line', args: 'set git on' } as never)
+  expect(await branch()).toContain('feat/secret-branch')
+  expect(gits).toBeGreaterThan(0)
+  // Off again: the branch already read goes with it.
+  await $.command.run({ command: 'g-line', args: 'set git off' } as never)
+  expect(await branch()).toBeUndefined()
 })
