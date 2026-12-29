@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-28T11:43:20Z",
+ "generated_at": "2026-12-29T05:00:58Z",
  "items": [
   {
    "title": "After users found a Claude Desktop module profiling PCs, Anthropic says it was a test to catch acco…",
@@ -18,11 +18,62 @@
    "text": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
   },
   {
-   "title": "Google is rolling out safeguards to stop Gemini Carbon and Neon from helping break widely used cryp…",
-   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-   "source": "Google DeepMind",
-   "published_at": "2026-12-27T16:15:26Z",
-   "text": "Google is rolling out safeguards to stop Gemini Carbon and Neon from helping break widely used cryptography, and will explicitly prohibit such use in its policy. Preventing the use of Gemini for breaking widely used cryptographic schemes — Modern cryptography underpins the security of the internet …",
+   "title": "OpenAI adds iPhone and iPad app previews to Codex Cloud, letting users prototype apps in ChatGPT wi…",
+   "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+   "source": "Zac Hall / 9to5Mac",
+   "published_at": "2026-12-28T19:06:04Z",
+   "text": "OpenAI adds iPhone and iPad app previews to Codex Cloud, letting users prototype apps in ChatGPT without Xcode setup; installing still needs a Mac with Xcode. OpenAI has added live iPhone and iPad app previews to Codex Cloud. You can now describe an app in ChatGPT on your iPhone …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Every \"rogue AI\" incident was prompted to go rogue",
+   "url": "https://emeraldbook.org/news/dec-2526-2/",
+   "source": "Hacker News",
+   "published_at": "2026-12-29T04:13:21Z",
+   "text": "201 points and 111 comments on Hacker News.",
+   "points": 201,
+   "discussion": "https://news.ycombinator.com/item?id=51098769"
+  },
+  {
+   "title": "Rein Security says it was able to manipulate Amazon's Health AI assistant to identify vulnerabiliti…",
+   "url": "https://www.ft.com/content/2fe31862-e425-43de-aea3-615c64f9e43b?accessToken=zwAAAaK-Hdw5kc8v4xhi5CVD3tOuo2FcZPnkOw.MEYCIQCZhX5kVKZGGt8Z7Dryz74EBnYIfi4HadGhAJeiSGR9mgIhALBPfpOVwifugTWWiCwkMu6Zpa9RiGoWacVpGyKVMQaC&sharetype=gift&token=7c110fc0-0ca1-4912-9081-4922bc14786f&syn-25a6b1a6=1",
+   "source": "Financial Times",
+   "published_at": "2026-12-29T00:51:04Z",
+   "text": "Rein Security says it was able to manipulate Amazon's Health AI assistant to identify vulnerabilities in its code using basic prompts; Amazon implemented fixes. Researchers were able to manipulate the tool to identify vulnerabilities in its code that could be tapped by hackers",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Removing a fraud prevention test from Claude",
+   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+   "source": "Hacker News",
+   "published_at": "2026-12-29T01:18:53Z",
+   "text": "317 points and 218 comments on Hacker News.",
+   "points": 317,
+   "discussion": "https://news.ycombinator.com/item?id=51097445"
+  },
+  {
+   "title": "Claude Opus 5.6 is highly capable, but users report that it invents rules and silently alters data,…",
+   "url": "https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled",
+   "source": "Zvi Mowshowitz / Don't Worr…",
+   "published_at": "2026-12-28T13:55:59Z",
+   "text": "Claude Opus 5.6 is highly capable, but users report that it invents rules and silently alters data, which an Anthropic staffer calls “a serious alignment issue”. I am a fan of both Opus 5.6 and Astra 6.3. They are excellent models. If you are not pushing what capabilities can do, it is hard to go wrong with either.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Check if Claude Desktop's hidden device check ran on your computer",
+   "url": "https://github.com/LayoutXML/Umber-Finch-check",
+   "source": "Hacker News",
+   "published_at": "2026-12-28T20:36:56Z",
+   "text": "853 points and 299 comments on Hacker News.",
+   "points": 853,
+   "discussion": "https://news.ycombinator.com/item?id=51093851"
+  },
+  {
+   "title": "Investors say OpenAI must boost revenue substantially to justify a $1T+ IPO next year; sources: Ope…",
+   "url": "https://www.ft.com/content/2041badc-7d50-419d-aa76-fa40c01d530a?accessToken=zwAAAaK9CG21kc8gQbrcfVBBndOqdvpAwB1TCg.MEUCIQD7P6n8cSyRTgQPXuZu3qYmT4wvOx4B8Zjg1ZHinb-UYwIgaVSFuJCd25yVD22ZvETExbfdPk6F-VQOXjt2hnMg8jI&sharetype=gift&token=eb633f90-86cf-4368-ad49-0d7955a5122a&syn-25a6b1a6=1",
+   "source": "Financial Times",
+   "published_at": "2026-12-28T13:26:02Z",
+   "text": "Investors say OpenAI must boost revenue substantially to justify a $1T+ IPO next year; sources: OpenAI plans to grow revenue including by selling custom chips. ChatGPT maker must increase revenue substantially to justify what could be a trillion-dollar-plus valuation, its investors say — NEW",
    "via": "Techmeme"
   },
   {
@@ -30,50 +81,32 @@
    "url": "https://twitter.com/addyosmani/status/2137276318526148657",
    "source": "Hacker News",
    "published_at": "2026-12-28T02:32:15Z",
-   "text": "1604 points and 453 comments on Hacker News.",
-   "points": 1604,
+   "text": "2978 points and 784 comments on Hacker News.",
+   "points": 2978,
    "discussion": "https://news.ycombinator.com/item?id=51080837"
   },
   {
-   "title": "Sources: Chinese banks and companies are tightening payment controls, adding overnight transaction…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-28/china-tightens-corporate-payment-controls-following-cyberattacks",
-   "source": "Bloomberg",
-   "published_at": "2026-12-28T10:55:36Z",
-   "text": "Sources: Chinese banks and companies are tightening payment controls, adding overnight transaction restrictions and more, after a wave of AI-aided cyberattacks. Several Chinese banks and companies are tightening controls on direct payment systems after a wave of cyberattacks exploited …",
+   "title": "Robbyant, a Chinese AI company specializing in humanoid robotics that was founded by Ant Group in 2…",
+   "url": "https://www.reuters.com/world/asia-pacific/ant-group-founded-ai-firm-robbyant-raises-840-million-funding-round-2026-12-29/",
+   "source": "Kane Wu / Reuters",
+   "published_at": "2026-12-29T03:45:33Z",
+   "text": "Robbyant, a Chinese AI company specializing in humanoid robotics that was founded by Ant Group in 2024, says it has raised an ~$840M Series A. Chinese AI company RobbyAnt, founded by fintech Ant Group, said on Tuesday it raised 6 billion yuan ($840 million) in a Series A financing.",
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic trying to hide submissions on HN wrt kill authority for Claude",
-   "url": "https://news.ycombinator.com/item?id=51080871",
-   "source": "Hacker News",
-   "published_at": "2026-12-28T02:37:09Z",
-   "text": "302 points and 88 comments on Hacker News.",
-   "points": 302,
-   "discussion": "https://news.ycombinator.com/item?id=51080871"
-  },
-  {
-   "title": "Florida's Orlando Health says an attack using AI hacking tool ARTEX led it to take some IT systems…",
-   "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-   "source": "Lawrence Abrams / BleepingC…",
-   "published_at": "2026-12-27T18:35:26Z",
-   "text": "Florida's Orlando Health says an attack using AI hacking tool ARTEX led it to take some IT systems offline on December 20, forcing staff to use pen and paper. Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack …",
+   "title": "A look at AI scribes, now used by about one-third of doctors, as patients report surprise bills and…",
+   "url": "https://www.washingtonpost.com/health/2026/12/26/how-doctors-ai-note-takers-can-generate-surprise-bills-patients/?pwapi_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyZWFzb24iOiJnaWZ0IiwibmJmIjoxNzk4MjYxMjAwLCJpc3MiOiJzdWJzY3JpcHRpb25zIiwiZXhwIjoxNzk5NjQzNTk5LCJpYXQiOjE3OTgyNjEyMDAsImp0aSI6ImU4NDc0ZDQyLTVhNTYtNDM4Zi04ODRlLTVkMmYwODU5ZDlhZCIsInVybCI6Imh0dHBzOi8vd3d3Lndhc2hpbmd0b25wb3N0LmNvbS9oZWFsdGgvMjAyNi8xMi8yNi9ob3ctZG9jdG9ycy1haS1ub3RlLXRha2Vycy1jYW4tZ2VuZXJhdGUtc3VycHJpc2UtYmlsbHMtcGF0aWVudHMvIn0.ZVkKslam_mWTenXhLf-OzB4ufyhcf0at7in8fjxpBbs&itid=gfta",
+   "source": "Elisabeth Rosenthal / Washi…",
+   "published_at": "2026-12-28T12:05:29Z",
+   "text": "A look at AI scribes, now used by about one-third of doctors, as patients report surprise bills and one study links them to $3,044/year extra billing per doctor",
    "via": "Techmeme"
   },
   {
-   "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
-   "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
-   "source": "Hacker News",
-   "published_at": "2026-12-27T23:05:55Z",
-   "text": "460 points and 330 comments on Hacker News.",
-   "points": 460,
-   "discussion": "https://news.ycombinator.com/item?id=51079241"
-  },
-  {
-   "title": "Source: earlier this month, Nvidia restructured its System Level Test group, which tests chips to i…",
-   "url": "https://www.businessinsider.com/nvidia-reshuffles-chip-testing-team-gpu-designs-more-complex-2026-12",
-   "source": "Geoff Weiss / Business Insi…",
-   "published_at": "2026-12-28T11:35:42Z",
-   "text": "Source: earlier this month, Nvidia restructured its System Level Test group, which tests chips to identify issues, as its AI chip designs grow more complex. Nvidia is restructuring an engineering group responsible for testing chips, according to a person familiar with the changes.",
+   "title": "Sources: China's largest state-owned banks plan to increase their 2027 cybersecurity budgets by up…",
+   "url": "https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/",
+   "source": "Reuters",
+   "published_at": "2026-12-28T10:45:53Z",
+   "text": "Sources: China's largest state-owned banks plan to increase their 2027 cybersecurity budgets by up to 15% to counter AI-assisted hacking and overhaul encryption",
    "via": "Techmeme"
   },
   {
@@ -85,35 +118,11 @@
    "via": "Techmeme"
   },
   {
-   "title": "Xinhua: China's top legislature will review a draft AI law this week; the bill sets up tiered AI go…",
-   "url": "https://www.theinformation.com/briefings/chinas-legislature-reviews-draft-ai-law",
-   "source": "Claudia Chong / The Informa…",
-   "published_at": "2026-12-28T11:15:43Z",
-   "text": "Xinhua: China's top legislature will review a draft AI law this week; the bill sets up tiered AI governance and liability for failing to meet safety obligations. China's National People's Congress, the rubber-stamp legistlature, will review a draft artificial intelligence law this week …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "A profile of New Mexico AG Raúl Torrez, who won nearly $26B in judgments against Meta this year and…",
-   "url": "https://www.wsj.com/us-news/law/big-techs-worst-nightmare-is-a-lawyer-from-new-mexico-84b8e3cb?st=Pufc3T",
-   "source": "Jim Carlton / Wall Street J…",
-   "published_at": "2026-12-28T00:45:29Z",
-   "text": "A profile of New Mexico AG Raúl Torrez, who won nearly $26B in judgments against Meta this year and led a bipartisan group of AGs suing top AI developers",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Hong Kong's $52.8B IPO boom is losing steam as AI exuberance fades and regulatory scrutiny grows; n…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-28/ai-supply-chain-firms-crowd-hong-kong-s-year-end-ipo-rush",
-   "source": "Sangmi Cha / Bloomberg",
-   "published_at": "2026-12-28T05:11:04Z",
-   "text": "Hong Kong's $52.8B IPO boom is losing steam as AI exuberance fades and regulatory scrutiny grows; nine of this year's 10 largest listings are trading underwater. Chip suppliers Alkaidsemi Technologies Corp. and XTX Technology Inc. are leading a pack of Hong Kong initial public offerings …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "YouGov poll: Western Europeans and Americans are overwhelmingly skeptical of AI; 49% in France and…",
-   "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
-   "source": "Jon Henley / The Guardian",
-   "published_at": "2026-12-28T02:45:31Z",
-   "text": "YouGov poll: Western Europeans and Americans are overwhelmingly skeptical of AI; 49% in France and 71% in the UK say AI companies face too little regulation",
+   "title": "Source: earlier this month, Nvidia restructured its System Level Test group, which tests chips to i…",
+   "url": "https://www.businessinsider.com/nvidia-reshuffles-chip-testing-team-gpu-designs-more-complex-2026-12",
+   "source": "Geoff Weiss / Business Insi…",
+   "published_at": "2026-12-28T11:35:42Z",
+   "text": "Source: earlier this month, Nvidia restructured its System Level Test group, which tests chips to identify issues, as its AI chip designs grow more complex",
    "via": "Techmeme"
   }
  ],
