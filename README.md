@@ -16,9 +16,10 @@ To install, type at the prompt of Claude Code 2.1.293 or later:
 Answer `y` to add the marketplace. It starts at once, with no restart.
 `/plugin uninstall g-line` removes it.
 
-![A real Claude Code session. After an hour away, the turn closes with "Cooked for 9s · done 6:04 PM · cache cold · rebuilt 81k · keep-warm not set · API $0.71". Under the prompt: "ctx 11% · 5h 43% · wk 7%", then "Opus 5.6 high · cache warm ~59m (109k) · 5h resets 55m (12:00) · wk resets 6d 19h (Tue 07:00)"](docs/hero.png)
+![A real Claude Code session, sped up. The cache has gone cold after an hour away, and a one-line edit closes with "cache cold · rebuilt 81k · keep-warm not set · API $0.71". Under the prompt "cache warm ~59m (109k)" then counts down for an hour until it reads "cache cold, next turn rebuilds 109k"](docs/demo.gif)
 
-A real session, an hour after its last turn. That pause made a one-line edit cost $0.71 at API prices.
+A real session, sped up. After an hour away, a one-line edit cost $0.71 at API prices, because the cache had
+gone cold. Under the prompt the countdown starts again.
 
 ## What it answers
 

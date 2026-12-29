@@ -204,7 +204,7 @@ const MEANS: Record<string, string | ((shown: string) => string)> = {
   seven_day_next: shown => (/full/.test(shown) ? 'When the week fills at the rate so far, and when it comes back.' : 'When your week starts again, on your clock.'),
   compact: 'How many more turns like the last few before Claude Code compacts the conversation.',
   receipt: 'The receipt: what this turn cost, and anything unusual that made it cost that. "7x recent" compares it with your last few turns.',
-  spinner: 'While a turn runs, the spinner counts its tools, its context and your 5-hour window.',
+  spinner: 'While a turn runs, the spinner counts its tools, its context and your 5h window.',
 }
 screen.addEventListener('click', e => {
   const figure = (e.target as Element).closest<HTMLElement>('[data-k]')

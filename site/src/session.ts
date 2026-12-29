@@ -215,7 +215,7 @@ export class Session {
   /** The newest receipt has been seen. Drawing it again must not light it up again. */
   seen(): void { for (const e of this.entries) if (e.kind === 'close') e.fresh = false }
 
-  private begin(prompt: string, word: string, say = 'Running. The spinner counts its tools, its context and your 5-hour window.'): void {
+  private begin(prompt: string, word: string, say = 'Running. The spinner counts its tools, its context and your 5h window.'): void {
     this.told = { say }
     this.typed = ''
     this.toast = undefined
