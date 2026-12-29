@@ -128,8 +128,10 @@
   <section id="history">
     <h2><span>Where did the week go?</span></h2>
     <p><code>/g-line dashboard</code> writes one HTML file on your machine and opens it: your usage windows, the sessions running now, and two weeks of turns, cost and cache rebuilds. The file loads nothing from the network.</p>
-    <p><a class="big" href="/dashboard">Open a sample dashboard</a></p>
-    <p class="fine">Drawn by g-line's own dashboard code from made-up figures.</p>
+    <p><strong>{{days.total}}</strong></p>
+    <div class="days">{{days.svg}}</div>
+    <p class="fine">Cost per day at API prices. <span class="nb">Made-up</span> figures, drawn by g-line's own dashboard code.</p>
+    <p><a class="big" href="/dashboard">Open the sample dashboard</a></p>
   </section>
 
   <section id="private">

@@ -56,8 +56,15 @@ const js = await Bun.build({ entrypoints: [here('src/page.ts')], target: 'browse
 if (!js.success) throw new AggregateError(js.logs)
 const css = (await read('src/style.css')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, ' ')
 
+const sample = sampleDashboard({ ...at, now: Math.floor(Date.now() / 1000) }, version)
+const cut = (what: RegExp) => {
+  const found = sample.match(what)?.[1]
+  if (!found) throw new Error(`the sample dashboard has no ${what}`)
+  return found
+}
+
 const values: Record<string, string> = {
-  ...fonts, origin: ORIGIN, version, checked: CHECKED, commit: commit.slice(0, 7), command: COMMAND,
+  ...fonts, 'days.svg': cut(/(<svg class="chart"[^]*?<\/svg>)/), 'days.total': cut(/>(This week [^<]+)</), origin: ORIGIN, version, checked: CHECKED, commit: commit.slice(0, 7), command: COMMAND,
   'command.html': COMMAND.split(' ').map(word => `<span class="nb">${word}</span>`).join(' '),
   js: await put('page', 'js', await js.outputs[0]!.text()),
   css: await put('style', 'css', fill(css, fonts)),
@@ -83,8 +90,7 @@ await Bun.write(here('dist/index.html'), whole(fill(await read('src/index.html')
 await Bun.write(here('dist/404.html'), fill(await read('src/404.html'), values))
 
 const note = '<p style="margin:0;padding:12px 16px;background:#17523f;color:#fff;font:16px/1.4 system-ui,sans-serif">A sample with made-up figures, drawn by g-line\'s own dashboard code. <a style="color:#fff" href="/#history">Back to g-line</a></p>'
-const today: At = { ...at, now: Math.floor(Date.now() / 1000) }
-await Bun.write(here('dist/dashboard.html'), sampleDashboard(today, version).replace(/<body[^>]*>/, body => body + note))
+await Bun.write(here('dist/dashboard.html'), sample.replace(/<body[^>]*>/, body => body + note))
 
 // ---- what the host needs
 const facts = JSON.stringify({ commit, version, built: new Date().toISOString() })

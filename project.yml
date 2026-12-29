@@ -21,7 +21,7 @@ hosting:
   worker: g-line-site
   config: site/wrangler.jsonc
 deploy:
-  how: "After a push to main: cd site && bun install --frozen-lockfile && bun build.ts && bunx wrangler@4.177.0 deploy. The mod itself has no deploy: people install and update it from main."
+  how: "After a push to main: cd site && bun install --frozen-lockfile && KEEP=1 bun build.ts && bunx wrangler@4.177.0 deploy. The mod itself has no deploy: people install and update it from main."
   rollback: "cd site && bunx wrangler@4.177.0 rollback, or build and deploy an older commit"
 data:
   - what: the page's
@@ -48,5 +48,5 @@ commands:
   run_page: cd site && bun build.ts && bunx wrangler@4.177.0 dev
 verified:
   at: 2026-12-29
-  commit: 13a7c16034b40d96a3a62cf5926909c90f4e99a6
+  commit: 6c8109a7dbb6bdd6a65694c72d39b09332866a10
   by: GoldenBison
