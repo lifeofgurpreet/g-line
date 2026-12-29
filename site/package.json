@@ -1,0 +1,15 @@
+{
+  "name": "g-line-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build.ts",
+    "dev": "bun build.ts --watch",
+    "test": "bun test ./test"
+  },
+  "devDependencies": {
+    "@fontsource/departure-mono": "6.0.1",
+    "@fontsource/iosevka": "6.0.1",
+    "subset-font": "2.10.0"
+  }
+}

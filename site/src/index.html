@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>g-line: a receipt on every Claude Code turn</title>
+<meta name="description" content="g-line prints what each Claude Code turn cost, and why, on the line where the turn ended. Two lines under the prompt keep your cache countdown, context and usage limits in view.">
+<link rel="canonical" href="{{origin}}/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{origin}}/">
+<meta property="og:title" content="A receipt on every Claude Code turn">
+<meta property="og:description" content="What each turn cost, and why, on the line where it ended. Play with it in the page, install it with one command.">
+<meta property="og:image" content="{{origin}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Claude Code session in which a turn closes with: cache cold, rebuilt 155k, API $1.39, 7x recent">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17523f">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="{{font.iosevka}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{font.departure}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{css}}">
+<script type="module" src="{{js}}"></script>
+</head>
+<body>
+<a class="skip" href="#why">Skip the demo</a>
+<header class="top">
+  <a class="name" href="/">g-line</a>
+  <span class="ver">{{version}}</span>
+  <nav><a href="#install">Install</a><a href="https://github.com/lifeofgurpreet/g-line">GitHub</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1><span>A receipt on every Claude Code turn.</span></h1>
+  <p class="lede">What each turn cost, and why, on the line where it ended. Cache, context and limits under the prompt.</p>
+  <div class="get">
+    <div class="cmd">
+      <code>{{command.html}}</code>
+      <button type="button" data-copy>Copy</button>
+    </div>
+    <p class="fine">For Claude Code 2.1.293 or later. Free, MIT.</p>
+  </div>
+</section>
+
+<section class="machine" id="demo" aria-label="A playable Claude Code session with g-line">
+  <div class="plate"><span>tide</span><span class="sim">made-up session<span class="long">, drawn by g-line's own code</span></span><time id="clock"></time></div>
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="glass">
+    <div class="screen wide" aria-hidden="true">{{screen.wide}}</div>
+    <div class="screen thin" aria-hidden="true">{{screen.thin}}</div>
+    <div class="edge" role="slider" tabindex="0" aria-label="Terminal width in columns" aria-valuemin="44" aria-valuemax="132" aria-valuenow="120"></div>
+  </div>
+  <div class="keys">
+    <button type="button" data-act="turn"><kbd>1</kbd><span>Run a turn</span></button>
+    <button type="button" data-act="lunch" class="next"><kbd>2</kbd><span>Go to lunch</span></button>
+    <button type="button" data-act="fails"><kbd>3</kbd><span>Make edits fail</span></button>
+    <button type="button" data-act="reads"><kbd>4</kbd><span>Read a huge log</span></button>
+  </div>
+  <div class="slot"></div>
+</section>
+
+<div class="paper">
+  <div class="slip" role="status" aria-live="polite"><p id="said">{{said}}</p></div>
+
+  <section id="why">
+    <h2><span>Why did that turn cost so much?</span></h2>
+    <p>Usually because you went away. Every request sends the whole conversation again. While Claude's prompt cache is warm, re-reading it on Opus 5.6 costs $0.20 per million tokens. Once the cache has gone cold, the same tokens are written again at $8.00.</p>
+    <form class="till" data-till>
+      <label><span>Minutes since your last turn</span><output data-out="minutes">12</output>
+        <input type="range" name="minutes" min="0" max="120" value="12"></label>
+      <label><span>Size of the conversation</span><output data-out="context">148k</output>
+        <input type="range" name="context" min="20" max="200" value="148"></label>
+      <div class="bill" aria-live="polite">{{bill}}</div>
+    </form>
+    <div class="drawn" data-line="bill">{{line.bill}}</div>
+    <p>g-line prints that on the turn's own closing line, so you can scroll back an hour later and see which one did it. It also marks the turn that added 88k of context, the three edits that failed in a row, the compaction, and the answer that came from a different model than you asked for. An ordinary turn gets its cost and its cache share, in grey.</p>
+    <p class="fine">One request at Anthropic's API prices, checked {{checked}}. On a subscription nobody bills you this amount. It tells you which turns used up your limits.</p>
+  </section>
+
+  <section id="warm">
+    <h2><span>Is my cache still warm?</span></h2>
+    <p>Line 2 counts it down under your prompt, with the tokens you'd pay to write again.</p>
+    <dl class="states">
+      <div><dt>12 minutes idle</dt><dd class="drawn" data-line="cache-12">{{line.cache-12}}</dd></div>
+      <div><dt>56 minutes</dt><dd class="drawn" data-line="cache-56">{{line.cache-56}}</dd></div>
+      <div><dt>70 minutes</dt><dd class="drawn" data-line="cache-70">{{line.cache-70}}</dd></div>
+    </dl>
+    <p>You get a notification with five minutes left, while a reply can still save it. The hour is what a Claude subscription gets. With an API key it's five minutes by default. g-line reads the lifetime from each response and counts down the one you have.</p>
+    <p>If you resume an old conversation, line 2 says how its cache stands before you spend anything. Past 200k tokens Claude Code may compact an idle conversation on its own shortly before the hour is up. Once g-line has seen that happen on your account, the warning says so.</p>
+  </section>
+
+  <section id="friday" class="lastroll">
+    <h2><span>Will I run out before Friday?</span></h2>
+    <p>Drag how much of the week you've used. Line 2 takes your rate so far and says when the window fills, next to when it comes back. The <code>~</code> means it's a projection.</p>
+    <form class="till" data-week>
+      <label><span>Used so far this week</span><output data-out="used">68%</output>
+        <input type="range" name="used" min="10" max="99" value="68"></label>
+    </form>
+    <div class="week" data-chart>{{week}}</div>
+    <div class="drawn" data-line="week">{{line.week}}</div>
+    <p>The 5-hour window works the same way, with the time on your own clock.</p>
+  </section>
+
+  <section id="waiting">
+    <h2><span>Which agent is waiting for me?</span></h2>
+    <p>With three sessions open, one stops to ask permission while you're reading another. Every session's line 2 counts the others on this machine and turns amber when one needs you.</p>
+    <div class="drawn" data-line="others">{{line.others}}</div>
+    <p><code>/g-line</code> says what each of them is doing.</p>
+    <div class="drawn" data-line="pane">{{line.pane}}</div>
+    <p>Subagents of the session you're in are counted too, when the row has room for them.</p>
+    <div class="drawn" data-line="agents">{{line.agents}}</div>
+  </section>
+
+  <section id="guard">
+    <h2><span>Can it stop me in time?</span></h2>
+    <p>Yes, once you write the rule. Until then g-line only watches.</p>
+    <pre class="json"><code>{{guard.json}}</code></pre>
+    <p>g-line reads those three back to you like this:</p>
+    <ul class="rules">{{guard.reads}}</ul>
+    <p>A rule can lower the effort, start new subagents on a cheaper model, or hold your next prompt. It never raises effort, switches your main model or touches a tool call. <code>/g-line guard simulate</code> tries your rules without spending anything. <a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/guard.md">All the rules</a></p>
+  </section>
+
+  <section id="history">
+    <h2><span>Where did the week go?</span></h2>
+    <p><code>/g-line dashboard</code> writes one HTML file on your machine and opens it: your usage windows, the sessions running now, and two weeks of turns, cost and cache rebuilds. The file loads nothing from the network.</p>
+    <p><a class="big" href="/dashboard">Open a sample dashboard</a></p>
+    <p class="fine">Drawn by g-line's own dashboard code from made-up figures.</p>
+  </section>
+
+  <section id="private">
+    <h2><span>What leaves my machine?</span></h2>
+    <p>Nothing, as installed. g-line makes no network request of its own unless you turn on Pulse, its headline row, which fetches one static file from GitHub at most every 45 minutes.</p>
+    <dl class="facts">
+      <div><dt>Reads</dt><dd>The figures Claude Code hands every mod: usage, turns, tool calls and whether they failed, subagents, compactions. Never the transcript file.</dd></div>
+      <div><dt>Keeps</dt><dd>Numbers per session per day, in Claude Code's own plugin store, deleted after 35 days. Your settings, and a heartbeat from each running session.</dd></div>
+      <div><dt>Shows</dt><dd>No account, branch, path or repository name unless you ask for it.</dd></div>
+      <div><dt>Changes</dt><dd>Nothing, unless you write a guard rule.</dd></div>
+    </dl>
+    <p>Three other options reach further if you turn them on. Keep-warm has Claude Code send your conversation to Claude again, so the cache doesn't lapse. <code>claude_reads</code> lets Claude see g-line's figures. And you can give g-line commands of your own to run, which do whatever you wrote.</p>
+    <p><code>/g-line audit</code> lists everything g-line did in the session. <a href="https://github.com/lifeofgurpreet/g-line#privacy-and-what-it-runs">Every file and command it uses</a></p>
+  </section>
+
+  <section id="compare">
+    <h2><span>Do I need it?</span></h2>
+    <p>Maybe not. Claude Code's own <code>/usage</code> shows your limits and how your prompt cache is doing, including the likely cause of a miss. If you look there often enough, you're covered. g-line is for seeing it while you work and finding it again by scrolling back.</p>
+    <p>A good status line may also be all you want. Here are three, and a usage reporter:</p>
+    {{compare}}
+    <p class="fine">From each project's own documentation on {{checked}}. "Not documented" means we didn't find it there. You can keep your status line and add only g-line's receipts: set <code>lines</code> to <code>receipts</code>.</p>
+  </section>
+
+  <section id="install">
+    <h2><span>How do I get it?</span></h2>
+    <p>Type this at the Claude Code prompt:</p>
+    <div class="cmd ink">
+      <code>{{command.html}}</code>
+      <button type="button" data-copy>Copy</button>
+    </div>
+    <ol class="steps">
+      <li>Answer <kbd>y</kbd> to add the marketplace.</li>
+      <li>Press Enter on "Install for you (user scope)".</li>
+      <li>Send your next prompt. The first receipt is on that turn, with no restart.</li>
+    </ol>
+    <dl class="facts">
+      <div><dt>Needs</dt><dd>Claude Code 2.1.293 or later. <code>claude --version</code> tells you, <code>claude update</code> gets it.</dd></div>
+      <div><dt>From a shell</dt><dd><code>claude plugin marketplace add lifeofgurpreet/g-line</code> and then <code>claude plugin install g-line@g-line</code></dd></div>
+      <div><dt>Settings</dt><dd><code>/g-line settings</code></dd></div>
+      <div><dt>Remove</dt><dd><code>/plugin uninstall g-line</code></dd></div>
+      <div><dt>Costs</dt><dd>Nothing. MIT licence.</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <p class="total" id="total" hidden></p>
+    <p>g-line is an independent project by <a href="https://github.com/lifeofgurpreet">lifeofgurpreet</a>. It isn't made or endorsed by Anthropic. Claude and Claude Code are Anthropic's.</p>
+    <p><a href="https://github.com/lifeofgurpreet/g-line">Source</a> <a href="https://github.com/lifeofgurpreet/g-line/issues">Report a problem</a> <a href="https://github.com/lifeofgurpreet/g-line/blob/main/CHANGELOG.md">Changes</a> <span>page built from {{commit}}</span></p>
+  </footer>
+</div>
+</main>
+</body>
+</html>

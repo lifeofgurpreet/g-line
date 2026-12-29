@@ -1,0 +1,87 @@
+import { expect, test } from 'bun:test'
+import { width } from '../../hooks/core'
+import { COMPACTS_AT, Session, dollars } from '../src/session'
+import type { Beat, Line } from '../src/session'
+
+const NOW = Date.parse('2026-12-29T14:20:00Z') / 1000
+const time = (ms: number) => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' })
+const make = () => new Session(NOW, () => 0)
+const text = (line: Line) => line.map(s => s.t).join('')
+const play = (s: Session, script: Generator<Beat>, each?: () => void) => {
+  for (const beat of script) { s.pass(beat.secs ?? 0); beat.run?.(); each?.() }
+}
+const shown = (s: Session, columns = 100) => s.screen(columns, 26, time).lines.map(text).join('\n')
+
+test('an ordinary turn closes with its cost and its cache share', () => {
+  const s = make()
+  play(s, s.turn())
+  expect(shown(s)).toMatch(/✻ Baked for \d+s · done 2:20 PM · API \$0\.\d\d · cache read 9\d%/)
+})
+
+test('lunch raises the heads-up, goes cold, and the next receipt says what it rebuilt', () => {
+  const s = make()
+  play(s, s.turn())
+  let heads = ''
+  play(s, s.lunch(), () => { heads ||= s.toast ?? '' })
+  expect(heads).toMatch(/^Claude cache goes cold in (4|5)m \(15\dk of context at risk\)\. Reply before then/)
+  expect(shown(s)).toMatch(/cache cold(, next turn rebuilds)? 15\dk/)
+  play(s, s.turn())
+  expect(shown(s)).toMatch(/cache cold · rebuilt 15\dk · API \$1\.\d\d · \dx recent/)
+  // The fact that matters has to survive a phone's width, too.
+  expect(shown(s, 60)).toMatch(/cache cold · rebuilt 15\dk/)
+})
+
+test('a reply before the cache lapses keeps the turn cheap', () => {
+  const s = make()
+  play(s, s.turn())
+  for (const beat of s.lunch()) { s.pass(beat.secs ?? 0); beat.run?.(); if (s.told.sum === 'reply') break }
+  play(s, s.turn())
+  expect(shown(s)).not.toContain('cache cold')
+})
+
+test('failed edits show on the spinner, in a toast and on the receipt', () => {
+  const s = make()
+  const seen = new Set<string>()
+  play(s, s.fails(), () => { seen.add(shown(s)); if (s.toast) seen.add(s.toast) })
+  const all = [...seen].join('\n')
+  expect(all).toContain('⚠ 3× Edit failures on table.ts')
+  expect(all).toContain('⚠ 3× Edit failures in a row on table.ts · worth a look')
+  expect(shown(s)).toContain('3 failed Edit calls')
+})
+
+test('reading logs counts down to a compaction, then the receipt keeps before and after', () => {
+  const s = make()
+  play(s, s.reads())
+  expect(shown(s)).toMatch(/\+90k context/)
+  play(s, s.reads())
+  expect(shown(s)).toMatch(/compacts in ~\d turns|compacts soon/)
+  while (s.ctx < COMPACTS_AT * 0.97) play(s, s.reads())
+  play(s, s.turn())
+  expect(shown(s)).toMatch(/compacted 4\d\dk → 31k/)
+})
+
+test('nothing is ever wider than the screen, at any width a visitor can drag to', () => {
+  for (const columns of [44, 52, 60, 72, 80, 100, 120]) {
+    const s = make()
+    const check = () => {
+      const { lines, toast } = s.screen(columns, 26, time)
+      expect(lines.length).toBe(26)
+      for (const line of [...lines, ...(toast ?? [])]) expect(width(text(line))).toBeLessThanOrEqual(columns)
+    }
+    for (const script of ['turn', 'fails', 'reads', 'reads', 'reads', 'lunch', 'turn'] as const) play(s, s[script](), check)
+  }
+})
+
+test('the week is always on pace to run out before its reset, on any day', () => {
+  for (let day = 0; day < 14; day++) {
+    for (const hour of [0, 7, 15, 17, 23]) {
+      const s = new Session(NOW + day * 86400 + hour * 3600, () => 480)
+      expect(s.screen(100, 26, time).lines.map(text).join('\n')).toMatch(/wk \d+%!.*\n.*wk full in ~.*back \w{3} 16:00/)
+    }
+  }
+})
+
+test('prices: forty times more to write a token than to read it', () => {
+  expect(dollars({ read: 1e6, write: 0, output: 0 })).toBeCloseTo(0.2)
+  expect(dollars({ read: 0, write: 1e6, output: 0 })).toBeCloseTo(8)
+})
