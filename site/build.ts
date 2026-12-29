@@ -61,10 +61,10 @@ const values: Record<string, string> = {
   'command.html': COMMAND.split(' ').map(word => `<span class="nb">${word}</span>`).join(' '),
   js: await put('page', 'js', await js.outputs[0]!.text()),
   css: await put('style', 'css', fill(css, fonts)),
-  'screen.wide': rowsHtml(s.screen(120, 16, at.time).lines), 'screen.thin': rowsHtml(s.screen(PHONE, 16, at.time).lines),
+  'screen.wide': rowsHtml(s.screen(120, 15, at.time).lines), 'screen.thin': rowsHtml(s.screen(PHONE, 13, at.time).lines),
   said: esc(s.told.say), bill: billRows(bills), 'line.bill': rowsHtml(bills.line(PHONE)),
   week: weekSvg(wk, 330, at), 'line.week': rowsHtml(wk.line(PHONE)),
-  'guard.json': esc(`"guard": {\n  "rules": [\n${GUARD.rules.map(r => `    ${JSON.stringify(r).replace(/([:,])/g, '$1 ').replace('{', '{ ').replace('}', ' }')}`).join(',\n')}\n  ]\n}`),
+  'guard.json': esc(`"guard": {\n  "rules": [\n${GUARD.rules.map(r => `    ${JSON.stringify(r).replace(/([:,])/g, '$1 ').replace('{', '{ ').replace('}', ' }').replace(', "unless', ',\n      "unless')}`).join(',\n')}\n  ]\n}`),
   'guard.reads': guardReads().map(line => `<li>${esc(line)}</li>`).join(''),
   compare: compareHtml(),
 }

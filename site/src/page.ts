@@ -41,7 +41,8 @@ function measure(): void {
   most = Math.min(132, Math.floor(room / cell))
   columns = phone.matches ? most : Math.min(chosen || 120, most)
   const height = phone.matches ? Math.round(size * 1.42) : 22
-  rows = phone.matches ? 16 : Math.max(15, Math.min(20, Math.floor((innerHeight - 436) / 22)))
+  // Few enough that a phone's first screen holds buttons, and a laptop's the first words of the caption.
+  rows = phone.matches ? 13 : Math.max(15, Math.min(20, Math.floor((innerHeight - 560) / 22)))
   glass.style.setProperty('--fs', `${size}px`)
   glass.style.setProperty('--lh', `${height}px`)
   $('.machine').style.setProperty('--cell', `${cell}px`)

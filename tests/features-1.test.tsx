@@ -1,7 +1,7 @@
 // The mod-only features end to end, through the engine's own dispatch (part 1 of 4). The runner runs files side
 // by side and stops any one of them at 600 s, so these are kept in parts of about equal length.
 import { expect, test } from 'claude-code/testing'
-import { NOW, ISO, COMPACTED, USAGE_ARGS, world, start, turn, ESC, feedServer, HINT_PROPS, GUARD, engineBelow, step, spawn, measure, hintBelow, typed, stepResult, outOfRereads, resumed, line2Has } from './world'
+import { NOW, ISO, COMPACTED, USAGE_ARGS, world, start, turn, ESC, feedServer, HINT_PROPS, GUARD, engineBelow, step, spawn, measure, hintBelow, typed, stepResult, resumed, line2Has } from './world'
 
 test('each turn closes with its receipt, right after Claude Code\'s own words', { timeoutMs: 180_000 }, async ($, on) => {
   const w = world(on)
@@ -1414,12 +1414,4 @@ test('0.20: a cold rebuild says on its receipt why keep-warm did not keep the ca
   await w.clock.advance(1000)
   const day = Object.entries(kept).find(([key]) => key.startsWith('d:'))?.[1] as { coldWhy?: Record<string, number> } | undefined
   expect(day?.coldWhy).toEqual({ 'out of re-reads': 1 })
-})
-
-test('0.21: out of re-reads, keep-warm compacts the idle conversation once, while its cache is still warm', { timeoutMs: 180_000 }, async ($, on) => {
-  expect((await outOfRereads($, on, { after: '45m', max: 1 })).length).toBe(1)
-})
-
-test('0.21: with compact: false keep-warm lets the cache lapse as before', { timeoutMs: 180_000 }, async ($, on) => {
-  expect((await outOfRereads($, on, { after: '45m', max: 1, compact: false })).length).toBe(0)
 })

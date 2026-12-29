@@ -1,0 +1,52 @@
+# Facts about this project, for people and tools. The README is the guide.
+id: g-line
+name: g-line
+summary: A Claude Code mod that writes a receipt on every turn and keeps the cache, context and usage windows under the prompt.
+audience: People who work in Claude Code all day
+owner: lifeofgurpreet
+status: live
+visibility: public
+repo:
+  github: lifeofgurpreet/g-line
+  branch: main
+  checkout: /data/projects/g-line
+urls:
+  live: https://gline.lifeofgurpreet.com/
+  demo: https://gline.lifeofgurpreet.com/dashboard
+  version: https://gline.lifeofgurpreet.com/version.json
+  health: https://gline.lifeofgurpreet.com/health
+  releases: https://github.com/lifeofgurpreet/g-line/releases
+hosting:
+  platform: Cloudflare Workers, static files only
+  worker: g-line-site
+  config: site/wrangler.jsonc
+deploy:
+  how: "After a push to main: cd site && bun install --frozen-lockfile && bun build.ts && bunx wrangler@4.177.0 deploy. The mod itself has no deploy: people install and update it from main."
+  rollback: "cd site && bunx wrangler@4.177.0 rollback, or build and deploy an older commit"
+data:
+  - what: the page's
+    where: nowhere. No database, cookies or analytics; the session it plays and the sample dashboard are made up
+    backup: not needed, it is built from this repository
+  - what: the mod's figures and settings
+    where: the person's own machine, in Claude Code's plugin store and ~/.cache/g-line (README, Privacy and what it runs)
+    backup: none, the figures expire after 35 days
+# The page and the mod use no secrets. Deploying needs a Cloudflare token from the owner's vault.
+secrets: []
+services:
+  - name: Cloudflare Workers
+    use: Serves the page
+    if_down: The page is away. The mod and its install are not affected
+  - name: GitHub
+    use: The source, the plugin marketplace people install from, and the optional headlines file on the pulse branch
+    if_down: Nobody can install or update until it is back. Installed copies keep working
+commands:
+  install: "/plugin install g-line --marketplace lifeofgurpreet/g-line"
+  validate: claude plugin validate .
+  test: claude plugin test .
+  test_page: cd site && bun test ./test
+  run: claude --plugin-dir .
+  run_page: cd site && bun build.ts && bunx wrangler@4.177.0 dev
+verified:
+  at: 2026-12-29
+  commit: 13a7c16034b40d96a3a62cf5926909c90f4e99a6
+  by: GoldenBison

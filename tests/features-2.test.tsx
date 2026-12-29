@@ -1,7 +1,15 @@
 // The mod-only features end to end, through the engine's own dispatch (part 2 of 4). The runner runs files side
 // by side and stops any one of them at 600 s, so these are kept in parts of about equal length.
 import { expect, test } from 'claude-code/testing'
-import { NOW, COMPACTED, USAGE_ARGS, world, start, turn, GUARD, engineBelow, step, measure, hintBelow, typed, bigIdle, shrunkIdle, cacheShown, RESUMED, resumed, line2Has, stages, holdWrites } from './world'
+import { NOW, COMPACTED, USAGE_ARGS, world, start, turn, GUARD, engineBelow, step, measure, hintBelow, typed, outOfRereads, bigIdle, shrunkIdle, cacheShown, RESUMED, resumed, line2Has, stages, holdWrites } from './world'
+
+test('0.21: out of re-reads, keep-warm compacts the idle conversation once, while its cache is still warm', { timeoutMs: 180_000 }, async ($, on) => {
+  expect((await outOfRereads($, on, { after: '45m', max: 1 })).length).toBe(1)
+})
+
+test('0.21: with compact: false keep-warm lets the cache lapse as before', { timeoutMs: 180_000 }, async ($, on) => {
+  expect((await outOfRereads($, on, { after: '45m', max: 1, compact: false })).length).toBe(0)
+})
 
 test('with compact: false keep-warm stands aside where Claude Code compacts an idle conversation itself', { timeoutMs: 180_000 }, async ($, on) => {
   // A session on this account was seen compacting while idle an hour ago.
@@ -312,4 +320,45 @@ test('/g-line guard simulate tries the rules with no quota spent, and a headless
   await w.clock.advance(16 * 60_000)
   expect(await $.prompt.submit(typed('after'))).toEqual({ text: 'after' })
   expect(w.toasts.some(t => t === '◆ guard · simulation over, real readings again')).toBe(true)
+})
+
+test('keep-warm keeps only the session typed in last on its account, and shows what its re-reads cost', { timeoutMs: 180_000 }, async ($, on) => {
+  const kept: Record<string, unknown> = {}
+  const w = world(on, {}, kept)
+  w.config = { guard: { keep_warm: true } }
+  engineBelow(on)
+  hintBelow(on)
+  let forks = 0
+  on('model.fork', () => {
+    forks += 1
+    w.usage.cost += 0.04
+    return { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 100_000, cache_creation_input_tokens: 0 } } } as never
+  })
+  await start($)
+  await measure($, w, 40)
+  await $.prompt.submit(typed('go'))
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer', usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  expect(kept['touched:machine']).toEqual({ session: 'session-1', at: expect.any(Number) })
+  // The person types in another session on the same account: this one isn't kept.
+  kept['touched:machine'] = { session: 'session-2', at: 0 }
+  await w.clock.advance(50 * 60_000)
+  expect(forks).toBe(0)
+  // Back here: the next idle stretch is kept, and line 2 and the pane say what it cost.
+  await $.prompt.submit(typed('back'))
+  await $.turn.start({ text: 'back', turnId: 't2' })
+  await step($, 't2', 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't2', reason: 'answer', usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  await w.clock.advance(49 * 60_000)
+  expect(forks).toBe(1)
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+    props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 200, rows: 40 } })
+  expect(await ui.find({ type: 'Text', text: /^kept warm 1\/\d · \$0\.04, compaction on hold$/ })).toBeDefined()
+  await ui.unmount()
+  await $.command.run({ command: 'g-line', args: '' } as never)
+  const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+    props: { bodyColumns: 140 } as never, viewport: { columns: 160, rows: 60 } })
+  expect(await pane.find({ type: 'Text', text: /kept warm 1× \(\$0\.04\)/ })).toBeDefined()
+  await pane.unmount()
 })

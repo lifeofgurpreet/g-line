@@ -2,48 +2,7 @@
 // by side and stops any one of them at 600 s, so these are kept in parts of about equal length.
 import { expect, test } from 'claude-code/testing'
 import type { On } from 'claude-code'
-import { NOW, ISO, HOLD, COMPACTED, SUMMARY, USAGE_ARGS, sharedRow, LEASE, shell, world, start, turn, feedServer, HINT_PROPS, GUARD, engineBelow, step, spawn, measure, hintBelow, typed, outOfRereads, line2Has, stages, holdWrites } from './world'
-
-test('keep-warm keeps only the session typed in last on its account, and shows what its re-reads cost', { timeoutMs: 180_000 }, async ($, on) => {
-  const kept: Record<string, unknown> = {}
-  const w = world(on, {}, kept)
-  w.config = { guard: { keep_warm: true } }
-  engineBelow(on)
-  hintBelow(on)
-  let forks = 0
-  on('model.fork', () => {
-    forks += 1
-    w.usage.cost += 0.04
-    return { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 100_000, cache_creation_input_tokens: 0 } } } as never
-  })
-  await start($)
-  await measure($, w, 40)
-  await $.prompt.submit(typed('go'))
-  await $.turn.start({ text: 'go', turnId: 't1' })
-  await step($, 't1', 0, 'high')
-  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer', usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
-  expect(kept['touched:machine']).toEqual({ session: 'session-1', at: expect.any(Number) })
-  // The person types in another session on the same account: this one isn't kept.
-  kept['touched:machine'] = { session: 'session-2', at: 0 }
-  await w.clock.advance(50 * 60_000)
-  expect(forks).toBe(0)
-  // Back here: the next idle stretch is kept, and line 2 and the pane say what it cost.
-  await $.prompt.submit(typed('back'))
-  await $.turn.start({ text: 'back', turnId: 't2' })
-  await step($, 't2', 0, 'high')
-  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't2', reason: 'answer', usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
-  await w.clock.advance(49 * 60_000)
-  expect(forks).toBe(1)
-  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
-    props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 200, rows: 40 } })
-  expect(await ui.find({ type: 'Text', text: /^kept warm 1\/\d · \$0\.04, compaction on hold$/ })).toBeDefined()
-  await ui.unmount()
-  await $.command.run({ command: 'g-line', args: '' } as never)
-  const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
-    props: { bodyColumns: 140 } as never, viewport: { columns: 160, rows: 60 } })
-  expect(await pane.find({ type: 'Text', text: /kept warm 1× \(\$0\.04\)/ })).toBeDefined()
-  await pane.unmount()
-})
+import { NOW, ISO, HOLD, COMPACTED, SUMMARY, USAGE_ARGS, sharedRow, LEASE, shell, world, start, turn, feedServer, HINT_PROPS, GUARD, engineBelow, step, spawn, measure, hintBelow, typed, outOfRereads, resumed, line2Has, stages, holdWrites, CONFIG, movingWorld, nearlyFull, paneText, heldAt } from './world'
 
 test('keep-warm skips a session whose model changed since the last request', { timeoutMs: 180_000 }, async ($, on) => {
   const w = world(on)
@@ -848,4 +807,272 @@ test('0.29: with no tz set, times follow the zone the system keeps its clock in,
   // The wall clock's time, with nothing after it: it is this machine's own.
   expect(await ui.find({ type: 'Text', text: new RegExp(`^5h resets in 19m \\((\\w{3} )?${wall}\\)$`) })).toBeDefined()
   await ui.unmount()
+})
+
+test('0.29: a config.json that stops reading mid-session keeps its last good guard rules in force, and says so', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  engineBelow(on)
+  hintBelow(on)
+  let mtime = 1
+  on('fs.stat', () => ({ value: { kind: 'file', size: 10, mtimeMs: mtime, isLink: false } }) as never)
+  w.config = { guard: { rules: [{ left: 10, stop: true }] } }
+  await start($)
+  expect(await heldAt($, w, 95)).toMatch(/5% of the 5-hour window left/)
+  // A save with a trailing comma.
+  w.files[CONFIG] = '{ "guard": { "rules": [ { "left": 10, "stop": true } ] }, }'
+  mtime = 2
+  await w.clock.advance(15_000)
+  expect(w.toasts.filter(t => /^g-line: config\.json isn't valid JSON \(.+\)\. Its last good settings stay in force until it is fixed\.$/.test(t))).toHaveLength(1)
+  // The stop still refuses: the guard didn't go quiet over a comma.
+  expect(await heldAt($, w, 96, 'another')).toMatch(/4% of the 5-hour window left/)
+  // Said once, not on every beat while it stays broken.
+  await w.clock.advance(60_000)
+  expect(w.toasts.filter(t => t.includes('isn\'t valid JSON'))).toHaveLength(1)
+  expect((await paneText($)).some(row => /^config\.json isn't valid JSON .*: its last good settings stay in force$/.test(row))).toBe(true)
+  await $.command.run({ command: 'g-line', args: 'guard' } as never)
+  expect(w.toasts.at(-1)).toMatch(/config\.json isn't valid JSON .*: its last good settings stand\./)
+  // Fixed: said, and the pane row goes.
+  delete w.files[CONFIG]
+  w.config = { guard: { rules: [{ left: 10, stop: true }] } }
+  mtime = 3
+  await w.clock.advance(15_000)
+  expect(w.toasts).toContain('g-line: your config reads again; its settings are in force.')
+  expect((await paneText($)).some(row => row.includes('isn\'t valid JSON'))).toBe(false)
+})
+
+test('0.29: a config.json broken from the first read says its settings, guard rules included, are not in force', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  engineBelow(on)
+  hintBelow(on)
+  let mtime = 1
+  on('fs.stat', () => ({ value: { kind: 'file', size: 10, mtimeMs: mtime, isLink: false } }) as never)
+  w.files[CONFIG] = '{ "guard": { "rules": [ { "left": 10, "stop": true } ] }, }'
+  await start($)
+  expect(w.toasts.filter(t => /^g-line: config\.json isn't valid JSON \(.+\)\. Its settings are NOT in force, guard rules included, until it is fixed\.$/.test(t))).toHaveLength(1)
+  // Nothing to fall back on: the prompt goes, and the person was told why.
+  expect(await heldAt($, w, 97)).toBeUndefined()
+  expect((await paneText($)).some(row => /^config\.json isn't valid JSON .*: its settings are not in force, guard rules included$/.test(row))).toBe(true)
+  // Fixed: the rules act from the next beat, and that is said.
+  delete w.files[CONFIG]
+  w.config = { guard: { rules: [{ left: 10, stop: true }] } }
+  mtime = 2
+  await w.clock.advance(15_000)
+  expect(w.toasts).toContain('g-line: your config reads again; its settings are in force.')
+  expect(await heldAt($, w, 97, 'again')).toMatch(/3% of the 5-hour window left/)
+})
+
+test('0.29: a config.json that is JSON but not an object is said, not taken for an empty file', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  hintBelow(on)
+  w.files[CONFIG] = '[ { "guard": { "rules": [ { "left": 10, "stop": true } ] } } ]'
+  await start($)
+  expect(w.toasts.some(t => t.startsWith('g-line: config.json isn\'t valid JSON (not a JSON object).'))).toBe(true)
+})
+
+test('0.29: a guard rule an edit makes unreadable mid-session is said as it happens', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  engineBelow(on)
+  hintBelow(on)
+  let mtime = 1
+  on('fs.stat', () => ({ value: { kind: 'file', size: 10, mtimeMs: mtime, isLink: false } }) as never)
+  w.config = { guard: { rules: [{ left: 10, stop: true }] } }
+  await start($)
+  const before = w.toasts.length
+  w.config = { guard: { rules: [{ left: 'ten', stop: true }] } }
+  mtime = 2
+  await w.clock.advance(15_000)
+  expect(w.toasts.slice(before).filter(t => t.startsWith('g-line guard left out what it couldn\'t read:'))).toHaveLength(1)
+  await w.clock.advance(60_000)
+  expect(w.toasts.slice(before).filter(t => t.startsWith('g-line guard left out'))).toHaveLength(1)
+})
+
+test('0.29: after /clear line 2 drops the old conversation\'s compaction forecast', { timeoutMs: 180_000 }, async ($, on) => {
+  const ids = { now: 'session-1' }
+  const w = movingWorld(on, ids)
+  nearlyFull(on)
+  hintBelow(on)
+  await start($)
+  w.usage.tokens = 700_000
+  for (let i = 1; i <= 4; i++) await turn($, w, i, { grow: 40_000 })
+  await w.clock.advance(1000)
+  expect(await line2Has($, /^compacts in ~\d+ turns$/)).toBe(true)
+  await $.session.end({ reason: 'clear', sessionId: 'session-1', resume: {} } as never)
+  ids.now = 'session-2'
+  w.usage.tokens = 20_000
+  w.usage.percent = 2
+  await w.clock.advance(1000)
+  expect(await line2Has($, /compact/)).toBe(false)
+  // The new conversation's files go under its own id.
+  await w.clock.advance(15_000)
+  expect(w.writes.at(-1)?.path).toBe('/home/someone/.cache/glanceline/live/session-2')
+})
+
+test('0.29: after /resume in the same process, g-line reads and writes the resumed conversation\'s files, not the old one\'s', { timeoutMs: 180_000 }, async ($, on) => {
+  const ids = { now: 'session-1' }
+  const w = movingWorld(on, ids)
+  w.config = { export_state: true }
+  hintBelow(on)
+  await start($)
+  await w.clock.advance(15_000)
+  await $.session.end({ reason: 'resume', sessionId: 'session-1', resume: {} } as never)
+  ids.now = 'session-2'
+  // hooks.json's SessionStart command left the resumed conversation's figures under its id.
+  w.files['/home/someone/.cache/g-line/resume/session-2.json'] = JSON.stringify({ at: NOW + 15, since: 600, context: 180_000, expired: false })
+  const n = w.writes.length
+  await w.clock.advance(30_000)
+  const paths = new Set(w.writes.slice(n).map(x => x.path))
+  expect(paths.has('/home/someone/.cache/glanceline/live/session-2')).toBe(true)
+  expect(paths.has('/home/someone/.cache/g-line/state/session-2.json')).toBe(true)
+  expect([...paths].some(p => p.includes('session-1'))).toBe(false)
+  expect(w.files['/home/someone/.cache/g-line/resume/session-2.json']).toBeUndefined()
+  expect(await line2Has($, /^cache warm/)).toBe(true)
+  // A compaction of the resumed conversation is noted under its id, and read.
+  w.files['/home/someone/.cache/g-line/compacted/session-2.json'] = JSON.stringify({ at: NOW + 60, trigger: 'manual' })
+  await w.clock.advance(15_000)
+  expect(w.files['/home/someone/.cache/g-line/compacted/session-2.json']).toBeUndefined()
+})
+
+test('0.29: another conversation under the process that no event announced is found by its id on the next beat', { timeoutMs: 180_000 }, async ($, on) => {
+  const ids = { now: 'session-1' }
+  const w = movingWorld(on, ids)
+  nearlyFull(on)
+  hintBelow(on)
+  await start($)
+  w.usage.tokens = 700_000
+  for (let i = 1; i <= 4; i++) await turn($, w, i, { grow: 40_000 })
+  await w.clock.advance(1000)
+  expect(await line2Has($, /^compacts in ~\d+ turns$/)).toBe(true)
+  ids.now = 'session-3'
+  w.usage.tokens = 20_000
+  await w.clock.advance(15_000)
+  expect(await line2Has($, /compact/)).toBe(false)
+  await w.clock.advance(15_000)
+  expect(w.writes.at(-1)?.path).toBe('/home/someone/.cache/glanceline/live/session-3')
+})
+
+test('0.29: after /model the cache reads cold, with what the next turn rebuilds; switching back reads warm again', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  engineBelow(on)
+  hintBelow(on)
+  await start($)
+  await measure($, w, 40)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer', usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  expect(await line2Has($, /^cache warm/)).toBe(true)
+  w.model = 'claude-sonnet-5-5'
+  await w.clock.advance(15_000)
+  expect(await line2Has($, /^Sonnet/)).toBe(true)
+  expect(await line2Has($, /^cache cold \(model changed\), next turn rebuilds 100k$/)).toBe(true)
+  expect(await line2Has($, /^cache warm/)).toBe(false)
+  w.model = undefined
+  await w.clock.advance(15_000)
+  expect(await line2Has($, /^cache warm/)).toBe(true)
+})
+
+test('0.29: with a rule naming an account, the account is read once every two minutes, never twice in a beat', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { account_command: ['acct'], guard: { rules: [{ left: 10, stop: true, accounts: ['team@example.com'] }] } }
+  const at: number[] = []
+  w.run = argv => {
+    if (argv[0] !== 'acct') return undefined
+    at.push(Math.round(w.clock.now() / 1000 - NOW))
+    return { value: { exitCode: 0, stdout: 'team@example.com\n', stderr: '' } }
+  }
+  engineBelow(on)
+  await start($)
+  const first = at.length
+  await w.clock.advance(20 * 60_000)
+  const runs = at.slice(first)
+  expect(runs).toHaveLength(10)
+  expect(new Set(runs).size).toBe(runs.length)
+})
+
+test('0.29: idle sessions on one account don\'t rewrite the shared usage readings every beat', { timeoutMs: 180_000 }, async ($, on) => {
+  const raw: Record<string, unknown> = {}
+  let writes = 0
+  const kept = new Proxy(raw, {
+    set(target, key, value) {
+      if (String(key).startsWith('g-line-limits:v2:team@example.com:')) writes += 1
+      return Reflect.set(target, key, value)
+    },
+  })
+  const w = world(on, {}, kept)
+  w.config = { account_command: ['acct'] }
+  w.run = argv => (argv[0] === 'acct' ? { value: { exitCode: 0, stdout: 'team@example.com\n', stderr: '' } } : undefined)
+  engineBelow(on)
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'high')
+  await measure($, w, 40)
+  await w.clock.advance(15_000)
+  writes = 0
+  await w.clock.advance(20 * 15_000)
+  expect(writes).toBeLessThanOrEqual(1)
+  expect((sharedRow(raw, 'team@example.com') as { limits: { percentUsed: number }[] }).limits[0]?.percentUsed).toBe(40)
+})
+
+test('0.29: an account_command that keeps failing is said once, listed in the pane, and the row goes when it answers again', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { account_command: ['acct'] }
+  let failing = true
+  w.run = argv => (argv[0] === 'acct'
+    ? { value: failing ? { exitCode: 127, stdout: '', stderr: 'acct: not found' } : { exitCode: 0, stdout: 'team@example.com\n', stderr: '' } }
+    : undefined)
+  engineBelow(on)
+  hintBelow(on)
+  await start($)
+  await w.clock.advance(5 * 60_000)
+  const said = w.toasts.filter(t => t.startsWith('g-line: account_command failed 3 times (exit 127)'))
+  expect(said).toHaveLength(1)
+  expect((await paneText($)).some(row => /^not working: account_command · exit 127 · \d+ times running/.test(row))).toBe(true)
+  failing = false
+  await w.clock.advance(2 * 60_000)
+  expect((await paneText($)).some(row => row.startsWith('not working: account_command'))).toBe(false)
+  expect(w.toasts.filter(t => t.startsWith('g-line: account_command failed'))).toHaveLength(1)
+})
+
+test('0.29: a usage_command that keeps failing is said once and listed in the pane', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { account_command: ['acct'], usage_command: ['use'] }
+  w.run = argv => (argv[0] === 'acct' ? { value: { exitCode: 0, stdout: 'team@example.com\n', stderr: '' } }
+    : argv[0] === 'use' ? { value: { exitCode: 2, stdout: '', stderr: 'offline' } } : undefined)
+  engineBelow(on)
+  await start($)
+  await w.clock.advance(8 * 60_000)
+  expect(w.toasts.filter(t => t.startsWith('g-line: usage_command failed 3 times (exit 2)'))).toHaveLength(1)
+  expect((await paneText($)).some(row => row.startsWith('not working: usage_command · exit 2'))).toBe(true)
+})
+
+test('0.29: a store read that throws for one key leaves line 2, the other sessions and keep-warm going', { timeoutMs: 180_000 }, async ($, on) => {
+  const raw: Record<string, unknown> = { 's:broken': { at: NOW * 1000, state: 'idle', since: NOW * 1000 } }
+  const kept = new Proxy(raw, {
+    get(target, key) {
+      if (key === 's:broken') throw new Error('store busy')
+      return Reflect.get(target, key)
+    },
+  })
+  const w = world(on, {}, kept)
+  w.config = { guard: { keep_warm: { after: '45m', max: 2, min_context: '50k' } } }
+  engineBelow(on)
+  hintBelow(on)
+  let forks = 0
+  on('model.fork', () => {
+    forks += 1
+    return { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 100_000, cache_creation_input_tokens: 0 } } } as never
+  })
+  await start($)
+  await measure($, w, 40)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer', usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  await w.clock.advance(15_000)
+  expect(raw['s:session-1']).toBeDefined()
+  expect(await line2Has($, /^Opus 5\.5/)).toBe(true)
+  await w.clock.advance(49 * 60_000)
+  expect(forks).toBe(1)
+  // Another session on this machine waits on its person: one entry that can't be read hides only itself.
+  raw['s:other'] = { at: w.clock.now(), state: 'waiting', since: w.clock.now() }
+  await w.clock.advance(15_000)
+  expect(await line2Has($, /waiting/)).toBe(true)
 })

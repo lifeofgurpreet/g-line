@@ -63,14 +63,18 @@ test('reading logs counts down to a compaction, then the receipt keeps before an
 test('nothing is ever wider than the screen, at any width a visitor can drag to', () => {
   for (const columns of [44, 52, 60, 72, 80, 100, 120]) {
     const s = make()
-    const check = () => {
+    // Most rows stay from one beat to the next, so each distinct row is measured once.
+    const rows = new Set<string>()
+    const collect = () => {
       const { lines, toast } = s.screen(columns, 26, time)
       expect(lines.length).toBe(26)
-      for (const line of [...lines, ...(toast ?? [])]) expect(width(text(line))).toBeLessThanOrEqual(columns)
+      for (const line of [...lines, ...(toast ?? [])]) rows.add(text(line))
     }
-    for (const script of ['turn', 'fails', 'reads', 'reads', 'reads', 'lunch', 'turn'] as const) play(s, s[script](), check)
+    for (const script of ['turn', 'fails', 'reads', 'reads', 'reads', 'lunch', 'turn'] as const) play(s, s[script](), collect)
+    expect(rows.size).toBeGreaterThan(50)
+    expect([...rows].filter(row => width(row) > columns)).toEqual([])
   }
-})
+}, 30_000)
 
 test('the week is always on pace to run out before its reset, on any day', () => {
   for (let day = 0; day < 14; day++) {

@@ -184,7 +184,7 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
   .cmd button { padding: 0 10px; min-width: 76px }
   .json { font-size: 15px; padding-left: 10px }
   .get { gap: 8px }
-  .plate .long { display: none }
+  .long, .hero .fine { display: none }
   .machine { width: 100%; border-radius: 0; padding: 0 }
   .plate { padding: 0 10px; height: 36px; gap: 10px; font-size: 15px }
   .ruler, .edge { display: none }
