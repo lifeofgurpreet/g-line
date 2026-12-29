@@ -30,7 +30,7 @@ export const dollars = (u: Usage) => (u.read * PRICE.read + u.write * PRICE.writ
 
 export type Paint = 'dim' | 'rule' | 'white' | 'code' | 'mode' | 'you' | Tone
 /** A run of text: its colour, weight, and the figure it is (so a tap can explain it). */
-export type Span = { t: string; c?: Paint; b?: boolean; k?: string }
+export type Span = { t: string; c?: Paint; b?: boolean; k?: string; fresh?: boolean }
 export type Line = Span[]
 
 export type Entry =
@@ -166,7 +166,8 @@ export class Session {
   get cold(): boolean { return this.warmFor <= 0 }
 
   payload(): Payload {
-    const window = (used: number, resets_at: number): Window => ({ used_percentage: Math.floor(used), resets_at, observed_at: this.now, source: 'engine' })
+    // Claude Code hears how full the windows are with each response, so while nobody asks anything the readings age.
+    const window = (used: number, resets_at: number): Window => ({ used_percentage: Math.floor(used), resets_at, observed_at: this.cacheAt, source: 'engine' })
     return {
       model: { id: 'claude-opus-5-6', display_name: 'Opus 5.6' }, effort: { level: 'high' },
       context_window: { used_percentage: (this.ctx / WINDOW) * 100, context_window_size: WINDOW, total_input_tokens: this.ctx },
@@ -335,8 +336,8 @@ export class Session {
     for (let i = 0; i < 22; i++) yield { wait: 150, secs: 3 }
     yield { wait: 80, run: () => { s.toast = undefined } }
     while (!s.cold) yield { wait: 80, secs: 12 }
+    s.told = { say: 'The cache has gone cold. Line 2 says what your next turn will rebuild. Run one and read its receipt.' }
     for (let i = 0; i < 12; i++) yield { wait: 60, secs: 55 }
-    yield { wait: 80, run: () => { s.told = { say: 'The cache has gone cold. Line 2 says what your next turn will rebuild. Run one and read its receipt.' } } }
   }
 
   /** The screen: the transcript's tail over the prompt box and the lines under it. */
@@ -356,7 +357,7 @@ export class Session {
         if (e.out) above.push(...indent(wrap(e.out, columns - 6), [{ t: '  ⎿  ', c: 'dim' }], '     ').map(row => row.map(span => ({ ...span, c: e.bad ? 'bad' as Paint : 'dim' as Paint }))))
       } else if (e.kind === 'say') above.push([], ...indent(wrap(e.text, columns - 3), [{ t: '● ', c: 'white' }], '  '))
       else if (e.kind === 'note') above.push([], [{ t: `✻ ${e.text}`, c: 'dim' }])
-      else above.push([], closing(e.word, e.ms, e.receipt, columns, time).map(span => (e.fresh && span.k ? { ...span, k: 'fresh' } : span)))
+      else above.push([], closing(e.word, e.ms, e.receipt, columns, time).map(span => (e.fresh && span.k ? { ...span, fresh: true } : span)))
     }
     if (this.live) above.push([], this.spinner(columns))
     above.push([])
@@ -400,7 +401,7 @@ export function tell(r: Receipt, soon = false): string {
   if (r.cold) return `An hour away let the cache go cold, so all ${k(r.cacheWrite ?? 0)} tokens were written again. Warm, that turn costs about 20 cents.`
   if (r.compacted) return 'Claude Code compacted the conversation on its way into this turn. The receipt keeps the size before and after.'
   if ((r.failures ?? 0) > 1) return 'Three edits failed in a row. The spinner said so while it happened, and the receipt still does when you scroll back.'
-  if ((r.context ?? 0) >= 20_000) return `One log file put ${k(r.context ?? 0)} tokens into the conversation${soon ? '. Line 2 now counts the turns left before Claude Code compacts it' : ', and the receipt marks the turn that read it'}.`
+  if ((r.context ?? 0) >= 20_000) return `One log file put ${k(r.context ?? 0)} tokens into the conversation${soon ? '. Line 2 now counts the turns left before Claude Code compacts it (cmp)' : ', and the receipt marks the turn that read it'}.`
   return 'An ordinary turn: what it cost at API prices, and how much of its reading came from the prompt cache.'
 }
 

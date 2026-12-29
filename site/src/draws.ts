@@ -37,7 +37,8 @@ export function bill(minutes: number, context: number, at: At) {
     ratio: cost - usual >= 0.2 && cost / usual >= 3 ? cost / usual : undefined,
   } as Receipt
   // Wide enough for all of it. The page wraps it.
-  return { cold, items, cost, line: [closing('Baked', 9_000, receipt, 120, at.time)] }
+  const other = cold ? usual : dollars({ read: 0, write: context + NEW, output: ANSWER })
+  return { cold, items, cost, other, line: [closing('Baked', 9_000, receipt, 120, at.time)] }
 }
 
 /** The lines in whole cents, the first one taking up the rounding, so they add up to the total. */
@@ -49,6 +50,7 @@ const cents = (b: ReturnType<typeof bill>) => {
 export const billRows = (b: ReturnType<typeof bill>) => b.items.map(([what], i) =>
   `<div${i === 0 && b.cold ? ' class="hot"' : ''}><span>${what}</span><span>$${(cents(b)[i]! / 100).toFixed(2)}</span></div>`).join('')
   + `<div class="sum"><span>${b.cold ? 'cache cold' : 'cache warm'}</span><span>$${b.cost.toFixed(2)}</span></div>`
+  + `<div><span>the same turn, ${b.cold ? 'warm' : 'cold'}</span><span>$${b.other.toFixed(2)}</span></div>`
 
 // --------------------------------------------------------------- the cache
 
@@ -80,8 +82,9 @@ export function week(used: number, at: At) {
 
 /** The week as a strip of the roll: used so far, where that rate leads, and the days left with nothing. */
 export function weekSvg(w: ReturnType<typeof week>, px: number, at: At): string {
-  const H = 190
-  const [left, right, top, bottom] = [2, 2, 26, 28]
+  // The top holds two lines of words, so a week nearly used up doesn't write one over the other.
+  const H = 210
+  const [left, right, top, bottom] = [2, 2, 46, 28]
   const x = (f: number) => left + f * (px - left - right)
   const y = (pc: number) => top + (1 - pc / 100) * (H - top - bottom)
   const days = Array.from({ length: 8 }, (_, i) => {

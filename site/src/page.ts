@@ -184,7 +184,7 @@ edge.addEventListener('pointerdown', e => {
   edge.addEventListener('pointermove', move)
   edge.addEventListener('lostpointercapture', () => { edge.removeEventListener('pointermove', move); edge.classList.remove('held') }, { once: true })
   touched = true
-  print('Every figure you need stays at any width. What line 1 can\'t hold moves down to line 2.')
+  print('What line 1 can\'t hold moves to line 2, which takes more rows when it must. A receipt that doesn\'t fit loses its last figures. Here it\'s always printed whole.')
 })
 edge.addEventListener('keydown', e => {
   const by = { ArrowLeft: -2, ArrowRight: 2, Home: -999, End: 999 }[e.key]
@@ -193,21 +193,25 @@ edge.addEventListener('keydown', e => {
 
 // ---------------------------------------------------- what a figure means
 
-const MEANS: Record<string, string> = {
+const OLD = 'Claude Code hears how full your windows are with each response. This reading is from the last one, so g-line says how old it is.'
+const MEANS: Record<string, string | ((shown: string) => string)> = {
   context: 'How full the context window is, from the last response.',
-  five_hour: 'How much of the 5-hour window you have used.',
-  seven_day: 'How much of the week you have used. The ! means it runs out before it resets, at this rate.',
+  five_hour: shown => (/ old/.test(shown) ? OLD : 'How much of the 5-hour window you have used.'),
+  seven_day: shown => (/ old/.test(shown) ? OLD : `How much of the week you have used.${shown.includes('!') ? ' The ! means it runs out before it resets, at this rate.' : ''}`),
   model: 'The model and the effort of the last request.',
   cache: 'How long the prompt cache stays warm, and the tokens a cold one would cost you to write again.',
   five_hour_next: 'When the 5-hour window resets, on your clock.',
-  seven_day_next: 'When the week fills at the rate so far, and when it comes back.',
+  seven_day_next: shown => (/full/.test(shown) ? 'When the week fills at the rate so far, and when it comes back.' : 'When your week starts again, on your clock.'),
   compact: 'How many more turns like the last few before Claude Code compacts the conversation.',
   receipt: 'The receipt: what this turn cost, and anything unusual that made it cost that. "7x recent" compares it with your last few turns.',
   spinner: 'While a turn runs, the spinner counts its tools, its context and your 5-hour window.',
 }
 screen.addEventListener('click', e => {
-  const key = (e.target as Element).closest<HTMLElement>('[data-k]')?.dataset.k
-  if (key && MEANS[key]) { touched = true; print(MEANS[key]) }
+  const figure = (e.target as Element).closest<HTMLElement>('[data-k]')
+  const means = MEANS[figure?.dataset.k ?? '']
+  if (!means) return
+  touched = true
+  print(typeof means === 'string' ? means : means(figure!.textContent ?? ''))
 })
 
 // ----------------------------------------------------------- the sections

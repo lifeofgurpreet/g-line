@@ -3,6 +3,7 @@ import { width } from '../../hooks/core'
 import { DRAWS, bill, billRows } from '../src/draws'
 import { COMPACTS_AT, Session, dollars } from '../src/session'
 import type { Beat, Line } from '../src/session'
+import { rowsHtml } from '../src/term'
 
 const NOW = Date.parse('2026-12-29T14:20:00Z') / 1000
 const time = (ms: number) => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' })
@@ -47,7 +48,8 @@ test('a reply before the cache lapses keeps the turn cheap', () => {
 test('the lines of the bill add up to its total', () => {
   const at = { now: NOW, zone: () => 0, time }
   for (const minutes of [12, 70]) for (let k = 20; k <= 200; k++) {
-    const [total, ...lines] = [...billRows(bill(minutes, k * 1000, at)).matchAll(/\$(\d+)\.(\d\d)/g)].map(m => Number(m[1]) * 100 + Number(m[2])).reverse()
+    // Last comes what the same turn would have cost the other way.
+    const [, total, ...lines] = [...billRows(bill(minutes, k * 1000, at)).matchAll(/\$(\d+)\.(\d\d)/g)].map(m => Number(m[1]) * 100 + Number(m[2])).reverse()
     expect(lines.reduce((sum, cents) => sum + cents, 0)).toBe(total!)
   }
 })
@@ -107,4 +109,19 @@ test('the held prompt says what is left, when it lifts and the way past', () => 
 test('prices: forty times more to write a token than to read it', () => {
   expect(dollars({ read: 1e6, write: 0, output: 0 })).toBeCloseTo(0.2)
   expect(dollars({ read: 0, write: 1e6, output: 0 })).toBeCloseTo(8)
+})
+
+test('while you are away the usage readings age, as they do in a real session', () => {
+  const s = make()
+  s.pass(20 * 60)
+  expect(shown(s, 120)).not.toContain(' old')
+  s.pass(35 * 60)
+  expect(shown(s, 120)).toContain('5h last 31% · 55m old')
+  expect(shown(s, 120)).not.toContain('full in')
+})
+
+test('the newest receipt can be pressed like any other figure', () => {
+  const s = make()
+  play(s, s.turn())
+  expect(rowsHtml(s.screen(120, 26, time).lines)).toMatch(/<span class="[^"]*fresh"[^>]* data-k="receipt">API/)
 })

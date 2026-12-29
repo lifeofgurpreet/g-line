@@ -21,9 +21,10 @@
 - **Sends:** nothing, unless Pulse is on (one GET of a static file) or you turn on
   `claude_reads` (the snapshot goes into your conversation). With keep-warm in your `guard`,
   Claude Code sends your conversation again, through its own client, to re-read the cache.
-- **Changes:** nothing, unless you write `guard` rules: then a lower effort, a cheaper model for
-  new subagents, a held prompt, or with `resume` one prompt after a limit's reset, each as your
-  rule says and each shown.
+- **Changes:** the one shell variable above. Otherwise nothing, unless you write `guard` rules:
+  then a lower effort, a cheaper model for new subagents, a held prompt, with `end_turn` the end of
+  a running turn, or with `resume` one prompt after a limit's reset, each as your rule says and
+  each shown.
 - **Writes:** a one-line timestamp at `~/.cache/glanceline/live/<session id>`, only while Claude
   Code has a `statusLine` command, so an older one can step aside; with `export_state`,
   `~/.cache/g-line/state/<session id>.json` for other bars (when a figure changes, and otherwise

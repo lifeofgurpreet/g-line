@@ -50,7 +50,7 @@ const s = new Session(at.now, at.zone)
 for (const beat of s.turn()) { s.pass(beat.secs ?? 0); beat.run?.() }
 const PHONE = 63
 const wk = week(68, at)
-const bills = bill(12, 148_000, at)
+const bills = bill(70, 148_000, at)
 
 const js = await Bun.build({ entrypoints: [here('src/page.ts')], target: 'browser', minify: true })
 if (!js.success) throw new AggregateError(js.logs)

@@ -7,9 +7,9 @@ export const esc = (text: string) => text.replace(/[&<>"]/g, c => ESC[c]!)
 const cells = (text: string) => esc(text).replace(/[^\x20-\x7e\u2500-\u257f·×~]/g, c => (c === '…' || c === '→' ? `<i class="n">${c}</i>` : `<i>${c}</i>`))
 
 export function lineHtml(line: Line): string {
-  return line.map(({ t, c, b, k }) => {
-    const names = [c && `c-${c}`, b && 'b', k === 'caret' && 'caret', k === 'fresh' && 'fresh'].filter(Boolean).join(' ')
-    const part = k && k !== 'caret' && k !== 'fresh' && k !== 'you' ? ` data-k="${k}"` : ''
+  return line.map(({ t, c, b, k, fresh }) => {
+    const names = [c && `c-${c}`, b && 'b', k === 'caret' && 'caret', fresh && 'fresh'].filter(Boolean).join(' ')
+    const part = k && k !== 'caret' && k !== 'you' ? ` data-k="${k}"` : ''
     return names || part ? `<span${names ? ` class="${names}"` : ''}${part}>${cells(t)}</span>` : cells(t)
   }).join('')
 }

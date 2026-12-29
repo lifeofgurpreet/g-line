@@ -39,7 +39,7 @@ terminal.
 
 | | |
 | --- | --- |
-| [Guard](docs/guard.md) | Rules you write for a low usage window: lower the effort, start new subagents on a cheaper model, or hold new prompts. With no rules, g-line changes nothing |
+| [Guard](docs/guard.md) | Rules you write for a low usage window: lower the effort, start new subagents on a cheaper model, or hold new prompts. With no rules it does nothing |
 | [Keep-warm](docs/guard.md#keep-warm) | Re-reads an idle conversation's cache before its hour runs out, and shows what each re-read cost |
 | [Dashboard](docs/dashboard.md) | `/g-line dashboard` opens a local page: usage windows, sessions, two weeks of cost and rebuilds ([a sample](https://gline.lifeofgurpreet.com/dashboard)) |
 | [Pulse](docs/pulse.md) | AI headlines on a dim row under the prompt |

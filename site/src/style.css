@@ -143,7 +143,7 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 .lastroll { position: relative }
 .lastroll::before, .lastroll::after { content: ""; position: absolute; top: 0; bottom: 0; width: 14px; background: repeating-linear-gradient(45deg, var(--roll) 0 7px, #0000 7px 14px) }
 .lastroll::before { left: -48px } .lastroll::after { right: -48px }
-.week { height: 190px; overflow: hidden }
+.week { height: 210px; overflow: hidden }
 .week svg { display: block; font: 16px var(--mono) }
 .week text { fill: var(--soft) } .week .now { fill: var(--ink); font-weight: 700 } .week .loud { fill: #b3224a; font-weight: 700 }
 .week .base, .week .tick { stroke: var(--hair); fill: none; stroke-width: 2 }
