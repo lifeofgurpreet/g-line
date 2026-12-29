@@ -38,6 +38,32 @@ test('lunch raises the heads-up, goes cold, and the next receipt says what it re
   expect(s.screen(50, 26, () => '2:44 PM').lines.map(text).join('\n')).toMatch(/API \$1\.\d\d/)
 })
 
+test('the buttons end in any order, so a press never leaves the page running', () => {
+  const acts = ['turn', 'lunch', 'fails', 'reads'] as const
+  const stuck: string[] = []
+  for (const a of acts) for (const b of acts) for (const c of acts) {
+    const s = make()
+    let beats = 0
+    for (const act of [a, b, c]) for (const beat of s[act]()) {
+      s.pass(beat.secs ?? 0)
+      beat.run?.()
+      if (++beats > 1000) { stuck.push([a, b, c].join(', ')); break }
+    }
+  }
+  expect(stuck).toEqual([])
+})
+
+test('lunch with a cold cache says it is still cold', () => {
+  const s = make()
+  play(s, s.lunch())
+  const left = s.now
+  play(s, s.lunch())
+  expect(s.now - left).toBe(3600)
+  expect(s.told.say).toMatch(/^Another hour away\. A cold cache stays cold/)
+  expect(s.toast).toBeUndefined()
+  expect(s.cold).toBe(true)
+})
+
 test('a reply before the cache lapses keeps the turn cheap', () => {
   const s = make()
   play(s, s.turn())

@@ -328,14 +328,19 @@ export class Session {
     yield { wait: 120, run: () => { s.end('Crunched', 'The replay fell behind at 02:14, when the gauge sent the same hour twice.', 900) } }
   }
 
-  /** An hour and ten minutes away. The clock runs; the cache runs out. */
+  /** An hour and ten minutes away. The clock runs; the cache runs out. With a cache already cold there is no warning to wait for. */
   *lunch(): Generator<Beat> {
     const s = this
     s.toast = undefined
     s.seen()
+    if (s.cold) {
+      s.told = { say: 'Another hour away. A cold cache stays cold until a turn rebuilds it. Run one and read its receipt.' }
+      for (let i = 0; i < 24; i++) yield { wait: 60, secs: 150 }
+      return
+    }
     s.told = { say: 'You left for lunch. The cache countdown is running.' }
     while (s.warmFor > 330) yield { wait: 70, secs: Math.min(75, s.warmFor - 299) }
-    while (!s.toast) yield { wait: 90, secs: 10 }
+    while (!s.toast && !s.cold) yield { wait: 90, secs: 10 }
     yield { wait: 200, run: () => { s.told = { say: `Five minutes left, so g-line raises a notification. A reply now saves the cache. After that, the next turn writes all ${k(s.ctx)} tokens again.`, sum: 'reply' } } }
     for (let i = 0; i < 22; i++) yield { wait: 150, secs: 3 }
     yield { wait: 80, run: () => { s.toast = undefined } }

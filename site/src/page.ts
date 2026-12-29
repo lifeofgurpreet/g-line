@@ -112,7 +112,11 @@ function suggest(): void {
     const reply = mine === 'turn' && s.told.sum === 'reply'
     key.classList.toggle('next', script ? reply : mine === upNext)
     key.classList.toggle('busy', Boolean(script) && mine === act)
-    if (mine === 'turn') $('span', key).textContent = reply ? 'Reply in time' : 'Run a turn'
+    if (mine !== 'turn') continue
+    // Only when it changes: Safari drops a click whose label was replaced while the button was down.
+    const label = $('span', key)
+    const words = reply ? 'Reply in time' : 'Run a turn'
+    if (label.textContent !== words) label.textContent = words
   }
 }
 
