@@ -41,7 +41,15 @@ class Ranking(unittest.TestCase):
             return b.item('T', url, 'FT', b.NOW, **extra)
         self.assertEqual(link('https://www.ft.com/content/a-1?accessToken=zwAG%2Bx&sharetype=gift&token=9')['url'], 'https://www.ft.com/content/a-1')
         self.assertEqual(link('https://news.ycombinator.com/item?id=42&utm_source=x')['url'], 'https://news.ycombinator.com/item?id=42')
-        self.assertEqual(link('https://example.com/a?b=1&c=%20d#part')['url'], 'https://example.com/a?b=1&c=%20d#part')
+        self.assertEqual(link('https://papers.example/sol3/papers.cfm?abstract_id=51&rec=1#part')['url'], 'https://papers.example/sol3/papers.cfm?abstract_id=51#part')
+        # What publishers' share links really look like (made-up values).
+        for given in ('https://www.ft.com/content/a-1?syn-25a6b1a6=1',
+                      'https://www.wsj.com/tech/ai/a-1?st=abc123&reflink=desktopwebshare_permalink',
+                      'https://www.washingtonpost.com/health/a-1/?pwapi_token=eyJ.x.y&itid=gfta',
+                      'https://www.bloomberg.com/news/a-1?accessToken=eyJ.x.y&utm_source=x&utm_campaign=giftArticle',
+                      'https://www.nytimes.com/a-1.html?unlocked_article_code=1.x&smid=url-share',
+                      'https://www.theatlantic.com/a-1/?gift=xyz&session_id=3'):
+            self.assertEqual(link(given)['url'], given.split('?')[0])
         self.assertEqual(link('https://example.com/a', links=['https://e.com/p?unlocked_article_code=1'])['links'], ['https://e.com/p'])
 
     def test_same_story(self):

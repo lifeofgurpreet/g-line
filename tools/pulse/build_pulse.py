@@ -128,14 +128,15 @@ def summary(text, n=600):
     return cut[: end + 1] if end > n // 2 else clean(text, n)
 
 
-# Query parameters that carry somebody's access or track the click, never the page: `accessToken`, `gift`, `utm_source`.
-PRIVATE_PARAM = re.compile(r'token$|^gift|^share(type|_?id)?$|^utm_|^smid$|^unlocked|^sig(nature)?$|^auth(_?(key|code))?$|^session_?id$|^mc_[ce]id$|^[fg]clid$', re.I)
+# The query parameters that name a page. Every other one goes: publishers' share links carry the reader's access under
+# names of their own (`accessToken`, `pwapi_token`, `st`), and a list of those is never complete.
+PAGE_PARAM = re.compile(r'^(id|v|p|q|page|story_?id|article_?id|abstract_?id|news_?id|doc_?id)$', re.I)
 
 
 def public_url(url):
-    """The link without the parameters that carry an access token or track the click. The rest stays: some pages live in their query."""
+    """The link with only the parameters that name its page, so none that carries access or tracks the click."""
     parts = urllib.parse.urlsplit(url or '')
-    kept = [pair for pair in parts.query.split('&') if pair and not PRIVATE_PARAM.search(urllib.parse.unquote(pair.split('=')[0]))]
+    kept = [pair for pair in parts.query.split('&') if PAGE_PARAM.search(urllib.parse.unquote(pair.split('=')[0]))]
     return urllib.parse.urlunsplit(parts._replace(query='&'.join(kept)))
 
 
