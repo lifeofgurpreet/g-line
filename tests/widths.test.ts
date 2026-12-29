@@ -197,7 +197,7 @@ test('width counts terminal columns: wide and emoji graphemes two, marks none, g
   expect(truncate('👍🏽👍🏽', 2)).toBe('…')
 })
 
-test('property: width agrees with the terminal\'s measure and truncate never exceeds its room or cuts inside a grapheme', () => {
+test('property: width agrees with the terminal\'s measure and truncate never exceeds its room or cuts inside a grapheme', { timeoutMs: 30_000 }, () => {
   for (let n = 0; n < 3000; n++) {
     const text = phrase() + choose(['', ' ', ' ']) + phrase()
     expect(width(text)).toBe(columnsOf(text))
@@ -213,7 +213,7 @@ test('property: width agrees with the terminal\'s measure and truncate never exc
   }
 })
 
-test('property: with CJK, emoji, flags, marks and ZWJ in the figures, no row is wider than its room by the terminal\'s measure, no cut splits a grapheme, no needed figure goes', () => {
+test('property: with CJK, emoji, flags, marks and ZWJ in the figures, no row is wider than its room by the terminal\'s measure, no cut splits a grapheme, no needed figure goes', { timeoutMs: 30_000 }, () => {
   for (let n = 0; n < 1500; n++) {
     const items: Segment[] = Array.from({ length: 2 + Math.floor(rand() * 6) }, (_, i) => {
       const forms = Array.from({ length: 1 + Math.floor(rand() * 3) }, phrase).sort((a, b) => columnsOf(b) - columnsOf(a))

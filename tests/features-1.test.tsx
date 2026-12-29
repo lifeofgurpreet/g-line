@@ -1,0 +1,1425 @@
+// The mod-only features end to end, through the engine's own dispatch (part 1 of 4). The runner runs files side
+// by side and stops any one of them at 600 s, so these are kept in parts of about equal length.
+import { expect, test } from 'claude-code/testing'
+import { NOW, ISO, COMPACTED, USAGE_ARGS, world, start, turn, ESC, feedServer, HINT_PROPS, GUARD, engineBelow, step, spawn, measure, hintBelow, typed, stepResult, outOfRereads, resumed, line2Has } from './world'
+
+test('each turn closes with its receipt, right after Claude Code\'s own words', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  on('ui.render', { component: 'TurnDuration' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>{`✻ ${e.props.word} for 1m 4s · done 3:45 PM`}</Text>
+  })
+  await start($)
+  await turn($, w, 1, { tools: 7 })
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'TurnDuration', requestId: 'line-1',
+    props: { word: 'Baked', durationMs: 64_000 }, viewport: { columns: 120, rows: 40 } })
+  expect(await ui.find({ type: 'Text', text: 'API $0.38' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: 'cache read 94%' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Baked for 1m 4s/ })).toBeDefined()
+  await ui.unmount()
+  // A line the mod has no receipt for is Claude Code's alone.
+  const other = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'TurnDuration', requestId: 'old',
+    props: { word: 'Baked', durationMs: 1000 }, viewport: { columns: 120, rows: 40 } })
+  expect(await other.find({ type: 'Text', text: /cache read/ })).toBeUndefined()
+  await other.unmount()
+  // Narrow: the receipt drops its last parts and never wraps the row.
+  const narrow = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'TurnDuration', requestId: 'line-1',
+    props: { word: 'Baked', durationMs: 64_000 }, viewport: { columns: 50, rows: 40 } })
+  expect(await narrow.find({ type: 'Text', text: 'API $0.38' })).toBeDefined()
+  expect(await narrow.find({ type: 'Text', text: 'cache read 94%' })).toBeUndefined()
+  await narrow.unmount()
+})
+
+test('the receipt can be switched off from /config', { timeoutMs: 180_000, options: { receipt: 'off' } }, async ($, on) => {
+  const w = world(on)
+  on('ui.render', { component: 'TurnDuration' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>{`✻ ${e.props.word}`}</Text>
+  })
+  await start($)
+  await turn($, w, 1)
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'TurnDuration', requestId: 'line-1',
+    props: { word: 'Baked', durationMs: 64_000 }, viewport: { columns: 120, rows: 40 } })
+  expect(await ui.find({ type: 'Text', text: /cache read/ })).toBeUndefined()
+})
+
+test('the spinner says what the running turn has done so far', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  const suffixes: string[] = []
+  on('ui.render', { component: 'Spinner' }, ($, e) => {
+    suffixes.push(e.props.suffix)
+    const { Text } = $.ui.resolve(e)
+    return <Text>{e.props.word}{e.props.suffix}</Text>
+  })
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await $.tool.call({ tool: 'Read', file_path: '/work/a.ts' } as never)
+  await $.tool.call({ tool: 'Read', file_path: '/work/b.ts' } as never)
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Spinner',
+    props: { word: 'Sauteing', message: null, suffix: '…', mode: 'tool-use' }, viewport: { columns: 120, rows: 40 } })
+  expect(suffixes[suffixes.length - 1]).toBe('… · 2 tools')
+  await ui.unmount()
+  void w
+})
+
+test('a heads-up reaches you outside the terminal, or as a toast when it cannot', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.usage.limits = [{ kind: 'five_hour', percentUsed: 92, resetsAt: ISO(NOW + 60) }]
+  await start($)
+  await $.session.measure({ context: { tokens: 1, window: 1_000_000, percent: 1 },
+    rateLimits: w.usage.limits, cost: { usd: 1 }, changed: ['rateLimits'] })
+  await w.clock.advance(75_000)
+  expect(w.notes.map(n => n.text)).toContain("Your 5-hour usage window has reset. You'd reached 92% of it.")
+  const count = w.notes.length
+  await w.clock.advance(60_000)
+  expect(w.notes.length).toBe(count)
+})
+
+test('with no notification channel the reset falls back to a toast; below the threshold it stays quiet', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.notifySent = false
+  await start($)
+  await $.session.measure({ context: { tokens: 1, window: 1_000_000, percent: 1 },
+    rateLimits: [{ kind: 'five_hour', percentUsed: 85, resetsAt: ISO(NOW + 30) }, { kind: 'seven_day', percentUsed: 20, resetsAt: ISO(NOW + 30) }],
+    cost: { usd: 1 }, changed: ['rateLimits'] })
+  await w.clock.advance(60_000)
+  expect(w.toasts.filter(t => t.includes('has reset'))).toEqual(["Your 5-hour usage window has reset. You'd reached 85% of it."])
+})
+
+test('long turns notify only when asked to, from config.json', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { notify: { long_turn: true }, long_turn_seconds: 30 }
+  await start($)
+  await turn($, w, 1, { durationMs: 45_000 })
+  await turn($, w, 2, { durationMs: 10_000 })
+  expect(w.notes.map(n => n.text)).toEqual(['Turn finished after 45s · $0.38.'])
+})
+
+test('long turns stay quiet by default', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  await start($)
+  await turn($, w, 1, { durationMs: 600_000 })
+  expect(w.notes).toEqual([])
+})
+
+test('agents at work show in the footer labels (one-line layout), and a failed one raises a heads-up', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { lines: 1 }
+  on('agent.spawn', () => ({ model: 'claude-haiku-4-5', agentId: 'a1' }))
+  const modes: string[][] = []
+  on('ui.render', { component: 'SessionMode' }, ($, e) => {
+    modes.push([...e.props.modes])
+    const { Text } = $.ui.resolve(e)
+    return <Text>{e.props.modes.join(' & ')}</Text>
+  })
+  const tails: (string | undefined)[] = []
+  on('ui.render', { component: 'PromptHint' }, ($, e) => {
+    tails.push(e.props.tail)
+    const { Text } = $.ui.resolve(e)
+    return <Text>{e.props.hint}</Text>
+  })
+  await start($)
+  await $.agent.spawn({ tool_use_id: 'tu1', prompt: 'p', description: 'Audit the README', subagentType: 'Explore',
+    provider: { plugin: 'engine', tier: 'core' }, parentModel: 'claude-opus-5-5', background: true, fork: false } as never)
+  w.agents = [{ id: 'a1', description: 'Audit the README', type: 'Explore', status: 'running' }]
+  for (const surface of ['terminal', 'desktop'] as const) {
+    const ui = await $.ui.mount({ plugin: 'g-line', surface, component: 'SessionMode', props: { modes: ['focus'] } })
+    expect(modes[modes.length - 1]).toEqual(['focus', 'agents 1 running'])
+    await ui.unmount()
+  }
+  const hint = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+    props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 140, rows: 40 } })
+  expect(tails[tails.length - 1]).not.toMatch(/agents/)
+  await hint.unmount()
+  w.agents = [{ id: 'a1', description: 'Audit the README', type: 'Explore', status: 'failed' }]
+  await w.clock.advance(15_000)
+  expect(w.toasts).toContain('Background agent "Audit the README" failed.')
+  const after = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'SessionMode', props: { modes: [] } })
+  expect(modes[modes.length - 1]).toEqual([])
+  await after.unmount()
+})
+
+test('the compaction forecast counts down in the footer (one-line layout) and suggests /compact; a compaction is logged', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { coach: true, lines: 1 }
+  on('turn.step', async function* ($: unknown, e: { turnId: string; index: number }) {
+    return { turnId: e.turnId, index: e.index, answer: '', toolUses: [], stopReason: 'end_turn',
+      usage: { input_tokens: 4, output_tokens: 296, cache_read_input_tokens: 900_000, cache_creation_input_tokens: 11_700 } }
+  } as never)
+  const modes: string[][] = []
+  on('ui.render', { component: 'SessionMode' }, ($, e) => {
+    modes.push([...e.props.modes])
+    const { Text } = $.ui.resolve(e)
+    return <Text>x</Text>
+  })
+  await start($)
+  w.usage.tokens = 700_000
+  await turn($, w, 1, { grow: 40_000 })
+  await turn($, w, 2, { grow: 40_000 })
+  await turn($, w, 3, { grow: 40_000 })
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'SessionMode', props: { modes: [] } })
+  expect(modes[modes.length - 1]).toEqual(['compacts in ~4 turns'])
+  await ui.unmount()
+  await turn($, w, 4, { grow: 70_000 })
+  await turn($, w, 5, { grow: 70_000 })
+  expect(w.toasts.some(t => t.startsWith('◆ context compacts in ~'))).toBe(true)
+  expect(w.suggested).toContain('/compact keep ')
+  // Claude Code compacts mid-turn: its PostCompact note, read before the next request.
+  await $.turn.start({ text: 'go', turnId: 't6' })
+  const compactsMidTurn = async (index: number) => {
+    await step($, 't6', index, 'high')
+    w.files[COMPACTED] = JSON.stringify({ at: Math.floor(w.clock.now() / 1000), trigger: 'auto' })
+    w.usage.tokens = 31_000
+    await step($, 't6', index + 1, 'high')
+  }
+  await compactsMidTurn(0)
+  expect(w.toasts).toContain('◆ context compacted · 912k → 31k')
+  // The same heads-up again within ten minutes is no news; after that it is said again.
+  await compactsMidTurn(2)
+  expect(w.toasts.filter(t => t === '◆ context compacted · 912k → 31k').length).toBe(1)
+  await w.clock.advance(11 * 60_000)
+  await compactsMidTurn(4)
+  expect(w.toasts.filter(t => t === '◆ context compacted · 912k → 31k').length).toBe(2)
+  const later = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'SessionMode', props: { modes: [] } })
+  expect(modes[modes.length - 1]).toEqual([])
+  await later.unmount()
+})
+
+test('the same call failing three times in a row raises one toast; the calls themselves pass untouched', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.toolError = true
+  await start($)
+  const results = []
+  for (let i = 0; i < 4; i++) results.push(await $.tool.call({ tool: 'Edit', file_path: '/work/hooks/core.ts', old_string: 'a', new_string: 'b' } as never))
+  expect(results.every(r => r.isError === true && r.text === 'old_string not found')).toBe(true)
+  expect(w.toasts.filter(t => t.includes('3× Edit failures in a row on core.ts'))).toHaveLength(1)
+})
+
+test('0.29: the coach names a lower effort in its heads-up, never switches it, and leaves the prompt box alone', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { coach: true }
+  engineBelow(on)
+  let switched = false
+  on('config.set', () => {
+    switched = true
+    return { value: undefined } as never
+  })
+  await start($)
+  await step($, 'observed', 0, 'high')
+  await $.session.measure({ context: { tokens: 1, window: 1_000_000, percent: 1 },
+    rateLimits: [{ kind: 'five_hour', percentUsed: 50, resetsAt: ISO(NOW + 3 * 3600) }], cost: { usd: 1 }, changed: ['rateLimits'] })
+  await w.clock.settle()
+  expect(w.toasts.some(t => /^5-hour limit: out at .* less per hour: try \/effort medium\.$/.test(t))).toBe(true)
+  // A suggestion in the prompt box can be replaced but never taken back: one left by a window
+  // that has since cooled sat there for hours with nothing saying why. The heads-up says it instead.
+  expect(w.suggested).toEqual([])
+  expect(switched).toBe(false)
+})
+
+test('the coach has spoken for this window in another session: only the plain heads-up', { timeoutMs: 180_000 }, async ($, on) => {
+  const resets = NOW + 3 * 3600
+  const w = world(on, { [`coach:five_hour:${resets}`]: NOW - 600 })
+  engineBelow(on)
+  await start($)
+  await step($, 'observed', 0, 'high')
+  await $.session.measure({ context: { tokens: 1, window: 1_000_000, percent: 1 },
+    rateLimits: [{ kind: 'five_hour', percentUsed: 50, resetsAt: ISO(resets) }], cost: { usd: 1 }, changed: ['rateLimits'] })
+  await w.clock.settle()
+  expect(w.toasts.some(t => t.startsWith("At this pace you'll hit your 5-hour limit"))).toBe(true)
+  expect(w.suggested).toEqual([])
+})
+
+test('a weekly window on pace to run out gets the plain heads-up, no coaching', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  engineBelow(on)
+  await start($)
+  await step($, 'observed', 0, 'high')
+  await $.session.measure({ context: { tokens: 1, window: 1_000_000, percent: 1 },
+    rateLimits: [{ kind: 'seven_day', percentUsed: 98, resetsAt: ISO(NOW + 86400) }], cost: { usd: 1 }, changed: ['rateLimits'] })
+  await w.clock.settle()
+  expect(w.toasts.some(t => t.startsWith("At this pace you'll hit your weekly limit"))).toBe(true)
+  expect(w.suggested).toEqual([])
+})
+
+test('today and this week add up across sessions in the store, and the pane says so', { timeoutMs: 180_000 }, async ($, on) => {
+  const day = new Date(NOW * 1000 - new Date(NOW * 1000).getTimezoneOffset() * 60_000).toISOString().slice(0, 10)
+  const w = world(on, { [`d:${day}:other-session`]: { cost: 10, turns: 4, tools: 12, colds: 0, agents: 1 }, 'd:2020-01-01:gone': { cost: 1 } })
+  await start($)
+  await turn($, w, 1, { tools: 2 })
+  await $.command.run({ command: 'g-line', args: '' } as never)
+  const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+    props: { bodyColumns: 90 } as never, viewport: { columns: 160, rows: 50 } })
+  expect(await pane.find({ type: 'Text', text: /today \$10\.38 at API prices · 5 turns · 2 sessions/ })).toBeDefined()
+  expect(await pane.find({ type: 'Text', text: /MCP linear: 40k of tool definitions, none called/ })).toBeDefined()
+  expect(await pane.find({ type: 'Text', text: /CLAUDE\.md|\/home\// })).toBeUndefined()
+})
+
+test('/g-line card is a share card with no branch, path or account, copied as text', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { account_command: ['echo', 'someone@example.com'] }
+  await start($)
+  await turn($, w, 1, { tools: 3 })
+  const answer = await $.command.run({ command: 'g-line', args: 'card' } as never)
+  // Nothing goes back into the conversation: Claude reads a command's text.
+  expect(answer).toEqual({})
+  const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+    props: { bodyColumns: 90 } as never, viewport: { columns: 160, rows: 50 } })
+  expect(await pane.find({ type: 'Text', text: 'g-line · session card' })).toBeDefined()
+  expect(await pane.find({ type: 'Text', text: /secret-branch|someone@|\/work/ })).toBeUndefined()
+  await pane.press({ key: 'copy' })
+  expect(w.copied[0]).toMatch(/^g-line · session card\n/)
+  expect(w.copied[0]).toMatch(/lifeofgurpreet\/g-line/)
+  expect(w.copied[0]).not.toMatch(/secret-branch|someone@/)
+})
+
+test('an account reading that fails or runs out of time keeps the last one and is tried again within a minute', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { account_command: ['acct'] }
+  let answer: 'seat' | 'slow' | 'other' = 'seat'
+  let calls = 0
+  w.run = argv => {
+    if (argv[0] !== 'acct') return undefined
+    calls += 1
+    if (answer === 'slow') throw new Error('timed out after 5000 ms')
+    return { value: { exitCode: 0, stdout: `account ${answer}@example.com (via my-accounts)\n`, stderr: '' } }
+  }
+  const shown = async () => {
+    await $.command.run({ command: 'g-line', args: '' } as never)
+    const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+      props: { bodyColumns: 90 } as never, viewport: { columns: 160, rows: 50 } })
+    const text = (await pane.find({ type: 'Text', text: /@example\.com/ }))?.text
+    await pane.unmount()
+    return text
+  }
+  await start($)
+  expect(await shown()).toBe('account seat@example.com (via my-accounts)')
+  answer = 'slow'
+  await w.clock.advance(10 * 60 * 1000)
+  expect(await shown()).toBe('account seat@example.com (via my-accounts)')
+  const missed = calls
+  answer = 'other'
+  await w.clock.advance(60 * 1000)
+  expect(calls).toBeGreaterThan(missed)
+  expect(await shown()).toBe('account other@example.com (via my-accounts)')
+})
+
+test('nothing is added above the prompt and no status row is pinned', { timeoutMs: 180_000 }, async ($, on) => {
+  world(on)
+  let statuses = 0
+  on('ui.status', () => {
+    statuses += 1
+    return { value: undefined } as never
+  })
+  on('ui.render', { component: 'AbovePrompt' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>engine band</Text>
+  })
+  await start($)
+  const band = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'AbovePrompt',
+    props: { bodyColumns: 100 } as never, viewport: { columns: 100, rows: 40 } })
+  expect(await band.find({ type: 'Text', text: 'engine band' })).toBeDefined()
+  expect(statuses).toBe(0)
+})
+
+test('with notifications off in /config, heads-ups stay in the terminal', { timeoutMs: 180_000, options: { notifications: false } }, async ($, on) => {
+  const w = world(on)
+  await start($)
+  await $.session.measure({ context: { tokens: 1, window: 1_000_000, percent: 1 },
+    rateLimits: [{ kind: 'five_hour', percentUsed: 97, resetsAt: ISO(NOW + 30) }], cost: { usd: 1 }, changed: ['rateLimits'] })
+  await w.clock.advance(60_000)
+  expect(w.notes).toEqual([])
+  expect(w.toasts).toContain("Your 5-hour usage window has reset. You'd reached 97% of it.")
+})
+
+test('export_state writes the figures as JSON for other bars, and only when asked', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { export_state: true }
+  await start($)
+  await w.clock.advance(15_000)
+  const state = w.writes.filter(one => one.path === '/home/someone/.cache/g-line/state/session-1.json')
+  expect(state.length).toBeGreaterThan(0)
+  const body = JSON.parse(state[state.length - 1]?.text ?? '{}')
+  expect(body.model).toBe('Opus 5.5')
+  expect(body.line).toMatch(/^Opus 5\.5 · ctx 60%/)
+})
+
+test('the coach is off by default: a hot window gets the plain heads-up and nothing in the prompt box', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  engineBelow(on)
+  await start($)
+  await step($, 'observed', 0, 'high')
+  await $.session.measure({ context: { tokens: 1, window: 1_000_000, percent: 1 },
+    rateLimits: [{ kind: 'five_hour', percentUsed: 50, resetsAt: ISO(NOW + 3 * 3600) }], cost: { usd: 1 }, changed: ['rateLimits'] })
+  await w.clock.settle()
+  expect(w.toasts.some(t => t.startsWith("At this pace you'll hit your 5-hour limit"))).toBe(true)
+  expect(w.suggested).toEqual([])
+})
+
+test('/g-line off is silent: no toasts, notifications or suggestions while hidden', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { coach: true }
+  await start($)
+  await $.command.run({ command: 'g-line', args: 'off' } as never)
+  await $.session.measure({ context: { tokens: 1, window: 1_000_000, percent: 1 },
+    rateLimits: [{ kind: 'five_hour', percentUsed: 50, resetsAt: ISO(NOW + 3 * 3600) }], cost: { usd: 1 }, changed: ['rateLimits'] })
+  w.toolError = true
+  for (let i = 0; i < 3; i++) await $.tool.call({ tool: 'Edit', file_path: '/work/a.ts', old_string: 'a', new_string: 'b' } as never)
+  await w.clock.settle()
+  expect(w.toasts).toEqual(['g-line hidden, and quiet until /g-line on.'])
+  expect(w.notes).toEqual([])
+  expect(w.suggested).toEqual([])
+})
+
+test('a turn that fails the same tool twice and jumps the context leads its receipt with the failures', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  on('ui.render', { component: 'TurnDuration' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>{`✻ ${e.props.word} for 1m 4s · done 3:45 PM`}</Text>
+  })
+  await start($)
+  await turn($, w, 1)
+  await $.turn.start({ text: 'go', turnId: 't2' })
+  w.toolError = true
+  await $.tool.call({ tool: 'Bash', command: 'npm test' } as never)
+  await $.tool.call({ tool: 'Bash', command: 'npm test -- --watch=false' } as never)
+  w.toolError = false
+  w.usage.cost += 0.5
+  w.usage.tokens += 90_000
+  await $.turn.complete({ answer: 'done', durationMs: 64_000, isAborted: false, turnId: 't2',
+    reason: 'answer', usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  await $.session.append({ message: { type: 'system', name: 'turn_duration', content: [] }, door: 'notice',
+    origin: { kind: 'engine' }, uuid: 'line-2' } as never)
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'TurnDuration', requestId: 'line-2',
+    props: { word: 'Baked', durationMs: 64_000 }, viewport: { columns: 140, rows: 40 } })
+  expect(await ui.find({ type: 'Text', text: '2 failed Bash calls' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: 'API $0.50' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('the 0.4 command still answers for one release, and says the new name', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  await start($)
+  const answer = await $.command.run({ command: 'glanceline', args: 'off' } as never)
+  expect(answer).toEqual({})
+  expect(w.toasts[0]).toMatch(/^glanceline is now g-line: use \/g-line/)
+})
+
+test('Pulse is off by default and fetches nothing; turned on in the receipts-only layout, one static file feeds the spinner after 15 seconds', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { lines: 'receipts' }
+  const fetched: string[] = []
+  const feed = { schema: 1, generated_at: '2026-10-14T12:00:00Z', items: [
+    { title: 'Claude Code 2.1.297 \u001b[31mreleased', url: 'https://github.com/anthropics/claude-code/releases', source: 'Claude Code releases' },
+    { title: 'Not a link', url: 'javascript:alert(1)', source: 'x' },
+  ] }
+  on('http.fetch', ($, e) => {
+    fetched.push(e.url)
+    return { value: { status: 200, ok: true, headers: {}, text: JSON.stringify(feed) } } as never
+  })
+  const suffixes: string[] = []
+  on('ui.render', { component: 'Spinner' }, ($, e) => {
+    suffixes.push(e.props.suffix)
+    const { Text } = $.ui.resolve(e)
+    return <Text>x</Text>
+  })
+  await start($)
+  await w.clock.settle()
+  expect(fetched).toEqual([])
+  await $.command.run({ command: 'g-line', args: 'pulse' } as never)
+  await w.clock.settle()
+  expect(fetched).toEqual(['https://raw.githubusercontent.com/lifeofgurpreet/g-line/pulse/pulse.json'])
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  const early = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Spinner', requestId: 'main',
+    props: { word: 'Sauteing', message: null, suffix: '…', mode: 'thinking' }, viewport: { columns: 160, rows: 40 } })
+  expect(suffixes[suffixes.length - 1] ?? '').not.toMatch(/Claude Code 2\.1\.297/)
+  await early.unmount()
+  await w.clock.advance(16_000)
+  const later = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Spinner', requestId: 'main',
+    props: { word: 'Sauteing', message: null, suffix: '…', mode: 'thinking' }, viewport: { columns: 160, rows: 40 } })
+  const shown = suffixes[suffixes.length - 1] ?? ''
+  // The headline, cleaned of its escape sequence, with its source; the bad link never shows.
+  expect(shown).toMatch(/│ Claude Code 2\.1\.297 released \(Claude Code releases\)$/)
+  expect(shown).not.toMatch(/\u001b/)
+  await later.unmount()
+})
+
+test('with a footer, Pulse keeps to its row: the spinner shows no headline, so only one moves at a time', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { pulse: true }
+  feedServer(on)
+  const suffixes: string[] = []
+  on('ui.render', { component: 'Spinner' }, ($, e) => {
+    suffixes.push(e.props.suffix)
+    const { Text } = $.ui.resolve(e)
+    return <Text>x</Text>
+  })
+  await start($)
+  await w.clock.settle()
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await w.clock.advance(16_000)
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Spinner', requestId: 'main',
+    props: { word: 'Sauteing', message: null, suffix: '…', mode: 'thinking' }, viewport: { columns: 160, rows: 40 } })
+  expect(suffixes[suffixes.length - 1] ?? '').not.toMatch(/│/)
+  await ui.unmount()
+})
+
+test('Claude can read the figures only when claude_reads is on, as a JSON snapshot', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { claude_reads: true }
+  const registered: string[] = []
+  on('tool.register', ($, e) => {
+    registered.push(e.name)
+    return { value: { tool: `mcp__g-line__${e.name}` } } as never
+  })
+  await start($)
+  expect(registered).toEqual(['status'])
+  const answer = await $.tool.call({ tool: 'mcp__g-line__status', section: 'context' } as never) as unknown as { text: string }
+  const body = JSON.parse(answer.text)
+  expect(body.schema).toBe(2)
+  expect(body.context.scope).toBe('main_session')
+  expect(body.limits).toBeUndefined()
+})
+
+test('a compaction resets the cache figure: until the next turn writes the summary, it is not a cold rebuild of the old conversation', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { claude_reads: true }
+  on('tool.register', ($, e) => ({ value: { tool: `mcp__g-line__${e.name}` } }) as never)
+  let write = 4_000
+  on('turn.step', async function* ($: unknown, e: { turnId: string; index: number }) {
+    return { turnId: e.turnId, index: e.index, answer: '', toolUses: [],
+      usage: { input_tokens: 4, output_tokens: 300, cache_read_input_tokens: 200_000 - write, cache_creation_input_tokens: write } }
+  } as never)
+  const step = async (n: number) => {
+    const stream = $.turn.step({ turnId: `t${n}`, index: 0, model: 'claude-opus-5-5', messageCount: 2 } as never)
+    for await (const _ of stream) { /* drain */ }
+    await stream.result
+  }
+  const cache = async () => {
+    const answer = await $.tool.call({ tool: 'mcp__g-line__status', section: 'cache' } as never) as unknown as { text: string }
+    return JSON.parse(answer.text).cache
+  }
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step(1)
+  expect((await cache()).state).toBe('estimated_warm')
+  await w.clock.advance(2 * 3600 * 1000)
+  expect(await cache()).toEqual(expect.objectContaining({ state: 'estimated_cold', rebuild_tokens_if_cold: 200_304 }))
+  w.files[COMPACTED] = JSON.stringify({ at: Math.floor(w.clock.now() / 1000), trigger: 'auto' })
+  w.usage.tokens = 31_000
+  await w.clock.advance(60_000)
+  expect(await cache()).toEqual(expect.objectContaining({ state: 'compacted', rebuild_tokens_if_cold: 31_000 }))
+  write = 31_000
+  await $.turn.start({ text: 'back', turnId: 't2' })
+  await step(2)
+  expect(await cache()).toEqual(expect.objectContaining({ state: 'estimated_warm', rebuild_tokens_if_cold: 200_304 }))
+})
+
+test('a context count that falls by half with no request between reads as a compaction, even unannounced', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { claude_reads: true }
+  on('tool.register', ($, e) => ({ value: { tool: `mcp__g-line__${e.name}` } }) as never)
+  on('turn.step', async function* ($: unknown, e: { turnId: string; index: number }) {
+    return { turnId: e.turnId, index: e.index, answer: '', toolUses: [],
+      usage: { input_tokens: 4, output_tokens: 300, cache_read_input_tokens: 196_000, cache_creation_input_tokens: 4_000 } }
+  } as never)
+  await start($)
+  const stream = $.turn.step({ turnId: 't1', index: 0, model: 'claude-opus-5-5', messageCount: 2 } as never)
+  for await (const _ of stream) { /* drain */ }
+  await stream.result
+  await $.session.measure({ changed: ['context'], context: { tokens: 180_000, window: 1_000_000, percent: 18 }, rateLimits: [] } as never)
+  const read = async () => JSON.parse((await $.tool.call({ tool: 'mcp__g-line__status', section: 'cache' } as never) as unknown as { text: string }).text).cache
+  expect((await read()).state).toBe('estimated_warm')
+  await $.session.measure({ changed: ['context'], context: { tokens: 28_000, window: 1_000_000, percent: 3 }, rateLimits: [] } as never)
+  expect(await read()).toEqual(expect.objectContaining({ state: 'compacted', rebuild_tokens_if_cold: 28_000 }))
+})
+
+test('a compaction no event reports, while the context figure stands still, reads as one once the engine counts the context shrunk', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { claude_reads: true }
+  on('tool.register', ($, e) => ({ value: { tool: `mcp__g-line__${e.name}` } }) as never)
+  on('turn.step', async function* ($: unknown, e: { turnId: string; index: number }) {
+    return { turnId: e.turnId, index: e.index, answer: '', toolUses: [],
+      usage: { input_tokens: 4, output_tokens: 300, cache_read_input_tokens: 211_000, cache_creation_input_tokens: 4_000 } }
+  } as never)
+  let reads = 0
+  on('session.messages', () => {
+    reads += 1
+    return { value: [] } as never
+  })
+  await start($)
+  const stream = $.turn.step({ turnId: 't1', index: 0, model: 'claude-opus-5-5', messageCount: 2 } as never)
+  for await (const _ of stream) { /* drain */ }
+  await stream.result
+  const read = async () => JSON.parse((await $.tool.call({ tool: 'mcp__g-line__status', section: 'cache' } as never) as unknown as { text: string }).text).cache
+  await w.clock.advance(4 * 60 * 1000)
+  expect((await read()).state).toBe('estimated_warm')
+  // The engine's own count of the context falls to a summary's; the last response's figure doesn't move.
+  w.usage.counted = 3_000
+  await w.clock.advance(60 * 60 * 1000)
+  // Found without reading the conversation: 0.31 never asks for it.
+  expect(reads).toBe(0)
+  expect(await read()).toEqual(expect.objectContaining({ state: 'compacted', rebuild_tokens_if_cold: 3_000 }))
+  expect(w.toasts.filter(t => t.includes('cold'))).toEqual([])
+})
+
+test('the settings view lists every setting with its origin; a key press applies it now and keeps it', { timeoutMs: 180_000 }, async ($, on) => {
+  const store: Record<string, unknown> = {}
+  const w = world(on, {}, store)
+  w.config = { git: true }
+  await start($)
+  await $.command.run({ command: 'g-line', args: 'settings' } as never)
+  const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+    props: { bodyColumns: 130 } as never, viewport: { columns: 160, rows: 60 } })
+  expect(await pane.find({ type: 'Text', text: /^• config\.json · the branch on line 2$/ })).toBeDefined()
+  expect(await pane.find({ type: 'Text', text: /^  default · a notification when a background agent ends$/ })).toBeDefined()
+  await pane.press({ key: 'set-notify.agents' })
+  await w.clock.settle()
+  expect(await pane.find({ type: 'Text', text: /^• your choice · a notification when a background agent ends$/ })).toBeDefined()
+  // Kept for later sessions, in the same spelling as config.json.
+  expect(store.settings).toEqual({ notify: { agents: true } })
+  await pane.unmount()
+})
+
+test('/g-line set changes a setting at once and says so; reset hands it back to the files', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { spinner: true }
+  const suffixes: string[] = []
+  on('ui.render', { component: 'Spinner' }, ($, e) => {
+    suffixes.push(e.props.suffix)
+    const { Text } = $.ui.resolve(e)
+    return <Text>x</Text>
+  })
+  const spin = async () => {
+    const m = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Spinner', requestId: 'main',
+      props: { word: 'Sauteing', message: null, suffix: '…', mode: 'thinking' }, viewport: { columns: 160, rows: 40 } })
+    const last = suffixes[suffixes.length - 1] ?? ''
+    await m.unmount()
+    return last
+  }
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await $.tool.call({ tool: 'Read', file_path: '/work/a.ts' } as never)
+  expect(await spin()).toMatch(/1 tool/)
+  expect(await $.command.run({ command: 'g-line', args: 'set spinner off' } as never)).toEqual({})
+  expect(w.toasts[w.toasts.length - 1]).toBe('Spinner extras: off.')
+  expect(await spin()).not.toMatch(/tool/)
+  await $.command.run({ command: 'g-line', args: 'reset spinner' } as never)
+  expect(w.toasts[w.toasts.length - 1]).toBe('Spinner extras: on, from config.json.')
+  expect(await spin()).toMatch(/1 tool/)
+  await $.command.run({ command: 'g-line', args: 'set warp on' } as never)
+  expect(w.toasts[w.toasts.length - 1]).toMatch(/^g-line has no setting "warp"/)
+})
+
+test('an edit to ~/.config/g-line/config.json reaches a running session on the beat', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  let mtime = 1
+  on('fs.stat', () => ({ value: { kind: 'file', size: 10, mtimeMs: mtime, isLink: false } }) as never)
+  const fetched: string[] = []
+  on('http.fetch', ($, e) => {
+    fetched.push(e.url)
+    return { value: { status: 200, ok: true, headers: {}, text: '{"schema":1,"items":[]}' } } as never
+  })
+  await start($)
+  await w.clock.settle()
+  expect(fetched).toEqual([])
+  w.config = { pulse: true }
+  mtime = 2
+  await w.clock.advance(31_000)
+  await w.clock.settle()
+  expect(fetched).toEqual(['https://raw.githubusercontent.com/lifeofgurpreet/g-line/pulse/pulse.json'])
+})
+
+test('claude_reads turned on mid-session registers the status tool; turned off, the tool says so', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  const registered: string[] = []
+  on('tool.register', ($, e) => {
+    registered.push(e.name)
+    return { value: { tool: `mcp__g-line__${e.name}` } } as never
+  })
+  await start($)
+  expect(registered).toEqual([])
+  await $.command.run({ command: 'g-line', args: 'set claude_reads on' } as never)
+  expect(registered).toEqual(['status'])
+  expect(w.toasts[w.toasts.length - 1]).toMatch(/^Claude reads: on\. Claude can call/)
+  await $.command.run({ command: 'g-line', args: 'set status off' } as never)
+  const answer = await $.tool.call({ tool: 'mcp__g-line__status' } as never) as unknown as { text: string }
+  expect(JSON.parse(answer.text).state).toBe('disabled')
+})
+
+test('/g-line set all on turns every toggle on; reset clears the choices', { timeoutMs: 180_000 }, async ($, on) => {
+  const store: Record<string, unknown> = {}
+  const w = world(on, {}, store)
+  on('tool.register', ($, e) => ({ value: { tool: `mcp__g-line__${e.name}` } }) as never)
+  on('http.fetch', () => ({ value: { status: 200, ok: true, headers: {}, text: '{"schema":1,"items":[]}' } }) as never)
+  await start($)
+  await $.command.run({ command: 'g-line', args: 'set all on' } as never)
+  expect(store.settings).toEqual({ spinner: true, footer_labels: true, short_hints: true, git: true, roster: true, toasts: true,
+    notify: { cache: true, reset: true, long_turn: true, agents: true }, pulse: true, coach: true, claude_reads: true, export_state: true })
+  await $.command.run({ command: 'g-line', args: 'reset' } as never)
+  expect(store.settings).toEqual({})
+  expect(w.toasts[w.toasts.length - 1]).toMatch(/^Choices made with \/g-line cleared/)
+})
+
+test('turned on, Pulse shows a headline under the prompt at once: who, how old, and the headline as a link', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on, {}, undefined, { TERM_PROGRAM: 'ghostty' })
+  feedServer(on)
+  await start($)
+  const hint = async (columns: number) => $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+    props: HINT_PROPS as never, viewport: { columns, rows: 40 } })
+  let ui = await hint(160)
+  expect(await ui.find({ type: 'Link' })).toBeUndefined()
+  await ui.unmount()
+  await $.command.run({ command: 'g-line', args: 'set pulse on' } as never)
+  await w.clock.settle()
+  ui = await hint(160)
+  expect(await ui.find({ type: 'Text', text: '𝕏 @claudeai · 2h: ' })).toBeDefined()
+  expect(await ui.find({ type: 'Link', text: 'Claude Dashboards are in beta' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: ' · /g-line news' })).toBeDefined()
+  await ui.unmount()
+  // Every 8 seconds, the next item.
+  await w.clock.advance(8_000)
+  ui = await hint(160)
+  expect(await ui.find({ type: 'Link', text: 'Claude Code 2.1.301 released' })).toBeDefined()
+  await ui.unmount()
+  // Too narrow for a headline worth reading: no row.
+  ui = await hint(30)
+  expect(await ui.find({ type: 'Link' })).toBeUndefined()
+  await ui.unmount()
+  // `/g-line open` opens the one shown, or copies it where no browser can open.
+  await $.command.run({ command: 'g-line', args: 'open' } as never)
+  expect(w.toasts[w.toasts.length - 1]).toMatch(/^◆ opened github\.com in your browser$/)
+  // In the fullscreen terminal, where Claude Code reports clicks, the headline is g-line's own
+  // control: a plain click opens it, whatever the terminal does with links.
+  const opened = w.toasts.length
+  ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+    props: HINT_PROPS as never, viewport: { columns: 160, rows: 40, isFullscreen: true } as never })
+  expect(await ui.find({ type: 'Link' })).toBeUndefined()
+  await ui.press({ key: 'pulse-open' })
+  expect(w.toasts.length).toBe(opened + 1)
+  expect(w.toasts[w.toasts.length - 1]).toMatch(/^◆ opened \S+ in your browser$/)
+  await ui.unmount()
+})
+
+test('0.12.1: with Pulse on in an interactive session, g-line asks for links in Claude Code\'s own process', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { pulse: true }
+  const set: [string, unknown][] = []
+  on('env.set', ($, e) => {
+    set.push([(e as unknown as { name: string }).name, (e as unknown as { value: unknown }).value])
+    return { value: {} } as never
+  })
+  await start($)
+  expect(set).toEqual([['FORCE_HYPERLINK', '1']])
+})
+
+test('0.12.1: Pulse off, nothing is set', { timeoutMs: 180_000 }, async ($, on) => {
+  world(on)
+  const set: unknown[] = []
+  on('env.set', ($, e) => {
+    set.push(e)
+    return { value: {} } as never
+  })
+  await start($)
+  expect(set).toEqual([])
+})
+
+test('where Claude Code draws no links (herdr), the headline is plain text, said once; FORCE_HYPERLINK makes it a link', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on, {}, undefined, { TERM_PROGRAM: 'herdr', HERDR_ENV: '1' })
+  w.config = { pulse: true }
+  feedServer(on)
+  await start($)
+  await w.clock.settle()
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+    props: HINT_PROPS as never, viewport: { columns: 160, rows: 40 } })
+  expect(await ui.find({ type: 'Link' })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: 'Claude Dashboards are in beta' })).toBeDefined()
+  await ui.unmount()
+  expect(w.toasts.filter(text => text.includes('FORCE_HYPERLINK=0')).length).toBe(1)
+  await w.clock.advance(16_000)
+  expect(w.toasts.filter(text => text.includes('FORCE_HYPERLINK=0')).length).toBe(1)
+  // The reader prints the whole address once, for the terminal to find, instead of a link it would print twice.
+  await $.command.run({ command: 'g-line', args: 'news' } as never)
+  const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+    props: { bodyColumns: 90 } as never, viewport: { columns: 160, rows: 60 } })
+  expect(await pane.find({ type: 'Link' })).toBeUndefined()
+  expect(await pane.find({ type: 'Text', text: 'https://x.com/claudeai/status/1' })).toBeDefined()
+  await pane.unmount()
+})
+
+test('after one pass through the feed the row holds still, and a headline comes back only after its 30-minute rest', { timeoutMs: 180_000 }, async ($, on) => {
+  const kept: Record<string, unknown> = {}
+  let countReads = 0
+  const w = world(on, {}, kept, { TERM_PROGRAM: 'ghostty' })
+  w.beforeStoreRead = async key => {
+    if (key === 'pulse_shown') countReads += 1
+  }
+  w.config = { pulse: true }
+  feedServer(on)
+  await start($)
+  await w.clock.settle()
+  const row = async () => {
+    const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+      props: HINT_PROPS as never, viewport: { columns: 160, rows: 40 } })
+    const link = await ui.find({ type: 'Link' })
+    await ui.unmount()
+    return link?.text
+  }
+  const seen = [await row()]
+  for (let i = 0; i < 2; i++) {
+    await w.clock.advance(8_000)
+    seen.push(await row())
+  }
+  expect(new Set(seen).size).toBe(3)
+  // Every headline shown: the third holds, minute after minute.
+  const beforeRest = countReads
+  for (let i = 0; i < 10; i++) {
+    await w.clock.advance(60_000)
+    expect(await row()).toBe(seen[2])
+  }
+  expect(countReads).toBe(beforeRest)
+  // The counts are kept for every session on the machine.
+  expect(Object.keys(kept.pulse_shown as object).length).toBe(3)
+  // Past the rest, the one shown longest ago comes back.
+  await w.clock.advance(19 * 60_000 + 50_000)
+  expect(await row()).toBe(seen[0])
+  expect(countReads).toBeGreaterThan(beforeRest)
+})
+
+test('inside tmux 3.4, which passes links on, the headline is a link as Claude Code draws one', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on, {}, undefined, { TERM_PROGRAM: 'tmux', TERM_PROGRAM_VERSION: '3.4', TMUX: '/tmp/tmux-1/default,1,0' })
+  w.config = { pulse: true }
+  feedServer(on)
+  await start($)
+  await w.clock.settle()
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+    props: HINT_PROPS as never, viewport: { columns: 160, rows: 40 } })
+  expect(await ui.find({ type: 'Link', text: 'Claude Dashboards are in beta' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('on a Linux box with no display (a herdr server reached over SSH), /g-line open copies the link instead of opening nothing', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on, {}, undefined, { HERDR_ENV: '1' })
+  const ran: string[] = []
+  w.run = argv => {
+    ran.push(argv[0] ?? '')
+    return argv[0] === 'uname' ? { value: { exitCode: 0, stdout: 'Linux\n', stderr: '' } } : undefined
+  }
+  w.config = { pulse: true }
+  feedServer(on)
+  await start($)
+  await w.clock.settle()
+  await $.command.run({ command: 'g-line', args: 'open' } as never)
+  expect(ran).not.toContain('xdg-open')
+  expect(ran).not.toContain('open')
+  expect(w.copied).toEqual(['https://x.com/claudeai/status/1'])
+  expect(w.toasts[w.toasts.length - 1]).toBe('◆ link to x.com copied · no browser opens on this machine, so paste it in your browser')
+})
+
+test('Pulse slow moves on every 40 seconds, paused not at all; the reader still pages', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on, {}, undefined, { TERM_PROGRAM: 'ghostty' })
+  w.config = { pulse: true, pulse_speed: 'slow' }
+  feedServer(on)
+  await start($)
+  await w.clock.settle()
+  const shown = async () => {
+    const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+      props: HINT_PROPS as never, viewport: { columns: 160, rows: 40 } })
+    const link = await ui.find({ type: 'Link' })
+    await ui.unmount()
+    return link?.text
+  }
+  const first = await shown()
+  await w.clock.advance(8_000)
+  expect(await shown()).toBe(first)
+  await w.clock.advance(32_000)
+  expect(await shown()).not.toBe(first)
+  await $.command.run({ command: 'g-line', args: 'set pulse_speed paused' } as never)
+  const held = await shown()
+  await w.clock.advance(120_000)
+  expect(await shown()).toBe(held)
+})
+
+test('m in the reader mutes the picked source on the row, keeps it listed as muted, and m again brings it back', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on, {}, undefined, { TERM_PROGRAM: 'ghostty' })
+  w.config = { pulse: true }
+  feedServer(on)
+  await start($)
+  await w.clock.settle()
+  const row = async () => {
+    const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+      props: HINT_PROPS as never, viewport: { columns: 160, rows: 40 } })
+    const link = await ui.find({ type: 'Link' })
+    await ui.unmount()
+    return link?.text
+  }
+  expect(await row()).toBe('Claude Dashboards are in beta')
+  await $.command.run({ command: 'g-line', args: 'news' } as never)
+  const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+    props: { bodyColumns: 90 } as never, viewport: { columns: 160, rows: 60 } })
+  await pane.press({ key: 'mute' })
+  expect(w.toasts[w.toasts.length - 1]).toBe("Muted 𝕏 @claudeai on Pulse's row and spinner; m here unmutes it.")
+  expect(await pane.find({ type: 'Text', text: ' muted' })).toBeDefined()
+  for (let i = 0; i < 4; i++) {
+    expect(await row()).not.toBe('Claude Dashboards are in beta')
+    await w.clock.advance(8_000)
+  }
+  await pane.press({ key: 'mute' })
+  expect(w.toasts[w.toasts.length - 1]).toBe('𝕏 @claudeai is back on Pulse.')
+  expect(await pane.find({ type: 'Text', text: ' muted' })).toBeUndefined()
+  await pane.unmount()
+})
+
+test('/g-line news lists every item in the feed\'s order, the picked one in full; j moves on', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on, {}, undefined, { TERM_PROGRAM: 'ghostty' })
+  w.config = { pulse: true }
+  feedServer(on)
+  await start($)
+  await w.clock.settle()
+  expect(await $.command.run({ command: 'g-line', args: 'news' } as never)).toEqual({})
+  const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+    props: { bodyColumns: 90 } as never, viewport: { columns: 160, rows: 60 } })
+  expect(await pane.find({ type: 'Text', text: '3 items, best first · updated 1h ago' })).toBeDefined()
+  // The picked item: who and when, then its whole text with the feed's escapes stripped, then its link.
+  expect(await pane.find({ type: 'Text', text: '𝕏 Claude @claudeai · 2h · ♥ 4.2k' })).toBeDefined()
+  expect(await pane.find({ type: 'Text', text: 'Claude Dashboards are in beta today. Build a live view of anything.' })).toBeDefined()
+  expect(await pane.find({ type: 'Text', text: new RegExp(ESC) })).toBeUndefined()
+  expect(await pane.find({ type: 'Link', text: 'x.com/claudeai/status/1' })).toBeDefined()
+  // The others: the headline, then who and when.
+  expect(await pane.find({ type: 'Text', text: 'Older news' })).toBeDefined()
+  expect(await pane.find({ type: 'Text', text: 'Hacker News · 2d · ▲ 254' })).toBeDefined()
+  expect(await pane.find({ type: 'Text', text: '↳ Anthropic ships Dashboards' })).toBeDefined()
+  await pane.press({ key: 'next' })
+  expect(await pane.find({ type: 'Text', text: 'Claude Code releases · 4h' })).toBeDefined()
+  expect(await pane.find({ type: 'Text', text: 'Claude Code 2.1.301 released' })).toBeDefined()
+  await pane.press({ key: 'next' })
+  expect(await pane.find({ type: 'Link', text: 'Comments on Hacker News' })).toBeDefined()
+  await pane.press({ key: 'discussion' })
+  expect(w.toasts[w.toasts.length - 1]).toBe('◆ opened news.ycombinator.com in your browser')
+  await pane.unmount()
+})
+
+test('the guard is off by default: at 3% left nothing is refused, lowered or moved', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  const seen = engineBelow(on)
+  await start($)
+  await measure($, w, 97)
+  expect(await $.prompt.submit(typed('go on'))).toEqual({ text: 'go on' })
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'xhigh')
+  await spawn($)
+  expect(seen.efforts).toEqual(['xhigh'])
+  expect(seen.models).toEqual([undefined])
+  expect(w.toasts.some(t => t.includes('guard'))).toBe(false)
+})
+
+test('0.9.0: a stop with end_turn ends a running turn before its next request once the rule starts mid-turn; a plain stop never does', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true, end_turn: true }] } }
+  const seen = engineBelow(on)
+  const aborted: string[] = []
+  on('turn.abort', ($, e) => {
+    aborted.push((e as unknown as { turnId: string }).turnId)
+    return { value: undefined } as never
+  })
+  on('ui.render', { component: 'TurnDuration' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>{`✻ ${e.props.word} for 1m 4s`}</Text>
+  })
+  hintBelow(on)
+  await start($)
+  await measure($, w, 50)
+  await w.clock.advance(15_000)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  expect((await stepResult($, 't1', 0)).usage).not.toBeNull()
+  // The window falls past the rule while the turn runs: the next step makes no request.
+  await measure($, w, 92)
+  const ended = await stepResult($, 't1', 1)
+  expect(ended.usage).toBeNull()
+  expect(ended.toolUses).toEqual([])
+  expect(seen.efforts).toEqual(['high'])
+  expect(aborted).toEqual(['t1'])
+  expect(w.toasts.some(t => /^g-line ended this turn before its next request: 8% of the 5-hour window left, at or under your 10% stop\. It resets at (?:\w{3} )?\d\d:\d\d, in (?:2h|1h 59m)\. To carry on anyway, type "continue" and press Enter twice\.$/.test(t))).toBe(true)
+  await $.turn.complete({ answer: '', durationMs: 64_000, isAborted: true, turnId: 't1', reason: 'aborted',
+    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } } as never)
+  await $.session.append({ message: { type: 'system', name: 'turn_duration', content: [] }, door: 'notice',
+    origin: { kind: 'engine' }, uuid: 'line-t1' } as never)
+  const line = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'TurnDuration', requestId: 'line-t1',
+    props: { word: 'Worked' } as never, viewport: { columns: 200, rows: 5 } })
+  expect(await line.find({ type: 'Text', text: /guard: ended the turn, 8% 5h left/ })).toBeDefined()
+  await line.unmount()
+  // A turn let through with the rule in force (once) runs to its end.
+  await $.command.run({ command: 'g-line', args: 'guard once' } as never)
+  expect(await $.prompt.submit(typed('continue'))).toEqual({ text: 'continue' })
+  await $.turn.start({ text: 'continue', turnId: 't2' })
+  expect((await stepResult($, 't2', 0)).usage).not.toBeNull()
+  expect((await stepResult($, 't2', 1)).usage).not.toBeNull()
+  expect(aborted).toEqual(['t1'])
+})
+
+test('0.9.0: without end_turn, or while paused, a turn runs on past a stop rule', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }] } }
+  const seen = engineBelow(on)
+  const aborted: string[] = []
+  on('turn.abort', ($, e) => {
+    aborted.push((e as unknown as { turnId: string }).turnId)
+    return { value: undefined } as never
+  })
+  await start($)
+  await measure($, w, 50)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await stepResult($, 't1', 0)
+  await measure($, w, 95)
+  expect((await stepResult($, 't1', 1)).usage).not.toBeNull()
+  expect(seen.efforts.length).toBe(2)
+  expect(aborted).toEqual([])
+  // end_turn, but paused: runs on.
+  w.config = { guard: { rules: [{ left: 10, stop: true, end_turn: true }] } }
+  await w.clock.advance(31_000)
+  await $.command.run({ command: 'g-line', args: 'guard pause 30m' } as never)
+  await measure($, w, 50)
+  await $.turn.start({ text: 'go', turnId: 't2' })
+  await stepResult($, 't2', 0)
+  await measure($, w, 95)
+  expect((await stepResult($, 't2', 1)).usage).not.toBeNull()
+  expect(aborted).toEqual([])
+})
+
+test('0.11.0: with guard.queue a typed prompt the guard holds is sent on its own once the guard lets go', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  const seen = engineBelow(on)
+  hintBelow(on)
+  await start($)
+  await measure($, w, 95)
+  await w.clock.advance(15_000)
+  const held = await $.prompt.submit(typed('finish the report'))
+  expect(held.drop).toMatch(/Queued for about \d\d:\d\d.*; Enter again sends it now\.$/)
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+    props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 200, rows: 40 } })
+  expect(await ui.find({ type: 'Text', text: /guard: held, 5% 5h left till \d\d:\d\d, 1 queued/ })).toBeDefined()
+  await ui.unmount()
+  // Still held: nothing goes.
+  await w.clock.advance(15_000)
+  expect(seen.prompts).toEqual([])
+  // The window resets: the next beat sends it, once.
+  await measure($, w, 3, 5 * 3600)
+  await w.clock.advance(15_000)
+  expect(seen.prompts).toEqual(['finish the report'])
+  expect(w.toasts.some(t => t === '◆ sent the prompt g-line was holding')).toBe(true)
+  await w.clock.advance(30_000)
+  expect(seen.prompts).toEqual(['finish the report'])
+})
+
+test('0.11.0: /g-line guard cancel drops a queued prompt', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { rules: [{ left: 10, stop: true }], queue: true } }
+  const seen = engineBelow(on)
+  await start($)
+  await measure($, w, 95)
+  await w.clock.advance(15_000)
+  expect((await $.prompt.submit(typed('later please'))).drop).toBeDefined()
+  await $.command.run({ command: 'g-line', args: 'guard cancel' } as never)
+  await measure($, w, 3, 5 * 3600)
+  await w.clock.advance(15_000)
+  expect(seen.prompts).toEqual([])
+  expect(w.toasts.some(t => t.startsWith('g-line won\'t send the prompt it was holding'))).toBe(true)
+})
+
+test('a stop rule refuses new prompts with the window, what is left and the way past; once and pause let them through', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: GUARD }
+  const seen = engineBelow(on)
+  hintBelow(on)
+  await start($)
+  await measure($, w, 96)
+  await w.clock.advance(15_000)
+  expect(w.toasts.filter(t => t.startsWith('◆ guard · held: 4% of 5h left')).length).toBe(1)
+  const refused = await $.prompt.submit(typed('go on'))
+  expect(refused.drop).toMatch(/^g-line held this: 4% of the 5-hour window left, at or under your 5% stop\. Lifts at \d\d:\d\d, in 59m\. Enter again sends it anyway/)
+  // A loop's or schedule's wakeup is refused too; a typed slash command and a delivery into a running turn are not.
+  expect((await $.prompt.submit({ text: 'check CI', wait: false, origin: { kind: 'scheduled-trigger' } } as never)).drop).toBeDefined()
+  expect((await $.prompt.submit({ text: '/compact', wait: false, origin: { kind: 'composer' }, command: { name: 'compact', args: '' } } as never)).drop).toBeUndefined()
+  expect((await $.prompt.submit({ text: 'agent done', wait: false, origin: { kind: 'task-notification' }, turnId: 't9' } as never)).drop).toBeUndefined()
+  await $.command.run({ command: 'g-line', args: 'guard once' } as never)
+  expect(await $.prompt.submit(typed('just this one'))).toEqual({ text: 'just this one' })
+  expect((await $.prompt.submit(typed('and this?'))).drop).toBeDefined()
+  // 0.9.1: the person sends the held prompt again, unchanged: it goes. A machine's repeat does not.
+  expect(await $.prompt.submit(typed('and this?'))).toEqual({ text: 'and this?' })
+  expect(w.toasts.some(t => t === '◆ sent anyway · 4% of the 5-hour window left')).toBe(true)
+  expect((await $.prompt.submit(typed('and this?'))).drop).toBeDefined()
+  expect((await $.prompt.submit(typed('something else'))).drop).toBeDefined()
+  // A schedule held again in the same hold gets one line, not the whole story.
+  expect((await $.prompt.submit({ text: 'check CI', wait: false, origin: { kind: 'scheduled-trigger' } } as never)).drop).toMatch(/^g-line: still held, lifts about \d\d:\d\d\.$/)
+  await $.command.run({ command: 'g-line', args: 'guard pause 30m' } as never)
+  expect(await $.prompt.submit(typed('paused'))).toEqual({ text: 'paused' })
+  await $.command.run({ command: 'g-line', args: 'guard resume' } as never)
+  expect((await $.prompt.submit(typed('resumed'))).drop).toBeDefined()
+  // Off in this session alone: everything goes, line 2 says so, and on here brings the rule back.
+  await $.command.run({ command: 'g-line', args: 'guard off here' } as never)
+  expect(w.toasts.some(t => t.startsWith('g-line guard off in this session'))).toBe(true)
+  expect(await $.prompt.submit(typed('mine'))).toEqual({ text: 'mine' })
+  expect((await $.prompt.submit({ text: 'check CI', wait: false, origin: { kind: 'scheduled-trigger' } } as never)).drop).toBeUndefined()
+  const here = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+    props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 160, rows: 40 } })
+  expect(await here.find({ type: 'Text', text: /^guard off here$/ })).toBeDefined()
+  await here.unmount()
+  await $.command.run({ command: 'g-line', args: 'guard on here' } as never)
+  expect((await $.prompt.submit(typed('guarded again'))).drop).toBeDefined()
+  expect(seen.prompts).toEqual(['/compact', 'agent done', 'just this one', 'and this?', 'paused', 'mine', 'check CI'])
+  // Line 2 says so.
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+    props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 160, rows: 40 } })
+  expect(await ui.find({ type: 'Text', text: /^guard: held, 4% 5h left till \d\d:\d\d$/ })).toBeDefined()
+  await ui.unmount()
+  // Within the hour before the reset, the stop rule waits.
+  await measure($, w, 97, 40 * 60)
+  expect(await $.prompt.submit(typed('nearly reset'))).toEqual({ text: 'nearly reset' })
+})
+
+test('low on the window, the conversation runs at a lower effort and new subagents on Sonnet, and the receipt says so', { timeoutMs: 180_000 }, async ($, on) => {
+  const kept: Record<string, unknown> = {}
+  const w = world(on, {}, kept)
+  w.config = { guard: GUARD }
+  const seen = engineBelow(on)
+  hintBelow(on)
+  on('ui.render', { component: 'TurnDuration' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>{`✻ ${e.props.word} for 1m 4s`}</Text>
+  })
+  await start($)
+  await measure($, w, 92)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'xhigh')
+  await step($, 't1', 1, 'xhigh')
+  await spawn($)
+  await spawn($, 'Explore')
+  await spawn($, 'general-purpose', 'haiku')
+  // Effort only ever goes down: a request already at low stays there.
+  expect(seen.efforts).toEqual(['medium', 'medium'])
+  expect(seen.models).toEqual(['sonnet', undefined, 'haiku'])
+  await $.turn.complete({ answer: 'done', durationMs: 64_000, isAborted: false, turnId: 't1', reason: 'answer',
+    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  await $.session.append({ message: { type: 'system', name: 'turn_duration', content: [] }, door: 'notice',
+    origin: { kind: 'engine' }, uuid: 'line-1' } as never)
+  const line = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'TurnDuration', requestId: 'line-1',
+    props: { word: 'Baked', durationMs: 64_000 }, viewport: { columns: 160, rows: 40 } })
+  expect(await line.find({ type: 'Text', text: 'guard: effort medium, 1 agent on a cheaper model' })).toBeDefined()
+  await line.unmount()
+  // Line 2 shows the effort set and the effort that ran.
+  const hint = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+    props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 200, rows: 40 } })
+  expect(await hint.find({ type: 'Text', text: /xhigh→medium/ })).toBeDefined()
+  await hint.unmount()
+  // The roster's heartbeat carries the effort the turn ran at, not the one set.
+  await w.clock.advance(15_000)
+  expect(kept['s:session-1']).toEqual(expect.objectContaining({ effort: 'medium' }))
+  // The window resets: effort is the person's again, said once.
+  await measure($, w, 3, 5 * 3600)
+  await w.clock.advance(15_000)
+  expect(w.toasts.filter(t => t.includes('effort is yours again')).length).toBe(1)
+  await $.turn.start({ text: 'go', turnId: 't2' })
+  await step($, 't2', 0, 'xhigh')
+  expect(seen.efforts[seen.efforts.length - 1]).toBe('xhigh')
+  await w.clock.advance(15_000)
+  expect(kept['s:session-1']).toEqual(expect.objectContaining({ effort: 'xhigh' }))
+})
+
+test('where a change of effort would rebuild the cache, the guard waits for the cache to go cold', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: GUARD }
+  const seen = engineBelow(on)
+  hintBelow(on)
+  await start($)
+  await measure($, w, 50)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'high', 'claude-opus-5')
+  await measure($, w, 85)
+  await $.turn.start({ text: 'go', turnId: 't2' })
+  await step($, 't2', 0, 'high', 'claude-opus-5')
+  expect(seen.efforts).toEqual(['high', 'high'])
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+    props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 200, rows: 40 } })
+  expect(await ui.find({ type: 'Text', text: 'guard: effort medium when cache cold' })).toBeDefined()
+  await ui.unmount()
+  await w.clock.advance(2 * 3600 * 1000)
+  await measure($, w, 85)
+  await $.turn.start({ text: 'back', turnId: 't3' })
+  await step($, 't3', 0, 'high', 'claude-opus-5')
+  expect(seen.efforts[2]).toBe('medium')
+})
+
+test('0.24.0: /model shows the new model on line 2 before any turn runs on it; its effort waits for that turn', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  engineBelow(on)
+  hintBelow(on)
+  on('command.run', ($, e) => {
+    if (e.command === 'model') w.model = e.args
+    return { text: `Set model to ${e.args}` } as never
+  })
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'xhigh')
+  expect(await line2Has($, /^Opus 5\.5 xhigh$/)).toBe(true)
+  // `/model claude-fable-5-2`: Claude Code holds the new model; no request has run on it yet.
+  await $.command.run({ command: 'model', args: 'claude-fable-5-2' } as never)
+  expect(await line2Has($, /^Fable 5\.2$/)).toBe(true)
+  expect(await line2Has($, /Opus|xhigh/)).toBe(false)
+  // The picker and a fallback change it without a command g-line sees: the next beat reads it.
+  w.model = 'claude-sonnet-5-5'
+  await w.clock.advance(15_000)
+  expect(await line2Has($, /^Sonnet 5\.5$/)).toBe(true)
+  // The first request on the chosen model names its effort again.
+  await $.turn.start({ text: 'go', turnId: 't2' })
+  await step($, 't2', 0, 'high', 'claude-sonnet-5-5')
+  expect(await line2Has($, /^Sonnet 5\.5 high$/)).toBe(true)
+})
+
+test('a model other than the one asked for answers: the receipt says which', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  on('turn.step', async function* ($: unknown, e: { turnId: string; index: number }) {
+    return { turnId: e.turnId, index: e.index, answer: '', toolUses: [], stopReason: 'end_turn',
+      usage: { input_tokens: 4, output_tokens: 300, cache_read_input_tokens: 0, cache_creation_input_tokens: 9000, model: 'claude-sonnet-5-5' } }
+  } as never)
+  on('ui.render', { component: 'TurnDuration' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>{`✻ ${e.props.word}`}</Text>
+  })
+  await start($)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'high', 'claude-opus-5-5[1m]')
+  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
+    usage: { ...USAGE_ARGS, model: 'claude-sonnet-5-5' } })
+  await $.session.append({ message: { type: 'system', name: 'turn_duration', content: [] }, door: 'notice',
+    origin: { kind: 'engine' }, uuid: 'line-1' } as never)
+  const line = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'TurnDuration', requestId: 'line-1',
+    props: { word: 'Baked', durationMs: 4000 }, viewport: { columns: 160, rows: 40 } })
+  expect(await line.find({ type: 'Text', text: 'answered by Sonnet 5.5' })).toBeDefined()
+  await line.unmount()
+  void w
+})
+
+test('keep-warm re-reads an idle hour-long cache at about 45 minutes, says so, and stops at its limit', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { keep_warm: { after: '45m', max: 2, min_context: '50k' } } }
+  engineBelow(on)
+  hintBelow(on)
+  const forks: string[] = []
+  on('model.fork', ($, e) => {
+    forks.push(e.prompt)
+    return { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 100_000, cache_creation_input_tokens: 0 } } } as never
+  })
+  await start($)
+  await measure($, w, 40)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
+    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  await w.clock.advance(40 * 60_000)
+  expect(forks.length).toBe(0)
+  await w.clock.advance(9 * 60_000)
+  expect(forks.length).toBe(1)
+  expect(forks[0]).toMatch(/automatic keep-alive from the g-line plugin/)
+  expect(w.toasts.filter(t => /^◆ cache kept warm · 100k re-read after 4\dm idle$/.test(t)).length).toBe(1)
+  // The countdown starts over from the re-read: still warm well past the first hour.
+  await w.clock.advance(30 * 60_000)
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+    props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 200, rows: 40 } })
+  expect(await ui.find({ type: 'Text', text: /^cache warm/ })).toBeDefined()
+  await ui.unmount()
+  await w.clock.advance(60 * 60_000)
+  expect(forks.length).toBe(2)
+  // Only the first re-read of an idle stretch is said; line 2 counts the rest.
+  expect(w.toasts.filter(t => t.includes('cache kept warm')).length).toBe(1)
+  await w.clock.advance(120 * 60_000)
+  expect(forks.length).toBe(2)
+})
+
+test('0.33.2: while keep-warm waits, it reads Claude Code\'s settings once a minute, not on every beat', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { keep_warm: { after: '45m', max: 2, min_context: '50k' } } }
+  engineBelow(on)
+  hintBelow(on)
+  const forks: string[] = []
+  on('model.fork', ($, e) => {
+    forks.push(e.prompt)
+    return { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 100_000, cache_creation_input_tokens: 0 } } } as never
+  })
+  await start($)
+  await measure($, w, 40)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
+    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  await w.clock.advance(5 * 60_000)
+  const before = w.settingsReads ?? 0
+  // 80 beats: until 0.33.2 each read the settings (80); now one read stands a minute for keep-warm
+  // and the status line check alike (20).
+  await w.clock.advance(20 * 60_000)
+  expect((w.settingsReads ?? 0) - before).toBeLessThanOrEqual(21)
+  // Keep-warm itself is as it was: one re-read at about 45 minutes.
+  expect(forks.length).toBe(0)
+  await w.clock.advance(24 * 60_000)
+  expect(forks.length).toBe(1)
+})
+
+test('a cache keeps the lifetime it was written with: the 5-hour window filling later does not turn it cold', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  engineBelow(on)
+  hintBelow(on)
+  await start($)
+  await measure($, w, 40, 3 * 3600)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
+    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  // Ten minutes on, other sessions on the account fill the window. The hour-long cache is still there.
+  await w.clock.advance(10 * 60_000)
+  await measure($, w, 100, 3 * 3600)
+  await w.clock.advance(15_000)
+  const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+    props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 200, rows: 40 } })
+  expect(await ui.find({ type: 'Text', text: /^cache warm ~4\dm/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('the guard pane says what keep-warm makes of this conversation now', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { keep_warm: { after: '45m', max: 2, min_context: '50k' } } }
+  engineBelow(on)
+  await start($)
+  await measure($, w, 40)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
+    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  await w.clock.advance(10 * 60_000)
+  await $.command.run({ command: 'g-line', args: 'guard why' } as never)
+  const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+    props: { bodyColumns: 140 } as never, viewport: { columns: 160, rows: 50 } })
+  expect(await pane.find({ type: 'Text', text: /keep-warm: after 45m idle, up to 2 times, 50k\+ context, 0 so far · now: not idle long enough/ })).toBeDefined()
+  await pane.unmount()
+})
+
+test('0.20: a re-read that finds no cache ends the stretch; the second time keep-warm is off for the session', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { keep_warm: true } }
+  engineBelow(on)
+  let forks = 0
+  on('model.fork', () => {
+    forks += 1
+    return { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 0, cache_creation_input_tokens: 100_000 } } } as never
+  })
+  await start($)
+  await measure($, w, 40)
+  const turnOf = async (id: string) => {
+    await $.turn.start({ text: 'go', turnId: id })
+    await step($, id, 0, 'high')
+    await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: id, reason: 'answer',
+      usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  }
+  await turnOf('t1')
+  await w.clock.advance(50 * 60_000)
+  expect(forks).toBe(1)
+  // Once is the stretch's end, said nowhere: the next stretch tries again.
+  expect(w.toasts.some(t => t.includes('keep-warm off'))).toBe(false)
+  await turnOf('t2')
+  await w.clock.advance(50 * 60_000)
+  expect(forks).toBe(2)
+  expect(w.toasts.filter(t => t === '◆ keep-warm off in this session · twice the kept cache was gone (a re-read wrote 100k of 100k)').length).toBe(1)
+  await turnOf('t3')
+  await w.clock.advance(50 * 60_000)
+  expect(forks).toBe(2)
+})
+
+test('0.20: a re-read that gets no answer (an API error) is tried again, and keep-warm stays on', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { keep_warm: true } }
+  engineBelow(on)
+  let forks = 0
+  on('model.fork', () => {
+    forks += 1
+    return forks <= 2
+      ? { value: { isAnswered: false, reason: 'api-error' } } as never
+      : { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 100_000, cache_creation_input_tokens: 0 } } } as never
+  })
+  await start($)
+  await measure($, w, 40)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
+    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  await w.clock.advance(50 * 60_000)
+  expect(forks).toBe(3)
+  expect(w.toasts.filter(t => t.includes('cache kept warm')).length).toBe(1)
+  expect(w.toasts.some(t => t.includes('keep-warm off'))).toBe(false)
+})
+
+test('0.20: a guard pause leaves keep-warm running, and a reading from before the 5-hour reset counts as a full window', { timeoutMs: 180_000 }, async ($, on) => {
+  const w = world(on)
+  w.config = { guard: { keep_warm: true } }
+  engineBelow(on)
+  let forks = 0
+  on('model.fork', () => {
+    forks += 1
+    return { value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 100_000, cache_creation_input_tokens: 0 } } } as never
+  })
+  await start($)
+  // 95% of the five hours used, resetting in 30 minutes: low now, a fresh window by the time the cache needs keeping.
+  await measure($, w, 95, 30 * 60)
+  await $.turn.start({ text: 'go', turnId: 't1' })
+  await step($, 't1', 0, 'high')
+  await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: 't1', reason: 'answer',
+    usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+  await $.command.run({ command: 'g-line', args: 'guard pause 2h' } as never)
+  await w.clock.advance(50 * 60_000)
+  expect(forks).toBe(1)
+})
+
+test('0.20: a cold rebuild says on its receipt why keep-warm did not keep the cache, and the day counts it', { timeoutMs: 180_000 }, async ($, on) => {
+  const kept: Record<string, unknown> = {}
+  const w = world(on, {}, kept)
+  w.config = { guard: { keep_warm: { after: '45m', max: 1 } } }
+  let lapsed = false
+  on('turn.step', async function* ($: unknown, e: { turnId: string; index: number }) {
+    const usage = lapsed
+      ? { input_tokens: 4, output_tokens: 300, cache_read_input_tokens: 0, cache_creation_input_tokens: 120_000, model: 'claude-opus-5-5' }
+      : { input_tokens: 4, output_tokens: 300, cache_read_input_tokens: 110_000, cache_creation_input_tokens: 10_000, model: 'claude-opus-5-5' }
+    return { turnId: e.turnId, index: e.index, answer: '', toolUses: [], stopReason: 'end_turn', usage }
+  } as never)
+  on('model.fork', () => ({ value: { isAnswered: true, text: 'ok', usage: { input_tokens: 20, output_tokens: 3, cache_read_input_tokens: 120_000, cache_creation_input_tokens: 0 } } }) as never)
+  on('ui.render', { component: 'TurnDuration' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>{`✻ ${e.props.word}`}</Text>
+  })
+  const turnOf = async (id: string) => {
+    await $.turn.start({ text: 'go', turnId: id })
+    await step($, id, 0, 'high')
+    await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: id, reason: 'answer',
+      usage: { ...USAGE_ARGS, model: 'claude-opus-5-5' } })
+    await $.session.append({ message: { type: 'system', name: 'turn_duration', content: [] }, door: 'notice',
+      origin: { kind: 'engine' }, uuid: `line-${id}` } as never)
+  }
+  await start($)
+  await measure($, w, 40)
+  await turnOf('t1')
+  // One re-read allowed: the second hour has none left, so the cache lapses.
+  await w.clock.advance(150 * 60_000)
+  lapsed = true
+  await turnOf('t2')
+  const line = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'TurnDuration', requestId: 'line-t2',
+    props: { word: 'Baked', durationMs: 4000 }, viewport: { columns: 200, rows: 40 } })
+  expect(await line.find({ type: 'Text', text: /cache cold · rebuilt 12\dk · out of re-reads/ })).toBeDefined()
+  await line.unmount()
+  await w.clock.advance(1000)
+  const day = Object.entries(kept).find(([key]) => key.startsWith('d:'))?.[1] as { coldWhy?: Record<string, number> } | undefined
+  expect(day?.coldWhy).toEqual({ 'out of re-reads': 1 })
+})
+
+test('0.21: out of re-reads, keep-warm compacts the idle conversation once, while its cache is still warm', { timeoutMs: 180_000 }, async ($, on) => {
+  expect((await outOfRereads($, on, { after: '45m', max: 1 })).length).toBe(1)
+})
+
+test('0.21: with compact: false keep-warm lets the cache lapse as before', { timeoutMs: 180_000 }, async ($, on) => {
+  expect((await outOfRereads($, on, { after: '45m', max: 1, compact: false })).length).toBe(0)
+})
