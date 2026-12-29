@@ -212,12 +212,15 @@ export class Session {
     this.week += usd / PLAN.week
   }
 
+  /** The newest receipt has been seen. Drawing it again must not light it up again. */
+  seen(): void { for (const e of this.entries) if (e.kind === 'close') e.fresh = false }
+
   private begin(prompt: string, word: string, say = 'Running. The spinner counts its tools, its context and your 5-hour window.'): void {
     this.told = { say }
     this.typed = ''
     this.toast = undefined
     this.extra = 0
-    for (const e of this.entries) if (e.kind === 'close') e.fresh = false
+    this.seen()
     this.entries.push({ kind: 'you', text: prompt })
     this.live = { word, tools: 0, agents: 0, failures: 0, inTime: this.warned && !this.cold, startedAt: this.now, from: this.ctx, usage: { read: 0, write: 0, output: 0 }, out: 0, cold: false, cacheWrite: 0 }
     if (this.ctx >= COMPACTS_AT * 0.97) {
@@ -329,6 +332,7 @@ export class Session {
   *lunch(): Generator<Beat> {
     const s = this
     s.toast = undefined
+    s.seen()
     s.told = { say: 'You left for lunch. The cache countdown is running.' }
     while (s.warmFor > 330) yield { wait: 70, secs: Math.min(75, s.warmFor - 299) }
     while (!s.toast) yield { wait: 90, secs: 10 }

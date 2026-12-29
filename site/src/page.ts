@@ -166,7 +166,7 @@ function frame(): void {
 let touched = false
 const press = (key: HTMLButtonElement) => { touched = true; play(key.dataset.act as Act); frame() }
 for (const key of keys) key.addEventListener('click', () => press(key))
-addEventListener('keydown', e => {
+document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || (e.target as Element).closest('input, [role=slider]')) return
   const key = keys[Number(e.key) - 1]
   if (key) press(key)
@@ -174,7 +174,7 @@ addEventListener('keydown', e => {
 
 // ------------------------------------------------------------ the width
 
-const setColumns = (n: number) => { chosen = Math.max(44, Math.min(most, Math.round(n))); measure(); paint() }
+const setColumns = (n: number) => { chosen = Math.max(44, Math.min(most, Math.round(n))); s.seen(); measure(); paint() }
 edge.addEventListener('pointerdown', e => {
   edge.setPointerCapture(e.pointerId)
   edge.classList.add('held')

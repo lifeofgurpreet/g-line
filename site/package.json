@@ -5,11 +5,14 @@
   "scripts": {
     "build": "bun build.ts",
     "dev": "bun build.ts --watch",
-    "test": "bun test ./test"
+    "test": "bun test ./test",
+    "types": "tsc -p ."
   },
   "devDependencies": {
     "@fontsource/departure-mono": "6.0.1",
     "@fontsource/iosevka": "6.0.1",
-    "subset-font": "2.10.0"
+    "@types/bun": "1.5.0",
+    "subset-font": "2.10.0",
+    "typescript": "7.1.2"
   }
 }

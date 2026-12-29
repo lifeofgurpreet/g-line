@@ -120,6 +120,13 @@ test('while you are away the usage readings age, as they do in a real session', 
   expect(shown(s, 120)).not.toContain('full in')
 })
 
+test('a receipt lights up once, and not again while the clock runs', () => {
+  const s = make()
+  play(s, s.turn())
+  expect(rowsHtml(s.screen(120, 26, time).lines)).toContain('fresh')
+  play(s, s.lunch(), () => expect(rowsHtml(s.screen(120, 26, time).lines)).not.toContain('fresh'))
+})
+
 test('the newest receipt can be pressed like any other figure', () => {
   const s = make()
   play(s, s.turn())

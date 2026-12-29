@@ -7,6 +7,7 @@ wouldn't draw. The session it plays is made up.
 ```sh
 bun install
 bun test ./test      # the played session, at every width a visitor can drag to
+bun run types        # checks the page's own types
 bun build.ts         # writes dist/
 bunx wrangler@4.177.0 dev
 ```
