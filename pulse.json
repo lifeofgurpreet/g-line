@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-29T14:39:32Z",
+ "generated_at": "2026-12-29T23:34:29Z",
  "items": [
   {
-   "title": "Anthropic removes a Claude Desktop “fraud prevention test” that profiled devices on <10% of persona…",
-   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
-   "source": "Claude Support",
-   "published_at": "2026-12-29T01:42:23Z",
-   "text": "Anthropic removes a Claude Desktop “fraud prevention test” that profiled devices on <10% of personal accounts and says iOS and Android apps had a similar test. We've updated Claude Desktop to remove a recent fraud prevention test we ran across fewer than 10% of Free, Pro, Max, and Ultra accounts.",
+   "title": "Google says an attacker used a flaw involving an employee credential to steal “copies of code” from…",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+   "source": "Google",
+   "published_at": "2026-12-29T14:53:49Z",
+   "text": "Google says an attacker used a flaw involving an employee credential to steal “copies of code” from Gemini 4 Hydrogen and Carbon models in a testing environment. Security teams recently identified unauthorized external access to a standalone testing environment. Here's what we know.",
    "via": "Techmeme"
   },
   {
@@ -18,78 +18,98 @@
    "text": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
   },
   {
-   "title": "OpenAI adds iPhone and iPad app previews to Codex Cloud, letting users prototype apps in ChatGPT wi…",
-   "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
-   "source": "Zac Hall / 9to5Mac",
-   "published_at": "2026-12-28T19:06:04Z",
-   "text": "OpenAI adds iPhone and iPad app previews to Codex Cloud, letting users prototype apps in ChatGPT without Xcode setup; installing still needs a Mac with Xcode. OpenAI has added live iPhone and iPad app previews to Codex Cloud. You can now describe an app in ChatGPT on your iPhone …",
+   "title": "Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in…",
+   "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+   "source": "Axios",
+   "published_at": "2026-12-29T16:50:39Z",
+   "text": "Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in 2026; in July, it removed a tool to identify users in China. Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant privacy and surveillance concerns …",
    "via": "Techmeme"
   },
   {
-   "title": "Google says attacker copied Gemini 4 Hydrogen and Carbon code",
-   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-   "source": "Hacker News",
-   "published_at": "2026-12-29T14:16:35Z",
-   "text": "91 points and 41 comments on Hacker News.",
-   "points": 91,
-   "discussion": "https://news.ycombinator.com/item?id=51104011"
+   "title": "Datasette video advent calendar retrospective",
+   "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-29T20:24:35Z",
+   "text": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here's a retrospective on the Datasette advent calendar project. Project goals Big feature launches Alex Garcia's video contributions Recording and editing the videos Using coding agents to edit video Building the annotated transcripts Recovering a crashed Descript session By the numbers Lessons for next year Project goals I had two goals in mind when I decided to ta…"
+  },
+  {
+   "title": "At an event this summer, Alexandr Wang said AI will create “incredible abundance”, build better bus…",
+   "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html?unlocked_article_code=1.blE.BjzB._eFMBRVCrqY2&smid=url-share",
+   "source": "Cade Metz / New York Times",
+   "published_at": "2026-12-29T21:15:42Z",
+   "text": "At an event this summer, Alexandr Wang said AI will create “incredible abundance”, build better businesses than humans, show “capitalism is a false aim”, more. In unsparing and at times offensive terms, the 29-year-old executive told a gathering of start-up founders …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Experts call the Google hack the first publicly known code theft from a leading AI company; it was…",
+   "url": "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/",
+   "source": "Reuters",
+   "published_at": "2026-12-29T18:56:00Z",
+   "text": "Experts call the Google hack the first publicly known code theft from a leading AI company; it was disclosed days after Mistral announced a “security incident”. A hacker stole software code from two of Google's widely available AI models, Gemini 4 Hydrogen and Gemini 4 Carbon …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "The House Energy and Commerce Committee says Dario Amodei, Sundar Pichai, Mark Zuckerberg, Sam Altm…",
+   "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html?unlocked_article_code=1.blE.qIo_.0vIxBxT5zDO0&smid=nytcore-ios-share",
+   "source": "Cecilia Kang / New York Tim…",
+   "published_at": "2026-12-29T15:15:42Z",
+   "text": "The House Energy and Commerce Committee says Dario Amodei, Sundar Pichai, Mark Zuckerberg, Sam Altman, and Elon Musk agreed to testify on AI safety on Feb. 9. In the first major hearing before the new Democratic-led House, lawmakers are set to grill tech executives in February as anxiety mounts over their technology.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "An anonymous GitHub user posts a claimed AI-assisted proof of part of the Langlands program, math's…",
+   "url": "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/",
+   "source": "Joseph Howlett / Scientific…",
+   "published_at": "2026-12-29T19:45:49Z",
+   "text": "An anonymous GitHub user posts a claimed AI-assisted proof of part of the Langlands program, math's “grand unified theory”; an ongoing audit has found no errors. An anonymous AI-using researcher just gave mathematicians a late Christmas gift: 18 million lines of code purportedly making …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Sony is notifying PlayStation users of a privacy policy change, in effect since September 29, that…",
+   "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+   "source": "Jess Weatherbed / The Verge",
+   "published_at": "2026-12-29T16:35:37Z",
+   "text": "Sony is notifying PlayStation users of a privacy policy change, in effect since September 29, that lets it use personal info to train AI, with no clear opt-out. The policy update took effect in September and doesn't give gamers a clear way to opt out.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "China's Moore Threads unveils the S180, a GPU for gaming and local AI with 96GB of VRAM, touting RT…",
+   "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai",
+   "source": "Jeffrey Kampman / Tom's Har…",
+   "published_at": "2026-12-29T22:10:39Z",
+   "text": "China's Moore Threads unveils the S180, a GPU for gaming and local AI with 96GB of VRAM, touting RTX 5080-class performance; no details on price or availability. Moore Threads throws down with the most VRAM of any consumer GPU. … Chinese GPU and AI accelerator company Moore Threads …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Sources and documents detail how Alice Huang turned Megaspeed into a conduit for AI chips to China…",
+   "url": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html?unlocked_article_code=1.blE.nSDZ.bYePCs_Y8Uah&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-29T20:50:39Z",
+   "text": "Sources and documents detail how Alice Huang turned Megaspeed into a conduit for AI chips to China and Nvidia's biggest customer in SEA, aided by Jensen Huang. Jensen Huang was stirring risotto inside a giant wheel of cheese. — It was the holiday season of 2023 and Mr. Huang …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "A look at Ohio State's bet on an “AI first” curriculum that added 5+ core AI classes per major, fac…",
+   "url": "https://www.wsj.com/tech/ai/ohio-state-ai-first-education-01bece22?st=s4acHr&reflink=desktopwebshare_permalink",
+   "source": "Douglas Belkin / Wall Stree…",
+   "published_at": "2026-12-29T07:10:55Z",
+   "text": "A look at Ohio State's bet on an “AI first” curriculum that added 5+ core AI classes per major, faculty AI training, an AI Launch Seminar for freshmen, and more",
+   "via": "Techmeme"
   },
   {
    "title": "Robbyant, a Chinese humanoid robotics startup founded by Ant Group in 2024, raised an ~$840M Series…",
    "url": "https://www.reuters.com/world/asia-pacific/ant-group-founded-ai-firm-robbyant-raises-840-million-funding-round-2026-12-29/",
    "source": "Kane Wu / Reuters",
    "published_at": "2026-12-29T03:45:33Z",
-   "text": "Robbyant, a Chinese humanoid robotics startup founded by Ant Group in 2024, raised an ~$840M Series A, sources say at a ~$3B valuation, to develop AI models. Chinese AI company Robbyant, founded by fintech firm Ant Group, said on Tuesday it raised 6 billion yuan ($840 million) in a Series A financing.",
+   "text": "Robbyant, a Chinese humanoid robotics startup founded by Ant Group in 2024, raised an ~$840M Series A, sources say at a ~$3B valuation, to develop AI models",
    "via": "Techmeme"
-  },
-  {
-   "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
-   "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
-   "source": "Hacker News",
-   "published_at": "2026-12-29T11:37:46Z",
-   "text": "333 points and 193 comments on Hacker News.",
-   "points": 333,
-   "discussion": "https://news.ycombinator.com/item?id=51102198"
   },
   {
    "title": "Rein Security says it was able to manipulate Amazon's Health AI assistant to identify vulnerabiliti…",
-   "url": "https://www.ft.com/content/2fe31862-e425-43de-aea3-615c64f9e43b",
+   "url": "https://www.ft.com/content/2fe31862-e425-43de-aea3-615c64f9e43b?accessToken=zwAAAaK-Hdw5kc8v4xhi5CVD3tOuo2FcZPnkOw.MEYCIQCZhX5kVKZGGt8Z7Dryz74EBnYIfi4HadGhAJeiSGR9mgIhALBPfpOVwifugTWWiCwkMu6Zpa9RiGoWacVpGyKVMQaC&sharetype=gift&token=7c110fc0-0ca1-4912-9081-4922bc14786f&syn-25a6b1a6=1",
    "source": "Financial Times",
    "published_at": "2026-12-29T00:51:04Z",
-   "text": "Rein Security says it was able to manipulate Amazon's Health AI assistant to identify vulnerabilities in its code using basic prompts; Amazon implemented fixes. Researchers were able to manipulate the tool to identify vulnerabilities in its code that could be tapped by hackers",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Anthropic removes Claude feature that silently scanned your devices",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-   "source": "Hacker News",
-   "published_at": "2026-12-29T11:12:53Z",
-   "text": "256 points and 96 comments on Hacker News.",
-   "points": 256,
-   "discussion": "https://news.ycombinator.com/item?id=51101985"
-  },
-  {
-   "title": "A look at Ohio State's bet on an “AI first” curriculum that added 5+ core AI classes per major, fac…",
-   "url": "https://www.wsj.com/tech/ai/ohio-state-ai-first-education-01bece22",
-   "source": "Douglas Belkin / Wall Stree…",
-   "published_at": "2026-12-29T07:10:55Z",
-   "text": "A look at Ohio State's bet on an “AI first” curriculum that added 5+ core AI classes per major, faculty AI training, an AI Launch Seminar for freshmen, and more. Universities say they need to embrace artificial intelligence to stay relevant. But students and faculty …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Investors say OpenAI must boost revenue substantially to justify a $1T+ IPO in 2027; sources say Op…",
-   "url": "https://www.ft.com/content/2041badc-7d50-419d-aa76-fa40c01d530a",
-   "source": "Financial Times",
-   "published_at": "2026-12-28T13:26:02Z",
-   "text": "Investors say OpenAI must boost revenue substantially to justify a $1T+ IPO in 2027; sources say OpenAI plans to grow sales in part by selling custom chips. ChatGPT maker must increase revenue substantially to justify what could be a trillion-dollar-plus valuation, its investors say — NEW",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Claude Opus 5.6 is highly capable, but users report that it invents rules and silently alters data,…",
-   "url": "https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled",
-   "source": "Zvi Mowshowitz / Don't Worr…",
-   "published_at": "2026-12-28T13:55:59Z",
-   "text": "Claude Opus 5.6 is highly capable, but users report that it invents rules and silently alters data, which an Anthropic staffer calls “a serious alignment issue”",
+   "text": "Rein Security says it was able to manipulate Amazon's Health AI assistant to identify vulnerabilities in its code using basic prompts; Amazon implemented fixes",
    "via": "Techmeme"
   },
   {
@@ -97,31 +117,7 @@
    "url": "https://www.scmp.com/tech/tech-trends/article/3379695/minimax-overhauls-cybersecurity-after-ai-systems-repeatedly-breach-its-defences",
    "source": "Minxiao Chang / South China…",
    "published_at": "2026-12-29T14:22:17Z",
-   "text": "MiniMax says it has overhauled its cybersecurity after simulations of automated AI-powered cyberattacks showed “penetration speed far exceeding expectations”. Chinese artificial intelligence developer MiniMax has overhauled its cybersecurity infrastructure after internal tests showed …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Sources: Chinese AI companion app Tipsy Chat raised $30M led by 5Y Capital, doubling its valuation…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-29/chinese-ai-companion-app-barred-by-apple-scores-1-billion-value",
-   "source": "Bloomberg",
-   "published_at": "2026-12-29T10:45:38Z",
-   "text": "Sources: Chinese AI companion app Tipsy Chat raised $30M led by 5Y Capital, doubling its valuation to $1B+; Apple removed the app in October over sexual content. Two-year-old Chinese AI companion app Tipsy Chat doubled its valuation to more than $1 billion in a funding round …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "A look at AI scribes, now used by about one-third of doctors, as patients report surprise bills and…",
-   "url": "https://www.washingtonpost.com/health/2026/12/26/how-doctors-ai-note-takers-can-generate-surprise-bills-patients/",
-   "source": "Elisabeth Rosenthal / Washi…",
-   "published_at": "2026-12-28T12:05:29Z",
-   "text": "A look at AI scribes, now used by about one-third of doctors, as patients report surprise bills and one study links them to $3,044/year extra billing per doctor",
-   "via": "Techmeme"
-  },
-  {
-   "title": "AppMagic estimates players have spent $1B+ on Chinese “otome” romance game Love and Deepspace, as s…",
-   "url": "https://www.bloomberg.com/news/features/2026-12-23/ai-chatbot-boyfriends-offer-women-an-alternative-to-real-life-romance",
-   "source": "K. Oanh Ha / Bloomberg",
-   "published_at": "2026-12-28T06:10:44Z",
-   "text": "AppMagic estimates players have spent $1B+ on Chinese “otome” romance game Love and Deepspace, as some women turn such games' characters into custom AI chatbots",
+   "text": "MiniMax says it has overhauled its cybersecurity after simulations of automated AI-powered cyberattacks showed “penetration speed far exceeding expectations”",
    "via": "Techmeme"
   }
  ],
