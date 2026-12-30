@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-29T23:34:29Z",
+ "generated_at": "2026-12-30T20:36:55Z",
  "items": [
   {
-   "title": "Google says an attacker used a flaw involving an employee credential to steal “copies of code” from…",
-   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-   "source": "Google",
-   "published_at": "2026-12-29T14:53:49Z",
-   "text": "Google says an attacker used a flaw involving an employee credential to steal “copies of code” from Gemini 4 Hydrogen and Carbon models in a testing environment. Security teams recently identified unauthorized external access to a standalone testing environment. Here's what we know.",
+   "title": "Sources: SpaceX covertly used Anthropic's models to train Grok for over a year; after Anthropic com…",
+   "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html?unlocked_article_code=1.b1E.JE3-.y7QxCHAL5E0I&smid=url-share",
+   "source": "New York Times",
+   "published_at": "2026-12-30T15:45:53Z",
+   "text": "Sources: SpaceX covertly used Anthropic's models to train Grok for over a year; after Anthropic complained, SpaceX shut off access to its employees and Tesla's. Engineers at Mr. Musk's SpaceX covertly used Anthropic's artificial intelligence models to train its Grok chatbot.",
    "via": "Techmeme"
   },
   {
@@ -18,12 +18,21 @@
    "text": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
   },
   {
-   "title": "Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in…",
-   "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
-   "source": "Axios",
-   "published_at": "2026-12-29T16:50:39Z",
-   "text": "Claude Desktop's Umber Finch is the second undisclosed tracker Anthropic pulled after a backlash in 2026; in July, it removed a tool to identify users in China. Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant privacy and surveillance concerns …",
+   "title": "Source: Anthropic detected and foiled attempts to break into its systems similar to those disclosed…",
+   "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/",
+   "source": "A.J. Vicens / Reuters",
+   "published_at": "2026-12-30T19:05:46Z",
+   "text": "Source: Anthropic detected and foiled attempts to break into its systems similar to those disclosed by Google, and has no indication that anything was stolen. Anthropic (ANT.O) detected and foiled attempts to break into its systems similar to those disclosed by Google on Tuesday …",
    "via": "Techmeme"
+  },
+  {
+   "title": "How LLMs work, an intuitive and visual guide",
+   "url": "https://www.jonathanlhuang.com/llms/",
+   "source": "Hacker News",
+   "published_at": "2026-12-30T16:38:29Z",
+   "text": "630 points and 133 comments on Hacker News.",
+   "points": 630,
+   "discussion": "https://news.ycombinator.com/item?id=51120884"
   },
   {
    "title": "Datasette video advent calendar retrospective",
@@ -33,27 +42,70 @@
    "text": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here's a retrospective on the Datasette advent calendar project. Project goals Big feature launches Alex Garcia's video contributions Recording and editing the videos Using coding agents to edit video Building the annotated transcripts Recovering a crashed Descript session By the numbers Lessons for next year Project goals I had two goals in mind when I decided to ta…"
   },
   {
-   "title": "At an event this summer, Alexandr Wang said AI will create “incredible abundance”, build better bus…",
-   "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html?unlocked_article_code=1.blE.BjzB._eFMBRVCrqY2&smid=url-share",
-   "source": "Cade Metz / New York Times",
-   "published_at": "2026-12-29T21:15:42Z",
-   "text": "At an event this summer, Alexandr Wang said AI will create “incredible abundance”, build better businesses than humans, show “capitalism is a false aim”, more. In unsparing and at times offensive terms, the 29-year-old executive told a gathering of start-up founders …",
+   "title": "AI predictions for 2027: frontier models use 100x more compute than in early 2026, RSI causes an “i…",
+   "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
+   "source": "Mustafa Suleyman / @mustafa…",
+   "published_at": "2026-12-30T09:10:40Z",
+   "text": "AI predictions for 2027: frontier models use 100x more compute than in early 2026, RSI causes an “intelligence takeoff”, open-weight models fall behind, more. 15 Predictions for AI in 2027",
    "via": "Techmeme"
   },
   {
-   "title": "Experts call the Google hack the first publicly known code theft from a leading AI company; it was…",
-   "url": "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/",
+   "title": "Shrooms.md – recreational drugs for your agent",
+   "url": "https://github.com/xraymemory/shrooms.md",
+   "source": "Hacker News",
+   "published_at": "2026-12-30T16:34:35Z",
+   "text": "342 points and 112 comments on Hacker News.",
+   "points": 342,
+   "discussion": "https://news.ycombinator.com/item?id=51120843"
+  },
+  {
+   "title": "Filings: Oracle is borrowing up to $15.7B from Broadcom; sources say Oracle intends to buy OpenAI's…",
+   "url": "https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips",
+   "source": "The Information",
+   "published_at": "2026-12-30T06:10:57Z",
+   "text": "Filings: Oracle is borrowing up to $15.7B from Broadcom; sources say Oracle intends to buy OpenAI's custom Jalapeño data center chips developed with Broadcom. Oracle has arranged to borrow nearly $16 billion for the purchase of OpenAI's custom-designed data center chips …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Claude 5.6 now bans genealogical research?",
+   "url": "https://imgur.com/a/3YQon9a",
+   "source": "Hacker News",
+   "published_at": "2026-12-30T19:13:52Z",
+   "text": "109 points and 88 comments on Hacker News.",
+   "points": 109,
+   "discussion": "https://news.ycombinator.com/item?id=51122825"
+  },
+  {
+   "title": "Sources: Google expects to match Nvidia in AI chip production volumes at contract chipmakers like T…",
+   "url": "https://www.reuters.com/world/nvidias-grip-ai-market-loosens-huangs-troubles-persist-2026-12-29/",
    "source": "Reuters",
-   "published_at": "2026-12-29T18:56:00Z",
-   "text": "Experts call the Google hack the first publicly known code theft from a leading AI company; it was disclosed days after Mistral announced a “security incident”. A hacker stole software code from two of Google's widely available AI models, Gemini 4 Hydrogen and Gemini 4 Carbon …",
+   "published_at": "2026-12-30T07:01:19Z",
+   "text": "Sources: Google expects to match Nvidia in AI chip production volumes at contract chipmakers like TSMC in 2027, as Nvidia customers become more open to rivals. A month after Jensen Huang's abrupt departure and return as Nvidia (NVDA.O) CEO, the chipmaker faces growing competition …",
    "via": "Techmeme"
   },
   {
-   "title": "The House Energy and Commerce Committee says Dario Amodei, Sundar Pichai, Mark Zuckerberg, Sam Altm…",
-   "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html?unlocked_article_code=1.blE.qIo_.0vIxBxT5zDO0&smid=nytcore-ios-share",
-   "source": "Cecilia Kang / New York Tim…",
-   "published_at": "2026-12-29T15:15:42Z",
-   "text": "The House Energy and Commerce Committee says Dario Amodei, Sundar Pichai, Mark Zuckerberg, Sam Altman, and Elon Musk agreed to testify on AI safety on Feb. 9. In the first major hearing before the new Democratic-led House, lawmakers are set to grill tech executives in February as anxiety mounts over their technology.",
+   "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+   "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
+   "source": "Hacker News",
+   "published_at": "2026-12-30T04:39:27Z",
+   "text": "1350 points and 574 comments on Hacker News.",
+   "points": 1350,
+   "discussion": "https://news.ycombinator.com/item?id=51114459"
+  },
+  {
+   "title": "Alibaba unveils Qwen-Image-3.5, an image generation and editing model it says keeps details intact…",
+   "url": "https://qwen.ai/blog?id=qwen-image-3.5",
+   "source": "Qwen",
+   "published_at": "2026-12-30T12:35:43Z",
+   "text": "Alibaba unveils Qwen-Image-3.5, an image generation and editing model it says keeps details intact across 100+ edits and natively generates transparent images. · QwenTeam丨Translations:.体中文 — Today, Alibaba ATH is introducing Qwen-Image-3.5, our new model for image generation and editing.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Filing: SK Hynix plans to spend ~$7B over two years on ASML's DUV lithography equipment, paying per…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-30/sk-hynix-plans-to-spend-7-billion-on-asml-chipmaking-gear",
+   "source": "Mark Anderson / Bloomberg",
+   "published_at": "2026-12-30T09:36:01Z",
+   "text": "Filing: SK Hynix plans to spend ~$7B over two years on ASML's DUV lithography equipment, paying per machine acquired to boost AI chip production in 2027. SK Hynix Inc. will spend about $7 billion on deep ultraviolet lithography equipment from ASML Holding NV, reflecting an expansion …",
    "via": "Techmeme"
   },
   {
@@ -61,63 +113,15 @@
    "url": "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/",
    "source": "Joseph Howlett / Scientific…",
    "published_at": "2026-12-29T19:45:49Z",
-   "text": "An anonymous GitHub user posts a claimed AI-assisted proof of part of the Langlands program, math's “grand unified theory”; an ongoing audit has found no errors. An anonymous AI-using researcher just gave mathematicians a late Christmas gift: 18 million lines of code purportedly making …",
+   "text": "An anonymous GitHub user posts a claimed AI-assisted proof of part of the Langlands program, math's “grand unified theory”; an ongoing audit has found no errors",
    "via": "Techmeme"
   },
   {
-   "title": "Sony is notifying PlayStation users of a privacy policy change, in effect since September 29, that…",
-   "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-   "source": "Jess Weatherbed / The Verge",
-   "published_at": "2026-12-29T16:35:37Z",
-   "text": "Sony is notifying PlayStation users of a privacy policy change, in effect since September 29, that lets it use personal info to train AI, with no clear opt-out. The policy update took effect in September and doesn't give gamers a clear way to opt out.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "China's Moore Threads unveils the S180, a GPU for gaming and local AI with 96GB of VRAM, touting RT…",
-   "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai",
-   "source": "Jeffrey Kampman / Tom's Har…",
-   "published_at": "2026-12-29T22:10:39Z",
-   "text": "China's Moore Threads unveils the S180, a GPU for gaming and local AI with 96GB of VRAM, touting RTX 5080-class performance; no details on price or availability. Moore Threads throws down with the most VRAM of any consumer GPU. … Chinese GPU and AI accelerator company Moore Threads …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Sources and documents detail how Alice Huang turned Megaspeed into a conduit for AI chips to China…",
-   "url": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html?unlocked_article_code=1.blE.nSDZ.bYePCs_Y8Uah&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-29T20:50:39Z",
-   "text": "Sources and documents detail how Alice Huang turned Megaspeed into a conduit for AI chips to China and Nvidia's biggest customer in SEA, aided by Jensen Huang. Jensen Huang was stirring risotto inside a giant wheel of cheese. — It was the holiday season of 2023 and Mr. Huang …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "A look at Ohio State's bet on an “AI first” curriculum that added 5+ core AI classes per major, fac…",
-   "url": "https://www.wsj.com/tech/ai/ohio-state-ai-first-education-01bece22?st=s4acHr&reflink=desktopwebshare_permalink",
-   "source": "Douglas Belkin / Wall Stree…",
-   "published_at": "2026-12-29T07:10:55Z",
-   "text": "A look at Ohio State's bet on an “AI first” curriculum that added 5+ core AI classes per major, faculty AI training, an AI Launch Seminar for freshmen, and more",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Robbyant, a Chinese humanoid robotics startup founded by Ant Group in 2024, raised an ~$840M Series…",
-   "url": "https://www.reuters.com/world/asia-pacific/ant-group-founded-ai-firm-robbyant-raises-840-million-funding-round-2026-12-29/",
-   "source": "Kane Wu / Reuters",
-   "published_at": "2026-12-29T03:45:33Z",
-   "text": "Robbyant, a Chinese humanoid robotics startup founded by Ant Group in 2024, raised an ~$840M Series A, sources say at a ~$3B valuation, to develop AI models",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Rein Security says it was able to manipulate Amazon's Health AI assistant to identify vulnerabiliti…",
-   "url": "https://www.ft.com/content/2fe31862-e425-43de-aea3-615c64f9e43b?accessToken=zwAAAaK-Hdw5kc8v4xhi5CVD3tOuo2FcZPnkOw.MEYCIQCZhX5kVKZGGt8Z7Dryz74EBnYIfi4HadGhAJeiSGR9mgIhALBPfpOVwifugTWWiCwkMu6Zpa9RiGoWacVpGyKVMQaC&sharetype=gift&token=7c110fc0-0ca1-4912-9081-4922bc14786f&syn-25a6b1a6=1",
-   "source": "Financial Times",
-   "published_at": "2026-12-29T00:51:04Z",
-   "text": "Rein Security says it was able to manipulate Amazon's Health AI assistant to identify vulnerabilities in its code using basic prompts; Amazon implemented fixes",
-   "via": "Techmeme"
-  },
-  {
-   "title": "MiniMax says it has overhauled its cybersecurity after simulations of automated AI-powered cyberatt…",
-   "url": "https://www.scmp.com/tech/tech-trends/article/3379695/minimax-overhauls-cybersecurity-after-ai-systems-repeatedly-breach-its-defences",
-   "source": "Minxiao Chang / South China…",
-   "published_at": "2026-12-29T14:22:17Z",
-   "text": "MiniMax says it has overhauled its cybersecurity after simulations of automated AI-powered cyberattacks showed “penetration speed far exceeding expectations”",
+   "title": "NRG signs a 15-year deal to supply ~1GW of power to an unnamed AI hyperscaler from a planned $3.2B…",
+   "url": "https://www.reuters.com/business/energy/nrg-invest-32-billion-texas-gas-plant-ai-data-center-deal-2026-12-30/",
+   "source": "Pranav Mathur / Reuters",
+   "published_at": "2026-12-30T13:30:40Z",
+   "text": "NRG signs a 15-year deal to supply ~1GW of power to an unnamed AI hyperscaler from a planned $3.2B Texas gas plant and is in talks to supply another 2.4GW",
    "via": "Techmeme"
   }
  ],
