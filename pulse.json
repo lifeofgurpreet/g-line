@@ -1,38 +1,22 @@
 {
  "schema": 1,
- "generated_at": "2026-12-30T20:36:55Z",
+ "generated_at": "2026-12-31T14:37:01Z",
  "items": [
   {
-   "title": "Sources: SpaceX covertly used Anthropic's models to train Grok for over a year; after Anthropic com…",
-   "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html?unlocked_article_code=1.b1E.JE3-.y7QxCHAL5E0I&smid=url-share",
-   "source": "New York Times",
-   "published_at": "2026-12-30T15:45:53Z",
-   "text": "Sources: SpaceX covertly used Anthropic's models to train Grok for over a year; after Anthropic complained, SpaceX shut off access to its employees and Tesla's. Engineers at Mr. Musk's SpaceX covertly used Anthropic's artificial intelligence models to train its Grok chatbot.",
+   "title": "The NSA names cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256-based…",
+   "url": "https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/",
+   "source": "Raphael Satter / Reuters",
+   "published_at": "2026-12-30T22:31:04Z",
+   "text": "The NSA names cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256-based ones and Ed25519, and urges a faster shift to PQC standards. The US National Security Agency on Wednesday publicly identified the set of cryptographic algorithms it saw as vulnerable …",
    "via": "Techmeme"
   },
   {
-   "title": "Claude Code 2.1.358 released",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
-   "source": "Claude Code releases",
-   "published_at": "2026-12-24T03:55:01Z",
-   "text": "Windows: Improved auto mode to check an rm in Git Bash whose target isn't written out, such as cd out && rm -rf *, instead of asking or refusing"
-  },
-  {
-   "title": "Source: Anthropic detected and foiled attempts to break into its systems similar to those disclosed…",
-   "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/",
-   "source": "A.J. Vicens / Reuters",
-   "published_at": "2026-12-30T19:05:46Z",
-   "text": "Source: Anthropic detected and foiled attempts to break into its systems similar to those disclosed by Google, and has no indication that anything was stolen. Anthropic (ANT.O) detected and foiled attempts to break into its systems similar to those disclosed by Google on Tuesday …",
+   "title": "Dario Amodei says Anthropic is “making security its top priority in the new year” and supports legi…",
+   "url": "https://x.com/darioamodei/status/2138418069097906601",
+   "source": "Dario Amodei / @darioamodei",
+   "published_at": "2026-12-31T02:36:12Z",
+   "text": "Dario Amodei says Anthropic is “making security its top priority in the new year” and supports legislation tying AI labs' R&D compute to security milestones. Anthropic is making security its top priority in the new year—we've been reallocating some of our best capabilities staff …",
    "via": "Techmeme"
-  },
-  {
-   "title": "How LLMs work, an intuitive and visual guide",
-   "url": "https://www.jonathanlhuang.com/llms/",
-   "source": "Hacker News",
-   "published_at": "2026-12-30T16:38:29Z",
-   "text": "630 points and 133 comments on Hacker News.",
-   "points": 630,
-   "discussion": "https://news.ycombinator.com/item?id=51120884"
   },
   {
    "title": "Datasette video advent calendar retrospective",
@@ -42,86 +26,59 @@
    "text": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here's a retrospective on the Datasette advent calendar project. Project goals Big feature launches Alex Garcia's video contributions Recording and editing the videos Using coding agents to edit video Building the annotated transcripts Recovering a crashed Descript session By the numbers Lessons for next year Project goals I had two goals in mind when I decided to ta…"
   },
   {
-   "title": "AI predictions for 2027: frontier models use 100x more compute than in early 2026, RSI causes an “i…",
-   "url": "https://x.com/mustafasuleyman/status/2137942334503370810",
-   "source": "Mustafa Suleyman / @mustafa…",
-   "published_at": "2026-12-30T09:10:40Z",
-   "text": "AI predictions for 2027: frontier models use 100x more compute than in early 2026, RSI causes an “intelligence takeoff”, open-weight models fall behind, more. 15 Predictions for AI in 2027",
+   "title": "Researcher says he found a third-party Sift Science fraud tracker installed by Claude under an Anth…",
+   "url": "https://x.com/davidrbellamy/status/2138458339247833340",
+   "source": "David Bellamy / @davidrbell…",
+   "published_at": "2026-12-31T10:46:15Z",
+   "text": "Researcher says he found a third-party Sift Science fraud tracker installed by Claude under an Anthropic domain, sending plaintext titles of private chats, more. I had already stopped using Claude, but I just found a third-party fraud tracker that Claude installed unknown to me - Sift Science - disguised under an anthropic domain ( ). My Mac's local cache proves that across hundreds of background requests, Sift w...",
    "via": "Techmeme"
   },
   {
-   "title": "Shrooms.md – recreational drugs for your agent",
-   "url": "https://github.com/xraymemory/shrooms.md",
-   "source": "Hacker News",
-   "published_at": "2026-12-30T16:34:35Z",
-   "text": "342 points and 112 comments on Hacker News.",
-   "points": 342,
-   "discussion": "https://news.ycombinator.com/item?id=51120843"
-  },
-  {
-   "title": "Filings: Oracle is borrowing up to $15.7B from Broadcom; sources say Oracle intends to buy OpenAI's…",
-   "url": "https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips",
-   "source": "The Information",
-   "published_at": "2026-12-30T06:10:57Z",
-   "text": "Filings: Oracle is borrowing up to $15.7B from Broadcom; sources say Oracle intends to buy OpenAI's custom Jalapeño data center chips developed with Broadcom. Oracle has arranged to borrow nearly $16 billion for the purchase of OpenAI's custom-designed data center chips …",
+   "title": "Car buyers are increasingly turning to AI agents from companies like CarEdge to negotiate with car…",
+   "url": "https://www.wsj.com/business/retail/americas-car-dealers-have-finally-run-into-a-negotiator-they-cant-wear-down-172b8bab",
+   "source": "Christopher Otts / Wall Str…",
+   "published_at": "2026-12-31T12:25:57Z",
+   "text": "Car buyers are increasingly turning to AI agents from companies like CarEdge to negotiate with car dealers, whose usual sales tactics don't work on the bots. Auto dealers find themselves pitted against AI bots that can't be worn down by the usual tactics — Marcus Kelley was a relentless negotiator.",
    "via": "Techmeme"
   },
   {
-   "title": "Claude 5.6 now bans genealogical research?",
-   "url": "https://imgur.com/a/3YQon9a",
-   "source": "Hacker News",
-   "published_at": "2026-12-30T19:13:52Z",
-   "text": "109 points and 88 comments on Hacker News.",
-   "points": 109,
-   "discussion": "https://news.ycombinator.com/item?id=51122825"
-  },
-  {
-   "title": "Sources: Google expects to match Nvidia in AI chip production volumes at contract chipmakers like T…",
-   "url": "https://www.reuters.com/world/nvidias-grip-ai-market-loosens-huangs-troubles-persist-2026-12-29/",
-   "source": "Reuters",
-   "published_at": "2026-12-30T07:01:19Z",
-   "text": "Sources: Google expects to match Nvidia in AI chip production volumes at contract chipmakers like TSMC in 2027, as Nvidia customers become more open to rivals. A month after Jensen Huang's abrupt departure and return as Nvidia (NVDA.O) CEO, the chipmaker faces growing competition …",
+   "title": "The Alexandr Wang backlash is only the start: AI labs promise a future unwanted by most people, fra…",
+   "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future",
+   "source": "Nate Silver / Silver Bullet…",
+   "published_at": "2026-12-30T22:10:44Z",
+   "text": "The Alexandr Wang backlash is only the start: AI labs promise a future unwanted by most people, frame it as inevitable, and likely won't suffer the consequences. Few people outside the bubble want the world the AI labs are promising, even if everything goes right. Expect 2027 to bring a massive backlash.",
    "via": "Techmeme"
   },
   {
-   "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
-   "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
-   "source": "Hacker News",
-   "published_at": "2026-12-30T04:39:27Z",
-   "text": "1350 points and 574 comments on Hacker News.",
-   "points": 1350,
-   "discussion": "https://news.ycombinator.com/item?id=51114459"
-  },
-  {
-   "title": "Alibaba unveils Qwen-Image-3.5, an image generation and editing model it says keeps details intact…",
-   "url": "https://qwen.ai/blog?id=qwen-image-3.5",
-   "source": "Qwen",
-   "published_at": "2026-12-30T12:35:43Z",
-   "text": "Alibaba unveils Qwen-Image-3.5, an image generation and editing model it says keeps details intact across 100+ edits and natively generates transparent images. · QwenTeam丨Translations:.体中文 — Today, Alibaba ATH is introducing Qwen-Image-3.5, our new model for image generation and editing.",
+   "title": "OpenAI, Apple, and others are set to launch new AI-powered devices in 2027, with AI gadgets expecte…",
+   "url": "https://www.ft.com/content/49558a5c-5e99-41f9-9659-f0907cbcdb0f",
+   "source": "Tim Bradshaw / Financial Ti…",
+   "published_at": "2026-12-31T07:35:59Z",
+   "text": "OpenAI, Apple, and others are set to launch new AI-powered devices in 2027, with AI gadgets expected to feature prominently at CES 2027. OpenAI, Apple and a range of start-ups are set to unveil devices that bring AI assistants into the physical world — A deluge of new AI-powered devices …",
    "via": "Techmeme"
   },
   {
-   "title": "Filing: SK Hynix plans to spend ~$7B over two years on ASML's DUV lithography equipment, paying per…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-30/sk-hynix-plans-to-spend-7-billion-on-asml-chipmaking-gear",
-   "source": "Mark Anderson / Bloomberg",
-   "published_at": "2026-12-30T09:36:01Z",
-   "text": "Filing: SK Hynix plans to spend ~$7B over two years on ASML's DUV lithography equipment, paying per machine acquired to boost AI chip production in 2027. SK Hynix Inc. will spend about $7 billion on deep ultraviolet lithography equipment from ASML Holding NV, reflecting an expansion …",
+   "title": "Analysis: Spotify's top 18 AI artists had a 66% fall in total monthly listeners from 14.3M on June…",
+   "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
+   "source": "Soulless",
+   "published_at": "2026-12-31T06:46:10Z",
+   "text": "Analysis: Spotify's top 18 AI artists had a 66% fall in total monthly listeners from 14.3M on June 29 to 4.9M on December 30; AI country acts held up better. 14.3 million monthly listeners in June. 4.9 million in December. That is the combined Spotify audience of the 18 biggest AI artists we track, down 66% in six months.",
    "via": "Techmeme"
   },
   {
-   "title": "An anonymous GitHub user posts a claimed AI-assisted proof of part of the Langlands program, math's…",
-   "url": "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/",
-   "source": "Joseph Howlett / Scientific…",
-   "published_at": "2026-12-29T19:45:49Z",
-   "text": "An anonymous GitHub user posts a claimed AI-assisted proof of part of the Langlands program, math's “grand unified theory”; an ongoing audit has found no errors",
+   "title": "Chinese memory chipmaker XTX surges 114% and AI chip designer CVA Innovation 110% in their Hong Kon…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-30/chinese-chip-suppliers-pop-more-than-100-in-hong-kong-debuts",
+   "source": "Sangmi Cha / Bloomberg",
+   "published_at": "2026-12-30T21:01:29Z",
+   "text": "Chinese memory chipmaker XTX surges 114% and AI chip designer CVA Innovation 110% in their Hong Kong debuts, capping the city's biggest year for IPOs since 2010",
    "via": "Techmeme"
   },
   {
-   "title": "NRG signs a 15-year deal to supply ~1GW of power to an unnamed AI hyperscaler from a planned $3.2B…",
-   "url": "https://www.reuters.com/business/energy/nrg-invest-32-billion-texas-gas-plant-ai-data-center-deal-2026-12-30/",
-   "source": "Pranav Mathur / Reuters",
-   "published_at": "2026-12-30T13:30:40Z",
-   "text": "NRG signs a 15-year deal to supply ~1GW of power to an unnamed AI hyperscaler from a planned $3.2B Texas gas plant and is in talks to supply another 2.4GW",
+   "title": "Hedge funds are on track for their worst year since the 2022 tech stock slump, after the AI trade b…",
+   "url": "https://www.ft.com/content/90747535-c5b4-4a80-871f-792f4df55066",
+   "source": "Financial Times",
+   "published_at": "2026-12-31T06:31:06Z",
+   "text": "Hedge funds are on track for their worst year since the 2022 tech stock slump, after the AI trade began to unwind in the second half of 2026. Managers are on track for their worst year since 2022 tech stock sell-off — Hedge funds are on course for their worst year of performance since …",
    "via": "Techmeme"
   }
  ],
