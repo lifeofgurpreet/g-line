@@ -1,22 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-31T14:37:01Z",
+ "generated_at": "2027-01-01T17:54:26Z",
  "items": [
   {
-   "title": "The NSA names cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256-based…",
-   "url": "https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/",
-   "source": "Raphael Satter / Reuters",
-   "published_at": "2026-12-30T22:31:04Z",
-   "text": "The NSA names cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256-based ones and Ed25519, and urges a faster shift to PQC standards. The US National Security Agency on Wednesday publicly identified the set of cryptographic algorithms it saw as vulnerable …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Dario Amodei says Anthropic is “making security its top priority in the new year” and supports legi…",
-   "url": "https://x.com/darioamodei/status/2138418069097906601",
-   "source": "Dario Amodei / @darioamodei",
-   "published_at": "2026-12-31T02:36:12Z",
-   "text": "Dario Amodei says Anthropic is “making security its top priority in the new year” and supports legislation tying AI labs' R&D compute to security milestones. Anthropic is making security its top priority in the new year—we've been reallocating some of our best capabilities staff …",
-   "via": "Techmeme"
+   "title": "Grok 5 and River-1-Base",
+   "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2026-12-31T23:33:36Z",
+   "text": "It's the last day of 2026 and two separate labs are rushing out one last model. SpaceX Super Intelligence (they embraced the \"SI\" embarrassment by renaming from SpaceXSI earlier this year - the name switched in their Terms of Service on October 12th ) just announced Grok 5 . Their internal benchmarks rank it highly: On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models. Artificial Analysis score it equal to Gemini 4 Neon , just behind OpenAI and Anthropic's best models."
   },
   {
    "title": "Datasette video advent calendar retrospective",
@@ -24,62 +15,6 @@
    "source": "Simon Willison's weblog",
    "published_at": "2026-12-29T20:24:35Z",
    "text": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here's a retrospective on the Datasette advent calendar project. Project goals Big feature launches Alex Garcia's video contributions Recording and editing the videos Using coding agents to edit video Building the annotated transcripts Recovering a crashed Descript session By the numbers Lessons for next year Project goals I had two goals in mind when I decided to ta…"
-  },
-  {
-   "title": "Researcher says he found a third-party Sift Science fraud tracker installed by Claude under an Anth…",
-   "url": "https://x.com/davidrbellamy/status/2138458339247833340",
-   "source": "David Bellamy / @davidrbell…",
-   "published_at": "2026-12-31T10:46:15Z",
-   "text": "Researcher says he found a third-party Sift Science fraud tracker installed by Claude under an Anthropic domain, sending plaintext titles of private chats, more. I had already stopped using Claude, but I just found a third-party fraud tracker that Claude installed unknown to me - Sift Science - disguised under an anthropic domain ( ). My Mac's local cache proves that across hundreds of background requests, Sift w...",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Car buyers are increasingly turning to AI agents from companies like CarEdge to negotiate with car…",
-   "url": "https://www.wsj.com/business/retail/americas-car-dealers-have-finally-run-into-a-negotiator-they-cant-wear-down-172b8bab",
-   "source": "Christopher Otts / Wall Str…",
-   "published_at": "2026-12-31T12:25:57Z",
-   "text": "Car buyers are increasingly turning to AI agents from companies like CarEdge to negotiate with car dealers, whose usual sales tactics don't work on the bots. Auto dealers find themselves pitted against AI bots that can't be worn down by the usual tactics — Marcus Kelley was a relentless negotiator.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "The Alexandr Wang backlash is only the start: AI labs promise a future unwanted by most people, fra…",
-   "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future",
-   "source": "Nate Silver / Silver Bullet…",
-   "published_at": "2026-12-30T22:10:44Z",
-   "text": "The Alexandr Wang backlash is only the start: AI labs promise a future unwanted by most people, frame it as inevitable, and likely won't suffer the consequences. Few people outside the bubble want the world the AI labs are promising, even if everything goes right. Expect 2027 to bring a massive backlash.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "OpenAI, Apple, and others are set to launch new AI-powered devices in 2027, with AI gadgets expecte…",
-   "url": "https://www.ft.com/content/49558a5c-5e99-41f9-9659-f0907cbcdb0f",
-   "source": "Tim Bradshaw / Financial Ti…",
-   "published_at": "2026-12-31T07:35:59Z",
-   "text": "OpenAI, Apple, and others are set to launch new AI-powered devices in 2027, with AI gadgets expected to feature prominently at CES 2027. OpenAI, Apple and a range of start-ups are set to unveil devices that bring AI assistants into the physical world — A deluge of new AI-powered devices …",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Analysis: Spotify's top 18 AI artists had a 66% fall in total monthly listeners from 14.3M on June…",
-   "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
-   "source": "Soulless",
-   "published_at": "2026-12-31T06:46:10Z",
-   "text": "Analysis: Spotify's top 18 AI artists had a 66% fall in total monthly listeners from 14.3M on June 29 to 4.9M on December 30; AI country acts held up better. 14.3 million monthly listeners in June. 4.9 million in December. That is the combined Spotify audience of the 18 biggest AI artists we track, down 66% in six months.",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Chinese memory chipmaker XTX surges 114% and AI chip designer CVA Innovation 110% in their Hong Kon…",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-30/chinese-chip-suppliers-pop-more-than-100-in-hong-kong-debuts",
-   "source": "Sangmi Cha / Bloomberg",
-   "published_at": "2026-12-30T21:01:29Z",
-   "text": "Chinese memory chipmaker XTX surges 114% and AI chip designer CVA Innovation 110% in their Hong Kong debuts, capping the city's biggest year for IPOs since 2010",
-   "via": "Techmeme"
-  },
-  {
-   "title": "Hedge funds are on track for their worst year since the 2022 tech stock slump, after the AI trade b…",
-   "url": "https://www.ft.com/content/90747535-c5b4-4a80-871f-792f4df55066",
-   "source": "Financial Times",
-   "published_at": "2026-12-31T06:31:06Z",
-   "text": "Hedge funds are on track for their worst year since the 2022 tech stock slump, after the AI trade began to unwind in the second half of 2026. Managers are on track for their worst year since 2022 tech stock sell-off — Hedge funds are on course for their worst year of performance since …",
-   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
