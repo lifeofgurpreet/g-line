@@ -1,12 +1,12 @@
 # The g-line page
 
-The page at https://gline.lifeofgurpreet.com. Its terminal, its section drawings and its sample
-dashboard are drawn by the mod's own code in `../hooks`, so they can't show a line g-line
-wouldn't draw. The session it plays is made up.
+The page at https://gline.lifeofgurpreet.com. It runs the mod itself: `../hooks/register.tsx`, bundled as it is, inside a
+small made-up Claude Code. So the page can't show a line g-line wouldn't draw, and every switch, command and key on it is
+g-line's own. The sessions it plays are made up.
 
 ```sh
 bun install
-bun test ./test      # the played session, at every width a visitor can drag to
+bun test ./test      # plays the mod through every button, switch and command, at every width a visitor can drag to
 bun run types        # checks the page's own types
 bun build.ts         # writes dist/
 bunx wrangler@4.177.0 dev
@@ -14,16 +14,27 @@ bunx wrangler@4.177.0 dev
 
 | File | What it holds |
 | --- | --- |
-| `src/session.ts` | The played session: tokens, prices, the clock, and the screen drawn from them |
-| `src/draws.ts` | The drawings inside the sections: the bill, the week, the other sessions, the guard's rules |
+| `mod.ts` | Bundles `../hooks/register.tsx` into `src/gen/mod.js` (not committed), one fresh copy for each session |
+| `src/engine.ts` | The made-up Claude Code: the `$` a mod is handed, with its clock, store, tokens, prices, cache and usage windows |
+| `src/tape.ts` | One session: the turns it can play, the commands, the prompt, and the screen drawn from them |
+| `src/scenes.ts` | The sessions the sections start from: keep-warm, three at once, the guard, the headlines, a warning, the receipts |
+| `src/parts.ts` | The 18 switches, and the config.json they come to |
+| `src/glass.ts` | A terminal on the page: typing, panes, toasts, width |
+| `src/screen.ts`, `src/term.ts` | What the mod draws as lines, and lines as HTML |
+| `src/draws.ts` | The drawings inside the sections: the bill, the week, the cache |
+| `src/shots.ts` | The captures of real sessions, from `../docs` |
 | `src/compare.ts` | The comparison. Check every cell again before changing its date |
-| `src/term.ts` | Drawn lines as HTML |
-| `src/page.ts` | The browser's part: buttons, sliders, width, copying, the page's own receipts |
+| `src/page.ts` | The browser's part: buttons, dials, switches, copying, saving a picture |
 | `src/index.html`, `src/style.css` | Words and looks |
-| `build.ts` | Prints the first frame into the HTML, cuts the fonts down, writes `version.json` |
+| `build.ts` | Runs the mod to print the first frames into the HTML, cuts the fonts down, writes `version.json` |
 
-Prices are Anthropic's for Claude Opus 5.6 (`PRICE` in `src/session.ts`). When they change,
-change them there and in the first section's text.
+When the mod starts using something new from `$`, `src/engine.ts` needs it too. A call the mod catches and logs as a fault
+ends up in `engine.faults`, and the tests want that list empty.
+
+Prices are Anthropic's (`src/engine.ts`). When they change, change them there and in the first section's text.
+
+The page makes one request of its own, and only when a visitor turns Pulse on: the headlines file on GitHub, the one the
+mod fetches. `src/_headers` allows that address and no other.
 
 Fonts come from npm at build time (Iosevka and Departure Mono, both under the SIL Open Font
 License), so `/plugin install` doesn't carry them. Keep pictures out of this folder for the same reason: an

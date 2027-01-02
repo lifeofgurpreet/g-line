@@ -1,18 +1,72 @@
 // The drawings in the page's sections: a state in, the mod's own lines out. The build prints them into
 // the HTML and the page redraws them at the reader's width.
-import { duration, pace } from '../../hooks/core'
-import type { Payload, Placed, Segment } from '../../hooks/core'
-import { agentsSegment } from '../../hooks/extras'
+import { SEP, duration, pace } from '../../hooks/core'
+import type { Payload, Placed, Segment, Tone, Window } from '../../hooks/core'
+import { deck, nextRoom, nextRows } from '../../hooks/deck'
+import { adaptiveParts, fitParts, turnLength, turnLineWidth } from '../../hooks/extras'
 import { WARM_MISS, evaluate, parseGuard, ruleText, stopText } from '../../hooks/guard'
-import { othersSegment, rosterRow } from '../../hooks/roster'
+import { joined, tailRoom } from '../../hooks/inline'
 import type { RosterEntry } from '../../hooks/roster'
-import type { AgentRow, Receipt } from '../../types'
-import { CACHE_SECONDS, PRICE, Session, WINDOW, closing, dollars, footer, painted, wrap } from './session'
-import type { Line, Zone } from './session'
+import type { Receipt } from '../../types'
+import { CACHE_SECONDS, MODELS, WINDOW, dollars } from './engine'
+import { clip, wrap } from './screen'
+import type { Line, Paint } from './screen'
 
+/** Minutes east of UTC at a moment in seconds. */
+export type Zone = (atSeconds: number) => number
 export type At = { now: number; zone: Zone; time: (ms: number) => string }
 
-const alone = (s: Segment | undefined): Line[] => (s ? [painted([{ key: s.key, text: s.forms[0]!, tone: s.tone } as Placed])] : [])
+const PRICE = MODELS.opus
+const PAINT: Record<Tone, Paint> = { ok: 'success', warn: 'warning', bad: 'error', accent: 'claude', dim: 'dim' }
+
+/** The closing line of a turn, the way the mod lays its receipt after Claude Code's own words. */
+function closing(word: string, ms: number, r: Receipt, columns: number, time: (ms: number) => string): Line {
+  const done = time(r.endAt)
+  const own = turnLineWidth(word, ms, done)
+  const line: Line = [{ t: `✻ ${word} for ${turnLength(ms)}${SEP}done ${done}`, c: 'dim' }]
+  for (const part of fitParts(adaptiveParts(r), columns - own - 1)) {
+    const loud = part.tone === 'accent' || part.tone === 'warn' || part.tone === 'bad'
+    line.push({ t: SEP, c: 'dim' }, { t: part.text, c: loud ? PAINT[part.tone!] : 'dim', b: loud, k: 'receipt' })
+  }
+  return line
+}
+
+/** Line 2's parts in the mod's colours. */
+const painted = (row: Placed[]): Line => row.flatMap((part, i): Line => [
+  ...(i ? [{ t: SEP, c: 'dim' as Paint }] : []), { t: part.text, c: part.tone ? PAINT[part.tone] : 'dim', b: part.tone === 'bad', k: part.key }])
+
+const CYCLE = '(shift+tab to cycle)'
+/** Claude Code's hint line with g-line's tail, then g-line's own rows. */
+function footer(p: Payload, now: number, zone: Zone, columns: number): Line[] {
+  const d = deck(p, { now, utcOffsetMinutes: zone }, { now: tailRoom(columns, CYCLE), next: nextRoom(columns), rows: nextRows(columns) }, [])
+  const first: Line = [{ t: '  ' }, { t: '⏵⏵ auto mode on', c: 'warning' }, { t: ` ${CYCLE}`, c: 'dim' }]
+  if (joined(d.now)) d.now.forEach(part => first.push({ t: SEP, c: 'dim' }, { t: part.text, c: 'dim', k: part.key }))
+  return [clip(first, columns), ...[d.next, ...d.more].filter(row => row.length).map(row => [{ t: '  ' }, ...painted(row)])]
+}
+
+const CTX = 148_200
+/** When the made-up week ends, and how much of it is used: ahead of an even pace. */
+export function weekOf(at: At): { resets: number; used: number } {
+  const offset = at.zone(at.now) * 60
+  const local = new Date((at.now + offset) * 1000)
+  const end = (days: number) => Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + days, 16) / 1000 - offset
+  const friday = end((5 - local.getUTCDay() + 7) % 7)
+  const left = friday - at.now
+  const resets = left > 1.5 * 86400 && left < 5.5 * 86400 ? friday : end(3)
+  const gone = at.now - (resets - 7 * 86400)
+  return { resets, used: Math.round((100 * gone) / (gone + 0.6 * (resets - at.now))) }
+}
+
+/** The figures Claude Code would hand the mod, `idle` seconds after the last request. */
+export function state(at: At, idle = 40, used = weekOf(at).used): Payload {
+  const window = (used_percentage: number, resets_at: number): Window => ({ used_percentage, resets_at, observed_at: at.now - idle, source: 'engine' })
+  return {
+    model: { id: MODELS.opus.id, display_name: MODELS.opus.name }, effort: { level: 'high' },
+    context_window: { used_percentage: (CTX / WINDOW) * 100, context_window_size: WINDOW, total_input_tokens: CTX },
+    rate_limits: { five_hour: window(31, at.now + 2 * 3600 + 47 * 60), seven_day: window(used, weekOf(at).resets) },
+    prompt_cache: { caching_observed: true, warm: idle < CACHE_SECONDS, ttl: '1h', expires_at: at.now - idle + CACHE_SECONDS, recache_tokens_if_cold: CTX },
+  }
+}
 
 // ---------------------------------------------------------------- the bill
 
@@ -54,30 +108,23 @@ export const billRows = (b: ReturnType<typeof bill>) => b.items.map(([what], i) 
 
 // --------------------------------------------------------------- the cache
 
-function idle(minutes: number, at: At): Payload {
-  const s = new Session(at.now, at.zone)
-  s.cacheAt = at.now - minutes * 60
-  return s.payload()
-}
-
 /** Only the cache's part of line 2, as wide as it gets. */
 export function cacheLine(minutes: number, at: At): Line[] {
-  const rows = footer(idle(minutes, at), at.now, at.zone, 200, [])
+  const rows = footer(state(at, minutes * 60), at.now, at.zone, 200)
   return [rows.flat().filter(span => span.k === 'cache')]
 }
 
 // ---------------------------------------------------------------- the week
 
 export function week(used: number, at: At) {
-  const s = new Session(at.now, at.zone)
-  s.week = used
-  const p = s.payload()
-  const start = s.weekResets - 7 * 86400
+  const p = state(at, 40, used)
+  const { resets } = weekOf(at)
+  const start = resets - 7 * 86400
   const gone = (at.now - start) / (7 * 86400)
-  const state = pace('seven_day', p.rate_limits!.seven_day, at.now)
-  const eta = state?.kind === 'hot' ? state.eta : undefined
-  return { used, gone, start, resets: s.weekResets, full: eta === undefined ? undefined : (eta - start) / (7 * 86400), eta,
-    line: (columns: number) => footer(p, at.now, at.zone, columns, []) }
+  const going = pace('seven_day', p.rate_limits!.seven_day, at.now)
+  const eta = going?.kind === 'hot' ? going.eta : undefined
+  return { used, gone, start, resets, full: eta === undefined ? undefined : (eta - start) / (7 * 86400), eta,
+    line: (columns: number) => footer(p, at.now, at.zone, columns) }
 }
 
 /** The week as a strip of the roll: used so far, where that rate leads, and the days left with nothing. */
@@ -113,9 +160,6 @@ export function others(at: At): RosterEntry[] {
 }
 
 export const DRAWS: Record<string, (columns: number, at: At) => Line[]> = {
-  others: (_, at) => alone(othersSegment(others(at))),
-  pane: (_, at) => others(at).map(e => [{ t: rosterRow(e, at.now * 1000, false) }]),
-  agents: () => alone(agentsSegment(['running', 'running', 'waiting'].map((status, i) => ({ id: String(i), status }) as AgentRow))),
   'cache-12': (_, at) => cacheLine(12, at),
   'cache-56': (_, at) => cacheLine(56, at),
   'cache-70': (_, at) => cacheLine(70, at),
@@ -143,5 +187,5 @@ function held(columns: number, at: At): Line[] {
   const offsetMinutes = at.zone(at.now), nowMs = at.now * 1000
   const stop = evaluate(parsed(), { nowMs, offsetMinutes, windows: { '5h': { left: 4, resetsAt: at.now + 7200 } } }).stop
   if (!stop) throw new Error('the sample rule did not hold')
-  return wrap(stopText(stop, nowMs, offsetMinutes), Math.min(columns, 92))
+  return wrap([{ t: stopText(stop, nowMs, offsetMinutes) }], Math.min(columns, 92))
 }

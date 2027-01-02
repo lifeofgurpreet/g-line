@@ -5,8 +5,8 @@
     "": {
       "name": "g-line-site",
       "devDependencies": {
-        "@fontsource/departure-mono": "6.0.1",
-        "@fontsource/iosevka": "6.0.1",
+        "@fontsource/departure-mono": "6.0.3",
+        "@fontsource/iosevka": "6.0.3",
         "@types/bun": "1.5.0",
         "subset-font": "2.10.0",
         "typescript": "7.1.2",
@@ -14,9 +14,9 @@
     },
   },
   "packages": {
-    "@fontsource/departure-mono": ["@fontsource/departure-mono@6.0.1", "", {}, "sha512-6VidKjTPIz3+zQEviol5sZcXUoqlcuuDJsdOfIq3qJX06Gcz+wZI6UddWejUQhHVSmqBe0+e9Xb223Mmv5X85g=="],
+    "@fontsource/departure-mono": ["@fontsource/departure-mono@6.0.3", "", {}, "sha512-uGnGHH0sxhcApMSv1dJI7aGqnK/fbeH0plD/zwZYaeFiSn1eqoKXxdJadQ6KyhkmsXyPE8RAo+VLiw7L24uPOg=="],
 
-    "@fontsource/iosevka": ["@fontsource/iosevka@6.0.1", "", {}, "sha512-Omtj5PK1kmqnkmu7I1q5KLBL8iyleE8fHaqbuwkXY9pqLcAXm0aKdlWuqag7djBcpi7SdZzVuaNA1W1mD76ePg=="],
+    "@fontsource/iosevka": ["@fontsource/iosevka@6.0.3", "", {}, "sha512-lDy0n65W5tE12sjTI6TtdqsIUJwhSBhmklp1qC0M9op5rUTvDcmjfOdYkj6RYAMjUCrKpcwQL4FFLjGTABQ7CA=="],
 
     "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 

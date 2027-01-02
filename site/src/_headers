@@ -2,7 +2,7 @@
 # /a/ go without it.
 /*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'sha256-{{css.hash}}'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'sha256-{{css.hash}}'; font-src 'self'; img-src 'self'; connect-src https://raw.githubusercontent.com/lifeofgurpreet/g-line/; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

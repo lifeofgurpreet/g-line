@@ -8,12 +8,16 @@ const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, bypassCSP: true, reducedMotion: 'reduce', locale: 'en-US', timezoneId: 'UTC' })
 await page.goto(address)
 await page.addStyleTag({ content: `
-  .top, .lede, .get, .keys, .slot, .ruler, .edge, .paper { display: none !important }
+  .notes, .top, .lede, .get, .keys, .slip, .tabs, .panel, .says, .snap, .slot, .ruler, .edge, .paper { display: none !important }
   .hero { padding: 48px 0 30px !important }
-  .machine { padding-bottom: 16px !important; border-radius: 8px !important }
+  .machine { padding-bottom: 16px !important; border-radius: 8px !important; width: fit-content !important; margin-left: 24px !important }
   .caret { background: none !important }` })
 await page.evaluate(() => document.fonts.ready)
-for (const act of ['lunch', 'turn']) await page.locator(`[data-act=${act}]`).evaluate(key => key.click())
-await page.waitForTimeout(300)
+// Lunch first, to its end: a turn sent before the cache lapses would be a reply in time.
+for (const [act, until] of [['lunch', 'cache cold'], ['turn', 'rebuilt']]) {
+  await page.locator(`[data-act=${act}]`).evaluate(key => key.click())
+  await page.waitForFunction(text => document.querySelector('.machine .screen').textContent.includes(text), until, { timeout: 60_000 })
+  await page.waitForTimeout(1500)
+}
 await page.screenshot({ path: fileURLToPath(new URL('src/og.png', import.meta.url)) })
 await browser.close()

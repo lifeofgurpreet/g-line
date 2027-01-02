@@ -1,56 +1,96 @@
 import { width } from '../../hooks/core'
-import { Session } from './session'
-import type { Beat, Zone } from './session'
+import { parseGuard, ruleText } from '../../hooks/guard'
+import { auditRows } from '../../hooks/audit'
+import type { AuditLog } from '../../types'
+import { MODELS, dollars } from './engine'
+import type { Effort, Host, Model } from './engine'
 import { DRAWS, bill, billRows, week, weekSvg } from './draws'
 import type { At } from './draws'
-import { rowsHtml } from './term'
+import { mod } from './gen/mod.js'
+import { Glass } from './glass'
+import { PARTS, flip, put, standing, written } from './parts'
+import { guarded, main, news, notice, openTrio, receipt, trio, warm } from './scenes'
+import type { Case, Stage } from './scenes'
+import { Fragment, h, wrap } from './screen'
+import type { Line } from './screen'
+import { offsetOf } from './tape'
+import type { Act, Tape } from './tape'
+import { esc, rowsHtml } from './term'
 
 const $ = <T extends Element = HTMLElement>(q: string, root: ParentNode = document) => root.querySelector<T>(q)!
 const $$ = <T extends Element = HTMLElement>(q: string, root: ParentNode = document) => [...root.querySelectorAll<T>(q)]
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const phone = matchMedia('(max-width: 760px)')
+const root = document.documentElement
+root.classList.add('js')
 
-document.documentElement.classList.add('js')
+const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+const time = (ms: number) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+const k = (n: number) => `${Math.round(n / 1000)}k`
+const usd = (n: number) => `$${n.toFixed(2)}`
+const rest = (ms: number) => new Promise<void>(done => setTimeout(done, ms))
+
+// ------------------------------------------------- what the made-up machine can do
+
+const DASHBOARD = /\/g-line\/dashboard\.html$/
+let fetched = 0
+const host: Host = {
+  fetch: async url => {
+    const got = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+    fetched += 1
+    return { ok: got.ok, text: await got.text() }
+  },
+  open: url => { if (DASHBOARD.test(url)) sheet(url); else if (/^https:/.test(url)) window.open(url, '_blank', 'noopener') },
+  copy: text => { void navigator.clipboard?.writeText(text).catch(() => undefined) },
+  notify: (text, title) => banner(text, title),
+}
+const stage: Omit<Stage, 'changed'> = { mod: mod(h, Fragment), now: Date.now(), zone, hold: still ? undefined : rest, breathe: () => rest(0) }
+
+/** A notification, as the desktop would show it. */
+function banner(text: string, title = 'Claude Code'): void {
+  const box = document.createElement('div')
+  box.className = 'note'
+  box.innerHTML = `<b>${esc(title)}</b><p>${esc(text)}</p>`
+  const notes = $('.notes')
+  notes.replaceChildren(box)
+  setTimeout(() => box.remove(), 7_000)
+  box.addEventListener('click', () => box.remove())
+}
 
 // ------------------------------------------------------------- the session
 
-const zone: Zone = at => -new Date(at * 1000).getTimezoneOffset()
-const time = (ms: number) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
-const s = new Session(Math.floor(Date.now() / 1000), zone)
-for (const beat of s.turn()) { s.pass(beat.secs ?? 0); beat.run?.() }
-
-const glass = $('.glass')
-const screen = $('.screen.wide')
+const box = $('#main')
 const edge = $('.edge')
 const ruler = $('.ruler')
 const said = $('#said')
-const clock = $('#clock')
+let touched = false
 let columns = 0
-let rows = 19
 let most = 132
 let chosen = 0
+let narrow = 56
 
-/** On a phone: a cold receipt needs about 75 columns to say what it rebuilt and what that cost. A strip needs 63 for line 1 to end on a whole figure. */
-const FIT = 80
+const tape = main({ ...stage, changed: () => { glass?.paint(); follow() } }, host)
+const e = tape.engine
+const glass: Glass | undefined = new Glass(box, tape, { prompt: true, figure: explain, touched: () => { touched = true } })
+/** A strip of line 2 needs 63 columns for its first row to end on a whole figure. */
 const STRIP = 63
 const fits = (room: number, wide: number, most = 16) => Math.min(most, Math.floor((room / wide) * 200) / 100)
 
 function measure(): void {
   const room = $('.machine').clientWidth - (phone.matches ? 8 : 52)
-  const size = phone.matches ? fits(room, FIT) : 16
+  const size = phone.matches ? fits(room, narrow) : 16
   const cell = size / 2
-  most = Math.min(132, Math.floor(room / cell))
-  columns = phone.matches ? most : Math.min(chosen || 120, most)
+  most = Math.min(150, Math.floor(room / cell))
+  columns = phone.matches ? narrow : Math.min(chosen || 120, most)
   const height = phone.matches ? Math.round(size * 1.42) : 22
-  // Few enough that a phone's first screen holds buttons, and a laptop's the first words of the caption.
-  rows = phone.matches ? 13 : Math.max(15, Math.min(20, Math.floor((innerHeight - 560) / 22)))
-  glass.style.setProperty('--fs', `${size}px`)
-  glass.style.setProperty('--lh', `${height}px`)
-  $('.machine').style.setProperty('--cell', `${cell}px`)
-  screen.style.width = phone.matches ? '' : `${columns * cell + 20}px`
+  // Few enough that a phone's first screen holds buttons, and that a laptop holds the switches as well.
+  const rows = phone.matches ? Math.max(12, Math.min(24, Math.floor(240 / height))) : Math.max(15, Math.min(20, Math.floor((innerHeight - 538) / 22)))
+  root.style.setProperty('--cell', `${cell}px`)
+  box.style.width = phone.matches ? '' : `${columns * cell + 20}px`
+  glass!.size({ columns, rows, size, height })
   edge.setAttribute('aria-valuemax', String(most))
   edge.setAttribute('aria-valuenow', String(columns))
-  const marks = [44, 60, 80, 100, 120].filter(n => n <= most && Math.abs(n - columns) > 5)
+  const marks = [44, 60, 80, 100, 120, 140].filter(n => n <= most && Math.abs(n - columns) > 5)
   ruler.replaceChildren(...[...marks, columns].map((n, i) => {
     const mark = document.createElement('b')
     mark.textContent = i === marks.length ? `< ${n} >` : String(n)
@@ -58,33 +98,6 @@ function measure(): void {
     if (i === marks.length) mark.className = 'at'
     return mark
   }))
-}
-
-let drawn: string[] = []
-let told = s.told
-let toasted = ''
-function paint(): void {
-  const { lines, toast } = s.screen(columns, rows, time)
-  while (screen.children.length < lines.length) screen.append(document.createElement('div'))
-  while (screen.children.length > lines.length) screen.lastElementChild!.remove()
-  lines.forEach((line, i) => {
-    const you = line.some(span => span.k === 'you')
-    const html = rowsHtml([line]).replace(/^<div[^>]*>|<\/div>$/g, '')
-    if (drawn[i] === (you ? '>' : '') + html) return
-    drawn[i] = (you ? '>' : '') + html
-    const row = screen.children[i]!
-    row.className = you ? 'you' : ''
-    row.innerHTML = html
-  })
-  drawn.length = lines.length
-  const next = toast ? rowsHtml(toast) : ''
-  if (next !== toasted) {
-    toasted = next
-    $('.toast', glass)?.remove()
-    if (next) glass.insertAdjacentHTML('beforeend', `<div class="toast">${next}</div>`)
-  }
-  clock.textContent = time(s.now * 1000)
-  if (s.told.say && s.told !== told) { told = s.told; print(told.say, told.line) }
 }
 
 /** The paper under the screen: a receipt, whole, and what it means. */
@@ -97,21 +110,39 @@ function print(text: string, line = ''): void {
   paper.classList.add('feed')
 }
 
+let told = tape.told
+let stood = ''
+/** After anything happens in the session: its clock, the paper, and every control that shows how it stands. */
+function follow(): void {
+  $('#clock').textContent = time(e.now)
+  if (tape.told !== told) { told = tape.told; if (told.say) print(told.say, told.line) }
+  suggest()
+  const now = JSON.stringify([e.model, e.effort, e.machine.store.get('settings')?.value, e.machine.read('~/.config/g-line/config.json')])
+  if (now === stood) return
+  stood = now
+  const s = standing(e)
+  const pick = (name: string, value: string) => { const one = $<HTMLInputElement>(`[name="${name}"][value="${value}"]`); if (one) one.checked = true }
+  pick('model', e.model)
+  pick('effort', e.effort)
+  pick('lines', s.choice('lines'))
+  pick('receipt', s.choice('receipt'))
+  for (const one of $$('[data-part]')) one.setAttribute('aria-checked', String(s.on(one.dataset.part!)))
+  $('[data-config]').textContent = written(s.config)
+  $('[data-empty]').hidden = Object.keys(s.config).length > 0
+}
+
 // ------------------------------------------------------------- the buttons
 
-type Act = 'turn' | 'lunch' | 'fails' | 'reads'
 const keys = $$<HTMLButtonElement>('[data-act]')
-let script: Generator<Beat> | undefined
-let act: Act | undefined
-let timer = 0
+const ORDER: Act[] = ['lunch', 'turn', 'fails', 'reads', 'agents', 'day']
 let upNext: Act = 'lunch'
 
 function suggest(): void {
+  const reply = tape.told.sum === 'reply' && tape.running === 'lunch'
   for (const key of keys) {
     const mine = key.dataset.act as Act
-    const reply = mine === 'turn' && s.told.sum === 'reply'
-    key.classList.toggle('next', script ? reply : mine === upNext)
-    key.classList.toggle('busy', Boolean(script) && mine === act)
+    key.classList.toggle('next', tape.running ? reply && mine === 'turn' : mine === upNext)
+    key.classList.toggle('busy', tape.running === mine)
     if (mine !== 'turn') continue
     // Only when it changes: Safari drops a click whose label was replaced while the button was down.
     const label = $('span', key)
@@ -120,69 +151,91 @@ function suggest(): void {
   }
 }
 
-function one(): boolean {
-  const { value, done } = script!.next()
-  if (done) return false
-  s.pass(value.secs ?? 0)
-  value.run?.()
-  return true
-}
-
-function done(): void {
-  const cold = act === 'turn' && s.told.line?.startsWith('cache cold')
-  upNext = act === 'lunch' ? 'turn' : act === 'turn' ? (cold ? 'fails' : 'lunch') : act === 'fails' ? 'reads' : s.ctx > 385_000 ? 'turn' : 'reads'
-  script = undefined
-  act = undefined
-  paint()
+function play(act: Act): void {
+  // Lunch is followed by the turn that pays for it; the rest in the order they stand.
+  void tape.play(act).then(() => { upNext = act === 'lunch' ? 'turn' : act === 'turn' && !tape.told.line?.includes('cache cold') ? 'lunch' : ORDER[(ORDER.indexOf(act) + 1) % ORDER.length]!; suggest() })
   suggest()
 }
 
-function step(): void {
-  const { value, done: over } = script!.next()
-  if (over) return done()
-  timer = setTimeout(() => {
-    s.pass(value.secs ?? 0)
-    value.run?.()
-    paint()
-    suggest()
-    step()
-  }, value.wait) as unknown as number
-}
-
-function play(name: Act): void {
-  clearTimeout(timer)
-  // A reply interrupts lunch. Anything else running is finished first, so no press is ever ignored.
-  if (script && !(act === 'lunch' && name === 'turn')) while (one());
-  script = s[name]()
-  act = name
-  if (still) { while (one()); return done() }
-  suggest()
-  step()
-}
-
-/** Brings the screen, its buttons and the caption that explains them into view together. */
+/** Brings the screen, its buttons and the paper that explains them into view together. */
 function frame(): void {
   const below = $('.slip').getBoundingClientRect().bottom - innerHeight
   const above = $('.machine').getBoundingClientRect().top
   if (below > 0 && above > 0) scrollBy({ top: Math.min(below, above), behavior: still ? 'auto' : 'smooth' })
 }
 
-let touched = false
 const press = (key: HTMLButtonElement) => { touched = true; play(key.dataset.act as Act); frame() }
 for (const key of keys) key.addEventListener('click', () => press(key))
-document.addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey || (e.target as Element).closest('input, [role=slider]')) return
-  const key = keys[Number(e.key) - 1]
+document.addEventListener('keydown', event => {
+  if (event.metaKey || event.ctrlKey || event.altKey || (event.target as Element).closest('input, select, textarea, [role=slider], dialog')) return
+  const key = keys[Number(event.key) - 1]
   if (key) press(key)
 })
+for (const one of $$('[data-say]')) one.addEventListener('click', () => { touched = true; glass!.send(one.dataset.say!); frame() })
+
+// ------------------------------------------------- model, look and switches
+
+const SAYS: Record<string, (value: string) => string> = {
+  model: value => `${MODELS[value as Model].name} from your next turn. Each model keeps a cache of its own, so that turn writes all ${k(e.ctx)} tokens again: about ${usd(dollars({ read: 0, write: e.ctx, output: 1500 }, value as Model))} at this model's prices.`,
+  effort: value => `Effort ${value} from your next turn. Line 2 shows it beside the model, and the same work writes ${{ low: 'about half the tokens', medium: 'fewer tokens', high: 'the usual tokens', xhigh: 'half as many tokens again', max: 'about twice the tokens' }[value as Effort]}.`,
+  lines: value => ({ 2: 'Two lines: the end of Claude Code\'s own hint line, and one row of g-line\'s under it.', 1: 'One line: everything is at the end of Claude Code\'s own hint line, and nothing is added under it.', receipts: 'Receipts only: nothing under the prompt. The closing lines and the spinner stay.' })[value]!,
+  receipt: value => ({ adaptive: 'Adaptive: a quiet turn gets a short receipt, and one that went wrong says what.', short: 'Short: what it cost, and the cache.', full: 'Full: every figure on every turn.', off: 'No receipts. The lines under the prompt stay.' })[value]!,
+  theme: value => `${value.includes('daltonized') ? 'The colourblind-friendly theme' : value.includes('ansi') ? 'Your terminal\'s own 16 colours' : 'Claude Code\'s own theme'}. g-line has no colours of its own: it asks for "warning" or "success" and your theme decides.`,
+  speed: value => (value === '0' ? 'The clock stands still until you do something.' : value === '1' ? 'Real time.' : `${value === '60' ? 'A minute' : 'Ten minutes'} every second. Watch the cache count down.`),
+  width: value => `${value} columns. What line 1 can't hold moves to line 2, which takes more rows when it must. A receipt that doesn't fit loses its last figures. Here it's always printed whole.`,
+}
+let speed = 1
+for (const dial of $$('[data-dial]')) dial.addEventListener('change', event => {
+  const { name, value } = event.target as HTMLInputElement
+  touched = true
+  if (name === 'model' || name === 'effort') void tape.run(`/${name} ${value}`)
+  else if (name === 'lines' || name === 'receipt') void tape.run(`/g-line set ${name} ${value}`)
+  else if (name === 'theme') root.dataset.theme = value
+  else if (name === 'speed') speed = Number(value)
+  else if (name === 'width') { narrow = Number(value); measure() }
+  print(SAYS[name]!(value))
+})
+
+const shown = async (c: number) => (await tape.footer(c)).map(row => row.map(part => part.t).join('')).join('\n')
+for (const one of $$('[data-part]')) one.addEventListener('click', async () => {
+  const part = PARTS.find(p => p.key === one.dataset.part)!
+  const on = one.getAttribute('aria-checked') !== 'true'
+  touched = true
+  one.setAttribute('aria-checked', String(on))
+  tape.rush = true
+  const [here, whole] = [await shown(columns), await shown(240)]
+  await tape.change(engine => flip(engine, part.key, on))
+  // A part that only shows where there is room for it: said, so that a switch never seems to do nothing.
+  const [next, wider] = [await shown(columns), await shown(240)]
+  const figures = (text: string) => text.split(/ · |\n/).map(one => one.trim())
+  const added = on && here === next && whole !== wider ? figures(wider).filter(one => !figures(whole).includes(one)).join(' · ') : ''
+  const lead = on ? 'On' : 'Off'
+  const room = added ? ` There's no room for it at ${columns} columns, where the figures you need most come first. ${phone.matches ? 'In a wider terminal line 2 adds it.' : 'Drag the yellow handle wider and line 2 adds it.'}` : ''
+  print(`${part.label}, ${lead.toLowerCase()}. ${part.help}${room}`, added)
+})
+
+for (const tab of $$<HTMLButtonElement>('[data-tab]')) tab.addEventListener('click', () => {
+  $('.panel').dataset.open = tab.dataset.tab
+  for (const one of $$('[data-tab]')) one.setAttribute('aria-selected', String(one === tab))
+  frame()
+})
+
+// The clock on the plate runs while nothing else does.
+let ticking = false
+setInterval(() => {
+  const at = box.getBoundingClientRect()
+  if (!speed || ticking || tape.running || document.hidden || at.bottom < 0 || at.top > innerHeight) return
+  ticking = true
+  void tape.idle(speed).finally(() => { ticking = false })
+}, 1000)
 
 // ------------------------------------------------------------ the width
 
-const setColumns = (n: number) => { chosen = Math.max(44, Math.min(most, Math.round(n))); s.seen(); measure(); paint() }
-edge.addEventListener('pointerdown', e => {
-  edge.setPointerCapture(e.pointerId)
+const setColumns = (n: number) => { chosen = Math.max(44, Math.min(most, Math.round(n))); measure() }
+edge.addEventListener('pointerdown', event => {
+  edge.setPointerCapture(event.pointerId)
   edge.classList.add('held')
-  const from = e.clientX
+  const from = event.clientX
   const start = columns
   const move = (m: PointerEvent) => setColumns(start + (m.clientX - from) / 8)
   edge.addEventListener('pointermove', move)
@@ -190,9 +243,9 @@ edge.addEventListener('pointerdown', e => {
   touched = true
   print('What line 1 can\'t hold moves to line 2, which takes more rows when it must. A receipt that doesn\'t fit loses its last figures. Here it\'s always printed whole.')
 })
-edge.addEventListener('keydown', e => {
-  const by = { ArrowLeft: -2, ArrowRight: 2, Home: -999, End: 999 }[e.key]
-  if (by) { e.preventDefault(); setColumns(columns + by) }
+edge.addEventListener('keydown', event => {
+  const by = { ArrowLeft: -2, ArrowRight: 2, Home: -999, End: 999 }[event.key]
+  if (by) { event.preventDefault(); setColumns(columns + by) }
 })
 
 // ---------------------------------------------------- what a figure means
@@ -202,38 +255,92 @@ const MEANS: Record<string, string | ((shown: string) => string)> = {
   context: 'How full the context window is, from the last response.',
   five_hour: shown => (/ old/.test(shown) ? OLD : 'How much of the 5-hour window you have used.'),
   seven_day: shown => (/ old/.test(shown) ? OLD : `How much of the week you have used.${shown.includes('!') ? ' The ! means it runs out before it resets, at this rate.' : ''}`),
-  model: 'The model and the effort of the last request.',
+  age: OLD,
+  model: shown => (shown.includes('→') ? 'Your effort, and what a guard rule lowered it to.' : 'The model and the effort of the last request.'),
   cache: 'How long the prompt cache stays warm, and the tokens a cold one would cost you to write again.',
-  five_hour_next: 'When the 5-hour window resets, on your clock.',
+  five_hour_next: shown => (/full/.test(shown) ? 'When the 5-hour window fills at the rate so far, and when it comes back, on your clock.' : 'When the 5-hour window resets, on your clock.'),
   seven_day_next: shown => (/full/.test(shown) ? 'When the week fills at the rate so far, and when it comes back.' : 'When your week starts again, on your clock.'),
   compact: 'How many more turns like the last few before Claude Code compacts the conversation.',
   receipt: 'The receipt: what this turn cost, and anything unusual that made it cost that. "7x recent" compares it with your last few turns.',
   spinner: 'While a turn runs, the spinner counts its tools, its context and your 5h window.',
+  agents: 'Background agents at work for this session.',
+  others: 'The other Claude Code sessions on this machine, and how many of them wait for you.',
+  guard: 'A rule of yours is in force. This says which, and until when.',
+  account: 'Which account this is, from a command of your own. Without one, g-line never shows an account.',
+  today: 'What today\'s turns add up to at API prices, over every session on this machine.',
+  notices: 'A warning from a tool of your own.',
 }
-screen.addEventListener('click', e => {
-  const figure = (e.target as Element).closest<HTMLElement>('[data-k]')
-  const means = MEANS[figure?.dataset.k ?? '']
-  if (!means) return
+function explain(name: string, text: string): void {
+  const means = MEANS[name]
+  if (means) print(typeof means === 'string' ? means : means(text), text.trim())
+}
+
+// ------------------------------------------------------------ a picture
+
+$('[data-snap]').addEventListener('click', async () => {
   touched = true
-  print(typeof means === 'string' ? means : means(figure!.textContent ?? ''))
+  const open = e.pane && await tape.pane(Math.min(72, columns))
+  const c = open ? Math.min(72, columns) : columns
+  const lines = open ? [[{ t: open.title, b: true }], [], ...open.lines] as Line[] : (await tape.screen(c, glass!.view.rows)).lines
+  const [pad, size, row, foot] = [20, 16, 22, 44]
+  const canvas = Object.assign(document.createElement('canvas'), { width: (c * 8 + pad * 2) * 2, height: (lines.length * row + pad * 2 + foot) * 2 })
+  const pen = canvas.getContext('2d')!
+  const style = getComputedStyle(box)
+  const ink = (name: string) => style.getPropertyValue(`--t-${name}`).trim()
+  pen.scale(2, 2)
+  pen.fillStyle = ink('back')
+  pen.fillRect(0, 0, canvas.width, canvas.height)
+  pen.textBaseline = 'middle'
+  lines.forEach((line, y) => {
+    let x = pad
+    const mid = pad + y * row + row / 2
+    if (line.some(part => part.k === 'you')) { pen.fillStyle = ink('you'); pen.fillRect(0, mid - row / 2, canvas.width, row) }
+    for (const part of line) {
+      pen.font = `${part.b ? 700 : 400} ${size}px Iosevka`
+      pen.fillStyle = ink(part.c ?? 'text')
+      // One character to a column, as a terminal sets them.
+      for (const char of part.t) { if (char !== ' ') pen.fillText(char, x, mid, 9); x += 8 * Math.max(1, width(char)) }
+    }
+  })
+  pen.fillStyle = '#17523f'
+  pen.fillRect(0, canvas.height / 2 - foot, canvas.width, foot)
+  pen.fillStyle = '#fff'
+  pen.font = '16px Departure'
+  pen.fillText('g-line', pad, canvas.height / 2 - foot / 2)
+  pen.font = '400 15px Iosevka'
+  pen.textAlign = 'right'
+  pen.fillText(`${c > 60 ? 'made-up session · ' : ''}gline.lifeofgurpreet.com`, canvas.width / 2 - pad, canvas.height / 2 - foot / 2)
+  canvas.toBlob(async blob => {
+    if (!blob) return
+    const name = 'g-line.png'
+    const file = new File([blob], name, { type: 'image/png' })
+    if (phone.matches && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file] }).catch(() => undefined); return }
+    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name })
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 4_000)
+    print('Saved as g-line.png, with the figures as they stand.')
+  }, 'image/png')
 })
 
-// ----------------------------------------------------------- the sections
+// ------------------------------------------------------ the sliders' sums
 
-const at: At = { now: Math.floor(Date.now() / 1000), zone, time }
+const at: At = { now: Math.floor(Date.now() / 1000), zone: seconds => offsetOf(zone, seconds * 1000) / 60_000, time }
 const till = $<HTMLFormElement>('[data-till]')
 const weekly = $<HTMLFormElement>('[data-week]')
 const val = (form: HTMLFormElement, name: string) => Number(form.querySelector<HTMLInputElement>(`[name=${name}]`)!.value)
 const out = (name: string, text: string) => { $(`[data-out=${name}]`).textContent = text }
 
-function strip(name: string, make: (columns: number) => Parameters<typeof rowsHtml>[0]): void {
-  const box = $(`[data-line="${name}"]`)
-  const inner = box.clientWidth - (phone.matches ? 16 : 28)
-  let lines = make(Math.floor(inner / (fits(inner, STRIP) / 2)))
-  // Set as large as the longest line allows.
+/** Sets lines as large as the longest of them allows. */
+function lay(strip: HTMLElement, lines: Line[]): void {
+  const inner = strip.clientWidth - (phone.matches ? 16 : 28)
   const longest = Math.max(...lines.map(line => line.reduce((n, span) => n + width(span.t), 0)))
-  box.style.setProperty('--ds', `${fits(inner, longest)}px`)
-  box.innerHTML = rowsHtml(lines)
+  strip.style.setProperty('--ds', `${fits(inner, longest)}px`)
+  strip.innerHTML = rowsHtml(lines)
+}
+function strip(name: string, make: (columns: number) => Line[]): void {
+  const one = $(`[data-line="${name}"]`)
+  const inner = one.clientWidth - (phone.matches ? 16 : 28)
+  lay(one, make(Math.floor(inner / (fits(inner, STRIP) / 2))))
 }
 function sums(): void {
   const b = bill(val(till, 'minutes'), val(till, 'context') * 1000, at)
@@ -251,27 +358,214 @@ function weeks(): void {
 }
 till.addEventListener('input', sums)
 weekly.addEventListener('input', weeks)
-for (const form of [till, weekly]) form.addEventListener('submit', e => e.preventDefault())
+for (const form of $$('form')) form.addEventListener('submit', event => event.preventDefault())
 
-function all(): void {
-  measure()
-  paint()
-  sums()
-  weeks()
-  for (const name of Object.keys(DRAWS)) strip(name, c => DRAWS[name]!(c, at))
+// The other receipts come off the roll one under the other, newest first.
+const roll = $('.roll')
+for (const one of $$<HTMLButtonElement>('[data-case]')) one.addEventListener('click', async () => {
+  one.disabled = true
+  const { line, told } = await receipt({ ...stage, hold: undefined, now: Date.now() }, one.dataset.case as Case)
+  const slip = document.createElement('div')
+  slip.className = 'strip'
+  slip.innerHTML = `${rowsHtml([line])}<p>${esc(told.say)}</p>`
+  roll.prepend(slip)
+  while (roll.children.length > 4) roll.lastElementChild!.remove()
+  one.disabled = false
+})
+
+// ------------------------------------------- the small terminals further down
+
+const minis: { glass: Glass; root: HTMLElement }[] = []
+function fitMini({ glass, root }: { glass: Glass; root: HTMLElement }): void {
+  const inner = root.clientWidth - (phone.matches ? 8 : 20)
+  const size = phone.matches ? fits(inner, 54) : 16
+  glass.size({ columns: Math.floor(inner / (size / 2)), rows: 12, size, height: phone.matches ? Math.round(size * 1.42) : 22 })
 }
-all()
-suggest()
-let wide = innerWidth
-addEventListener('resize', () => { if (innerWidth !== wide || !phone.matches) { wide = innerWidth; all() } })
+function small(root: HTMLElement, tape: Tape, o: ConstructorParameters<typeof Glass>[2]): Glass {
+  const one = { root, glass: new Glass(root, tape, { ...o, grow: 24 }) }
+  minis.push(one)
+  return one.glass
+}
+/** Starts what is in a section shortly before it scrolls into view. */
+const near = (what: Element, start: () => unknown) => {
+  const watch = new IntersectionObserver(seen => { if (seen.some(one => one.isIntersecting)) { watch.disconnect(); void start() } }, { rootMargin: '900px 0px' })
+  watch.observe(what)
+}
+const onScreen = (what: Element) => { const r = what.getBoundingClientRect(); return !document.hidden && r.bottom > 0 && r.top < innerHeight }
+const press1 = (within: ParentNode, name: string, run: (one: HTMLElement) => unknown) => { const one = $(`[data-do="${name}"]`, within); one.addEventListener(one instanceof HTMLInputElement ? 'change' : 'click', () => run(one)) }
+const word = (within: Element, text: string) => { const at = $('.word', within); if (at.textContent !== text) at.textContent = text }
 
-// On a phone the table is a long list, so it starts folded.
-if (phone.matches) $('.rows').removeAttribute('open')
+near($('[data-mini=warm]'), async () => {
+  const mini = $('[data-mini=warm]')
+  let view: Glass | undefined
+  const one = warm({ ...stage, changed: () => view?.paint() }, host)
+  await one.open()
+  view = small($('.glass', mini), one, { above: 3 })
+  fitMini(minis.at(-1)!)
+  const c = one.engine
+  const tell = (warms: number) => {
+    const again = usd(dollars({ read: 0, write: c.ctx + 2_000, output: 800 }, c.model)), usual = usd(dollars({ read: c.ctx, write: 2_000, output: 800 }, c.model))
+    word(mini, c.warms > warms ? `Keep-warm re-read the ${k(c.ctx)} tokens for ${usd(dollars({ read: c.ctx, write: 0, output: 4 }))} and the hour starts again.`
+      : c.compacted ? 'Keep-warm had used its re-reads, so it compacted the conversation while the cache was still warm. The next turn sends the summary.'
+      : c.cold ? `Cold. The next turn writes the whole conversation again: ${again} instead of ${usual}.`
+      : c.warmFor <= 300 ? 'Less than five minutes left, and a notification has gone out. A reply now still saves it.'
+      : `Still warm. A reply now costs about ${usual}.`)
+  }
+  press1(mini, 'wait', async () => { const { warms } = c; for (let i = 0; i < 20; i++) { await one.wait(60); if (!still) await rest(28) } tell(warms) })
+  press1(mini, 'reply', async () => { const cold = c.cold; await one.play('turn'); word(mini, cold ? 'That turn rebuilt the cache. Its receipt says what it cost.' : 'The cache was warm, so that was an ordinary turn. The hour starts again.') })
+  press1(mini, 'keep', async box => { const on = (box as HTMLInputElement).checked; await one.change(engine => flip(engine, 'keep', on)); word(mini, on ? 'On. Now wait: before the hour is up, g-line has Claude Code read the conversation once more.' : 'Off. The cache runs out after an hour, as it does without g-line.') })
+})
+
+near($('[data-trio]'), async () => {
+  const section = $('#waiting')
+  const views: Glass[] = []
+  const tapes = trio({ ...stage, changed: () => views.forEach(view => view.paint()) })
+  await openTrio(tapes)
+  $$('.glass', section).forEach((glass, i) => { views.push(small(glass, tapes[i]!, { above: 2 })); fitMini(minis.at(-1)!) })
+  const names = ['tide', 'harbour', 'gauge']
+  let turn = 0
+  let busy = false
+  const all = async (seconds: number) => { for (const one of tapes) await one.wait(seconds) }
+  const asking = () => tapes.findIndex(one => one.asking)
+  /** Lets time pass until the others have heard: a session at work looks every 15 seconds, an idle one about every minute. */
+  const heard = async (i: number, waiting: boolean) => {
+    for (let n = 0; n < 12; n++) {
+      await all(8)
+      const says = await Promise.all(tapes.map(async (one, at) => at === i || one.asking || (await one.footer(200)).some(row => row.some(part => part.t.includes('waiting'))) === waiting))
+      if (says.every(Boolean)) return
+    }
+  }
+  const ask = async () => {
+    if (busy || asking() >= 0) return
+    busy = true
+    const i = [1, 0, 2][turn++ % 3]!
+    void tapes[i]!.ask('bun run deploy').then(async () => { await heard(i, false); word(section, `${names[i]} went on, and every line 2 is quiet again.`) })
+    word(section, `${names[i]} stopped to ask. The others find out on their next beat…`)
+    await rest(still ? 0 : 900)
+    await heard(i, true)
+    word(section, `${names[i]} waits for you, and the other two say "1 waiting". Allow it here, or in its own box.`)
+    busy = false
+  }
+  press1(section, 'ask', ask)
+  press1(section, 'allow', async () => { const i = asking(); if (i < 0) word(section, 'Nobody is asking. Make one ask first.'); else tapes[i]!.asking!.answer(true) })
+  press1(section, 'who', async () => { await tapes[0]!.press(() => tapes[0]!.engine.pane ? (tapes[0]!.engine.pane = undefined) : tapes[0]!.engine.command('g-line')); await views[0]!.reveal('Sessions on this machine'); word(section, 'The pane in the first session lists the other two: what each is doing, its context, its cache and its model.') })
+  setInterval(() => { if (!busy && onScreen($('[data-trio]'))) void all(1) }, 1000)
+})
+
+const rules = $<HTMLFormElement>('[data-guard]')
+const ruled = () => {
+  const get = (name: string) => rules.querySelector<HTMLInputElement | HTMLSelectElement>(`[name=${name}]`)!.value
+  const left = (name: string) => Math.max(1, Math.min(99, Math.round(Number(get(name))) || 1))
+  return { rules: [{ left: left('effortAt'), effort: get('effort') }, { left: left('agentsAt'), agents: get('agents') }, { left: left('stopAt'), stop: true, unless_reset_within: '1h' }] }
+}
+function spell(): void {
+  const guard = ruled()
+  $('[data-guard-json]').textContent = written({ guard })
+  $('[data-guard-reads]').innerHTML = parseGuard(guard).rules.map(one => `<li>${esc(ruleText(one))}</li>`).join('')
+  out('five', `${val(rules, 'five')}%`)
+}
+rules.addEventListener('input', spell)
+near(rules, async () => {
+  const mini = $('[data-mini=guard]')
+  let view: Glass | undefined
+  const one = guarded({ ...stage, changed: () => view?.paint() }, ruled())
+  await one.open()
+  view = small($('.glass', mini), one, { above: 7, prompt: true })
+  fitMini(minis.at(-1)!)
+  let wait = 0
+  rules.addEventListener('input', () => {
+    clearTimeout(wait)
+    wait = window.setTimeout(() => void one.change(async engine => {
+      engine.five = val(rules, 'five')
+      engine.hear()
+      await engine.measure()
+      await put(engine, { guard: ruled() })
+    }), 160)
+  })
+  press1(mini, 'send', () => view!.send(one.engine.typed || 'Ship the harbour table.'))
+  press1(mini, 'agent', () => one.play('agents'))
+  press1(mini, 'why', () => view!.send('/g-line guard why'))
+})
+
+near($('[data-mini=news]'), async () => {
+  const mini = $('[data-mini=news]')
+  let view: Glass | undefined
+  const one = news({ ...stage, changed: () => view?.paint() }, host)
+  await one.open()
+  view = small($('.glass', mini), one, { above: 1 })
+  fitMini(minis.at(-1)!)
+  const toggle = $<HTMLButtonElement>('[data-do=pulse]', mini)
+  const on = () => standing(one.engine).on('pulse')
+  const turn = async (to: boolean) => {
+    const before = fetched
+    if (to) word(mini, 'Asking GitHub for the file…')
+    await one.change(engine => flip(engine, 'pulse', to))
+    toggle.textContent = to ? 'Turn Pulse off' : 'Turn Pulse on'
+    const feed = one.engine.kept<{ items?: unknown[] }>('pulse')
+    word(mini, !to ? 'Off again. Nothing more is fetched.' : fetched > before ? `One request went out, for pulse.json on GitHub${feed?.items?.length ? `, and ${feed.items.length} headline${feed.items.length === 1 ? '' : 's'} came back` : ''}. The next one is 45 minutes away.` : 'GitHub didn\'t answer from here, so there is nothing to show. In a terminal g-line would try again later.')
+  }
+  press1(mini, 'pulse', () => turn(!on()))
+  press1(mini, 'next', async () => { if (!on()) await turn(true); else await one.wait(60) })
+  press1(mini, 'read', async () => { if (!on()) await turn(true); await one.run('/g-line news') })
+})
+
+const own = $<HTMLFormElement>('[data-notice]')
+near(own, async () => {
+  let view: Glass | undefined
+  const said = { text: '', level: 'warn', n: 0 }
+  const one = notice({ ...stage, changed: () => view?.paint() }, said)
+  await one.open()
+  view = small($('[data-mini=notice] .glass'), one, { above: 3 })
+  fitMini(minis.at(-1)!)
+  own.addEventListener('submit', async () => {
+    said.text = $<HTMLInputElement>('#own').value.trim() || 'Nightly backup is 2 days late'
+    said.level = own.querySelector('select')!.value
+    said.n += 1
+    await one.wait(75)
+  })
+})
+
+// ------------------------------------------------------ the file, the audit
+
+press1($('#yours'), 'defaults', async () => { await tape.run('/g-line reset'); await tape.change(engine => put(engine, {})) })
+$('[data-copy-config]').addEventListener('click', event => copy(event.currentTarget as HTMLButtonElement, $('[data-config]'), 'Copy the file'))
+
+function audited(): void {
+  const log = e.kept<AuditLog>('audit')
+  if (!log) return
+  const strip = $('[data-audit]')
+  const room = Math.floor((strip.clientWidth - (phone.matches ? 16 : 28)) / 8)
+  strip.innerHTML = rowsHtml(auditRows(log, time).slice(1, -4).flatMap(row => wrap([{ t: row.text, ...(row.tone === 'heading' ? { b: true } : { c: 'dim' as const }) }], room)))
+}
+near($('[data-audit]'), () => { audited(); setInterval(() => { if (onScreen($('[data-audit]'))) audited() }, 3_000) })
+
+// ----------------------------------------------------------- the dashboard
+
+const dialog = $<HTMLDialogElement>('#sheet')
+/** The page g-line wrote, in a room of its own. Its styles are set by script, because this page allows no others. */
+function sheet(path: string): void {
+  const html = e.machine.read(path) ?? ''
+  const css = [...html.matchAll(/<style>([^]*?)<\/style>/g)].map(one => one[1]!).join('\n')
+  const page = new DOMParser().parseFromString(html.replace(/<style>[^]*?<\/style>/g, '').replace(/ style="/g, ' data-css="'), 'text/html')
+  const host = $('.host', dialog)
+  const inside = host.shadowRoot ?? host.attachShadow({ mode: 'open' })
+  const styles = new CSSStyleSheet()
+  styles.replaceSync(css.replaceAll(':root', ':host').replace(/(^|[\s,}])body(?=[\s,{])/g, '$1.body'))
+  const body = document.createElement('div')
+  body.className = 'body'
+  body.append(...page.body.childNodes)
+  for (const one of body.querySelectorAll<HTMLElement>('[data-css]')) one.style.cssText = one.dataset.css!
+  inside.adoptedStyleSheets = [styles]
+  inside.replaceChildren(body)
+  if (!dialog.open) dialog.showModal()
+}
+$('[data-close]').addEventListener('click', () => dialog.close())
+dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close() })
+press1($('#history'), 'dashboard', () => tape.run('/g-line dashboard'))
 
 // ------------------------------------------------------------------- copy
 
-for (const button of $$<HTMLButtonElement>('[data-copy]')) button.addEventListener('click', async () => {
-  const code = $('code', button.parentElement!)
+async function copy(button: HTMLButtonElement, code: HTMLElement, label: string): Promise<void> {
   try {
     await navigator.clipboard.writeText(code.textContent!)
     button.textContent = 'Copied'
@@ -279,7 +573,37 @@ for (const button of $$<HTMLButtonElement>('[data-copy]')) button.addEventListen
     getSelection()!.selectAllChildren(code)
     button.textContent = 'Selected'
   }
-  setTimeout(() => { button.textContent = 'Copy' }, 2200)
+  setTimeout(() => { button.textContent = label }, 2200)
+}
+for (const button of $$<HTMLButtonElement>('[data-copy]')) button.addEventListener('click', () => copy(button, $('code', button.parentElement!), 'Copy'))
+
+// ------------------------------------------------------------------ set up
+
+function all(): void {
+  measure()
+  sums()
+  weeks()
+  for (const name of Object.keys(DRAWS)) if ($(`[data-line="${name}"]`)) strip(name, c => DRAWS[name]!(c, at))
+  for (const mini of minis) fitMini(mini)
+}
+// On a phone the table is a long list, so it starts folded.
+if (phone.matches) $('.rows').removeAttribute('open')
+sums()
+weeks()
+for (const name of Object.keys(DRAWS)) if ($(`[data-line="${name}"]`)) strip(name, c => DRAWS[name]!(c, at))
+void tape.open().then(() => {
+  told = tape.told
+  measure()
+  follow()
+  let was = innerWidth
+  addEventListener('resize', () => { if (innerWidth !== was || !phone.matches) { was = innerWidth; all() } })
+  root.classList.add('ready')
+  // The terminal plays one turn by itself, once it can be seen, unless the reader got there first.
+  if (!still) new IntersectionObserver((seen, watch) => {
+    if (!seen.some(one => one.isIntersecting)) return
+    watch.disconnect()
+    setTimeout(() => { if (!touched && !tape.running) play('turn') }, 900)
+  }, { threshold: 0.4 }).observe(box)
 })
 
 // ------------------------------------------------ the page's own receipts
@@ -306,25 +630,16 @@ for (const section of sections) reader.observe(section)
 
 // What this visit weighed, as the browser counted it.
 new IntersectionObserver((seen, watch) => {
-  if (!seen.some(e => e.isIntersecting)) return
+  if (!seen.some(one => one.isIntersecting)) return
   watch.disconnect()
   const total = $('#total')
   const tally = () => {
     const files = [...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')] as PerformanceResourceTiming[]
     const kb = Math.round(files.reduce((n, f) => n + (f.encodedBodySize || 0), 0) / 1024)
     const others = files.filter(f => new URL(f.name).origin !== location.origin).length
-    total.textContent = `✻ Read for ${clockless(performance.now())} · ${kb} kB in ${files.length} files, ${others ? `${others} from other sites` : 'all from this site'} · ${document.cookie ? 'cookies' : 'no cookies'}`
+    total.textContent = `✻ Read for ${clockless(performance.now())} · ${kb} kB in ${files.length} files, ${others ? `${others} from GitHub, for Pulse` : 'all from this site'} · ${document.cookie ? 'cookies' : 'no cookies'}`
   }
   total.hidden = false
   tally()
   setInterval(tally, 1000)
 }).observe($('footer'))
-
-// ------------------------------------------------------------ first turn
-
-// The terminal plays one turn by itself, once it can be seen, unless the reader got there first.
-if (!still) new IntersectionObserver((seen, watch) => {
-  if (!seen.some(e => e.isIntersecting)) return
-  watch.disconnect()
-  setTimeout(() => { if (!touched && !script) play('turn') }, 900)
-}, { threshold: 0.4 }).observe(glass)

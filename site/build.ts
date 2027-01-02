@@ -1,13 +1,21 @@
-// Builds the page into dist/. Everything drawn in it comes from ../hooks, at this commit.
+// Builds the page into dist/. Everything drawn in it comes from ../hooks, at this commit: the mod is bundled
+// for the page (mod.ts), and the first frames are drawn here by running it.
 import { mkdir, readdir, rm } from 'node:fs/promises'
 import subset from 'subset-font'
 import { CHECKED, compareHtml, picksHtml } from './src/compare'
 import { DRAWS, GUARD, bill, billRows, guardReads, week, weekSvg } from './src/draws'
 import type { At } from './src/draws'
 import { sampleDashboard } from './src/sample'
-import { Session } from './src/session'
-import { esc, rowsHtml } from './src/term'
+import { esc, rowHtml, rowsHtml } from './src/term'
+import { Fragment, h, wrap } from './src/screen'
+import { switchesHtml, written } from './src/parts'
+import { guarded, main, news, notice, openTrio, receipt, trio, warm } from './src/scenes'
+import { auditRows } from '../hooks/audit'
+import type { AuditLog } from '../types'
+import { buildMod } from './mod'
+import { figuresHtml } from './src/shots'
 
+process.env.TZ = 'UTC'
 const here = (path: string) => new URL(path, import.meta.url).pathname
 const read = (path: string) => Bun.file(here(path)).text()
 const ORIGIN = 'https://gline.lifeofgurpreet.com'
@@ -27,7 +35,7 @@ const put = async (name: string, type: string, data: string | Uint8Array) => {
 
 // ---- fonts, cut down to the characters the page and the terminal can draw
 const ASCII = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('')
-const SIGNS = '✻✶✽❯●⎿⏵⚠→◆│─╭╮╰╯▰▱'
+const SIGNS = '✻✶✽❯●⎿⏵⚠→◆◇│─╭╮╰╯▰▱█▇▆▅▄▃▂▁░▏▎▍▌▋▊▉↑↓⇧⇥✓✗×Δ▸▾○◐'
 const font = async (name: string, from: string, text: string) =>
   put(name, 'woff2', await subset(Buffer.from(await Bun.file(here(`node_modules/@fontsource/${from}`)).arrayBuffer()), text, { targetFormat: 'woff2' }))
 const TEXT = `${ASCII}·×…’‘“”–\u00a0`
@@ -46,9 +54,16 @@ const fill = (text: string, values: Record<string, string>) => text.replace(/\{\
 // ---- the first frame, for before the script runs and for readers without it
 const at: At = { now: Date.parse('2026-12-29T14:20:00Z') / 1000, zone: () => 0,
   time: ms => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }) }
-const s = new Session(at.now, at.zone)
-for (const beat of s.turn()) { s.pass(beat.secs ?? 0); beat.run?.() }
+await buildMod()
+const { mod } = await import('./src/gen/mod.js')
+const stage = { mod: mod(h, Fragment), now: at.now * 1000, zone: 'UTC', locale: 'en-US' }
 const PHONE = 63
+const THIN = 56
+const s = await main(stage).open()
+const still = async (tape: Awaited<ReturnType<typeof main>>, above: number) => rowsHtml((await tape.screen(THIN, 12, { above })).lines)
+const three = trio(stage)
+await openTrio(three)
+const rolled = await receipt(stage, 'log')
 const wk = week(68, at)
 const bills = bill(70, 148_000, at)
 
@@ -69,10 +84,14 @@ const values: Record<string, string> = {
   js: await put('page', 'js', await js.outputs[0]!.text()),
   // Inside the HTML, so that a page can't arrive without its looks while a deploy spreads.
   css: styles, 'css.hash': new Bun.CryptoHasher('sha256').update(styles).digest('base64'),
-  'screen.wide': rowsHtml(s.screen(120, 15, at.time).lines), 'screen.thin': rowsHtml(s.screen(80, 13, at.time).lines),
-  said: esc(s.told.say), printed: esc(s.told.line!), bill: billRows(bills), 'line.bill': rowsHtml(bills.line),
+  'screen.wide': rowsHtml((await s.screen(120, 16)).lines), 'screen.thin': rowsHtml((await s.screen(THIN, 12)).lines),
+  said: esc(s.told.say), printed: esc(s.told.line!), switches: switchesHtml(), shots: await figuresHtml(async (name, data) => put(name.replace(/\.\w+$/, ''), name.split('.').at(-1)!, data)),
+  'mini.warm': await still(await warm(stage).open(), 3), 'mini.guard': await still(await guarded(stage, GUARD).open(), 3), 'mini.news': await still(await news(stage).open(), 1),
+  'mini.notice': await still(await notice(stage, { text: '', level: 'warn', n: 0 }).open(), 1), 'mini.trio.0': await still(three[0]!, 2), 'mini.trio.1': await still(three[1]!, 2), 'mini.trio.2': await still(three[2]!, 2),
+  roll: `${rowHtml(rolled.line)}<p>${esc(rolled.told.say)}</p>`,
+  audit: rowsHtml(auditRows(s.engine.kept<AuditLog>('audit')!, at.time).slice(1, -4).flatMap(row => wrap([{ t: row.text, ...(row.tone === 'heading' ? { b: true } : { c: 'dim' as const }) }], PHONE))), bill: billRows(bills), 'line.bill': rowsHtml(bills.line),
   week: weekSvg(wk, 330, at), 'line.week': rowsHtml(wk.line(PHONE)),
-  'guard.json': esc(`"guard": {\n  "rules": [\n${GUARD.rules.map(r => `    ${JSON.stringify(r).replace(/([:,])/g, '$1 ').replace('{', '{ ').replace('}', ' }').replace(', "unless', ',\n      "unless')}`).join(',\n')}\n  ]\n}`),
+  'guard.json': esc(written({ guard: GUARD })),
   'guard.reads': guardReads().map(line => `<li>${esc(line)}</li>`).join(''),
   compare: compareHtml(), picks: picksHtml(),
 }

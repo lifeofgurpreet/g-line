@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>g-line: a receipt on every Claude Code turn</title>
-<meta name="description" content="g-line prints what each Claude Code turn cost, and why, on the line where the turn ended. Two lines under the prompt keep your cache countdown, context and usage limits in view.">
+<meta name="description" content="g-line prints what each Claude Code turn cost, and why, on the line where the turn ended. Play with the real thing in the page: type at the prompt, flip its switches, run a whole day.">
 <link rel="canonical" href="{{origin}}/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{origin}}/">
 <meta property="og:title" content="A receipt on every Claude Code turn">
-<meta property="og:description" content="What each turn cost, and why, on the line where it ended. Play with it in the page, install it with one command.">
+<meta property="og:description" content="What each turn cost, and why, on the line where it ended. Play with the real thing in the page, install it with one command.">
 <meta property="og:image" content="{{origin}}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A Claude Code session in which a turn closes with: cache cold, rebuilt 155k, keep-warm not set, API $1.39, 7x recent">
+<meta property="og:image:alt" content="A Claude Code session in which a turn closes with: cache cold, rebuilt 148k, keep-warm not set, and what it cost">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17523f">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -44,25 +44,55 @@
 </section>
 
 <section class="machine" id="demo" aria-label="A playable Claude Code session with g-line">
-  <div class="plate"><span>tide</span><span class="sim">made-up session<span class="long">, drawn by g-line's own code</span></span><time id="clock"></time></div>
+  <div class="plate"><span>tide</span><span class="sim">made-up session<span class="long">, running the real g-line {{version}}</span></span><button type="button" class="snap" data-snap>Save picture</button><time id="clock"></time></div>
   <div class="ruler" aria-hidden="true"></div>
-  <div class="glass">
+  <div class="glass" id="main">
     <div class="screen wide" aria-hidden="true">{{screen.wide}}</div>
     <div class="screen thin" aria-hidden="true">{{screen.thin}}</div>
     <div class="edge" role="slider" tabindex="0" title="Drag to change the width" aria-label="Terminal width in columns" aria-valuemin="44" aria-valuemax="132" aria-valuenow="120"></div>
   </div>
-  <div class="keys">
-    <button type="button" data-act="turn"><kbd>1</kbd><span>Run a turn</span></button>
-    <button type="button" data-act="lunch" class="next"><kbd>2</kbd><span>Go to lunch</span></button>
-    <button type="button" data-act="fails"><kbd>3</kbd><span>Make edits fail</span></button>
-    <button type="button" data-act="reads"><kbd>4</kbd><span>Read a huge log</span></button>
+  <div class="panel" data-open="type">
+    <div class="keys">
+      <button type="button" data-act="turn"><kbd>1</kbd><span>Run a turn</span></button>
+      <button type="button" data-act="lunch" class="next"><kbd>2</kbd><span>Go to lunch</span></button>
+      <button type="button" data-act="fails"><kbd>3</kbd><span>Make edits fail</span></button>
+      <button type="button" data-act="reads"><kbd>4</kbd><span>Read a huge log</span></button>
+      <button type="button" data-act="agents"><kbd>5</kbd><span>Send agents</span></button>
+      <button type="button" data-act="day"><kbd>6</kbd><span>Run a whole day</span></button>
+    </div>
+    <div class="slip" role="status" aria-live="polite"><div class="print"><p class="line">{{printed}}</p><p id="said">{{said}}</p></div></div>
+    <div class="tabs" role="tablist" aria-label="Controls">
+      <button type="button" role="tab" data-tab="type" aria-selected="true">Type</button>
+      <button type="button" role="tab" data-tab="model" aria-selected="false">Model</button>
+      <button type="button" role="tab" data-tab="look" aria-selected="false">Look</button>
+      <button type="button" role="tab" data-tab="parts" aria-selected="false">Parts</button>
+    </div>
+    <div class="says" data-group="type"><span>or type</span>
+      <button type="button" data-say="/g-line">/g-line</button><button type="button" data-say="/g-line settings">/g-line settings</button><button type="button" data-say="/g-line card">/g-line card</button><button type="button" data-say="/g-line news">/g-line news</button><button type="button" data-say="/compact">/compact</button><button type="button" data-say="/clear">/clear</button>
+    </div>
+    <div class="dials">
+      <fieldset data-group="model" data-dial="model"><legend>Model</legend>
+        <label><input type="radio" name="model" value="opus" checked><span>Opus 5.6</span></label><label><input type="radio" name="model" value="sonnet"><span>Sonnet 5.6</span></label><label><input type="radio" name="model" value="haiku"><span>Haiku 5.5</span></label><label><input type="radio" name="model" value="fable"><span>Fable 5.2</span></label></fieldset>
+      <fieldset data-group="model" data-dial="effort"><legend>Effort</legend>
+        <label><input type="radio" name="effort" value="low"><span>low</span></label><label><input type="radio" name="effort" value="medium"><span>medium</span></label><label><input type="radio" name="effort" value="high" checked><span>high</span></label><label><input type="radio" name="effort" value="xhigh"><span>xhigh</span></label><label><input type="radio" name="effort" value="max"><span>max</span></label></fieldset>
+      <fieldset data-group="look" data-dial="lines"><legend>Layout</legend>
+        <label><input type="radio" name="lines" value="2" checked><span>two lines</span></label><label><input type="radio" name="lines" value="1"><span>one line</span></label><label><input type="radio" name="lines" value="receipts"><span>receipts only</span></label></fieldset>
+      <fieldset data-group="look" data-dial="receipt"><legend>Receipt</legend>
+        <label><input type="radio" name="receipt" value="adaptive" checked><span>adaptive</span></label><label><input type="radio" name="receipt" value="short"><span>short</span></label><label><input type="radio" name="receipt" value="full"><span>full</span></label><label><input type="radio" name="receipt" value="off"><span>off</span></label></fieldset>
+      <fieldset data-group="look" data-dial="theme" class="themes"><legend>Theme</legend>
+        <label title="Dark"><input type="radio" name="theme" value="dark" checked><span>dark</span></label><label title="Light"><input type="radio" name="theme" value="light"><span>light</span></label><label title="Dark, colourblind-friendly"><input type="radio" name="theme" value="dark-daltonized"><span>dark, cb</span></label><label title="Light, colourblind-friendly"><input type="radio" name="theme" value="light-daltonized"><span>light, cb</span></label><label title="Dark, the terminal's own 16 colours"><input type="radio" name="theme" value="dark-ansi"><span>dark 16</span></label><label title="Light, the terminal's own 16 colours"><input type="radio" name="theme" value="light-ansi"><span>light 16</span></label></fieldset>
+      <fieldset data-group="look" data-dial="width" class="narrow"><legend>Width, in columns</legend>
+        <label><input type="radio" name="width" value="46"><span>46</span></label><label><input type="radio" name="width" value="56" checked><span>56</span></label><label><input type="radio" name="width" value="80"><span>80</span></label><label><input type="radio" name="width" value="110"><span>110</span></label></fieldset>
+      <fieldset data-group="model" data-dial="speed"><legend>Clock</legend>
+        <label><input type="radio" name="speed" value="0"><span>stopped</span></label><label><input type="radio" name="speed" value="1" checked><span>real time</span></label><label><input type="radio" name="speed" value="60"><span>1 min a second</span></label><label><input type="radio" name="speed" value="600"><span>10 min</span></label></fieldset>
+    </div>
+    <div class="dip" data-group="parts" role="group" aria-label="The parts of g-line, on or off">{{switches}}</div>
   </div>
   <div class="slot"></div>
 </section>
 
 <div class="paper">
-  <div class="slip" role="status" aria-live="polite"><div class="print"><p class="line">{{printed}}</p><p id="said">{{said}}</p></div></div>
-  <p class="fine hint">Press a figure on the screen and it's explained here. This session is made up: <a href="https://github.com/lifeofgurpreet/g-line#readme">watch a real one</a>, sped up.</p>
+  <p class="hint">Press a figure on the screen and the strip under the buttons explains it. Everything g-line draws up there is drawn by the plugin itself, the same file you'd install. Only the Claude Code around it is made up.</p>
 
   <section id="why">
     <h2><span>Why did that turn cost so much?</span></h2>
@@ -75,8 +105,12 @@
       <div class="bill" aria-live="polite">{{bill}}</div>
     </form>
     <div class="drawn whole" data-line="bill">{{line.bill}}</div>
-    <p>g-line prints that on the turn's own closing line, so you can scroll back an hour later and see which one did it. It also marks the turn that added 88k of context, the three edits that failed in a row, the compaction, and the answer that came from a different model than you asked for. An ordinary turn gets its cost and its cache share, in grey. If background agents ran during a turn, g-line leaves the cost out, because part of it is theirs.</p>
-    <p class="fine">One request at Anthropic's API prices, checked {{checked}}. On a subscription nobody bills you this amount, but it still shows you which turns were the big ones.</p>
+    <p>g-line prints that on the turn's own closing line, so you can scroll back an hour later and see which one did it. Time away is only one of the reasons. Print the others:</p>
+    <div class="chips" data-roll>
+      <button type="button" data-case="plain">An ordinary turn</button><button type="button" data-case="log">A huge log</button><button type="button" data-case="fails">Failed edits</button><button type="button" data-case="model">Another model</button><button type="button" data-case="served">A fallback answered</button><button type="button" data-case="compact">A compaction</button><button type="button" data-case="agents">Agents at work</button><button type="button" data-case="guard">The guard stepped in</button>
+    </div>
+    <div class="roll drawn whole" aria-live="polite"><div class="strip">{{roll}}</div></div>
+    <p class="fine">API prices from Anthropic's list, checked {{checked}}. On a subscription nobody bills you this amount, but it still shows you which turns were the big ones.</p>
   </section>
 
   <section id="warm">
@@ -88,8 +122,11 @@
       <div><dt>70 minutes</dt><dd class="drawn" data-line="cache-70">{{line.cache-70}}</dd></div>
     </dl>
     <p>You get a notification with five minutes left, while a reply can still save it. The hour is what a Claude subscription gets. With an API key it's five minutes by default, and the notification comes with one minute left. g-line reads the lifetime from each response and counts down the one you have.</p>
+    <p>Or let it keep the cache warm while you're out. Switch that on and wait:</p>
+    <div class="mini" data-mini="warm"><div class="glass"><div class="screen">{{mini.warm}}</div></div>
+      <div class="chips"><button type="button" data-do="wait">Wait 20 minutes</button><button type="button" data-do="reply">Reply</button><label class="switch"><input type="checkbox" data-do="keep"><span>Keep-warm</span></label></div>
+      <p class="word" aria-live="polite">Nothing has happened yet: wait an hour and see.</p></div>
     <p>If you resume an old conversation, line 2 says how its cache stands before you spend anything. Past 200k tokens Claude Code may also compact an idle conversation on its own, shortly before the hour is up. g-line's warning mentions that once it has seen it happen on your account.</p>
-    <p>An option called keep-warm can refresh the cache while you're out. With it off, a cold turn's receipt says "keep-warm not set".</p>
   </section>
 
   <section id="friday" class="lastroll">
@@ -106,23 +143,53 @@
 
   <section id="waiting">
     <h2><span>Which agent is waiting for me?</span></h2>
-    <p>With three sessions open, one stops to ask permission while you're reading another. Every session's line 2 counts the others on this machine and turns amber when one needs you.</p>
-    <div class="drawn" data-line="others">{{line.others}}</div>
-    <p><code>/g-line</code> says what each of them is doing.</p>
-    <div class="drawn" data-line="pane">{{line.pane}}</div>
+    <p>With three sessions open, one stops to ask permission while you're reading another. Every session's line 2 counts the others on this machine and turns amber when one needs you. These three are really talking to each other:</p>
+    <div class="trio" data-trio>
+      <div class="mini"><p class="name">tide</p><div class="glass"><div class="screen">{{mini.trio.0}}</div></div></div>
+      <div class="mini"><p class="name">harbour</p><div class="glass"><div class="screen">{{mini.trio.1}}</div></div></div>
+      <div class="mini"><p class="name">gauge</p><div class="glass"><div class="screen">{{mini.trio.2}}</div></div></div>
+    </div>
+    <div class="chips"><button type="button" data-do="ask">Make one ask</button><button type="button" data-do="allow">Allow it</button><button type="button" data-do="who">Who is it? <code>/g-line</code></button></div>
+    <p class="word" data-trio-word aria-live="polite">All three are idle or at work. Nobody needs you.</p>
     <p>Subagents of the session you're in are counted too, when the row has room for them.</p>
-    <div class="drawn" data-line="agents">{{line.agents}}</div>
   </section>
 
   <section id="guard">
     <h2><span>Can it stop me in time?</span></h2>
-    <p>Yes, once you write the rule. Until then g-line only watches.</p>
-    <pre class="json"><code>{{guard.json}}</code></pre>
-    <p>g-line reads those three back to you like this:</p>
-    <ul class="rules">{{guard.reads}}</ul>
-    <p>At 4% left, two hours before the reset, a prompt you send comes back with this:</p>
-    <div class="drawn" data-line="held">{{line.held}}</div>
-    <p>A rule can lower the effort, start new subagents on a cheaper model, or hold your next prompt. If you ask for it, it also ends a turn that is running, or sends one "continue" after a limit resets. It never raises effort, switches your main model or touches a tool call. <code>/g-line guard simulate</code> tries your rules without spending anything. <a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/guard.md">All the rules</a></p>
+    <p>Yes, once you write the rule. Until then g-line only watches. Here are three. Change them, then run the window down and send something:</p>
+    <form class="rulebook" data-guard>
+      <p>At <input type="number" name="effortAt" min="1" max="99" value="20" aria-label="Percent left for the first rule" inputmode="numeric">% left, lower the effort to <select name="effort" aria-label="Effort"><option>low</option><option selected>medium</option><option>high</option></select></p>
+      <p>At <input type="number" name="agentsAt" min="1" max="99" value="10" aria-label="Percent left for the second rule" inputmode="numeric">% left, start new agents on <select name="agents" aria-label="Model for agents"><option value="sonnet" selected>sonnet</option><option value="haiku">haiku</option></select></p>
+      <p>At <input type="number" name="stopAt" min="1" max="99" value="5" aria-label="Percent left for the third rule" inputmode="numeric">% left, hold my prompts</p>
+      <label class="till"><span>Used of the 5-hour window</span><output data-out="five">60%</output><input type="range" name="five" min="0" max="100" value="60" aria-label="Used of the 5-hour window, in percent"></label>
+    </form>
+    <div class="mini" data-mini="guard"><div class="glass"><div class="screen">{{mini.guard}}</div></div>
+      <div class="chips"><button type="button" data-do="send">Send a prompt</button><button type="button" data-do="agent">Send an agent</button><button type="button" data-do="why"><code>/g-line guard why</code></button></div></div>
+    <p>The same rules, as <code>config.json</code> has them:</p>
+    <pre class="json"><code data-guard-json>{{guard.json}}</code></pre>
+    <p>And as g-line reads them back to you:</p>
+    <ul class="rules" data-guard-reads>{{guard.reads}}</ul>
+    <p>If you ask for it, a rule also ends a turn that is running, or sends one "continue" after a limit resets. It never raises effort, switches your main model or touches a tool call. <code>/g-line guard simulate</code> tries your rules without spending anything. <a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/guard.md">All the rules</a></p>
+  </section>
+
+  <section id="news">
+    <h2><span>Anything new while I wait?</span></h2>
+    <p>Pulse is one row of AI developer news under the prompt, off until you want it. Turn it on here and it loads today's real headlines from GitHub, the same file your terminal would.</p>
+    <div class="mini" data-mini="news"><div class="glass"><div class="screen">{{mini.news}}</div></div>
+      <div class="chips"><button type="button" data-do="pulse">Turn Pulse on</button><button type="button" data-do="next">Next headline</button><button type="button" data-do="read">Read them <code>/g-line news</code></button></div>
+      <p class="word" aria-live="polite">Off. g-line has made no network request.</p></div>
+    <p>A source that isn't for you can be muted from the reader. <a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/pulse.md">Where the headlines come from</a></p>
+  </section>
+
+  <section id="yours">
+    <h2><span>Can I make it mine?</span></h2>
+    <p>Flip the switches under the terminal at the top. Each one is a setting of g-line, which you also get with one key in <code>/g-line settings</code>. These are your choices as a file, to keep with your dotfiles:</p>
+    <div class="file"><p class="path">~/.config/g-line/config.json <span data-empty>(empty: everything at its default)</span></p><pre class="json"><code data-config>{}</code></pre>
+      <div class="chips"><button type="button" data-copy-config>Copy the file</button><button type="button" data-do="defaults">Back to the defaults</button></div></div>
+    <p>It can carry a warning from a tool of your own: a backup that didn't run, a credit running out. Write one and it lands where you're already looking.</p>
+    <form class="own" data-notice><label for="own">Your warning</label><input id="own" name="text" maxlength="80" value="Nightly backup is 2 days late" autocomplete="off"><select name="level" aria-label="How urgent"><option value="warn">warn</option><option value="urgent">urgent</option></select><button type="submit">Send it</button></form>
+    <div class="mini" data-mini="notice"><div class="glass"><div class="screen">{{mini.notice}}</div></div></div>
+    <p><a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/configuration.md">Every setting</a> <a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/notices.md">Connecting a tool of yours</a></p>
   </section>
 
   <section id="history">
@@ -131,20 +198,28 @@
     <p><strong>{{days.total}}</strong></p>
     <div class="days">{{days.svg}}</div>
     <p class="fine">Cost per day at API prices. <span class="nb">Made-up</span> figures, drawn by g-line's own dashboard code.</p>
-    <p><a class="big" href="/dashboard">Open the sample dashboard</a></p>
+    <div class="chips"><button type="button" class="big" data-do="dashboard">Make one from the session above</button><a class="big" href="/dashboard">Open the sample dashboard</a></div>
+  </section>
+
+  <section id="seen">
+    <h2><span>What does it look like for real?</span></h2>
+    <p>These are captures of real Claude Code sessions, not drawings.</p>
+    <div class="shots" tabindex="0" aria-label="Pictures of g-line in Claude Code">{{shots}}</div>
   </section>
 
   <section id="private">
     <h2><span>What leaves my machine?</span></h2>
-    <p>Nothing, as installed. g-line makes no network request of its own unless you turn on Pulse, its headline row, which fetches one static file from GitHub at most every 45 minutes.</p>
+    <p>Nothing, as installed. g-line makes no network request of its own unless you turn on Pulse, which fetches one static file from GitHub at most every 45 minutes.</p>
     <dl class="facts">
       <div><dt>Reads</dt><dd>The figures Claude Code hands its mods, the plugins that run inside it: usage, turns, tool calls and whether they failed, subagents, compactions. Never the transcript file.</dd></div>
       <div><dt>Keeps</dt><dd>Numbers per session per day, in Claude Code's own plugin store, deleted after 35 days. Your settings, and a heartbeat from each running session.</dd></div>
-      <div><dt>Shows</dt><dd>No account, branch, path or repository name, unless you turn it on.</dd></div>
+      <div><dt>Shows</dt><dd>No account, branch, path or repository name on the lines, unless you turn it on.</dd></div>
       <div><dt>Changes</dt><dd>Nothing about your model, effort or prompts, unless you write a guard rule. One shell variable, <code>FORCE_HYPERLINK</code>, is unset for the commands Claude runs, so that link codes stay out of what it reads.</dd></div>
     </dl>
     <p>Three other options reach further if you turn them on. Keep-warm has Claude Code send your conversation to Claude again, so the cache doesn't lapse. <code>claude_reads</code> lets Claude see g-line's figures. And you can give g-line commands of your own to run, which do whatever you wrote.</p>
-    <p><code>/g-line audit</code> lists everything g-line did in the session. <a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/privacy.md">Every file and command it uses</a></p>
+    <p><code>/g-line audit</code> lists everything g-line did in a session. This is what it did in the one at the top of this page, so far:</p>
+    <div class="drawn whole" data-audit>{{audit}}</div>
+    <p><a href="https://github.com/lifeofgurpreet/g-line#privacy-and-what-it-runs">Every file and command it uses</a></p>
   </section>
 
   <section id="compare">
@@ -188,5 +263,7 @@
   </footer>
 </div>
 </main>
+<dialog class="sheet" id="sheet" aria-label="The dashboard g-line wrote"><div class="bar"><b>~/.cache/g-line/dashboard.html</b><button type="button" data-close>Close</button></div><div class="host"></div></dialog>
+<div class="notes" aria-live="polite"></div>
 </body>
 </html>

@@ -1,0 +1,667 @@
+// A session the page plays: the transcript, the prompt and what happens in it, on top of engine.ts. The
+// lines g-line adds come from the mod itself. No DOM here.
+import { width } from '../../hooks/core'
+import { CACHE_SECONDS, COMPACTS_AT, EFFORTS, Engine, MODELS, dollars, plain } from './engine'
+import type { Agent, Effort, Host, Machine, Mod, Model, Usage } from './engine'
+import { clip, wide, wrap } from './screen'
+import type { Line, Paint, Span } from './screen'
+
+export type Entry =
+  | { kind: 'you' | 'say' | 'note' | 'back'; text: string }
+  | { kind: 'tool'; text: string; out?: string; bad?: boolean; live?: boolean }
+  | { kind: 'close'; word: string; ms: number; done: string; line: string; fresh?: boolean; waits?: boolean }
+
+/** What the paper under the screen prints: a turn's whole receipt, and a sentence about it. */
+export type Told = { say: string; line?: string; sum?: 'reply' }
+export type Act = 'turn' | 'lunch' | 'fails' | 'reads' | 'agents' | 'compact' | 'day'
+export type Screen = { lines: Line[]; pane?: { title: string; lines: Line[] }; menu: boolean }
+export type Peer = { id: string; state: 'working' | 'waiting' | 'idle'; minutes: number; ctx: number; warm: number; model: string; effort: string }
+
+export type Options = {
+  mod: Mod; now: number; zone: string; machine?: Machine; host?: Host; id?: string
+  /** A real wait between two frames; nothing in the tests. */
+  hold?: (ms: number) => Promise<void>
+  changed?: () => void
+  config?: Record<string, unknown>
+  /** Nothing of its own: no turns yet, as a session just opened. */
+  bare?: boolean
+  history?: boolean
+  /** One turn of its own on the screen when it opens. */
+  shown?: boolean
+  breathe?: () => Promise<void>
+  /** Words on closing lines and times come from here, so the build prints the same ones everywhere. */
+  locale?: string
+}
+
+/** The next Friday 16:00 on the visitor's clock, or three days on when that is too near or too far to read well. */
+export function weekEnd(now: number, zone: string): number {
+  const offset = offsetOf(zone, now)
+  const local = new Date(now + offset)
+  const at = (days: number) => Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + days, 16) - offset
+  const friday = at((5 - local.getUTCDay() + 7) % 7)
+  const left = (friday - now) / 86_400_000
+  return left > 1.5 && left < 5.5 ? friday : at(3)
+}
+
+/** Milliseconds east of UTC in `zone` at `ms`. */
+export function offsetOf(zone: string, ms: number): number {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' })
+    .formatToParts(ms).map(part => [part.type, Number(part.value)]))
+  return Date.UTC(parts.year!, parts.month! - 1, parts.day!, parts.hour!, parts.minute!, parts.second!) - Math.floor(ms / 1000) * 1000
+}
+
+const k = (n: number) => `${Math.round(n / 1000)}k`
+const usd = (n: number) => `$${n.toFixed(2)}`
+/** The hours a percent of the week is ahead of an even pace, so the week fills about six tenths of the way to its reset. */
+const ahead = (now: number, resets: number) => { const gone = now - (resets - 7 * 86_400_000); return Math.round((100 * gone) / (gone + 0.6 * (resets - now))) }
+
+/** Which figure a part of g-line's lines is. */
+export function figure(text: string): string | undefined {
+  const t = text.trim()
+  if (/^(Opus|Sonnet|Haiku|Fable)/.test(t)) return 'model'
+  if (/^(ctx|context)/.test(t)) return 'context'
+  if (/cache/.test(t)) return 'cache'
+  if (/^5h/.test(t)) return /reset|full/.test(t) ? 'five_hour_next' : 'five_hour'
+  if (/^(wk|week)/.test(t)) return /reset|full/.test(t) ? 'seven_day_next' : 'seven_day'
+  if (/^(compacts|cmp)/.test(t)) return 'compact'
+  if (/^(agents|ag )/.test(t)) return 'agents'
+  if (/others?\b|waiting/.test(t)) return 'others'
+  if (/^⚠/.test(t)) return 'notices'
+  if (/guard|effort capped|held|agents on/.test(t)) return 'guard'
+  if (/@/.test(t)) return 'account'
+  if (/^today/.test(t)) return 'today'
+  if (/old$/.test(t)) return 'age'
+  return undefined
+}
+
+/** Everything this Claude Code answers at its prompt, and what the menu says of it. */
+export const COMMANDS: readonly [string, string][] = [
+  ['/g-line', 'open the pane'],
+  ['/g-line settings', 'every setting, one key each'],
+  ['/g-line card', 'a share card of this session'],
+  ['/g-line audit', 'everything g-line did'],
+  ['/g-line dashboard', 'two weeks on one page'],
+  ['/g-line set pulse on', 'headlines under the prompt'],
+  ['/g-line news', 'read them in the terminal'],
+  ['/g-line set lines 1', 'one line instead of two'],
+  ['/g-line set lines 2', 'two lines again'],
+  ['/g-line set lines receipts', 'receipts only, no footer'],
+  ['/g-line set receipt full', 'the long receipt'],
+  ['/g-line set git on', 'the branch on line 2'],
+  ['/g-line guard why', 'what your rules are doing'],
+  ['/g-line guard simulate 5h 96', 'try them, spending nothing'],
+  ['/g-line notices', 'heads-ups from your own command'],
+  ['/g-line off', 'hide it'],
+  ['/g-line on', 'show it again'],
+  ['/g-line reset', 'back to the defaults'],
+  ['/model sonnet', 'Sonnet 5.6'],
+  ['/model opus', 'Opus 5.6'],
+  ['/model haiku', 'Haiku 5.5'],
+  ['/model fable', 'Fable 5.2'],
+  ['/effort low', 'less thinking'],
+  ['/effort max', 'the most'],
+  ['/compact', 'summarise the conversation'],
+  ['/clear', 'start a new one'],
+]
+
+export class Tape {
+  entries: Entry[] = []
+  told: Told = { say: '' }
+  engine: Engine
+  /** The running turn's spinner, when one runs. */
+  live?: { word: string; at: number; from: number; out: number; fails: number; inTime: boolean; compacted?: { before: number; after: number } }
+  asking?: { tool: string; text: string; answer: (yes: boolean) => void }
+  running?: Act | 'typed'
+  peers: Peer[] = []
+  turns = 0
+  /** Set to finish what is playing at once. */
+  rush = false
+  warnedAt = 0
+  /** Claude Code fell back to this model for the next turn. */
+  served?: Model
+  private script = 0
+  private tail: Promise<void> = Promise.resolve()
+  private heard = 0
+  toast?: string
+  private hold: (ms: number) => Promise<void>
+  private readonly changed: () => void
+
+  constructor(readonly options: Options) {
+    this.hold = options.hold ?? (async () => {})
+    this.changed = options.changed ?? (() => {})
+    const host: Host = { ...options.host, notify: (text, title) => { this.warnedAt = this.engine.now; options.host?.notify?.(text, title) } }
+    this.engine = new Engine(options.mod, options.now, options.zone, options.machine, host, options.id)
+    const e = this.engine
+    e.breathe = options.breathe
+    e.weekResets = weekEnd(e.now, options.zone)
+    e.week = ahead(e.now, e.weekResets)
+    e.onPrompt = text => void this.enter(text)
+    if (options.config) e.machine.write('~/.config/g-line/config.json', JSON.stringify(options.config), e.now)
+  }
+
+  /** Opens the session, with a turn or two behind it unless it is `bare`. */
+  async open(): Promise<this> {
+    const e = this.engine
+    if (this.options.history) this.past()
+    if (!this.options.bare) {
+      e.now -= 31 * 60_000
+      e.hear(); e.cacheAt = e.now - 40_000; e.prefix = e.ctx = 126_000; e.cost = 0
+      await e.start()
+      // Five of them: g-line compares a turn with the last few only once it has that many.
+      for (const [adds, minutes] of [[1_200, 5], [2_100, 7], [900, 4], [1_800, 8], [1_300, 6]] as const) {
+        await e.turnStart('earlier')
+        for (const more of [adds, 250, 250]) { await e.pass(8); await e.request(more, 700) }
+        await e.pass(4)
+        await e.turnEnd('done')
+        await this.pass(minutes * 60 - 28)
+      }
+      e.now = this.options.now
+    } else { e.hear(); await e.start() }
+    await this.pass(1)
+    if (this.options.shown) {
+      const { hold } = this
+      this.hold = async () => {}
+      await this.turn()
+      this.hold = hold
+      for (const entry of this.entries) if (entry.kind === 'close') entry.fresh = false
+    }
+    this.toast = undefined
+    this.changed()
+    return this
+  }
+
+  /** Thirteen earlier days on this machine, in the plugin store where g-line keeps them. */
+  private past(): void {
+    const { machine, now } = this.engine
+    const offset = offsetOf(this.options.zone, now)
+    const costs = [0, 14.8, 11.2, 0, 1.4, 9.7, 18.3, 12.9, 15.5, 8.2, 0, 0, 10.6, 13.1]
+    const colds = [0, 3, 2, 0, 0, 1, 4, 2, 2, 1, 0, 0, 1, 2]
+    costs.forEach((cost, back) => {
+      if (cost) machine.put(`d:${new Date(now + offset - back * 86_400_000).toISOString().slice(0, 10)}:earlier`, { cost, turns: Math.round(cost * 4.6), tools: Math.round(cost * 21), colds: colds[back], agents: Math.round(cost / 3) })
+    })
+  }
+
+  time(ms: number): string { return new Date(ms).toLocaleTimeString(this.options.locale ?? [], { hour: 'numeric', minute: '2-digit', timeZone: this.options.zone }) }
+
+  /** Moves the clock. The other sessions keep writing their heartbeats meanwhile. */
+  async pass(seconds: number): Promise<void> {
+    const { engine } = this
+    for (const peer of this.peers) engine.machine.put(`s:${peer.id}`, { at: engine.now + seconds * 1000, state: peer.state, since: engine.now - peer.minutes * 60_000,
+      ctx: peer.ctx, cacheUntil: Math.round(engine.seconds + peer.warm * 60), model: peer.model, effort: peer.effort })
+    await engine.pass(seconds)
+    this.listen()
+  }
+
+  private listen(): void {
+    const last = this.engine.toasts.at(-1)
+    if (this.engine.toasts.length > this.heard && last) { this.heard = this.engine.toasts.length; this.toast = last.text }
+  }
+
+  /** What a press in the terminal does, at once, whatever is playing. */
+  async press(what: () => unknown): Promise<void> {
+    await what()
+    await this.engine.flush()
+    this.listen()
+    this.changed()
+  }
+
+  /** Nothing the page does to the session overlaps anything else it does. */
+  private next<T>(work: () => Promise<T>): Promise<T> {
+    const run = this.tail.then(work)
+    this.tail = run.then(() => undefined, () => undefined)
+    return run
+  }
+
+  private async beat(wait: number, seconds = 0): Promise<void> {
+    if (seconds) await this.pass(seconds)
+    this.changed()
+    if (!this.rush) await this.hold(wait)
+  }
+
+  /** The clock while nothing plays. */
+  idle(seconds: number): Promise<void> {
+    return this.next(async () => { if (!this.live) { await this.pass(seconds); this.changed() } })
+  }
+
+  /** Something is sent while you are away: the reply ends the lunch there and then. */
+  private back = false
+
+  play(act: Act): Promise<void> { this.rush = true; this.back ||= this.running === 'lunch' && act !== 'lunch'; return this.next(() => this.during(act, () => this[act]())) }
+
+  private async during(act: Act | 'typed', work: () => Promise<void>): Promise<void> {
+    this.rush = this.back = false
+    this.running = act
+    for (const entry of this.entries) if (entry.kind === 'close') entry.fresh = false
+    try { await work() } finally { this.running = undefined; this.changed() }
+  }
+
+  /** Enter at the prompt. */
+  enter(text: string): Promise<void> {
+    this.rush = true
+    this.back ||= this.running === 'lunch' && !text.startsWith('/')
+    return this.next(() => this.during('typed', async () => {
+      this.engine.typed = ''
+      const said = text.trim()
+      if (!said) return
+      if (said.startsWith('/')) return this.command(said)
+      await this.round({ ask: said, doing: 'Pondering', done: 'Pondered', tools: [['Read(README.md)', 'Read 62 lines', 700]],
+        say: 'There is no model behind this page, so I can\'t do that. But sending it cost a whole conversation\'s worth of reading, and the line below adds it up.' })
+    }))
+  }
+
+  /** A command from the page's own controls: what is typed at the prompt stays. */
+  run(said: string): Promise<void> {
+    this.rush = true
+    return this.next(async () => { await this.command(said); this.changed() })
+  }
+
+  /** Changes something outside a turn (a switch on the page), in order with the rest. */
+  change(work: (engine: Engine) => unknown): Promise<void> {
+    return this.next(async () => { await work(this.engine); await this.pass(0.05); this.changed() })
+  }
+
+  private async command(said: string): Promise<void> {
+    const e = this.engine
+    const [name = '', ...rest] = said.slice(1).split(/\s+/)
+    const args = rest.join(' ')
+    if (name === 'g-line' || name === 'glanceline') await e.command(name, args)
+    else if (name === 'model') {
+      const model = (Object.keys(MODELS) as Model[]).find(one => args.toLowerCase().includes(one))
+      if (!model) this.note('/model opus, sonnet, haiku or fable')
+      else { e.model = model; await e.command('model', args); this.note(`Set model to ${MODELS[model].name}`) }
+    } else if (name === 'effort') {
+      const effort = EFFORTS.find(one => one === args.toLowerCase())
+      if (!effort) this.note(`/effort ${EFFORTS.join(', ')}`)
+      else { e.effort = effort; await e.command('effort', args); this.note(`Set effort to ${effort}`) }
+    } else if (name === 'compact') return this.compact()
+    else if (name === 'clear') { this.entries = []; await e.command('clear'); await e.clear(); this.told = { say: 'A new conversation. Nothing is cached yet, and the receipts start again.' } }
+    else this.note(`/${name} isn't in this made-up Claude Code. Type / to see what is.`)
+    await this.pass(0.2)
+  }
+
+  note(text: string): void { this.entries.push({ kind: 'note', text }) }
+
+  // ---- what can happen
+
+  private async type(text: string): Promise<void> {
+    for (let i = 3; i < text.length + 3 && !this.rush; i += 3) { this.engine.typed = text.slice(0, i); await this.beat(26) }
+    if (!this.rush) await this.hold(220)
+    this.engine.typed = ''
+  }
+
+  /** Sends a prompt. False when a guard rule held it. */
+  private async begin(ask: string, word: string, say = 'Running. The spinner counts its tools, its context and your 5h window.'): Promise<boolean> {
+    const e = this.engine
+    this.toast = undefined
+    const sent = await e.submit(ask)
+    this.entries.push({ kind: 'you', text: ask })
+    if (sent.drop) {
+      // Claude Code puts a refused prompt back in the box.
+      this.engine.typed = ask
+      this.entries.push({ kind: 'back', text: sent.drop })
+      this.told = { say: 'The guard sent your prompt back before it cost anything. Enter it again and it goes through: your rule, your call.' }
+      return false
+    }
+    this.told = { say }
+    this.live = { word, at: e.now, from: e.ctx, out: 0, fails: 0, inTime: this.warnedAt > e.cacheAt && !e.cold }
+    await e.turnStart(ask)
+    if (e.ctx >= COMPACTS_AT * 0.97) {
+      const before = e.ctx
+      await e.compact('auto')
+      this.live.compacted = { before, after: e.ctx }
+      this.live.from = e.ctx
+      this.note('Conversation compacted')
+    }
+    return true
+  }
+
+  private async tool(text: string, out: string, adds: number, o: { output?: number; bad?: boolean } = {}): Promise<boolean> {
+    const e = this.engine
+    const [, name = 'Bash', on = ''] = /^(\w+)\((.*)\)$/.exec(text) ?? []
+    this.settle()
+    const went = await e.request(adds, o.output ?? 420, this.served)
+    if (!went) return false
+    this.live!.out += o.output ?? 420
+    this.entries.push({ kind: 'tool', text, out, bad: o.bad, live: true })
+    await e.tool(name, name === 'Bash' ? { command: on } : { file_path: `/home/you/tide/${on}` }, o.bad)
+    if (o.bad) this.live!.fails += 1
+    return true
+  }
+
+  private settle(): void { for (const entry of this.entries) if (entry.kind === 'tool') entry.live = false }
+
+  private async end(past: string, text: string, output = 520): Promise<void> {
+    const e = this.engine
+    const live = this.live!
+    this.settle()
+    await e.request(600, output, this.served)
+    const turn = e.turn!
+    const model = e.model
+    const { line, ms } = await e.turnEnd(text)
+    this.live = undefined
+    this.turns += 1
+    const done = this.time(e.now)
+    const waits = this.waiting
+    this.entries.push({ kind: 'say', text }, { kind: 'close', word: past, ms, done, line, fresh: true, waits })
+    const whole = plain((await this.close({ kind: 'close', word: past, ms, done, line, waits }, 400)))
+    const receipt = whole.slice(whole.indexOf(done) + done.length).replace(WAITING, '').replace(/ {2,}/g, ' ').trim().replace(/^· /, '')
+    this.told = { line: receipt, say: this.tell(receipt, live, turn, model) }
+  }
+
+  /** Work of a background agent still going when the turn ended. */
+  private get waiting(): boolean { return this.engine.agents.some(agent => agent.background && agent.status === 'running') }
+
+  /** What a receipt means, in a sentence or two for someone who has never seen one. */
+  private tell(receipt: string, live: NonNullable<Tape['live']>, turn: NonNullable<Engine['turn']>, model: Model): string {
+    const warm = dollars({ read: turn.usage.read + turn.usage.write * 0.97, write: turn.usage.write * 0.03, output: turn.usage.output }, model)
+    if (live.compacted) return 'Claude Code compacted the conversation on its way into this turn. The receipt keeps the size before and after.'
+    if (this.served && turn.cold) return `You asked for ${MODELS[model].name} and ${MODELS[this.served].name} answered, as happens when a model is overloaded. Without the receipt you might never know, and its cache had to be written from nothing.`
+    if (/guard: effort/.test(receipt)) return 'Your own rule lowered the effort for this turn, and the receipt says so. Nothing else about it changed.'
+    if (turn.why === 'summary') return `The first turn after a compaction writes the summary into the cache, ${k(turn.usage.write)} tokens of it. From here on it is read again at a fraction of that.`
+    if (turn.why === 'new') return 'The first turn of a conversation has no cache to read, so it writes one. The next turns read it.'
+    if (turn.cold) return `${turn.why === 'model' ? 'Each model keeps a cache of its own' : 'The cache had gone cold'}, so all ${k(turn.usage.write)} tokens were written again. Warm, that turn costs about ${warm < 1 ? `${Math.max(1, Math.round(warm * 100))} cents` : usd(warm)}.`
+    if (live.inTime) return `You replied in time. After the hour, the same turn would have cost ${usd(dollars({ read: 0, write: live.from + turn.usage.write, output: turn.usage.output }, model))}, with the whole conversation written again.`
+    if (live.fails > 1) return `${live.fails === 3 ? 'Three' : live.fails} edits failed in a row. The spinner said so while it happened, and the receipt still does when you scroll back.`
+    const grew = this.engine.ctx - live.from
+    if (grew >= 20_000) return `One log file put ${k(grew)} tokens into the conversation, and the receipt marks the turn that read it.${this.engine.ctx > COMPACTS_AT * 0.6 ? ' Line 2 counts the turns left before Claude Code compacts it.' : ''}`
+    if (this.waiting) return 'An agent is still at work in the background, so part of this cost is its own. g-line leaves the figure out rather than guess.'
+    if (/agent/.test(receipt)) return 'The agents this turn started are on its receipt, beside what it cost.'
+    return 'An ordinary turn: what it cost at API prices, and how much of its reading came from the prompt cache.'
+  }
+
+  private async round(t: Script): Promise<void> {
+    if (!(await this.begin(t.ask, t.doing))) return
+    await this.beat(420, 1)
+    for (const [text, out, adds] of t.tools) {
+      if (!(await this.tool(text, out, adds))) break
+      for (let i = 0; i < 3; i++) await this.beat(260, 1)
+    }
+    await this.end(t.done, t.say)
+  }
+
+  async turn(): Promise<void> {
+    const t = TURNS[this.script++ % TURNS.length]!
+    await this.type(t.ask)
+    await this.round(t)
+  }
+
+  async fails(): Promise<void> {
+    const ask = 'Rename the hour column to time.'
+    await this.type(ask)
+    if (!(await this.begin(ask, 'Tinkering', 'Running. Watch the spinner count the edits that miss.'))) return
+    await this.beat(380, 1)
+    for (let i = 1; i <= 3; i++) {
+      await this.tool('Edit(src/table.ts)', 'Error: String to replace not found in file.', 500, { bad: true, output: 380 })
+      await this.beat(420, 1); await this.beat(420, 1)
+    }
+    await this.beat(1500, 1)
+    await this.tool('Read(src/table.ts)', 'Read 48 lines', 900)
+    await this.beat(420, 1)
+    await this.tool('Edit(src/table.ts)', 'Updated 1 line', 500)
+    await this.beat(420, 1)
+    await this.end('Cooked', 'Renamed. The file had changed since I last read it, so my first three edits missed.')
+  }
+
+  async reads(): Promise<void> {
+    const ask = 'Why did last night\'s replay drift? Read the log.'
+    await this.type(ask)
+    if (!(await this.begin(ask, 'Perusing', 'Running. Claude is reading 9,214 lines, and the spinner shows what they add to the context.'))) return
+    await this.beat(420, 1)
+    await this.tool('Read(logs/replay.ndjson)', 'Read 9,214 lines', 1_200)
+    await this.beat(500, 2)
+    await this.tool('Grep(02:14)', 'Found 3 lines', 88_000)
+    for (let i = 0; i < 4; i++) await this.beat(260, 1)
+    await this.end('Crunched', 'The replay fell behind at 02:14, when the gauge sent the same hour twice.', 900)
+  }
+
+  async agents(): Promise<void> {
+    const e = this.engine
+    const ask = 'Check all four harbours. Send agents, and leave one sweeping the old logs.'
+    await this.type(ask)
+    if (!(await this.begin(ask, 'Herding', 'Running. Line 2 counts the agents at work.'))) return
+    await this.beat(420, 1)
+    await e.request(900, 620)
+    const sweep = await e.spawn('Sweep the old logs', 'general-purpose', true)
+    const pair = [await e.spawn('Check Dover and Cork', 'general-purpose', false), await e.spawn('Check Brest and Bergen', 'general-purpose', false)]
+    // Another model than the session's own, where a guard rule chose it: named, as Claude Code does.
+    const on = (agent: Agent) => { const named = Object.entries(MODELS).find(([short, one]) => agent.model === short || agent.model === one.id); return named && named[0] !== e.model ? ` · ${named[1].name}` : '' }
+    for (const agent of [sweep, ...pair]) this.entries.push({ kind: 'tool', text: `Agent(${agent.description})`, out: `${agent === sweep ? 'Running in the background' : 'Running…'}${on(agent)}`, live: true })
+    for (let i = 0; i < 9; i++) await this.beat(300, 2)
+    for (const agent of pair) {
+      await e.agentDone(agent)
+      const row = this.entries.findLast(entry => entry.kind === 'tool' && entry.text.includes(agent.description))
+      if (row?.kind === 'tool') { row.out = `Done (11 tool uses · 24k tokens · 18s)${on(agent)}`; row.live = false }
+      await this.beat(620, 3)
+    }
+    await e.request(3_800, 520)
+    await this.beat(300, 1)
+    await this.end('Herded', 'All four harbours agree with their tables. The sweep is still going in the background.')
+    await this.beat(2600, 20)
+    await e.agentDone(sweep)
+    const row = this.entries.findLast(entry => entry.kind === 'tool' && entry.text.includes(sweep.description))
+    if (row?.kind === 'tool') { row.out = `Done (38 tool uses · 61k tokens · 52s)${on(sweep)}`; row.live = false }
+    await this.beat(0, 1)
+  }
+
+  async compact(): Promise<void> {
+    const e = this.engine
+    const before = e.ctx
+    await this.type('/compact')
+    this.entries.push({ kind: 'you', text: '/compact' })
+    this.live = { word: 'Compacting conversation', at: e.now, from: e.ctx, out: 0, fails: 0, inTime: false }
+    for (let i = 0; i < 6; i++) await this.beat(240, 3)
+    this.live = undefined
+    await e.compact('manual')
+    this.note('Conversation compacted')
+    this.told = { say: `${k(before)} tokens became a summary of ${k(e.ctx)}. Line 2 says so, and the next turn's receipt keeps both sizes.` }
+    await this.beat(0, 16)
+  }
+
+  /** An hour and ten minutes away. The clock runs; the cache runs out. */
+  async lunch(): Promise<void> {
+    const e = this.engine
+    this.toast = undefined
+    if (e.cold) {
+      this.told = { say: 'Another hour away. A cold cache stays cold until a turn rebuilds it. Run one and read its receipt.' }
+      for (let i = 0; i < 24; i++) await this.beat(60, 150)
+      return
+    }
+    const warm = this.warms
+    this.told = { say: 'You left for lunch. The cache countdown is running.' }
+    while (e.warmFor > 330) { await this.beat(70, Math.min(75, e.warmFor - 299)); if (this.back) return; if (this.warms > warm) break }
+    if (this.warms > warm) {
+      this.told = { say: `Keep-warm re-read the ${k(e.ctx)} tokens for ${usd(dollars({ read: e.ctx, write: 0, output: 4 }, e.model))}, and the hour starts again. Your conversation stays warm while you eat.` }
+      for (let i = 0; i < 24 && !this.back; i++) await this.beat(70, 60)
+      return
+    }
+    while (this.warnedAt <= e.cacheAt && !e.cold) { await this.beat(90, 10); if (this.back) return }
+    if (!e.cold) {
+      this.told = { say: `Five minutes left, so g-line raises a notification. A reply now saves the cache. After that, the next turn writes all ${k(e.ctx)} tokens again.`, sum: 'reply' }
+      for (let i = 0; i < 24; i++) { await this.beat(150, 3); if (this.back) return }
+      while (!e.cold) { await this.beat(80, 12); if (this.back) return }
+    }
+    this.told = { say: 'The cache has gone cold. Line 2 says what your next turn will rebuild. Run one and read its receipt.' }
+    for (let i = 0; i < 12; i++) await this.beat(60, 55)
+  }
+
+  /** Re-reads keep-warm has made in this session: the cache was touched with no turn of ours. */
+  private get warms(): number { return this.engine.warms }
+
+  /** Eight hours in half a minute, for watching the figures run. */
+  async day(): Promise<void> {
+    const e = this.engine
+    const from = { cost: e.cost, turns: this.turns, at: e.now }
+    let colds = 0
+    this.told = { say: 'Eight hours in half a minute. Watch the windows fill, the 5-hour one come back, and the cache run out over lunch.' }
+    const gaps = [6, 11, 4, 18, 7, 72, 5, 9, 14, 6, 65, 8, 12, 5, 21, 7, 10, 62, 6, 9]
+    for (const [i, gap] of gaps.entries()) {
+      if (this.rush) break
+      const t = TURNS[i % TURNS.length]!
+      if (!(await this.begin(t.ask, t.doing, this.told.say))) break
+      for (const [text, out, adds] of t.tools) { await this.tool(text, out, adds * (i % 4 === 2 ? 9 : 3)); await this.beat(90, 40 + i * 4) }
+      if (e.turn?.cold) colds += 1
+      await this.end(t.done, t.say, 1_100)
+      // The account's other sessions spend too.
+      for (let m = 0; m < gap && !this.rush; m += 2) { e.five = Math.min(99, e.five + 0.36); e.week = Math.min(99, e.week + 0.05); await this.beat(34, 120) }
+    }
+    const hours = Math.round((e.now - from.at) / 3_600_000)
+    this.told = { say: `${hours} hours: ${this.turns - from.turns} turns, ${usd(e.cost - from.cost)} at API prices, and ${colds} of them rebuilt a cold cache. Scroll back in a real session and every receipt is still on its turn.` }
+  }
+
+  // ---- the screen
+
+  private async close(entry: Extract<Entry, { kind: 'close' }>, columns: number): Promise<Line> {
+    const own = `✻ ${entry.word} for ${span(entry.ms)} · done ${entry.done}${entry.waits ? WAITING : ''}`
+    const [line = []] = await this.engine.draw('TurnDuration', { word: entry.word, durationMs: entry.ms }, columns, () => [[{ t: own, c: 'dim' }]], entry.line)
+    return clip(line, columns).map((part, i) => (i && part.t.trim() !== '·' ? { ...part, k: 'receipt', ...(entry.fresh ? { fresh: true } : {}) } : part))
+  }
+
+  /** Claude Code's hint line and the rows g-line puts under it. */
+  async footer(columns: number): Promise<Line[]> {
+    const working = Boolean(this.live)
+    const hint = working ? (columns < 74 ? 'esc to interrupt' : '(shift+tab to cycle) · esc to interrupt') : '(shift+tab to cycle)'
+    let modes: string[] = []
+    await this.engine.draw('SessionMode', { modes: [] }, columns, p => { modes = p.modes; return [] })
+    const lines = await this.engine.draw('PromptHint', { hint, isDraft: Boolean(this.engine.typed), isWorking: working }, columns - 4, p => {
+      const line: Line = [{ t: '⏵⏵ auto mode on', c: 'warning' }, ...modes.map((mode: string): Span => ({ t: ` · ${mode}`, c: 'dim', k: figure(mode) })), { t: hint.startsWith('(') ? ' ' : ' · ', c: 'dim' }]
+      const [lead, ...rest] = String(p.hint).split(' · ')
+      line.push({ t: lead!, c: 'dim' })
+      for (const part of [...rest, ...(p.tail ? String(p.tail).split(' · ') : [])]) line.push({ t: ' · ', c: 'dim' }, { t: part, c: 'dim', k: figure(part) })
+      return [clip(line, columns - 2)]
+    })
+    return lines.map((line, i) => [{ t: '  ' }, ...(i ? line.map(part => (part.k || part.press ? part : { ...part, k: figure(part.t) })) : line)])
+  }
+
+  private async spinner(columns: number): Promise<Line> {
+    const live = this.live!
+    const took = Math.max(1, Math.round((this.engine.now - live.at) / 1000))
+    const glyph = '✶✻✽✻'[took % 4]!
+    const end = ` (${took}s${live.out ? ` · ↓ ${live.out >= 1000 ? `${(live.out / 1000).toFixed(1)}k` : live.out} tokens` : ''})`
+    const [line = []] = await this.engine.draw('Spinner', { word: live.word, suffix: '…', mode: 'responding' }, columns, p => {
+      const extra = String(p.suffix).replace(/^…/, '')
+      const room = columns - width(live.word) - 3
+      const tail = width(extra) + width(end) <= room ? end : width(extra) + 6 <= room ? ` (${took}s)` : ''
+      return [[{ t: `${glyph} ${live.word}…`, c: 'claude' }, ...clip([{ t: extra, c: 'claude', k: 'spinner' }], room), { t: tail, c: 'dim' }]]
+    })
+    return line
+  }
+
+  /** The newest receipt, as wide as it gets. */
+  async last(columns: number): Promise<Line | undefined> {
+    const entry = this.entries.findLast(one => one.kind === 'close')
+    if (entry?.kind !== 'close') return undefined
+    const line = await this.close({ ...entry, fresh: false }, columns)
+    return line.map(part => ({ ...part, t: part.t.replace(/^ {3,}$/, '') })).filter(part => part.t)
+  }
+
+  /** Starts a turn and leaves it running. */
+  async work(ask: string, word: string, tool: string, out: string): Promise<void> {
+    await this.next(async () => { if (await this.begin(ask, word)) { await this.beat(0, 1); await this.tool(tool, out, 900) } })
+  }
+
+  /** Lets time pass whatever is going on. */
+  wait(seconds: number): Promise<void> { return this.next(async () => { await this.pass(seconds); this.changed() }) }
+
+  /** Claude stops to ask before a command. Resolves with the answer. */
+  async ask(text: string): Promise<boolean> {
+    if (!this.live) await this.work('Ship it once the tests pass.', 'Stewing', 'Bash(bun test)', '14 pass')
+    await this.engine.asks('Bash', { command: text })
+    const yes = await new Promise<boolean>(done => { this.asking = { tool: 'Bash', text, answer: done }; this.changed() })
+    this.asking = undefined
+    await this.next(async () => {
+      if (yes) await this.tool(`Bash(${text})`, 'Deployed in 4.1s', 700)
+      else this.note('You said no')
+      await this.beat(300, 2)
+      await this.end('Stewed', yes ? 'Shipped. All 14 tests passed first.' : 'Left as it is. Nothing was shipped.')
+      await this.beat(0, 16)
+    })
+    return yes
+  }
+
+  /** The commands that start with what is typed, while it starts with a slash. */
+  menu(rows = 6): readonly [string, string][] {
+    const { typed } = this.engine
+    if (!typed.startsWith('/')) return []
+    return COMMANDS.filter(([name]) => name.startsWith(typed.trimEnd()) && name !== typed.trimEnd()).slice(0, rows)
+  }
+
+  /** The screen: the transcript's tail over the prompt box and the lines under it. */
+  async screen(columns: number, rows: number, press: { pick?: (text: string) => void; above?: number } = {}): Promise<Screen> {
+    const e = this.engine
+    const rule: Line = [{ t: '─'.repeat(columns), c: 'rule' }]
+    const menu = this.menu()
+    let box: Line[]
+    if (this.asking) {
+      const { tool, text, answer } = this.asking
+      const yes = () => answer(true), no = () => answer(false)
+      box = [[{ t: '─'.repeat(columns), c: 'permission' }], [{ t: ` ${tool} command`, c: 'permission', b: true }], [], [{ t: `   ${text}` }], [], [{ t: ' Do you want to proceed?' }],
+        [{ t: ' ❯ ', c: 'permission', press: yes }, { t: '1. Yes', c: 'permission', press: yes }], [{ t: '   2. No', press: no }], []]
+    } else {
+      const typed = e.typed || ''
+      const prompt = wrap([{ t: typed }], columns - 4).map((row, i): Line => [{ t: i ? '  ' : '❯ ' }, ...row])
+      if (/ $/.test(typed)) prompt.at(-1)!.push({ t: ' ' })
+      prompt.at(-1)!.push({ t: ' ', k: 'caret' })
+      if (!typed && e.offered) prompt.at(-1)!.push({ t: e.offered, c: 'dim', press: () => press.pick?.(e.offered) })
+      const under = menu.length
+        ? menu.map(([name, what]): Line => { const go = () => press.pick?.(name); return clip([{ t: `  ${name}`.padEnd(Math.min(36, Math.floor(columns * 0.55))), c: 'permission', press: go }, { t: what, c: 'dim', press: go }], columns) })
+        : await this.footer(columns)
+      box = [rule, ...prompt, rule, ...under]
+    }
+    const room = press.above ?? Math.max(1, rows - box.length)
+    // From the newest up, until the screen is full.
+    let above: Line[] = [[]]
+    if (this.live) above.unshift([], await this.spinner(columns))
+    for (let i = this.entries.length - 1; i >= 0 && above.length < room; i--) above.unshift([], ...(await this.entry(this.entries[i]!, columns)))
+    above = above.slice(-room)
+    while (above.length < room) above.unshift([])
+    return { lines: [...above, ...box], menu: menu.length > 0 }
+  }
+
+  /** The pane g-line opened, drawn for `columns`. */
+  async pane(columns: number): Promise<{ title: string; lines: Line[] } | undefined> {
+    const { pane } = this.engine
+    if (!pane) return undefined
+    return { title: pane.title, lines: await this.engine.draw('Pane', { bodyColumns: columns, scroll: { bodyRows: 26, offset: 0 } }, columns, () => [], pane.id) }
+  }
+
+  private async entry(entry: Entry, columns: number): Promise<Line[]> {
+    const under = (text: string, lead: Span, c?: Paint) => wrap(code(text, c), columns - wide([lead]) - 1).map((row, i): Line => [i ? { t: ' '.repeat(wide([lead])) } : lead, ...row])
+    switch (entry.kind) {
+      case 'you': return under(entry.text, { t: '❯ ', c: 'dim' }).map(row => row.map(part => ({ ...part, k: 'you' })))
+      case 'tool': return [clip([{ t: '● ', c: entry.live ? 'white' : entry.bad ? 'error' : 'success' }, { t: entry.text, b: true }], columns),
+        ...(entry.out ? under(entry.out, { t: '  ⎿  ', c: 'dim' }, entry.bad ? 'error' : 'dim') : [])]
+      case 'say': return under(entry.text, { t: '● ', c: 'white' })
+      case 'note': return under(entry.text, { t: '✻ ', c: 'dim' }, 'dim')
+      case 'back': return under(entry.text, { t: '  ⎿  ', c: 'dim' }, 'warning')
+      default: return [await this.close(entry, columns)]
+    }
+  }
+}
+
+/** Backticks paint as code. */
+const code = (text: string, c?: Paint): Line => text.split('`').map((part, i): Span => ({ t: part, ...(i % 2 ? { c: 'permission' as Paint } : c ? { c } : {}) })).filter(part => part.t)
+
+/** A turn's length as Claude Code writes it. */
+export function span(ms: number): string {
+  const s = Math.floor(ms / 1000)
+  return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`
+}
+
+/** What Claude Code adds to a closing line while a background agent is still at work. */
+const WAITING = ' · Waiting for 1 background agent to finish'
+
+export const TTL = CACHE_SECONDS
+
+type Script = { ask: string; doing: string; done: string; tools: [string, string, number][]; say: string }
+
+export const TURNS: Script[] = [
+  { ask: 'A flat high tide counts twice. Fix turns().', doing: 'Baking', done: 'Baked',
+    tools: [['Bash(bun test)', '1 fail, 11 pass', 900], ['Edit(src/tides.ts)', 'Added 6 lines, removed 2 lines', 1_300], ['Bash(bun test)', '12 pass', 700]],
+    say: 'A flat top now counts once, at its first hour. All 12 tests pass.' },
+  { ask: 'Print low water in the table too.', doing: 'Brewing', done: 'Brewed',
+    tools: [['Read(src/table.ts)', 'Read 48 lines', 1_100], ['Edit(src/table.ts)', 'Added 9 lines', 1_200], ['Bash(bun test)', '14 pass', 600]],
+    say: 'Each day now prints its lows beside its highs. I added two tests.' },
+  { ask: 'Take the harbour from the command line.', doing: 'Cooking', done: 'Cooked',
+    tools: [['Edit(src/cli.ts)', 'Added 11 lines', 1_500], ['Bash(bun src/cli.ts --harbour dover)', '4 turns today', 800]],
+    say: '`--harbour` takes a name, and an unknown one lists the harbours it knows.' },
+]
