@@ -3,12 +3,13 @@ import { esc } from './term'
 
 /** File, name, what it shows, and the same thing in a terminal as narrow as a phone. */
 const SHOTS: [string, string, string, string?][] = [
-  ['demo.gif', 'An hour away, sped up', 'A real Claude Code session: a one-line edit after an hour away closes with "cache cold, rebuilt 81k, API $0.71", then the cache counts down for an hour and goes cold again.'],
-  ['hero.png', 'A turn and its receipt', 'A turn closes with its time, what it cost and its cache share. The coloured line under the prompt has the model, the cache and both windows.'],
+  ['demo.gif', 'An hour away, sped up', 'A real session, sped up. With the cache warm a question costs $0.08. Then the cache counts down for an hour and goes cold, and the next small job costs $0.64. The line had said 84k tokens would be written again. It came to 73k, because the rest was still cached.'],
+  ['turn.png', 'A turn and its receipt', 'The receipt of a one-line edit after an hour away: the cache was cold, 73k tokens were written again, keep-warm was not set, and it came to $0.64 at API prices. In a narrow terminal the receipt keeps the cause and the price.', 'turn-narrow.png'],
+  ['hero.png', 'An ordinary turn', 'Most turns look like this: the time, the price and how much came from the cache, all in grey. This one ran on Opus 5.5.'],
   ['details-pane.png', 'The pane: /g-line', 'The /g-line pane: the model, the context, both limits, the cache, the last turns with what each one cost and took from your limits, what fills the context, and today\'s total. It sits beside the session in a wide terminal and under it in a narrow one.', 'details-pane-narrow.png'],
   ['settings.png', 'Settings: /g-line settings', 'The settings, each with its key, its value and where the value comes from.', 'settings-narrow.png'],
-  ['agents.png', 'Agents at work', 'Three background agents: line 1 ends in "agents 3 running", and Claude Code lists the three below.'],
-  ['card.png', 'The share card: /g-line card', 'The share card in the pane: the model, the turns, the tool calls, the cache share, the cost at API prices and the total for the day.'],
+  ['agents.png', 'Agents at work', 'Three background agents. Line 2 says "agents 3 running", and Claude Code lists the three below. The cold turn\'s receipt is still there above them.', 'agents-narrow.png'],
+  ['card.png', 'The share card: /g-line card', 'The share card in the pane: the model, the turns, the tool calls, the cache share, the cost at API prices and the total for the day.', 'card-narrow.png'],
   ['spinner.png', 'While a turn runs', 'The spinner counts 7 tools and 71k tokens of context, with the 5-hour window at 37%.'],
   ['guard.png', 'A rule holds a prompt', 'The guard sends a prompt back and says how much of the window is left and when the hold lifts.'],
   ['pulse.png', 'Pulse, under the prompt', 'A headline on the row under g-line\'s own.'],

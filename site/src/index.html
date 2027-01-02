@@ -75,7 +75,7 @@
     </div>
     <div class="crib" data-group="read"><p>The last receipt, in plain words:</p><dl data-receipt>{{crib.receipt}}</dl><p>And the lines under the prompt:</p><dl data-crib>{{crib}}</dl></div>
     <div class="says" data-group="type"><span>or type</span>
-      <button type="button" data-say="/g-line">/g-line</button><button type="button" data-say="/g-line settings">/g-line settings</button><button type="button" data-say="/g-line card">/g-line card</button><button type="button" data-say="/g-line news">/g-line news</button><button type="button" data-say="/compact">/compact</button><button type="button" data-say="/clear">/clear</button>
+      <button type="button" data-say="/g-line">/g-line</button><button type="button" data-say="/g-line settings">/g-line settings</button><button type="button" data-say="/g-line card">/g-line card</button><button type="button" data-say="/g-line news">/g-line news</button><button type="button" data-say="/compact">/compact</button><button type="button" data-say="/clear">/clear</button><button type="button" data-say="How do I last the week?">How do I last the week?</button><button type="button" data-say="Does it work in VS Code?">Does it work in VS Code?</button>
     </div>
     <div class="dials">
       <fieldset data-group="model" data-dial="model"><legend>Model</legend>
@@ -266,9 +266,11 @@
     </ol>
     <dl class="facts">
       <div><dt>Needs</dt><dd>Claude Code 2.1.293 or later. <code class="nb">claude --version</code> tells you, <code>claude update</code> gets it.</dd></div>
+      <div><dt>Works in</dt><dd>A terminal, including the one in your editor. Claude Code lets plugins draw on a turn's last line only there. So the Desktop app gets the two lines and <code>/g-line</code> but no receipts, and the VS Code chat panel gets the running turn and <code>/g-line</code>. Not tested on Windows.</dd></div>
       <div><dt>From a shell</dt><dd><code>claude plugin marketplace add lifeofgurpreet/g-line</code> and then <code>claude plugin install g-line@g-line</code></dd></div>
       <div><dt>For a team</dt><dd>At step 2 pick "Install for all collaborators" and commit <code>.claude/settings.json</code>. Everyone else adds the marketplace, then runs <code>claude plugin install g-line@g-line --scope project</code> once. Each person sees their own figures only: nothing is gathered for the team.</dd></div>
       <div><dt>Settings</dt><dd><code>/g-line settings</code></dd></div>
+      <div><dt>Update</dt><dd><code>claude plugin update g-line@g-line</code>, or turn on auto-update for it in <code>/plugin</code> under Marketplaces.</dd></div>
       <div><dt>Remove</dt><dd><code>/plugin uninstall g-line</code></dd></div>
       <div><dt>Costs</dt><dd>Nothing. MIT licence. It spends none of your tokens unless you turn on an option that does, such as keep-warm.</dd></div>
     </dl>

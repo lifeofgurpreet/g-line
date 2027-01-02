@@ -116,12 +116,22 @@ def gif(concat, out, width):
                 held[-1][1] += seconds
             else:
                 held.append([path, seconds])
-    pictures = {}
+    small = {}
     for path, _ in held:
-        if path not in pictures:
+        if path not in small:
             image = Image.open(path).convert("RGB")
-            image = image.resize((width, round(image.height * width / image.width)), Image.LANCZOS)
-            pictures[path] = image.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+            small[path] = image.resize((width, round(image.height * width / image.width)), Image.LANCZOS)
+    # One palette for the whole recording, so a frame only stores what changed. Each colour counts once,
+    # however few cells wear it: by area, the dark background would leave none for amber and green.
+    paths = list(small)
+    seen = set()
+    for i in range(8):
+        image = small[paths[i * (len(paths) - 1) // 7]]
+        seen |= {(r & 0xF8, g & 0xF8, b & 0xF8) for _, (r, g, b) in image.getcolors(image.width * image.height)}
+    colours = Image.new("RGB", (len(seen), 1))
+    colours.putdata(sorted(seen))
+    palette = colours.quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    pictures = {path: image.quantize(palette=palette, dither=Image.Dither.NONE) for path, image in small.items()}
     frames = [pictures[path] for path, _ in held]
     frames[0].save(out, save_all=True, append_images=frames[1:], duration=[round(s * 1000) for _, s in held],
                    loop=0, optimize=True, disposal=1)

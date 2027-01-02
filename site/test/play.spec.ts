@@ -448,7 +448,9 @@ test('a session is as old as the audit says, and its cold turns have their reaso
 
 test('what people ask about limits gets an answer about limits', async () => {
   const tape = await main(stage()).open()
-  for (const [ask, answer] of [['why is my weekly limit going so fast?', /acct Δ/], ['what eats my limits?', /acct Δ/], ['when does my limit reset?', /two limits/], ['how do I stop hitting my weekly limit?', /`\/compact` before a long break/], ['what should I change to last the week', /`\/compact` before a long break/], ['is this safe?', /never asks for your conversation/]] as const) {
+  for (const [ask, answer] of [['why is my weekly limit going so fast?', /acct Δ/], ['what eats my limits?', /acct Δ/], ['when does my limit reset?', /two limits/], ['how do I stop hitting my weekly limit?', /`\/compact` before a long break/], ['what should I change to last the week', /`\/compact` before a long break/], ['is this safe?', /never asks for your conversation/],
+    ['does it work in VS Code?', /no receipts/], ['what does 9x recent mean', /nine times/], ['does it cost tokens?', /none of your tokens/], ['will this slow Claude down?', /hold up a turn/], ['how do I update it', /plugin update g-line@g-line/],
+    ['when will I run out?', /used up at your rate/], ['can it stop me before I run out', /You can write rules/], ['how much have I spent today', /today and this week/], ['who made this?', /not made or endorsed by Anthropic/], ['does it work with Codex?', /only in Claude Code/], ['does it work with an API key?', /no plan limits/], ['can Claude see the cost?', /claude_reads/], ['how accurate is the cost', /left out, not guessed/]] as const) {
     await tape.enter(ask)
     expect(tape.told.say).toMatch(answer)
   }

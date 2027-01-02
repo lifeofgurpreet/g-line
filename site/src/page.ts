@@ -509,7 +509,8 @@ function weeks(): void {
   // The reader's own week, which doesn't always end on a Friday.
   $('#friday h2 span').textContent = `Will I run out before ${new Date(w.resets * 1000).toLocaleDateString('en-US', { weekday: 'long' })}?`
   const chart = $('[data-chart]')
-  chart.innerHTML = weekSvg(w, chart.clientWidth, at)
+  // A page that isn't laid out yet has no width; the next measure draws it.
+  if (chart.clientWidth) chart.innerHTML = weekSvg(w, chart.clientWidth, at)
   strip('week', w.line)
 }
 till.addEventListener('input', sums)
@@ -777,7 +778,8 @@ names.append(...figured.map((one, i) => {
 }))
 gallery.prepend(names)
 gallery.classList.add('picker')
-pick(0)
+// The recording is as wide as a desktop's terminal: a phone starts on the first picture it can read.
+pick(phone.matches ? 1 : 0)
 
 // A picture, large enough to read: on a phone it scrolls sideways.
 const photo = $<HTMLDialogElement>('#shot')
