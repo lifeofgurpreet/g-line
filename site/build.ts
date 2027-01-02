@@ -54,15 +54,17 @@ const fill = (text: string, values: Record<string, string>) => text.replace(/\{\
 
 // ---- the first frame, for before the script runs and for readers without it
 const at: At = { now: Date.parse('2026-12-29T14:20:00Z') / 1000, zone: () => 0,
-  time: ms => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }) }
+  time: ms => new Date(ms).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }) }
 await buildMod()
 const { mod } = await import('./src/gen/mod.js')
-const stage = { mod: mod(h, Fragment), now: at.now * 1000, zone: 'UTC', locale: 'en-US' }
+const stage = { mod: mod(h, Fragment), now: at.now * 1000, zone: 'UTC', locale: 'en-GB' }
 const PHONE = 63
 const THIN = 56
 const s = await main(stage).open()
 /** A time printed here is of the build's clock: kept from view until the script has the visitor's. */
-const timed = (html: string) => html.replace(/(>[^<]*)/g, text => text.replace(/(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?\b\d{1,2}:\d\d\b(?: [AP]M)?/g, '<i class="when">$&</i>'))
+const CLOCK = '(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?\\d{1,2}:\\d\\d\\b'
+const TIMED = new RegExp(` \\(${CLOCK}\\)|, back ${CLOCK}| · done ${CLOCK}|${CLOCK}`, 'g')
+const timed = (html: string) => html.replace(/(>[^<]*)/g, text => text.replace(TIMED, '<time class="when">$&</time>'))
 const still = async (tape: Awaited<ReturnType<typeof main>>, above: number) => timed(rowsHtml((await tape.screen(THIN, 12, { above })).lines))
 const three = trio(stage)
 await openTrio(three)

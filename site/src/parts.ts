@@ -24,7 +24,7 @@ const HELP: Record<string, string> = {
   roster: 'How many other sessions run on this machine, and which wait for you.', toasts: 'Heads-ups in a box at the top right of the terminal.',
   'notify.cache': 'A notification five minutes before the cache goes cold.', 'notify.reset': 'A notification when a usage window comes back.',
   'notify.long_turn': 'A notification when a long turn ends.', 'notify.agents': 'A notification when a background agent ends.',
-  pulse: 'A row of AI and tech news under the prompt, from one file on GitHub.', roster_names: 'Says which session waits, by its folder: "harbour waiting".', coach: 'Names /effort or /model when a window runs hot. It changes nothing itself.',
+  pulse: 'A row of headlines from AI labs and Hacker News under the prompt, from one file on GitHub.', roster_names: 'Says which session waits, by its folder: "harbour waiting".', coach: 'Names /effort or /model when a window runs hot. It changes nothing itself.',
   claude_reads: 'Gives Claude a read-only tool with these figures.', export_state: 'Writes the figures as JSON, for tmux and other bars.' }
 export const toggles: readonly Setting[] = SETTINGS.filter(one => one.kind === 'toggle')
 export const PARTS: readonly Part[] = [...toggles.map(one => ({ key: one.key, label: LABELS[one.key] ?? one.label, help: HELP[one.key] ?? one.help })), ...FILE]

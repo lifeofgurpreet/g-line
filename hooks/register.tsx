@@ -2191,7 +2191,7 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
   const l = await read($, ledgerAtom)
   if (l && l.week.some(d => d.turns)) {
     rows.push({ key: 'h-day', text: 'Today and this week, every session on this machine', bold: true })
-    rows.push({ key: 'd-today', text: `today ${money(l.today.cost)} at API prices · ${l.today.turns} ${l.today.turns === 1 ? 'turn' : 'turns'} · ${l.today.sessions} ${l.today.sessions === 1 ? 'session' : 'sessions'}${l.today.colds ? ` · ${l.today.colds} cold-cache rebuilds` : ''}${l.today.warms ? ` · kept warm ${l.today.warms}×${l.today.warmCost ? ` (${money(l.today.warmCost)})` : ''}` : ''}` })
+    rows.push({ key: 'd-today', text: `today ${money(l.today.cost)} at API prices · ${l.today.turns} ${l.today.turns === 1 ? 'turn' : 'turns'} · ${l.today.sessions} ${l.today.sessions === 1 ? 'session' : 'sessions'}${l.today.colds ? ` · ${l.today.colds} cold-cache ${l.today.colds === 1 ? 'rebuild' : 'rebuilds'}` : ''}${l.today.warms ? ` · kept warm ${l.today.warms}×${l.today.warmCost ? ` (${money(l.today.warmCost)})` : ''}` : ''}` })
     const week = l.week.reduce((sum, d) => sum + d.cost, 0)
     rows.push({ key: 'd-week', text: `7 days ${spark(l.week.map(d => d.cost))} ${money(week)}` })
   }
@@ -5020,7 +5020,7 @@ export const register: Register = (on, options) => {
       }
       return (
         <Box flexDirection="column">
-          <Text dimColor>{clean('A key flips a setting in every open session. • = changed', Math.max(20, (e.props.bodyColumns ?? 80) - 1))}</Text>
+          <Text dimColor>{clean('A key flips it in every open session. • = changed', Math.max(20, (e.props.bodyColumns ?? 80) - 1))}</Text>
           {GROUPS.map(group => (
             <Box key={`group-${group}`} flexDirection="column" marginTop={airy ? 1 : 0}>
               <Text bold>{group}</Text>

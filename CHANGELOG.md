@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.34.4 (2027-01-02): one rebuild, not one rebuilds
+
+- The pane counts one cold cache as `1 cold-cache rebuild`.
+- The settings pane's first line fits a narrow terminal whole.
+- New pictures in the README and on [the page](https://gline.lifeofgurpreet.com): an hour away in a real session, the
+  pane and the settings, each from this version, with narrow ones for a phone.
+- The page opens in terms of your limits: one small question after 70 minutes away took 3% of the 5-hour limit, the
+  bigger job before it under 1%. It answers "how do I stop hitting my weekly limit?", and its clocks agree.
+
 ## 0.34.3 (2027-01-02): no half figures
 
 - **The one-line layout never ends in half a figure.** With very little room after Claude Code's own hint it drew

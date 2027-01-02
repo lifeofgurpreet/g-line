@@ -102,10 +102,12 @@ export class Engine {
   cacheModel: Model = 'opus'
   five = 31
   week = 52
+  /** Dollars at API prices that one percent of each window holds: smaller on a smaller plan. */
+  allowance = PLAN
   fiveResets: number
   weekResets: number
   /** The windows as the last response reported them. */
-  private told: { kind: string; percentUsed: number; resetsAt: string }[] = []
+  told: { kind: string; percentUsed: number; resetsAt: string }[] = []
   agents: Agent[] = []
   settings: Record<string, unknown> = {}
   /** An API key has no plan windows to report. */
@@ -264,8 +266,8 @@ export class Engine {
 
   bill(usd: number): void {
     this.cost += usd
-    this.five = Math.min(100, this.five + usd / PLAN.five)
-    this.week = Math.min(100, this.week + usd / PLAN.week)
+    this.five = Math.min(100, this.five + usd / this.allowance.five)
+    this.week = Math.min(100, this.week + usd / this.allowance.week)
   }
 
   /** Claude Code hears how full the windows are with each response. */

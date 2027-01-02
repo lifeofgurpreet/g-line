@@ -18,7 +18,9 @@ export async function buildMod(): Promise<number> {
     } }],
   })
   if (!built.success) throw new AggregateError(built.logs)
-  const text = await built.outputs[0]!.text()
+  // The machine the page plays keeps a 24-hour clock, so that Claude Code's times and g-line's read alike.
+  const text = (await built.outputs[0]!.text()).replaceAll('.toLocaleTimeString([],', '.toLocaleTimeString("en-GB",')
+  if (!text.includes('.toLocaleTimeString("en-GB",')) throw new Error('the mod no longer writes its times as mod.ts expects')
   const ends = /export\s*\{([^}]*)\};?\s*$/.exec(text)
   const name = ends?.[1]?.split(',').map(one => one.trim().split(/\s+as\s+/)).find(([from, to]) => (to ?? from) === 'register')?.[0]
   if (!ends || !name) throw new Error('the bundled mod does not export register')

@@ -54,7 +54,7 @@ h1 { color: #fff }
 h1 span { font-size: 88px; line-height: 88px; letter-spacing: -.01em }
 h2 span { font-size: 66px; line-height: 66px }
 
-.hero { padding: 8px 0 22px; color: var(--mark) }
+.hero { padding: 8px 0 12px; color: var(--mark) }
 .lede { font-size: 20px; line-height: 1.45; margin: 12px 0 18px; color: #fff }
 .get { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px }
 .nb { white-space: nowrap }
@@ -188,7 +188,7 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 .slip .line { font-weight: 700 } .slip .cut { font-size: 15px; line-height: 20px; color: var(--soft) } .slip .cut[hidden] { display: none }
 /* Printed when the page was built, so on another clock: unseen until the script has drawn the visitor's own. */
 .when { font-style: normal }
-@media (scripting: enabled) { .when { visibility: hidden } }
+@media (scripting: enabled) { .when { display: none } }
 .slip .line:empty { display: none }
 .hint { padding: 40px 0 14px; font-size: 20px; line-height: 29px }
 .jump { display: flex; flex-wrap: wrap; gap: 0 22px; padding-bottom: 26px } .jump a { padding: 6px 0 }
@@ -322,7 +322,7 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
   .shots { --w: min(1180px, 100vw - 64px); width: var(--w); margin-inline: calc((664px - var(--w)) / 2); padding: 20px 24px 14px; scroll-padding: 24px; background: var(--body); color: #d6d9db; border-radius: 4px }
   .picker.shots { display: grid; grid-template-columns: 252px 1fr; gap: 0 24px; width: var(--w); margin-inline: calc((664px - var(--w)) / 2); padding: 24px }
   .picker figure { grid-area: 1 / 2; min-height: 560px } .picker .names { grid-area: 1 / 1; flex-direction: column; flex-wrap: nowrap; margin: 0; gap: 4px } .names button { background: none; min-height: 40px } .names button:hover { background: var(--panel) } .names [aria-pressed=true]:hover { background: #ffc107 }
-  .picker img { max-width: 100%; max-height: 500px }
+  .picker img { max-width: 100%; max-height: min(660px, 100vh - 190px) }
   .rows[open] { --w: min(1180px, 100vw - 64px); position: relative; width: var(--w); margin-left: calc((664px - var(--w)) / 2); padding: 12px 32px 8px; background: var(--paper) }
   .rows[open] .compare th, .rows[open] .compare td { padding-right: 20px } .rows[open] .compare tbody th { width: 170px }
 }
@@ -372,7 +372,9 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
   .rulebook p { line-height: 48px }
   .drag { display: block; padding: 8px 12px; font-size: 15px; color: #b9bdc0 } #shot.fit img { width: 100% }
   .shots { margin-inline: -16px; padding-inline: 16px; scroll-padding: 16px } .shots img { max-height: 190px }
-  .picker.shots { margin-inline: -16px } .picker figure a { overflow-x: auto } .picker img { max-width: none; max-height: none; width: 760px; border-radius: 0 } .picker figcaption, .picker .names { margin-inline: 16px }
+  .picker.shots { margin-inline: -16px } .picker img { max-width: none; max-height: none; width: 100%; border-radius: 0 } .picker figcaption { margin-inline: 16px }
+  .names { position: relative; flex-wrap: nowrap; overflow-x: auto; margin: 0 0 12px; padding: 0 16px 6px } .names button { flex: none }
+  .photo img { width: max(100%, 1040px) } .thin .photo img { width: 600px }
   .hero .get { display: none } .top nav a:first-child { padding: 5px 14px; line-height: 30px; border: 1px solid #ffffff66; border-radius: 4px; text-decoration: none }
   .own { grid-template-columns: 1fr auto } .own input { grid-column: 1 / -1 }
   .mini .glass { margin-inline: -8px; width: calc(100% + 16px); max-width: none }

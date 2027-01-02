@@ -21,7 +21,7 @@ beforeAll(async () => {
   await buildMod()
   mod = (await import('../src/gen/mod.js')).mod(h, Fragment)
 })
-const stage = () => ({ mod, now: NOW, zone: 'UTC', locale: 'en-US' })
+const stage = () => ({ mod, now: NOW, zone: 'UTC', locale: 'en-GB' })
 const open = (more: Partial<Options> = {}) => new Tape({ ...stage(), ...more }).open()
 const text = async (tape: Tape, columns = 100, rows = 26) => (await tape.screen(columns, rows)).lines.map(plain).join('\n')
 const footer = async (tape: Tape, columns = 200) => (await tape.footer(columns)).map(plain).join('\n')
@@ -34,7 +34,7 @@ const watched = (each: (tape: Tape) => unknown, more: Partial<Options> = {}) => 
 test('an ordinary turn closes with its cost and its cache share', async () => {
   const tape = await open()
   await tape.play('turn')
-  expect(await text(tape)).toMatch(/✻ Baked for \d+s · done 2:20 PM · API \$0\.\d\d · cache read 9\d%/)
+  expect(await text(tape)).toMatch(/✻ Baked for \d+s · done 14:20 · API \$0\.\d\d · cache read 9\d%/)
 })
 
 test('lunch raises the heads-up, goes cold, and the next receipt says what it rebuilt', async () => {
@@ -50,7 +50,7 @@ test('lunch raises the heads-up, goes cold, and the next receipt says what it re
   // The paper has the whole receipt at any width, and a phone's screen has the reason and the price.
   expect(tape.told.line).toMatch(whole)
   expect(await text(tape, 80)).toMatch(/cache cold · rebuilt 15\dk · API \$1\.\d\d/)
-  expect(await text(tape, 56)).toMatch(/cache cold · \$1\.\d\d/)
+  expect(await text(tape, 56)).toMatch(/cache cold · (API )?\$1\.\d\d/)
 })
 
 test('the buttons end in any order, and nothing g-line does in them fails', async () => {
@@ -90,7 +90,7 @@ test('a reply before the cache lapses keeps the turn cheap', async () => {
 })
 
 test('the lines of the bill add up to its total', () => {
-  const at = { now: NOW / 1000, zone: () => 0, time: () => '2:20 PM' }
+  const at = { now: NOW / 1000, zone: () => 0, time: () => '14:20' }
   for (const minutes of [12, 70]) for (let k = 20; k <= 200; k++) {
     // Last comes what the same turn would have cost the other way.
     const [, total, ...lines] = [...billRows(bill(minutes, k * 1000, at)).matchAll(/\$(\d+)\.(\d\d)/g)].map(m => Number(m[1]) * 100 + Number(m[2])).reverse()
@@ -362,10 +362,10 @@ test('the key reads right in every layout and state: no half sentences, and the 
     const means = async () => (await crib(tape, 120)).map(row => `${row.shown} | ${row.means}`).join('\n')
     await tape.comeback()
     await tape.run(`/g-line set lines ${lines}`)
-    expect(await means()).toMatch(/Reply within 59 minutes .*\n.*33% of your 5-hour limit is used\. It starts again (at 17:07|in 2 hours 4\d minutes)\.\n.*comes back Fri 16:00\./)
+    expect(await means()).toMatch(/Reply within 59 minutes .*\n.*36% of your 5-hour limit is used\. It starts again (at 17:07|in 2 hours 4\d minutes)\.\n.*comes back Fri 16:00\./)
     await tape.wait(56 * 60)
     expect(await means()).toMatch(/Reply within 3 minutes/)
-    expect(await means()).toMatch(/33% of your 5-hour limit was used at the last response/)
+    expect(await means()).toMatch(/36% of your 5-hour limit was used at the last response/)
     await tape.wait(20 * 60)
     expect(await means()).toMatch(/You were away too long\. The next turn writes all 15\dk tokens again, for \$1\.\d\d\./)
     await tape.play('turn')
@@ -417,12 +417,14 @@ test('the page opens 70 minutes after a turn; one small question then costs seve
   expect(tape.toast).toBeUndefined()
   await tape.comeback()
   expect(tape.told.line).toMatch(/^cache cold · rebuilt 15\dk · keep-warm not set · API \$1\.\d\d · \d+x recent$/)
-  expect(tape.told.say).toMatch(/^One small question cost \$1\.\d\d\. The bigger job before it cost \$0\.1\d\..*70 minutes.*for an hour.*15\dk tokens/)
+  expect(tape.told.say).toMatch(/^One small question took 3% of your 5-hour limit, \$1\.\d\d at API prices\. The bigger job before it took under 1%, \$0\.1\d\..*for an hour.*70 minutes.*15\dk tokens/)
+  // What the paper says the turn took is what the line went up by.
+  expect(await text(tape, 120)).toMatch(/5h 36%/)
   // Both receipts on a phone's first screen, and the paper says that it holds more than the screen does.
   expect(await text(tape, 56, 15)).toMatch(/API \$0\.1\d[^]*cache cold · (API )?\$1\.\d\d/)
   expect(tape.told.cut).toBe(true)
   await tape.play('turn')
-  expect(tape.told.say).toMatch(/^With the cache warm again, a whole job costs \$0\.1\d, not \$1\.\d\d\. On a flat plan nobody bills you/)
+  expect(tape.told.say).toMatch(/^With the cache warm again, a whole job costs \$0\.1\d, not \$1\.\d\d, and takes under 1% of your 5-hour limit, not 3%\. On a flat plan nobody bills you/)
   expect(receiptCrib('cache cold · rebuilt 153k · keep-warm not set · API $1.37 · 10x recent · acct Δ 5h ~+1%').map(row => row.shown)).toHaveLength(6)
 })
 
@@ -446,7 +448,7 @@ test('a session is as old as the audit says, and its cold turns have their reaso
 
 test('what people ask about limits gets an answer about limits', async () => {
   const tape = await main(stage()).open()
-  for (const [ask, answer] of [['why is my weekly limit going so fast?', /acct Δ/], ['what eats my limits?', /acct Δ/], ['when does my limit reset?', /two limits/]] as const) {
+  for (const [ask, answer] of [['why is my weekly limit going so fast?', /acct Δ/], ['what eats my limits?', /acct Δ/], ['when does my limit reset?', /two limits/], ['how do I stop hitting my weekly limit?', /`\/compact` before a long break/], ['what should I change to last the week', /`\/compact` before a long break/], ['is this safe?', /never asks for your conversation/]] as const) {
     await tape.enter(ask)
     expect(tape.told.say).toMatch(answer)
   }

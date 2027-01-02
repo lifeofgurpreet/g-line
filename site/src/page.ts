@@ -40,7 +40,7 @@ document.addEventListener('submit', event => {
 })
 
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
-const time = (ms: number) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+const time = (ms: number) => new Date(ms).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' })
 /** As g-line writes a time under the prompt. */
 const clock = (ms: number) => new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 const k = (n: number) => `${Math.round(n / 1000)}k`
@@ -61,7 +61,7 @@ const host: Host = {
   copy: text => { void navigator.clipboard?.writeText(text).catch(() => undefined) },
   notify: (text, title) => banner(text, title),
 }
-const stage: Omit<Stage, 'changed'> = { mod: mod(h, Fragment), now: Date.now(), zone, hold: still ? undefined : rest, breathe: () => rest(0) }
+const stage: Omit<Stage, 'changed'> = { mod: mod(h, Fragment), now: Date.now(), zone, locale: 'en-GB', hold: still ? undefined : rest, breathe: () => rest(0) }
 
 /** The same machine, for a session whose clock the page runs: a warning about its cache goes when it is no longer so. */
 const hostOf = (of: () => Tape | undefined): Host => ({ ...host, notify: (text, title) => banner(text, title, /goes cold/.test(text) ? () => of()?.cooling !== false : undefined) })
@@ -109,7 +109,7 @@ function measure(): void {
   const height = phone.matches ? Math.round(size * 1.42) : 22
   // Few enough that a phone's first screen holds buttons, and that a laptop holds the switches as well.
   const above = $('.plate').getBoundingClientRect().bottom + scrollY
-  const rows = phone.matches ? Math.max(12, Math.min(16, Math.floor((innerHeight - above - 54) / height))) : Math.max(15, Math.min(20, Math.floor((innerHeight - 538) / 22)))
+  const rows = phone.matches ? Math.max(12, Math.min(16, Math.floor((innerHeight - above - 54) / height))) : Math.max(15, Math.min(20, Math.floor((innerHeight - 552) / 22)))
   root.style.setProperty('--cell', `${cell}px`)
   box.style.width = phone.matches ? '' : `${columns * cell + 20}px`
   glass!.size({ columns, rows, size, height })
@@ -336,7 +336,7 @@ for (const one of $$('[data-part]')) one.addEventListener('click', async () => {
   const [here, wide] = [await figures(tape.columns), await figures(320)]
   const added = on ? [...wide].flatMap(([name, text]) => (before.has(name) || here.has(name) ? [] : [text])).join(' · ') : ''
   const lead = on ? 'On' : 'Off'
-  const room = added ? ` There's no room for it at ${tape.columns} columns, where the figures you need most come first. ${phone.matches ? 'Pick more columns under Look and it appears.' : 'Drag the yellow handle wider and it appears.'}` : ''
+  const room = added ? ` There's no room for it at ${tape.columns} columns, where the figures you need most come first. ${standing(e).choice('lines') === '1' ? 'Pick "two lines" under Look and it appears.' : phone.matches ? 'Pick more columns under Look and it appears.' : 'Drag the yellow handle wider and it appears.'}` : ''
   if (room) answer(`${part.label}, on.${room}`, added)
   else {
     const unseen = (on && UNSEEN[part.key]?.()) || ''
@@ -517,12 +517,12 @@ weekly.addEventListener('input', weeks)
 
 // The other receipts come off the roll one under the other, newest first.
 const roll = $('.roll')
+const cased = ({ line, told }: Awaited<ReturnType<typeof receipt>>) => `${rowsHtml([line])}<p>${words(told.say)}</p>`
 for (const one of $$<HTMLButtonElement>('[data-case]')) one.addEventListener('click', async () => {
   one.disabled = true
-  const { line, told } = await receipt({ ...stage, hold: undefined, now: Date.now() }, one.dataset.case as Case)
   const slip = document.createElement('div')
   slip.className = 'strip'
-  slip.innerHTML = `${rowsHtml([line])}<p>${esc(told.say)}</p>`
+  slip.innerHTML = cased(await receipt({ ...stage, hold: undefined, now: Date.now() }, one.dataset.case as Case))
   roll.prepend(slip)
   slip.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' })
   while (roll.children.length > 4) roll.lastElementChild!.remove()
@@ -547,6 +547,9 @@ const near = (what: Element, start: () => unknown) => {
   const watch = new IntersectionObserver(seen => { if (seen.some(one => one.isIntersecting)) { watch.disconnect(); void start() } }, { rootMargin: '900px 0px' })
   watch.observe(what)
 }
+// The first receipt of the roll was printed when the page was built, on another clock.
+const printed = roll.firstElementChild!
+near(roll, async () => { printed.innerHTML = cased(await receipt({ ...stage, hold: undefined, now: Date.now() }, 'log')) })
 const onScreen = (what: Element) => { const r = what.getBoundingClientRect(); return !document.hidden && r.bottom > 0 && r.top < innerHeight }
 const press1 = (within: ParentNode, name: string, run: (one: HTMLElement) => unknown) => {
   const one = $(`[data-do="${name}"]`, within)
@@ -764,13 +767,15 @@ names.className = 'names'
 const pick = (n: number) => {
   figured.forEach((one, i) => one.classList.toggle('on', i === n))
   ;[...names.children].forEach((one, i) => one.setAttribute('aria-pressed', String(i === n)))
+  const key = names.children[n] as HTMLElement
+  if (phone.matches) names.scrollTo({ left: key.offsetLeft - 48, behavior: still ? 'auto' : 'smooth' })
 }
 names.append(...figured.map((one, i) => {
   const key = Object.assign(document.createElement('button'), { type: 'button', textContent: $('figcaption b', one).textContent })
   key.addEventListener('click', () => pick(i))
   return key
 }))
-gallery.append(names)
+gallery.prepend(names)
 gallery.classList.add('picker')
 pick(0)
 
@@ -782,7 +787,8 @@ function showShot(n: number): void {
   shot = (n + photos.length) % photos.length
   const from = $<HTMLImageElement>('img', photos[shot]!)
   const img = $<HTMLImageElement>('img', photo)
-  img.src = photos[shot]!.href
+  img.src = from.currentSrc || photos[shot]!.href
+  photo.classList.toggle('thin', img.src !== photos[shot]!.href)
   img.alt = from.alt
   $('[data-shot-name]').textContent = `${shot + 1}/${photos.length} ${photos[shot]!.parentElement!.querySelector('figcaption b')!.textContent}`
   if (!photo.open) photo.showModal()

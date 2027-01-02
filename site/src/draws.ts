@@ -91,7 +91,7 @@ export function bill(minutes: number, context: number, at: At) {
   const usual = dollars(warm)
   const receipt = {
     cost, context: NEW + ANSWER, window: WINDOW, tools: MORE, agents: 0, output: ANSWER, endAt: at.now * 1000, durationMs: 9_000, background: false,
-    cacheHit: (100 * usage.read) / (usage.read + usage.write), cacheWrite: usage.write, warmBefore: !cold, cold, coldWhy: cold ? WARM_MISS.off : undefined,
+    cacheHit: (100 * usage.read) / (usage.read + usage.write), cacheWrite: cold ? context : NEW, warmBefore: !cold, cold, coldWhy: cold ? WARM_MISS.off : undefined,
     ratio: cost - usual >= 0.2 && cost / usual >= 3 ? cost / usual : undefined,
   } as Receipt
   // Wide enough for all of it. The page wraps it.

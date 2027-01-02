@@ -8,7 +8,12 @@ import type { Line } from './screen'
 
 export type Stage = Pick<Options, 'now' | 'zone' | 'locale' | 'hold' | 'changed' | 'breathe'> & { mod: Mod }
 
-export const main = (stage: Stage, host?: Host) => answering(new Tape({ ...stage, history: true, shown: 'away', id: 'tide', host }))
+/** On a smaller plan than the other sessions, so that what a turn takes from the limits is plain to see. */
+export const main = (stage: Stage, host?: Host) => {
+  const tape = answering(new Tape({ ...stage, history: true, shown: 'away', id: 'tide', host }))
+  tape.engine.allowance = { five: 0.4, week: 5 }
+  return tape
+}
 
 /** The person's own commands, which config.json may name. */
 function answering(tape: Tape): Tape {
