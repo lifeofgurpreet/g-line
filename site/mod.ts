@@ -13,6 +13,8 @@ export async function buildMod(): Promise<number> {
     plugins: [{ name: 'claude-code', setup(build) {
       build.onResolve({ filter: /^claude-code$/ }, () => ({ path: 'claude-code', namespace: 'shim' }))
       build.onLoad({ filter: /.*/, namespace: 'shim' }, () => ({ contents: SHIM, loader: 'js' }))
+      // Said in the file: the tsconfig.json that says it comes from Claude Code, and a fresh checkout has none.
+      build.onLoad({ filter: /\.tsx$/ }, async ({ path }) => ({ contents: `/** @jsxRuntime classic @jsx h @jsxFrag Fragment */ ${await Bun.file(path).text()}`, loader: 'tsx' }))
     } }],
   })
   if (!built.success) throw new AggregateError(built.logs)
