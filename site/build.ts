@@ -61,7 +61,9 @@ const stage = { mod: mod(h, Fragment), now: at.now * 1000, zone: 'UTC', locale: 
 const PHONE = 63
 const THIN = 56
 const s = await main(stage).open()
-const still = async (tape: Awaited<ReturnType<typeof main>>, above: number) => rowsHtml((await tape.screen(THIN, 12, { above })).lines)
+/** A time printed here is of the build's clock: kept from view until the script has the visitor's. */
+const timed = (html: string) => html.replace(/(>[^<]*)/g, text => text.replace(/(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?\b\d{1,2}:\d\d\b(?: [AP]M)?/g, '<i class="when">$&</i>'))
+const still = async (tape: Awaited<ReturnType<typeof main>>, above: number) => timed(rowsHtml((await tape.screen(THIN, 12, { above })).lines))
 const three = trio(stage)
 await openTrio(three)
 const rolled = await receipt(stage, 'log')
@@ -87,8 +89,8 @@ const values: Record<string, string> = {
   js: await put('page', 'js', await js.outputs[0]!.text()),
   // Inside the HTML, so that a page can't arrive without its looks while a deploy spreads.
   css: styles, 'css.hash': new Bun.CryptoHasher('sha256').update(styles).digest('base64'),
-  'screen.wide': rowsHtml((await s.screen(120, 16)).lines), 'screen.thin': rowsHtml((await s.screen(THIN, 12)).lines),
-  crib: cribHtml(await crib(s, 120), esc), 'crib.receipt': cribHtml(receiptCrib(s.receipt), esc), said: esc(s.told.say), printed: esc(s.told.line!), switches: switchesHtml(), shots: await figuresHtml(async (name, data) => put(name.replace(/\.\w+$/, ''), name.split('.').at(-1)!, data)),
+  'screen.wide': timed(rowsHtml((await s.screen(120, 16)).lines)), 'screen.thin': timed(rowsHtml((await s.screen(THIN, 15)).lines)),
+  crib: timed(cribHtml(await crib(s, 120), esc)), 'crib.receipt': cribHtml(receiptCrib(s.receipt), esc), said: esc(s.told.say), printed: esc(s.told.line ?? ''), switches: switchesHtml(), shots: await figuresHtml(async (name, data) => put(name.replace(/\.\w+$/, ''), name.split('.').at(-1)!, data)),
   'mini.warm': await still(await warm(stage).open(), 3), 'mini.guard': await still(await guarded(stage, GUARD).open(), 3), 'mini.news': await still(await news(stage).open(), 1),
   'mini.notice': await still(await notice(stage, { text: '', level: 'warn', n: 0 }).open(), 1), 'mini.trio.0': await still(three[0]!, 2), 'mini.trio.1': await still(three[1]!, 2), 'mini.trio.2': await still(three[2]!, 2),
   roll: `${rowHtml(rolled.line)}<p>${esc(rolled.told.say)}</p>`,

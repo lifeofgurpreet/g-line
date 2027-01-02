@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.34.3 (2027-01-02): no half figures
+
+- **The one-line layout never ends in half a figure.** With very little room after Claude Code's own hint it drew
+  `cache…`, which says nothing. It now shows the most important figure that fits whole: `wk 68%!`.
+- The README and [the page](https://gline.lifeofgurpreet.com) say how a team installs it from one repository.
+- The page opens 70 minutes after a turn and runs one small question, so that both receipts stand under each other:
+  $0.18 for a whole job, $1.23 for the question. Its real screenshots are large and picked by name, it says when your
+  terminal is too narrow for a whole receipt, and every switch that shows nothing yet says what it waits for.
+
 ## 0.34.2 (2027-01-02): the lines hold still
 
 - **The figures stay put while a turn runs.** In a narrow terminal a window's percent hopped up to line 1 as each turn

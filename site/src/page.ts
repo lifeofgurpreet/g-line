@@ -91,7 +91,9 @@ let most = 132
 let chosen = 0
 let narrow = 56
 
-const tape: Tape = main({ ...stage, changed: () => { glass?.paint(); follow() } }, hostOf(() => tape))
+/** Set once the session stands as the visitor finds it: until then its clock and figures are of an hour ago. */
+let up = false
+const tape: Tape = main({ ...stage, changed: () => { if (up) { glass?.paint(); follow() } } }, hostOf(() => tape))
 const e = tape.engine
 const glass: Glass | undefined = new Glass(box, tape, { prompt: true, figure: explain, touched: () => { touched = true }, grow: 24, drawn: lines => { label(lines); read() } })
 /** A strip of line 2 needs 63 columns for its first row to end on a whole figure. */
@@ -106,7 +108,8 @@ function measure(): void {
   columns = phone.matches ? narrow : Math.min(chosen || 120, most)
   const height = phone.matches ? Math.round(size * 1.42) : 22
   // Few enough that a phone's first screen holds buttons, and that a laptop holds the switches as well.
-  const rows = phone.matches ? Math.max(12, Math.min(24, Math.floor(240 / height))) : Math.max(15, Math.min(20, Math.floor((innerHeight - 538) / 22)))
+  const above = $('.plate').getBoundingClientRect().bottom + scrollY
+  const rows = phone.matches ? Math.max(12, Math.min(16, Math.floor((innerHeight - above - 54) / height))) : Math.max(15, Math.min(20, Math.floor((innerHeight - 538) / 22)))
   root.style.setProperty('--cell', `${cell}px`)
   box.style.width = phone.matches ? '' : `${columns * cell + 20}px`
   glass!.size({ columns, rows, size, height })
@@ -162,11 +165,15 @@ for (const list of [key, $('[data-receipt]')]) {
   list.addEventListener('click', event => light(event.target as Element))
 }
 
+/** What is in backticks stands out, as it does in the terminal. */
+const words = (text: string) => esc(text).replace(/`([^`]+)`/g, '<b>$1</b>')
+
 /** The paper under the screen: a receipt, whole, and what it means. */
-function print(text: string, line = ''): void {
+function print(text: string, line = '', cut = false): void {
   const paper = said.parentElement!
+  $('.cut', paper).hidden = !cut
   $('.line', paper).textContent = line
-  said.textContent = text
+  said.innerHTML = words(text)
   // A day prints a receipt every second: the paper would still be feeding when the next one came.
   if (tape.running === 'day') return
   paper.classList.remove('feed')
@@ -201,7 +208,7 @@ let stood = ''
 /** After anything happens in the session: its clock, the paper, and every control that shows how it stands. */
 function follow(): void {
   $('#clock').textContent = clock(e.now)
-  if (tape.told !== told) { told = tape.told; if (Date.now() - tipped > 1_500) hint(); if (told.say) print(told.say, told.line) }
+  if (tape.told !== told) { told = tape.told; if (Date.now() - tipped > 1_500) hint(); if (told.say) print(told.say, told.line, told.cut) }
   suggest()
   const now = JSON.stringify([e.model, e.effort, e.machine.store.get('settings')?.value, e.machine.read('~/.config/g-line/config.json')])
   if (now === stood) return
@@ -289,7 +296,7 @@ const SAYS: Record<string, (value: string) => string> = {
   theme: value => `Claude Code's ${value} theme. g-line has no colours of its own: it asks for "warning" or "success" and your theme decides.`,
   colours: value => `${value === '' ? 'Claude Code\'s usual colours' : value === '-daltonized' ? 'The colourblind-friendly theme' : 'Your terminal\'s own 16 colours'}. g-line has no colours of its own: it asks for "warning" or "success" and your theme decides.`,
   speed: value => (value === '0' ? 'The clock stands still until you do something.' : value === '1' ? 'Real time.' : `${value === '60' ? 'A minute' : 'Ten minutes'} every second. Watch the cache count down.`),
-  width: value => `${value} columns. ${wider()}`,
+  width: value => `${value} columns. ${phone.matches && Number(value) >= 80 ? 'Turn the phone sideways to read it. ' : ''}${wider()}`,
 }
 /** What a narrower or wider terminal changes, in the layout that is on. */
 const wider = () => ({ 2: 'What doesn\'t fit beside Claude Code\'s own hint moves to the row below, which becomes two or three when it must. A receipt that doesn\'t fit gets shorter. This paper always has the whole of it.',
@@ -308,23 +315,35 @@ for (const dial of $$('[data-dial]')) dial.addEventListener('change', event => {
   answer(SAYS[name]!(value))
 })
 
-const shown = async (c: number) => (await tape.footer(c)).map(row => row.map(part => part.t).join('')).join('\n')
+/** The figures under the prompt at a width, by name. */
+const figures = async (c: number) => new Map((await tape.footer(c)).flat().flatMap(part => (part.k ? [[part.k, part.t.trim()] as const] : [])))
+/** Switches that show nothing in this session as it stands: what has to be so first. */
+const UNSEEN: Record<string, () => string> = {
+  footer_labels: () => (standing(e).choice('lines') === '1' ? '' : 'Two lines are on now. Pick "one line" under Look and it shows.'),
+  short_hints: () => (standing(e).choice('lines') === '1' ? '' : 'Two lines are on now. Pick "one line" under Look and it shows.'),
+  roster: () => 'This session is alone here. Three of them run together under "Which agent is waiting for me?"',
+  roster_names: () => 'This session is alone here. Three of them run together under "Which agent is waiting for me?"',
+}
 for (const one of $$('[data-part]')) one.addEventListener('click', async () => {
   const part = PARTS.find(p => p.key === one.dataset.part)!
   const on = one.getAttribute('aria-checked') !== 'true'
   touched = true
   one.setAttribute('aria-checked', String(on))
   tape.rush = true
-  const [here, whole] = [await shown(tape.columns), await shown(320)]
+  const before = await figures(320)
   await tape.change(engine => flip(engine, part.key, on))
   // A part that only shows where there is room for it: said, so that a switch never seems to do nothing.
-  const [next, wider] = [await shown(tape.columns), await shown(320)]
-  const figures = (text: string) => text.split(/ · |\n/).map(one => one.trim())
-  const added = on && here === next && whole !== wider ? figures(wider).filter(one => !figures(whole).includes(one)).join(' · ') : ''
+  const [here, wide] = [await figures(tape.columns), await figures(320)]
+  const added = on ? [...wide].flatMap(([name, text]) => (before.has(name) || here.has(name) ? [] : [text])).join(' · ') : ''
   const lead = on ? 'On' : 'Off'
   const room = added ? ` There's no room for it at ${tape.columns} columns, where the figures you need most come first. ${phone.matches ? 'Pick more columns under Look and it appears.' : 'Drag the yellow handle wider and it appears.'}` : ''
   if (room) answer(`${part.label}, on.${room}`, added)
-  else { hint(); print(`${part.label}, ${lead.toLowerCase()}. ${part.help}`) }
+  else {
+    const unseen = (on && UNSEEN[part.key]?.()) || ''
+    const text = `${part.label}, ${lead.toLowerCase()}. ${part.help} ${unseen}`.trim()
+    if (unseen) answer(text)
+    else { hint(); print(text) }
+  }
 })
 
 for (const tab of $$<HTMLButtonElement>('[data-tab]')) tab.addEventListener('click', () => {
@@ -505,6 +524,7 @@ for (const one of $$<HTMLButtonElement>('[data-case]')) one.addEventListener('cl
   slip.className = 'strip'
   slip.innerHTML = `${rowsHtml([line])}<p>${esc(told.say)}</p>`
   roll.prepend(slip)
+  slip.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' })
   while (roll.children.length > 4) roll.lastElementChild!.remove()
   one.disabled = false
 })
@@ -736,6 +756,24 @@ $('[data-close]').addEventListener('click', () => dialog.close())
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close() })
 press1($('#history'), 'dashboard', () => tape.run('/g-line dashboard'))
 
+// The pictures, one at a time and large enough to read, with the names of all of them beside it.
+const gallery = $('.shots')
+const figured = $$('figure', gallery)
+const names = document.createElement('div')
+names.className = 'names'
+const pick = (n: number) => {
+  figured.forEach((one, i) => one.classList.toggle('on', i === n))
+  ;[...names.children].forEach((one, i) => one.setAttribute('aria-pressed', String(i === n)))
+}
+names.append(...figured.map((one, i) => {
+  const key = Object.assign(document.createElement('button'), { type: 'button', textContent: $('figcaption b', one).textContent })
+  key.addEventListener('click', () => pick(i))
+  return key
+}))
+gallery.append(names)
+gallery.classList.add('picker')
+pick(0)
+
 // A picture, large enough to read: on a phone it scrolls sideways.
 const photo = $<HTMLDialogElement>('#shot')
 const photos = $$<HTMLAnchorElement>('.shots a')
@@ -746,8 +784,9 @@ function showShot(n: number): void {
   const img = $<HTMLImageElement>('img', photo)
   img.src = photos[shot]!.href
   img.alt = from.alt
-  $('[data-shot-name]').textContent = `${shot + 1}/${photos.length} ${photos[shot]!.parentElement!.querySelector('figcaption')!.textContent}`
+  $('[data-shot-name]').textContent = `${shot + 1}/${photos.length} ${photos[shot]!.parentElement!.querySelector('figcaption b')!.textContent}`
   if (!photo.open) photo.showModal()
+  pick(shot)
   img.parentElement!.scrollTo(0, 0)
 }
 photos.forEach((one, i) => one.addEventListener('click', event => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); showShot(i) }))
@@ -785,17 +824,19 @@ weeks()
 for (const name of Object.keys(DRAWS)) if ($(`[data-line="${name}"]`)) strip(name, c => DRAWS[name]!(c, at))
 void tape.open().then(() => {
   told = tape.told
+  up = true
+  root.classList.add('ready')
   measure()
   follow()
   let was = innerWidth
   addEventListener('resize', () => { if (innerWidth !== was || !phone.matches) { was = innerWidth; all() } })
-  root.classList.add('ready')
-  // The terminal plays one turn by itself, once it can be seen, unless the reader got there first.
-  if (!still) new IntersectionObserver((seen, watch) => {
+  // The turn that pays for an hour away runs by itself as the terminal comes into view, and stays there.
+  const arrive = () => { if (!touched) void tape.comeback().then(suggest) }
+  if (still) arrive()
+  else new IntersectionObserver((seen, watch) => {
     if (!seen.some(one => one.isIntersecting)) return
     watch.disconnect()
-    // Long enough to have read what the turn on it cost.
-    setTimeout(() => { if (!touched && !tape.running) play('turn') }, 6_000)
+    setTimeout(arrive, 900)
   }, { threshold: 0.4 }).observe(box)
 })
 

@@ -26,7 +26,7 @@ export async function figuresHtml(put: (name: string, data: Uint8Array) => Promi
     const data = await Bun.file(new URL(`../../docs/${name}`, import.meta.url)).bytes()
     const [width, height] = size(data, name)
     const src = await put(name, data)
-    return `<figure><a href="${src}"><img src="${src}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${esc(alt)}"></a><figcaption>${esc(title)}</figcaption></figure>`
+    return `<figure><a href="${src}"><img src="${src}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${esc(alt)}"></a><figcaption><b>${esc(title)}</b> <span>${esc(alt)}</span></figcaption></figure>`
   }))
   return figures.join('')
 }

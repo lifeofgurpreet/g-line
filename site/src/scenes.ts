@@ -8,7 +8,7 @@ import type { Line } from './screen'
 
 export type Stage = Pick<Options, 'now' | 'zone' | 'locale' | 'hold' | 'changed' | 'breathe'> & { mod: Mod }
 
-export const main = (stage: Stage, host?: Host) => answering(new Tape({ ...stage, history: true, shown: 'cold', id: 'tide', host }))
+export const main = (stage: Stage, host?: Host) => answering(new Tape({ ...stage, history: true, shown: 'away', id: 'tide', host }))
 
 /** The person's own commands, which config.json may name. */
 function answering(tape: Tape): Tape {

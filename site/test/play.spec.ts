@@ -360,6 +360,7 @@ test('the key reads right in every layout and state: no half sentences, and the 
   for (const lines of ['2', '1']) {
     const tape = await main(stage()).open()
     const means = async () => (await crib(tape, 120)).map(row => `${row.shown} | ${row.means}`).join('\n')
+    await tape.comeback()
     await tape.run(`/g-line set lines ${lines}`)
     expect(await means()).toMatch(/Reply within 59 minutes .*\n.*33% of your 5-hour limit is used\. It starts again (at 17:07|in 2 hours 4\d minutes)\.\n.*comes back Fri 16:00\./)
     await tape.wait(56 * 60)
@@ -405,22 +406,55 @@ test('a turn that leaves an agent at work closes the way Claude Code closes it',
   expect(seen.join('\n')).not.toMatch(/done .*Waiting for/)
 })
 
-test('the page opens on the turn after lunch: what it cost and why, and the next one shows what it costs warm', async () => {
+test('the page opens 70 minutes after a turn; one small question then costs several times the bigger job before it', async () => {
   const notes: string[] = []
   const tape = await main(stage(), { notify: note => notes.push(note) }).open()
-  expect(tape.told.line).toMatch(/^cache cold · rebuilt 15\dk · keep-warm not set · API \$1\.\d\d · \d+x recent$/)
-  expect(tape.told.say).toMatch(/70 minutes away.*for an hour.*15\dk tokens.*about \d\d cents/)
-  expect(await text(tape, 56, 12)).toMatch(/cache cold · \$1\.\d\d/)
+  tape.columns = 56
+  expect(tape.told).toEqual({ say: expect.stringMatching(/^You are back after 70 minutes\. The cache has gone cold/) })
+  expect(await text(tape, 120)).toMatch(/cache cold, next turn rebuilds 15\dk/)
   // What happened before the visitor came is over: no notification, no toast.
   expect(notes).toEqual([])
   expect(tape.toast).toBeUndefined()
+  await tape.comeback()
+  expect(tape.told.line).toMatch(/^cache cold · rebuilt 15\dk · keep-warm not set · API \$1\.\d\d · \d+x recent$/)
+  expect(tape.told.say).toMatch(/^One small question cost \$1\.\d\d\. The bigger job before it cost \$0\.1\d\..*70 minutes.*for an hour.*15\dk tokens/)
+  // Both receipts on a phone's first screen, and the paper says that it holds more than the screen does.
+  expect(await text(tape, 56, 15)).toMatch(/API \$0\.1\d[^]*cache cold · (API )?\$1\.\d\d/)
+  expect(tape.told.cut).toBe(true)
   await tape.play('turn')
-  expect(tape.told.say).toMatch(/with the cache warm again: \$0\.1\d after \$1\.\d\d\. On a flat plan nobody bills you/)
+  expect(tape.told.say).toMatch(/^With the cache warm again, a whole job costs \$0\.1\d, not \$1\.\d\d\. On a flat plan nobody bills you/)
   expect(receiptCrib('cache cold · rebuilt 153k · keep-warm not set · API $1.37 · 10x recent · acct Δ 5h ~+1%').map(row => row.shown)).toHaveLength(6)
+})
+
+test('the paper says it holds the whole receipt only where the screen shows less of it', async () => {
+  const tape = await main(stage()).open()
+  tape.columns = 200
+  await tape.comeback()
+  expect(tape.told.cut).toBe(false)
+  tape.columns = 46
+  await tape.play('agents')
+  expect(tape.told.cut).toBe(true)
+})
+
+test('a session is as old as the audit says, and its cold turns have their reasons', async () => {
+  const tape = await main(stage()).open()
+  const usage = await tape.engine.$.session.usage()
+  expect(tape.engine.now - usage.startedAt).toBeGreaterThan(70 * 60_000)
+  const days = tape.engine.kept<Record<string, { colds?: number; coldWhy?: Record<string, number> }>>('days') ?? {}
+  for (const day of Object.values(days)) if (day.colds) expect(Object.values(day.coldWhy ?? {}).reduce((t, n) => t + n, 0)).toBe(day.colds)
+})
+
+test('what people ask about limits gets an answer about limits', async () => {
+  const tape = await main(stage()).open()
+  for (const [ask, answer] of [['why is my weekly limit going so fast?', /acct Δ/], ['what eats my limits?', /acct Δ/], ['when does my limit reset?', /two limits/]] as const) {
+    await tape.enter(ask)
+    expect(tape.told.say).toMatch(answer)
+  }
 })
 
 test('the long day counts what its receipts say, and the card never has fewer', async () => {
   const tape = await main(stage()).open()
+  await tape.comeback()
   await tape.play('day')
   const colds = Number(/(\d+) of them rebuilt/.exec(tape.told.say)?.[1])
   const closes = tape.entries.filter(entry => entry.kind === 'close').length

@@ -33,7 +33,7 @@
 <main>
 <section class="hero">
   <h1><span>A receipt on every Claude Code turn.</span></h1>
-  <p class="lede">What each turn cost, and why<span class="long">, on the line where it ended. Cache, context and limits under the prompt</span>.<span class="brief"> Free, and nothing leaves your machine.</span></p>
+  <p class="lede">Which turns eat your limits, what each one cost, and why.<span class="long"> Your cache, context and limits under the prompt.</span><span class="brief"> Free, and nothing leaves your machine.</span></p>
   <div class="get">
     <div class="cmd">
       <code>{{command.html}}</code>
@@ -65,7 +65,7 @@
       <button type="button" data-act="agents"><kbd>5</kbd><span>Send agents</span></button>
       <button type="button" data-act="day"><kbd>6</kbd><span>Run a whole day</span></button>
     </div>
-    <div class="slip" role="status" aria-live="polite"><div class="print"><p class="line">{{printed}}</p><p id="said">{{said}}</p></div></div>
+    <div class="slip" role="status" aria-live="polite"><div class="print"><p class="cut" hidden>The whole receipt (this screen shows part):</p><p class="line">{{printed}}</p><p id="said">{{said}}</p></div></div>
     <div class="tabs" role="tablist" aria-label="Controls">
       <button type="button" role="tab" data-tab="read" aria-selected="true">Read</button>
       <button type="button" role="tab" data-tab="type" aria-selected="false">Type</button>
@@ -102,7 +102,7 @@
 
 <div class="paper">
   <p class="hint">Everything g-line draws up there is drawn by the plugin itself, the same file you'd install. Only the Claude Code around it is made up. Below, one question at a time:</p>
-  <nav class="jump" aria-label="On this page"><a href="#why">Why a turn costs so much</a><a href="#seen">Real screenshots</a><a href="#warm">Keeping the cache warm</a><a href="#friday">Lasting the week</a><a href="#waiting">Who is waiting</a><a href="#guard">Stopping in time</a><a href="#news">News while you wait</a><a href="#yours">Making it yours</a><a href="#history">Two weeks on one page</a><a href="#private">What leaves the machine</a><a href="#compare">The others</a><a href="#install">Install</a></nav>
+  <nav class="jump" aria-label="On this page"><a href="#why">Why a turn costs so much</a><a href="#friday">Lasting the week</a><a href="#seen">Real screenshots</a><a href="#warm">Keeping the cache warm</a><a href="#waiting">Who is waiting</a><a href="#guard">Stopping in time</a><a href="#news">News while you wait</a><a href="#yours">Making it yours</a><a href="#history">Two weeks on one page</a><a href="#private">What leaves the machine</a><a href="#compare">The others</a><a href="#install">Install</a></nav>
 
   <section id="why">
     <h2><span>Why did that turn cost so much?</span></h2>
@@ -123,9 +123,21 @@
     <p class="fine">API prices from Anthropic's list, checked {{checked}}. On a subscription nobody bills you this amount, but it still shows you which turns were the big ones.</p>
   </section>
 
+  <section id="friday" class="lastroll">
+    <h2><span>Will I run out before Friday?</span></h2>
+    <p>Drag how much of the week you've used. g-line takes your rate so far and says when the week's limit will be used up, next to when it comes back. The <code>~</code> means it's a projection.</p>
+    <form class="till" data-week>
+      <label><span>Used so far this week</span><output data-out="used">68%</output>
+        <input type="range" name="used" aria-label="Used so far this week, in percent" min="10" max="99" value="68"></label>
+    </form>
+    <div class="week" data-chart>{{week}}</div>
+    <div class="drawn" data-line="week">{{line.week}}</div>
+    <p>The 5-hour window works the same way, with the time on your own clock.</p>
+  </section>
+
   <section id="seen">
     <h2><span>What does it look like for real?</span></h2>
-    <p>These are captures of real Claude Code sessions, not drawings.</p>
+    <p>These are captures of real Claude Code sessions, not drawings. Pick one, and press it to see it larger.</p>
     <div class="shots" tabindex="0" aria-label="Pictures of g-line in Claude Code">{{shots}}</div>
   </section>
 
@@ -143,18 +155,6 @@
       <div class="chips"><button type="button" data-do="wait">Wait 20 minutes</button><button type="button" data-do="reply">Reply</button><label class="switch"><input type="checkbox" data-do="keep"><span>Keep-warm</span></label></div>
       <p class="word" aria-live="polite">Nothing has happened yet: wait an hour and see.</p></div>
     <p>If you resume an old conversation, line 2 says how its cache stands before you spend anything. Past 200k tokens Claude Code may also compact an idle conversation on its own, shortly before the hour is up. g-line's warning mentions that once it has seen it happen on your account.</p>
-  </section>
-
-  <section id="friday" class="lastroll">
-    <h2><span>Will I run out before Friday?</span></h2>
-    <p>Drag how much of the week you've used. Line 2 takes your rate so far and says when the window fills, next to when it comes back. The <code>~</code> means it's a projection.</p>
-    <form class="till" data-week>
-      <label><span>Used so far this week</span><output data-out="used">68%</output>
-        <input type="range" name="used" aria-label="Used so far this week, in percent" min="10" max="99" value="68"></label>
-    </form>
-    <div class="week" data-chart>{{week}}</div>
-    <div class="drawn" data-line="week">{{line.week}}</div>
-    <p>The 5-hour window works the same way, with the time on your own clock.</p>
   </section>
 
   <section id="waiting" data-more="Watch three sessions">
@@ -267,6 +267,7 @@
     <dl class="facts">
       <div><dt>Needs</dt><dd>Claude Code 2.1.293 or later. <code class="nb">claude --version</code> tells you, <code>claude update</code> gets it.</dd></div>
       <div><dt>From a shell</dt><dd><code>claude plugin marketplace add lifeofgurpreet/g-line</code> and then <code>claude plugin install g-line@g-line</code></dd></div>
+      <div><dt>For a team</dt><dd>At step 2 pick "Install for all collaborators" and commit <code>.claude/settings.json</code>. Everyone else adds the marketplace, then runs <code>claude plugin install g-line@g-line --scope project</code> once. Each person sees their own figures only: nothing is gathered for the team.</dd></div>
       <div><dt>Settings</dt><dd><code>/g-line settings</code></dd></div>
       <div><dt>Remove</dt><dd><code>/plugin uninstall g-line</code></dd></div>
       <div><dt>Costs</dt><dd>Nothing. MIT licence. It spends none of your tokens unless you turn on an option that does, such as keep-warm.</dd></div>

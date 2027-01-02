@@ -1,6 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 import type { On } from 'claude-code'
 
+import { width } from '../hooks/core'
 import { accountSegment, inline, joined, tailRoom } from '../hooks/inline'
 
 const NOW = 1_760_000_000
@@ -146,5 +147,12 @@ test('the account folds in last, as just the address, and drops before the limit
   expect(tight).not.toMatch(/space@/)
   expect(tight).toMatch(/5h 1%/)
   expect(inline(p, o, undefined, 3)).toEqual([])
+  // However little room there is, a figure is whole or absent.
+  const whole = new Set(joined(inline(p, o, undefined, 400)).split(' · '))
+  for (let room = 3; room < 120; room++) for (const one of inline(p, o, undefined, room)) {
+    expect(width(one.text)).toBeLessThanOrEqual(Math.max(room, 0))
+    expect([room, one.text, /…$/.test(one.text)]).toEqual([room, one.text, false])
+  }
+  expect(whole.size).toBeGreaterThan(2)
   expect(joined(inline(p, o))).not.toMatch(/@/)
 })

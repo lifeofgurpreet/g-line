@@ -99,7 +99,15 @@ export function inline(p: Payload, o: Options, account?: string | null, room?: n
   const extra = accountSegment(account)
   if (extra) items.push(extra)
   if (!items.length || (room !== undefined && room < 4)) return []
-  return fit(items, room)
+  const placed = fit(items, room)
+  const [only] = placed
+  if (room === undefined || placed.length !== 1 || !only || items.some(item => item.key === only.key && item.forms.includes(only.text))) return placed
+  // One figure was left and it was cut (`cache…`): the most important one that fits whole says more, and nothing says more than half.
+  for (const item of [...items].sort((a, b) => b.priority - a.priority)) {
+    const text = item.forms.find(form => width(form) <= room)
+    if (text) return [{ key: item.key, text, tone: item.tone }]
+  }
+  return []
 }
 
 /** Columns to keep free for the footer's mode labels at the right of the hint row, with a clear gap before them. */

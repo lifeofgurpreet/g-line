@@ -16,6 +16,10 @@ To install, type at the prompt of Claude Code 2.1.293 or later:
 Answer `y` to add the marketplace. It starts at once, with no restart.
 `/plugin uninstall g-line` removes it.
 
+For a team, pick "Install for all collaborators" when it asks, and commit `.claude/settings.json`. Everyone else
+adds the marketplace, then runs `claude plugin install g-line@g-line --scope project` once in their clone. Each
+person sees their own figures only.
+
 ![A real Claude Code session, sped up. The cache has gone cold after an hour away, and a one-line edit closes with "cache cold · rebuilt 81k · keep-warm not set · API $0.71". Under the prompt "cache warm ~59m (109k)" then counts down for an hour until it reads "cache cold, next turn rebuilds 109k"](docs/demo.gif)
 
 A real session, sped up. After an hour away, a one-line edit cost $0.71 at API prices, because the cache had

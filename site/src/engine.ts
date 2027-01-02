@@ -142,12 +142,12 @@ export class Engine {
   private pending = new Set<Promise<unknown>>()
   readonly $: Record<string, any>
 
-  private readonly began: number
+  private began: number
   constructor(mod: Mod, public now: number, readonly zone: string, readonly machine = new Machine(), readonly host: Host = {}, id = 'tide') {
     this.id = id
     this.ctx = 148_200
     this.env = { HOME: machine.home, TERM: 'xterm-256color', TERM_PROGRAM: 'iTerm.app', TERM_PROGRAM_VERSION: '3.5.0', LC_TERMINAL: 'iTerm2' }
-    this.began = now - 3_600_000
+    this.began = now
     this.fiveResets = now + (2 * 3600 + 47 * 60) * 1000
     this.weekResets = now + 3 * 86_400_000
     this.$ = this.calls()
@@ -194,6 +194,7 @@ export class Engine {
   kept<T>(key: string): T | undefined { return this.state.get(`g-line/${key}`)?.value as T | undefined }
 
   async start(): Promise<void> {
+    this.began = this.now
     await this.send('session.start', { cwd: `/home/you/${this.folder}`, surface: 'terminal', isInteractive: true }, e => ({ cwd: e.cwd }))
     await settle()
   }
