@@ -39,7 +39,7 @@ test('the adaptive receipt stays quiet on an ordinary turn and leads with what w
   expect(texts(quiet)).toEqual(['API $0.38', 'cache read 94%'])
   // A big context jump leads, loud, then the cost.
   const jump = { ...quiet, context: 84_000, cacheWrite: 84_000, cost: 1.42 }
-  expect(adaptiveParts(jump)).toEqual([{ tone: 'accent', text: '+84k context' }, { text: 'API $1.42' }])
+  expect(adaptiveParts(jump)).toEqual([{ tone: 'accent', text: '+84k context' }, { text: 'API $1.42', least: '$1.42' }])
   // Under 8k (or 2% of a big window) is no jump.
   expect(texts({ ...quiet, context: 7999 })).toEqual(['API $0.38', 'cache read 94%'])
   expect(texts({ ...quiet, context: 15_000, window: 1_000_000 })).toEqual(['API $0.38', 'cache read 94%'])
@@ -58,7 +58,7 @@ test('the adaptive receipt stays quiet on an ordinary turn and leads with what w
   expect(texts({ ...jump, overlap: true })).toEqual(['+84k context'])
   expect(texts({ ...quiet, overlap: true })).toEqual(['cache read 94%'])
   // A cost several times the recent median says so, after the cost.
-  expect(adaptiveParts({ ...quiet, cost: 1.42, ratio: 4.1 })).toEqual([{ text: 'API $1.42' }, { tone: 'accent', text: '4x recent' }])
+  expect(adaptiveParts({ ...quiet, cost: 1.42, ratio: 4.1 })).toEqual([{ text: 'API $1.42', least: '$1.42' }, { tone: 'accent', text: '4x recent' }])
   expect(texts({ ...jump, ratio: 4.1 })).toEqual(['+84k context', 'API $1.42', '4x recent'])
   // Narrow rows drop the supporting facts first and keep the lead.
   expect(receiptText(jump, 'adaptive', 17)).toBe(' · +84k context')
@@ -77,9 +77,13 @@ test('a cold turn says what it cost at every width: the reason goes first, then 
     ' · cache cold · rebuilt 155k · API $1.39 · 7x recent',
     ' · cache cold · rebuilt 155k · API $1.39',
     ' · cache cold · API $1.39',
+    ' · cache cold · $1.39',
     ' · API $1.39',
+    ' · $1.39',
     '',
   ])
+  // A terminal of 54 columns says why, not only how much.
+  expect(at(cold, 54 - turnLineWidth('Cooked', 9000, '11:10 AM') - 1)).toBe(' · cache cold · $1.39')
   // The price needs twelve columns: a 50-column terminal has them after `✻ Cooked for 9s · done 6:04 PM`.
   expect(at(cold, 12)).toBe(' · API $1.39')
   expect(at(cold, 50 - turnLineWidth('Cooked', 9000, '6:04 PM') - 1)).toBe(' · API $1.39')

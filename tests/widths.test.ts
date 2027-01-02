@@ -126,7 +126,8 @@ test('the matrix, as the person sees it on a phone, a herdr pane and a desktop',
     'Opus 5.5 xhigh · cache warm ~59m (191k) · 5h resets in 8h 45m (21:45 UTC+11) · main*',
     'wk resets in 2d 9h (Fri 22:00) · me@example.com · agents 4 · 3 others',
   ] }))
-  expect(lines(calm, 120)).toEqual(expect.objectContaining({ now: 'ctx 17% · 5h 3% · wk 30%', rows: [
+  // One row holds every figure the person needs; the rest is at the end of line 1, where it used to be left out.
+  expect(lines(calm, 120)).toEqual(expect.objectContaining({ now: 'ctx 17% · 5h 3% · wk 30% · agents 4 (2 Explore) · main* · 3 others', rows: [
     'Opus 5.5 xhigh · cache ~59m (191k) · 5h resets in 8h 45m (21:45) · wk resets in 2d 9h (Fri 22:00) · me@example.com',
   ] }))
 })

@@ -653,7 +653,7 @@ test('/g-line set all on turns every toggle on; reset clears the choices', { tim
   on('http.fetch', () => ({ value: { status: 200, ok: true, headers: {}, text: '{"schema":1,"items":[]}' } }) as never)
   await start($)
   await $.command.run({ command: 'g-line', args: 'set all on' } as never)
-  expect(store.settings).toEqual({ spinner: true, footer_labels: true, short_hints: true, git: true, roster: true, toasts: true,
+  expect(store.settings).toEqual({ spinner: true, footer_labels: true, short_hints: true, git: true, roster: true, roster_names: true, toasts: true,
     notify: { cache: true, reset: true, long_turn: true, agents: true }, pulse: true, coach: true, claude_reads: true, export_state: true })
   await $.command.run({ command: 'g-line', args: 'reset' } as never)
   expect(store.settings).toEqual({})

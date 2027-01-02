@@ -27,6 +27,23 @@ test('the deck: gauges on line 1, the model with its effort, the cache and the t
   expect(d.next.find(part => part.key === 'seven_day_next')?.tone).toBe('warn')
 })
 
+test('what line 2 has no room for goes to the end of line 1, the most important first, and nothing of line 1 moves for it', async () => {
+  const extras = [{ key: 'agents', priority: 68, forms: ['agents 3 running', 'agents 3', 'ag 3'] }, { key: 'git', priority: 40, forms: ['a-long-branch-name'] }]
+  const at = (now: number, next: number) => { const d = deck(P, O, { now, next, rows: 1 }, extras); return [d.now, d.next].map(joined) }
+  const own = 'ctx 4% · 5h 1% · wk 79%!'
+  const [above, below = ''] = at(80, 200)
+  expect(above).toBe(own)
+  expect(below).toMatch(/ · agents 3 running · a-long-branch-name$/)
+  const full = below.replace(/ · agents.*$/, '')
+  // Line 2 holds neither: line 1 takes both, or the agents alone, or in fewer letters, or nothing.
+  expect(at(80, full.length)).toEqual([`${own} · agents 3 running · a-long-branch-name`, full])
+  expect(at(own.length + 19, full.length)[0]).toBe(`${own} · agents 3 running`)
+  expect(at(own.length + 11, full.length)[0]).toBe(`${own} · agents 3`)
+  expect(at(own.length, full.length)[0]).toBe(own)
+  // One of line 1's own figures had to go down: nothing comes up.
+  expect(at(20, full.length)[0]).not.toMatch(/agents|branch/)
+})
+
 test('narrow: line 2 takes another row before a needed figure loses a part; on one row only, the warning keeps its projection', async () => {
   const d = deck(P, O, { now: 30, next: nextRoom(80), rows: nextRows(80) }, [{ key: 'today', priority: 50, forms: ['today $4.63'] }])
   expect(joined(d.now)).toBe('ctx 4% · 5h 1% · wk 79%!')

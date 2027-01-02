@@ -12,7 +12,8 @@ coding agents and for people.
    row the mod draws directly under it (`lines: 2`, the default). Only where one row can't
    hold the figures the person needs (`keep`: model, context, cache, each window's percent and
    timing with its clock time, the account) does line 2 take more rows, up to three (four
-   under 50 columns), and Pulse's row gives way to them first (`nextRows`, `fitRows`). With
+   under 50 columns), and Pulse's row gives way to them first (`nextRows`, `fitRows`). What line 2 has no room for (agents, the branch, today) goes to the end of line 1 when it has
+   room (`spill`). With
    `lines: 1` it's the hint line alone; with `lines: receipts`, no footer at all. Never draw
    in `AbovePrompt`, and never open a pane the person didn't ask for.
 2. **Write on the line where the thing happened.** A turn's facts go on that turn's closing
@@ -48,7 +49,7 @@ coding agents and for people.
    show it without a word about its age; the pane says so. The person's own `notices_command` (opt-in) is run the same way, every few minutes, and only its cleaned text is shown; g-line never acts on a notice. Keep-warm's re-read (rule 5's guard) is Claude Code's own request through
    `$.model.fork`, made only when the person configured it.
 4. **Private by default.** No account, email, branch, path or repository name shows unless
-   configured (`account_command`, `git: true`); the one exception is the branch, in the pane the person opens. The share card leaves all of them out.
+   configured (`account_command`, `git: true`, `roster_names: true` for the folder's name); the one exception is the branch, in the pane the person opens. The share card leaves all of them out.
    Notifications don't carry agent descriptions unless `notify.agents` is on.
 5. **Observe; steer only by the person's own rules, and say so.** Tool calls are observed
    (`await next(e)`), never gated or rewritten. The coach speaks in its heads-up (it names a command, and puts nothing in the prompt box),
@@ -96,7 +97,7 @@ coding agents and for people.
 | `hooks/settings.ts` | Pure: the settings table (`SETTINGS`), defaults, `merge`, origins, and `/g-line`'s argument parser. Add a setting here and it gets a toggle, a command name and an origin |
 | `hooks/guard.ts` | Pure: the guard's rules (`parseGuard`, `evaluate` with thresholds, paced weeks (`pace`, `paceRead`, `paceCalendar`), hysteresis, accounts, hours, `whyLines`, `epochOf`), what it may change (`cappedEffort`, `agentModel`), what it says, `simulated` readings, and keep-warm's limits (`warmDue`, `readBack`, the per-account lease) |
 | `hooks/notices.ts` | Pure: `notices_command`'s output (`parseNotices`, cleaned like Pulse's feed), the toast cadence (`toastsDue`) and line 2's marker (`noticeSegment`, kept at every width) |
-| `hooks/roster.ts` | Pure: the other sessions on this machine from their heartbeats in the store (`rosterOf`), line 2's `2 others · 1 waiting`, the pane's rows |
+| `hooks/roster.ts` | Pure: the other sessions on this machine from their heartbeats in the store (`rosterOf`), line 2's `2 others · 1 waiting` (by folder name with `roster_names`), the pane's rows |
 | `hooks/pulse.ts` | Pure: Pulse feed parsing, cleaning (escapes, controls, https only), the spinner ticker, the row under the prompt, the reader's paging, the cycle's rules (`pickNext`), and Claude Code's own rule for drawing links (`linksDrawn`) |
 | `tools/pulse/build_pulse.py` | Maintainer tooling, not the mod: builds the Pulse feed and pushes it to the `pulse` branch |
 | `README.md` | The whole guide on one page: every figure, the pane, the settings, what g-line reads and runs, the comparison. Add to it; don't move its parts behind links |

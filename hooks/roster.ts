@@ -26,6 +26,14 @@ export type RosterEntry = {
   effort?: string
   /** The `account_command` reading, only where the person configured one. */
   account?: string
+  /** The name of the folder it was started in, only where the person turned `roster_names` on. */
+  name?: string
+}
+
+/** A folder's own name, fit for a line: its path's last part, without control characters, cut at 24. */
+export function folderName(path: string | undefined): string | undefined {
+  const last = (path ?? '').split(/[\\/]/).filter(Boolean).at(-1)?.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').trim()
+  return last ? (last.length > 24 ? `${last.slice(0, 23)}…` : last) : undefined
 }
 
 /** A session that hasn't written for this long is gone (it ended, or its machine slept). */
@@ -50,6 +58,7 @@ export function rosterOf(entries: readonly { key: string; value: unknown }[], no
       ...(typeof v.model === 'string' ? { model: v.model.slice(0, 40) } : {}),
       ...(typeof v.effort === 'string' ? { effort: v.effort.slice(0, 16) } : {}),
       ...(typeof v.account === 'string' ? { account: v.account.slice(0, 120) } : {}),
+      ...(typeof v.name === 'string' && folderName(v.name) ? { name: folderName(v.name) } : {}),
     })
   }
   return out.sort((a, b) => b.at - a.at)
@@ -70,12 +79,14 @@ export function staleRosterKeys(entries: readonly { key: string; value: unknown 
       && nowMs - (value as { at: number }).at < ROSTER_KEEP_MS)).map(({ key }) => key)
 }
 
-/** Line 2's `2 others · 1 waiting`: only when there are others; the waiting count is amber. */
+/** Line 2's `2 others · 1 waiting`: only when there are others; the waiting count is amber. One or two that wait go by name where they have one. */
 export function othersSegment(others: readonly RosterEntry[]): Segment | undefined {
   if (!others.length) return undefined
-  const waiting = others.filter(o => o.state === 'waiting').length
+  const asking = others.filter(o => o.state === 'waiting')
+  const waiting = asking.length
   const n = `${others.length} ${others.length === 1 ? 'other' : 'others'}`
-  if (waiting) return { key: 'others', priority: 38, tone: 'warn', forms: [`${n} · ${waiting} waiting`, `${waiting} waiting`] }
+  const names = waiting <= 2 && asking.every(o => o.name) ? `${asking.map(o => o.name).sort().join(', ')} waiting` : undefined
+  if (waiting) return { key: 'others', priority: 38, tone: 'warn', keep: 1, forms: [...(names ? [`${n} · ${names}`, names] : [`${n} · ${waiting} waiting`]), `${waiting} waiting`] }
   return { key: 'others', priority: 30, forms: [n] }
 }
 
@@ -132,13 +143,13 @@ export function bankedSegment(b: Banked | undefined, nowSeconds: number): Segmen
 /** How long, in line 2's spelling: `8h 45m`, `1d 2h`. */
 const ago = (ms: number) => duration(ms / 1000)
 
-/** One pane row per session: what it's doing and for how long, its context, its cache, its model and effort, and account. */
+/** One pane row per session: its name where it has one, what it's doing and for how long, its context, its cache, its model and effort, and account. */
 export function rosterRow(e: RosterEntry, nowMs: number, mine: boolean): string {
   const what = e.state === 'waiting' ? `waiting on you ${ago(nowMs - e.since)}` : `${e.state} ${ago(nowMs - e.since)}`
   const cache = e.cacheUntil !== undefined
     ? e.cacheUntil * 1000 > nowMs ? `cache ~${ago(e.cacheUntil * 1000 - nowMs)}` : 'cache cold' : ''
   const model = [e.model, e.effort].filter(Boolean).join(' ')
-  return [mine ? `${what} (this one)` : what, e.ctx !== undefined ? `ctx ${Math.round(e.ctx)}%` : '', cache, model, e.account ?? '']
+  return [e.name ?? '', mine ? `${what} (this one)` : what, e.ctx !== undefined ? `ctx ${Math.round(e.ctx)}%` : '', cache, model, e.account ?? '']
     .filter(Boolean).join(' · ')
 }
 

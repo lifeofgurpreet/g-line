@@ -71,7 +71,7 @@ test('cadence: a warn toast once, again after the repeat hours; an urgent one at
 
 test('the marker counts warn and urgent notices only, red for urgent and amber for warn', () => {
   const list = parseNotices(out({ id: 'w', level: 'warn', text: 'w' }, { id: 'i', level: 'info', text: 'i' }), NOW)
-  expect(noticeSegment(list)).toMatchObject({ tone: 'warn', forms: ['⚠ 1 · /g-line notices', '⚠ 1 notices', '⚠ 1'], keep: 2, priority: 60 })
+  expect(noticeSegment(list)).toMatchObject({ tone: 'warn', forms: ['⚠ 1 · /g-line notices', '⚠ 1 notice', '⚠ 1'], keep: 2, priority: 60 })
   expect(noticeSegment(parseNotices(out({ id: 'i', level: 'info', text: 'i' }), NOW))).toBeUndefined()
   const both = parseNotices(out({ id: 'w', level: 'warn', text: 'w' }, { id: 'u', level: 'urgent', text: 'u' }), NOW)
   expect(noticeSegment(both)).toMatchObject({ tone: 'bad', forms: ['⚠ 2 · /g-line notices', '⚠ 2 notices', '⚠ 2'] })

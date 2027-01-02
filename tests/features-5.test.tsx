@@ -103,6 +103,15 @@ test('the roster: line 2 counts the other sessions on this machine and which wai
   expect(await pane.find({ type: 'Text', text: 'Sessions on this machine' })).toBeDefined()
   expect(await pane.find({ type: 'Text', text: /^waiting on you 1m · Opus 5\.5$/ })).toBeDefined()
   await pane.unmount()
+  // A folder's name goes to the others only where the person turned that on; then line 2 says which one waits.
+  expect(Object.keys(kept['s:session-1'] as object)).not.toContain('name')
+  await $.command.run({ command: 'g-line', args: 'set session names on' } as never)
+  const now = w.clock.now() + 15_000
+  kept['s:other-1'] = { at: now, state: 'waiting', since: now - 60_000, name: 'harbour' }
+  kept['s:other-2'] = { at: now, state: 'working', since: now, name: 'tides' }
+  await w.clock.advance(15_000)
+  expect(kept['s:session-1']).toEqual(expect.objectContaining({ name: 'work' }))
+  expect(await line2()).toBe('2 others · harbour waiting')
   // Turned off, line 2 says nothing of them.
   await $.command.run({ command: 'g-line', args: 'set roster off' } as never)
   expect(await line2()).toBeUndefined()
@@ -366,6 +375,19 @@ test('0.12.0: a paced week holds a prompt ahead of pace, says so in plain words,
   expect(refused.drop).toMatch(/^g-line held this: ahead of pace: 60% of the week used, 31% allowed by now\./)
   await $.command.run({ command: 'g-line', args: 'guard why' } as never)
   expect(w.toasts.some(t => t.startsWith('g-line guard: Held: new prompts stop. The hold lifts about '))).toBe(true)
+  // The pane it opens starts with the guard; opened plainly, it starts with the session.
+  const first = async () => {
+    const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+      props: { bodyColumns: 140, scroll: { bodyRows: 80 } } as never, viewport: { columns: 160, rows: 80 } })
+    const rows = (await pane.findAll({ type: 'Text' })).map(node => String((node as { text?: unknown }).text ?? ''))
+    await pane.unmount()
+    return rows
+  }
+  const asked = await first()
+  expect(asked.findIndex(t => t.startsWith('Guard (your rules'))).toBeLessThan(2)
+  await $.command.run({ command: 'g-line', args: '' } as never)
+  const plain = await first()
+  expect(plain.findIndex(t => t.startsWith('Guard (your rules'))).toBeGreaterThan(2)
   // back on pace once the week has used little: the prompt goes through
   w.usage.limits = [{ kind: 'seven_day', percentUsed: 20, resetsAt: ISO(resetsAt) }]
   await $.session.measure({ context: { tokens: 100_000, window: 1_000_000, percent: 10 }, rateLimits: w.usage.limits,

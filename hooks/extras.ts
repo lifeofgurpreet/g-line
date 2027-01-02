@@ -64,7 +64,7 @@ export type Part = { text: string; tone?: Tone; short?: string; least?: string; 
 
 /** The turn's cost at API prices, or nothing when background work makes it someone else's too. */
 function costPart(r: Receipt): Part | undefined {
-  return r.cost !== undefined && r.cost > 0 && !r.overlap ? { text: `API ${money(r.cost)}` } : undefined
+  return r.cost !== undefined && r.cost > 0 && !r.overlap ? { text: `API ${money(r.cost)}`, least: money(r.cost) } : undefined
 }
 
 function cachePart(r: Receipt): Part | undefined {
@@ -241,7 +241,8 @@ export function receiptSpec(r: Receipt, spec: ReceiptSpec): Part[] {
 /**
  * The parts that fit `room` (with their ` · ` leads). Reasons go first, then parts from the
  * last, so the lead fact stays; a part with a shorter name takes it before it goes, and one
- * marked `keep` outlasts the rest.
+ * marked `keep` outlasts the rest. Before the lead fact goes for a part that is kept, that part
+ * takes its shorter name: `cache cold · $1.44`, not `API $1.44` with no word of why.
  */
 export function fitParts(parts: readonly Part[], room?: number): Part[] {
   const fits = (list: readonly Part[]) => room === undefined || width(SEP + list.map(p => p.text).join(SEP)) <= room
@@ -251,8 +252,13 @@ export function fitParts(parts: readonly Part[], room?: number): Part[] {
     const loose = kept.map(p => !p.keep).lastIndexOf(true)
     const at = loose < 0 ? kept.length - 1 : loose
     const part = kept[at] as Part
-    if (part.least !== undefined && part.text !== part.least) kept[at] = { ...part, text: part.least }
-    else kept.splice(at, 1)
+    if (part.least !== undefined && part.text !== part.least) {
+      kept[at] = { ...part, text: part.least }
+      continue
+    }
+    const brief = loose === 0 ? kept.map(p => (p.keep && p.least !== undefined ? { ...p, text: p.least } : p)) : []
+    if (brief.length > 1 && fits(brief)) return brief
+    kept.splice(at, 1)
   }
   return kept
 }

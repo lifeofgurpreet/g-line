@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { bankedSegment, mergeLimits, parseBanked, parseUsage, othersSegment, rosterOf, rosterRow, sameLimits, staleLimitsKeys, staleRosterKeys } from '../hooks/roster'
+import { bankedSegment, folderName, mergeLimits, parseBanked, parseUsage, othersSegment, rosterOf, rosterRow, sameLimits, staleLimitsKeys, staleRosterKeys } from '../hooks/roster'
 import { parseGuard, resumeAt } from '../hooks/guard'
 
 const NOW = Date.parse('2026-10-21T06:00:00Z')
@@ -34,7 +34,31 @@ test('line 2 says others only when there are some, and which wait on you', () =>
   expect(othersSegment([])).toBeUndefined()
   const idle = { id: 'a', at: NOW, state: 'idle' as const, since: NOW }
   expect(othersSegment([idle])).toEqual({ key: 'others', priority: 30, forms: ['1 other'] })
-  expect(othersSegment([idle, { ...idle, id: 'b', state: 'waiting' }])).toEqual({ key: 'others', priority: 38, tone: 'warn', forms: ['2 others · 1 waiting', '1 waiting'] })
+  expect(othersSegment([idle, { ...idle, id: 'b', state: 'waiting' }])).toEqual({ key: 'others', priority: 38, tone: 'warn', keep: 1, forms: ['2 others · 1 waiting', '1 waiting'] })
+})
+
+test('with names, line 2 says which one waits, up to two of them, and the pane row starts with it', () => {
+  const entries = [
+    { key: 's:a', value: { at: NOW, state: 'waiting', since: NOW - 60_000, name: 'harbour' } },
+    { key: 's:b', value: { at: NOW - 1, state: 'idle', since: NOW - 60_000, name: 'tides' } },
+  ]
+  const two = rosterOf(entries, NOW)
+  expect(othersSegment(two)).toEqual({ key: 'others', priority: 38, tone: 'warn', keep: 1, forms: ['2 others · harbour waiting', 'harbour waiting', '1 waiting'] })
+  expect(rosterRow(two[0]!, NOW, false)).toBe('harbour · waiting on you 1m')
+  const asking = { id: 'c', at: NOW, state: 'waiting' as const, since: NOW }
+  expect(othersSegment([...two, { ...asking, name: 'atlas' }])?.forms[0]).toBe('3 others · atlas, harbour waiting')
+  // One without a name, or three: the count says it.
+  expect(othersSegment([...two, asking])?.forms).toEqual(['3 others · 2 waiting', '2 waiting'])
+  expect(othersSegment([two[0]!, { ...asking, name: 'x' }, { ...asking, name: 'y' }])?.forms).toEqual(['3 others · 3 waiting', '3 waiting'])
+})
+
+test('a folder\'s name is its last part, cleaned and cut', () => {
+  expect(folderName('/work/harbour/')).toBe('harbour')
+  expect(folderName('C:\\work\\tides')).toBe('tides')
+  expect(folderName('/work/a\u001b[31mb')).toBe('a[31mb')
+  expect(folderName('/work/' + 'x'.repeat(40))).toBe('x'.repeat(23) + '…')
+  expect(folderName('/')).toBeUndefined()
+  expect(folderName(undefined)).toBeUndefined()
 })
 
 test('a pane row: what it does and for how long, context, cache, model, account', () => {

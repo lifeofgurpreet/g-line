@@ -23,7 +23,7 @@ import { FRESH_SECONDS, SEP, alerts, clock, duration, layoutKeys, modelName, pct
 import type { Limit } from './roster'
 import { inForce, keepsLast, noticeRows, noticeSegment, readNotices, runFailure, toastFor, toastsDue } from './notices'
 import type { Notice, NoticeSeen, NoticesFailure } from './notices'
-import { LIMITS_PREFIX, ROSTER_PREFIX, bankedSegment, bankedWords, mergeLimits, parseBanked, sameLimits, parseUsage, othersSegment, rosterOf, rosterRow, staleLimitsKeys, staleRosterKeys } from './roster'
+import { LIMITS_PREFIX, ROSTER_PREFIX, bankedSegment, bankedWords, folderName, mergeLimits, parseBanked, sameLimits, parseUsage, othersSegment, rosterOf, rosterRow, staleLimitsKeys, staleRosterKeys } from './roster'
 import type { Banked } from './roster'
 import type { RosterEntry, RosterState } from './roster'
 import type { Offset, Options, Payload, Preset, Segment, Source, Tone, Window } from './core'
@@ -1582,7 +1582,11 @@ async function setupLive($: EngineInterface): Promise<void> {
     const home = await $.env.get('HOME')
     const id = await $.session.id()
     if (!/^[A-Za-z0-9_-]{1,128}$/.test(id)) return
-    if (sessionId !== id) idleCadence = false
+    if (sessionId !== id) {
+      idleCadence = false
+      // Another conversation has a total of its own.
+      booked = undefined
+    }
     sessionId = id
     if (!home) return
     liveFile = `${home}/${LIVE_DIR}/${id}`
@@ -1675,6 +1679,7 @@ async function refreshAgents($: EngineInterface): Promise<void> {
       endedAt: isEnded(one.status) ? at : undefined })
   }
   await update($, agents, () => rows.slice(-50))
+  if (ended.some(row => row.background) && !(await read($, turnNow))) await bookBetween($)
   for (const row of ended) {
     if (!row.background) continue
     const what = `"${row.description.slice(0, 60)}"`
@@ -1697,7 +1702,10 @@ async function receiptOf($: EngineInterface, e: { durationMs: number; usage?: { 
   let planEnd: PlanPoints | undefined
   try {
     const usage = await $.session.usage()
-    if (usage.cost && live?.costAt !== undefined) cost = Math.max(0, usage.cost.usd - live.costAt)
+    if (usage.cost && live?.costAt !== undefined) {
+      cost = Math.max(0, usage.cost.usd - live.costAt)
+      booked = usage.cost.usd
+    }
     if (usage.context.tokens !== undefined && live?.contextAt !== undefined) context = usage.context.tokens - live.contextAt
     planEnd = planPointsOf(ownLimits(usage.rateLimits, ended.rateLimits, lastResponseAt))
   } catch {
@@ -1870,8 +1878,25 @@ function addToDay($: EngineInterface, r: Receipt, cold: boolean, at: number): Pr
   }))
 }
 
+/** The session's cost, in the engine's own total, up to which the day's ledger has it. None before the first turn. */
+let booked: number | undefined
+
+/**
+ * What the session spent between turns, into the day's ledger: background agents at work after the turn that sent
+ * them, or a /compact. No receipt has it and the engine's total does. `total`: as a turn starts, whose own spend
+ * its receipt counts from there.
+ */
+async function bookBetween($: EngineInterface, total?: number): Promise<void> {
+  const now = total ?? (await $.session.usage().catch(() => undefined))?.cost?.usd
+  if (now === undefined) return
+  const more = booked === undefined ? 0 : now - booked
+  if (more > 0 || total !== undefined) booked = now
+  if (more > 0) await changeDay($, await nowMs($), old => ({ ...old, cost: (old.cost ?? 0) + more }))
+}
+
 /** A request g-line made between turns, into the day's ledger: a re-read counts as one (`warms`), a compaction only by its cost. */
 function addWarmToDay($: EngineInterface, cost: number | undefined, at: number, kind: 'warm' | 'compact' = 'warm', id = sessionId): Promise<void> {
+  if (cost !== undefined && booked !== undefined) booked += cost
   return changeDay($, at, old => kind === 'compact'
     ? { ...old, cost: (old.cost ?? 0) + (cost ?? 0), compacts: (old.compacts ?? 0) + 1 }
     : { ...old, cost: (old.cost ?? 0) + (cost ?? 0), warms: (old.warms ?? 0) + 1, warmCost: (old.warmCost ?? 0) + (cost ?? 0) }, id)
@@ -2164,7 +2189,7 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
   const l = await read($, ledgerAtom)
   if (l && l.week.some(d => d.turns)) {
     rows.push({ key: 'h-day', text: 'Today and this week, every session on this machine', bold: true })
-    rows.push({ key: 'd-today', text: `today ${money(l.today.cost)} at API prices · ${l.today.turns} turns · ${l.today.sessions} ${l.today.sessions === 1 ? 'session' : 'sessions'}${l.today.colds ? ` · ${l.today.colds} cold-cache rebuilds` : ''}${l.today.warms ? ` · kept warm ${l.today.warms}×${l.today.warmCost ? ` (${money(l.today.warmCost)})` : ''}` : ''}` })
+    rows.push({ key: 'd-today', text: `today ${money(l.today.cost)} at API prices · ${l.today.turns} ${l.today.turns === 1 ? 'turn' : 'turns'} · ${l.today.sessions} ${l.today.sessions === 1 ? 'session' : 'sessions'}${l.today.colds ? ` · ${l.today.colds} cold-cache rebuilds` : ''}${l.today.warms ? ` · kept warm ${l.today.warms}×${l.today.warmCost ? ` (${money(l.today.warmCost)})` : ''}` : ''}` })
     const week = l.week.reduce((sum, d) => sum + d.cost, 0)
     rows.push({ key: 'd-week', text: `7 days ${spark(l.week.map(d => d.cost))} ${money(week)}` })
   }
@@ -2196,7 +2221,7 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
   if (config.roster && others.length) {
     rows.push({ key: 'h-roster', text: 'Sessions on this machine', bold: true })
     const mine = rosterState && sessionId ? [{ id: sessionId, at: now, state: rosterState.state, since: rosterState.since,
-      ...(s.context?.percent !== undefined ? { ctx: s.context.percent } : {}), ...modelWords(s) }] : []
+      ...(s.context?.percent !== undefined ? { ctx: s.context.percent } : {}), ...modelWords(s), ...(config.rosterNames && folder ? { name: folder } : {}) }] : []
     for (const entry of [...mine, ...others].slice(0, 10)) {
       rows.push({ key: `r-${entry.id}`, tone: entry.state === 'waiting' ? 'warn' : entry.id === sessionId ? undefined : 'dim', text: rosterRow(entry, now, entry.id === sessionId) })
     }
@@ -2227,6 +2252,13 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
     ? `Times are in ${config.tz} (${label})${foreign ? `; this machine's clock is on ${systemZone ? `${systemZone} (${wall})` : wall}` : ''}. "tz" in config.json sets yours; "auto" follows this machine.`
     : `Times are this machine's (${systemZone ? `${systemZone}, ` : ''}${label}); "tz" in config.json sets yours.` })
   rows.push({ key: 'note', tone: 'dim', text: `Pace projects your average rate since each window opened. Totals count only sessions g-line ran in. Layout: ${layoutKeys(optionsAt(seconds)).map(x => x.join(',')).join(' | ')}.` })
+  // `/g-line guard why` asked about the guard: its figures and rules before the rest.
+  const from = paneLead === 'guard' ? rows.findIndex(row => row.key === 'h-guard') : -1
+  if (from > 0) {
+    let to = from + 1
+    while (rows[to]?.key.startsWith('g')) to += 1
+    rows.unshift(...rows.splice(from, to - from))
+  }
   return rows
 }
 
@@ -2246,7 +2278,11 @@ async function cardText($: EngineInterface, seconds: number): Promise<string[]> 
   })
 }
 
-async function openPane($: EngineInterface, mode: 'details' | 'card' | 'settings' | 'news' | 'notices' | 'audit'): Promise<Record<string, never>> {
+/** What the pane was asked about: that part comes first. */
+let paneLead: 'guard' | undefined
+
+async function openPane($: EngineInterface, mode: 'details' | 'card' | 'settings' | 'news' | 'notices' | 'audit', lead?: 'guard'): Promise<Record<string, never>> {
+  paneLead = lead
   await update($, view, () => mode)
   await Promise.all([pruneLedger($), refreshGit($, true)])
   try {
@@ -3787,7 +3823,7 @@ async function guardCommandRun($: EngineInterface, action: string, pause?: numbe
     // The toast's three lines hold the verdict; the pane lists every figure and rule.
     const head = lines.find(l => l.startsWith('Held:') || l.startsWith('In force:') || l.startsWith('Nothing is held')) ?? lines[0] ?? ''
     tell($, `g-line guard: ${head} The pane lists the figures and each rule.`, 15_000)
-    await openPane($, 'details')
+    await openPane($, 'details', 'guard')
     return
   }
   if (action === 'pause' || action === 'resume') {
@@ -3846,6 +3882,8 @@ async function guardCommandRun($: EngineInterface, action: string, pause?: numbe
 let askSince: number | undefined
 /** When this session last changed state (ms), and to what. */
 let rosterState: { state: RosterState; since: number } | undefined
+/** The name of the folder the session was started in: the others see it only with `roster_names` on. */
+let folder: string | undefined
 /** The other sessions on this machine, as last read. */
 let others: RosterEntry[] = []
 
@@ -3883,6 +3921,7 @@ async function heartbeatRoster($: EngineInterface, store?: StoreSnapshot, fastBe
       ...(cache?.warm && cache.expires_at ? { cacheUntil: cache.expires_at } : {}),
       ...modelWords(s),
       ...(config.accountCommand && s.account ? { account: s.account } : {}),
+      ...(config.rosterNames && folder ? { name: folder } : {}),
     }
     const words = JSON.stringify(entry)
     const refreshMs = fastBeat && state === 'idle' ? IDLE_ROSTER_REFRESH_ON_FAST_BEAT_MS : ROSTER_REFRESH_MS
@@ -4091,7 +4130,7 @@ async function openDashboard($: EngineInterface): Promise<void> {
     const state = await stateNow($)
     const mine: RosterEntry = { id: sessionId ?? 'this', at, state, since: rosterState?.state === state ? rosterState.since : at,
       ...(s.context?.percent !== undefined ? { ctx: s.context.percent } : {}), ...modelWords(s),
-      ...(config.accountCommand && s.account ? { account: s.account } : {}) }
+      ...(config.accountCommand && s.account ? { account: s.account } : {}), ...(config.rosterNames && folder ? { name: folder } : {}) }
     const p = payload(s, seconds, ttl, idle)
     const k = config.guard.keepWarm
     const html = dashboardHtml({
@@ -4228,6 +4267,7 @@ export const register: Register = (on, options) => {
   on('session.start', async ($, e, next) => {
     startOptions = options as Record<string, unknown>
     interactive = e.isInteractive !== false
+    folder = folderName(e.cwd)
     // What starting up runs is counted for `/g-line audit`, at the time it ran.
     countedAt = await nowMs($)
     ;({ config, layers } = await loadConfig($, startOptions))
@@ -4332,6 +4372,7 @@ export const register: Register = (on, options) => {
     } catch {
       // the receipt leaves cost, context and the plan's movement out
     }
+    void bookBetween($, costAt)
     coldThisTurn = false
     // The account, read as the turn starts when its last reading is over a minute old: an account
     // manager switches accounts between turns, and read now the switch is known before this turn's
@@ -4794,7 +4835,8 @@ export const register: Register = (on, options) => {
           {parts.map((part, index) => {
             const loud = part.tone === 'accent' || part.tone === 'warn' || part.tone === 'bad'
             return [
-              <Text key={`s${index}`} dimColor>{SEP}</Text>,
+              // At the row's right end nothing stands before the first part, so no dot does either.
+              ...(index || !r.background ? [<Text key={`s${index}`} dimColor>{SEP}</Text>] : []),
               <Text key={`p${index}`} wrap="truncate-end" dimColor={!loud} bold={loud}
                 color={loud && part.tone ? COLORS[part.tone] : undefined}>{part.text}</Text>,
             ]

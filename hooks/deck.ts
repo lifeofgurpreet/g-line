@@ -6,7 +6,7 @@
 //
 // Pure, like core.ts: the mod hands in what it knows, the tests call it.
 
-import { clock, duration, fit, fitRows, lastReading, num, pace, pct, roundEta, standing, str, tokens } from './core'
+import { SEP, clock, duration, fit, fitRows, lastReading, num, pace, pct, roundEta, standing, str, tokens, width } from './core'
 import type { Options, Payload, Placed, Segment, Tone } from './core'
 
 /** Added to a segment's priority while it warns, as core's segments do. */
@@ -244,7 +244,7 @@ function joinMoved(p: Payload, o: Options, next: Segment[], moved: Segment[]): S
  * down to line 2 instead of vanishing or being cut. Line 2 takes up to `rooms.rows` rows
  * (`more` holds those past its first): a figure the person needs goes onto
  * another row before it loses a part or goes, and what isn't needed goes
- * first, least important first.
+ * first, least important first: to the end of line 1 where there's room.
  */
 export function deck(p: Payload, o: Options, rooms: { now?: number; next?: number; rows?: number }, extras: Segment[] = []): Deck {
   const now = lineNow(p, o)
@@ -258,7 +258,23 @@ export function deck(p: Payload, o: Options, rooms: { now?: number; next?: numbe
   const [first = [], ...more] = fitRows(next, rooms.next, rooms.rows ?? 1)
   const rows = [first, ...more].map(row => row.map(part => ({ ...part })))
   once(rows.flat(), o.zone)
-  return { now: placed, next: rows[0] ?? [], more: rows.slice(1) }
+  const shown = new Set(rows.flat().map(part => part.key))
+  return { now: moved.length ? placed : spill(placed, extras.filter(one => !shown.has(one.key)), rooms.now), next: rows[0] ?? [], more: rows.slice(1) }
+}
+
+/**
+ * What line 2 left out (the agents, the branch, today's spend) at the end of line 1 where that has
+ * room, the most important first, rather than nowhere. Where a figure of line 1's own had to go
+ * down for want of room there is none to spare, so nothing comes up.
+ */
+function spill(placed: Placed[], left: readonly Segment[], room: number | undefined): Placed[] {
+  if (room === undefined || !placed.length) return placed
+  const now = [...placed]
+  for (const segment of [...left].sort((a, b) => b.priority - a.priority)) {
+    const text = segment.forms.find(form => width([...now.map(part => part.text), form].join(SEP)) <= room)
+    if (text !== undefined) now.push({ key: segment.key, text, tone: segment.tone })
+  }
+  return now
 }
 
 /** Whose clock it is, said once: the first time on line 2 keeps ` UTC+11`, the rest drop it. */

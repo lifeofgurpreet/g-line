@@ -64,6 +64,8 @@ export type Config = {
   guard: GuardConfig
   /** The other g-line sessions on this machine: `2 others · 1 waiting` on line 2, and the list in the pane. */
   roster: boolean
+  /** The other sessions see the name of this one's folder. */
+  rosterNames: boolean
   /** The person's IANA time zone for every time g-line shows; the machine's own when unset (`auto`). */
   tz?: string
 }
@@ -73,7 +75,7 @@ export const DEFAULTS: Config = {
   notify: { cache: true, reset: true, longTurn: false, agents: false },
   longTurnSeconds: 60, resetThreshold: 80, receipt: 'adaptive', spinner: true, footerLabels: true,
   noticesIntervalMinutes: 5, noticesRepeatHours: 6, usageShared: false,
-  coach: false, claudeReads: false, toolStreak: 3, exportState: false, guard: NO_GUARD, roster: true,
+  coach: false, claudeReads: false, toolStreak: 3, exportState: false, guard: NO_GUARD, roster: true, rosterNames: false,
 }
 
 /** One layer over `base`: config.json's snake_case keys; anything malformed is ignored. */
@@ -140,6 +142,7 @@ export function merge(base: Config, raw: unknown): Config {
   if (budget !== undefined && budget > 0) next.budget = budget
   if (typeof r.export_state === 'boolean') next.exportState = r.export_state
   if (typeof r.roster === 'boolean') next.roster = r.roster
+  if (typeof r.roster_names === 'boolean') next.rosterNames = r.roster_names
   if (r.tz === 'auto' || r.tz === null) delete next.tz
   else if (typeof r.tz === 'string' && r.tz.trim() && zoneOffset(r.tz.trim(), 0) !== undefined) next.tz = r.tz.trim()
   // `true`/`false` (from `/g-line guard on|off`) switches the rules the files wrote; an object replaces them.
@@ -197,6 +200,7 @@ export const SETTINGS: readonly Setting[] = [
   toggle('short_hints', 'Short hints', 'Show', 'h', c => c.shortHints, '`(shift+tab to cycle)` drawn as `⇧⇥`', ['hints']),
   toggle('git', 'Git branch', 'Show', 'g', c => c.git, 'the branch on line 2', ['branch', 'git_branch']),
   toggle('roster', 'Other sessions', 'Show', 'b', c => c.roster, 'other g-line sessions on this machine on line 2, and which wait on you', ['others', 'sessions']),
+  toggle('roster_names', 'Session names', 'Show', 'm', c => c.rosterNames, 'each session goes by its folder\'s name there: `harbour waiting`', ['names', 'session_names']),
   toggle('toasts', 'Toasts', 'Heads-ups', 't', c => c.toasts, 'heads-ups as toasts in the terminal'),
   toggle('notify.cache', 'Cold cache', 'Heads-ups', 'k', c => c.notify.cache, 'a notification before the prompt cache goes cold', ['cache', 'cold_cache']),
   toggle('notify.reset', 'Window reset', 'Heads-ups', 'w', c => c.notify.reset, 'a notification when a usage window resets', ['reset', 'window_reset']),

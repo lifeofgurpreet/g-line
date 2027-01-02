@@ -164,7 +164,7 @@ export function noticeSegment(list: readonly Notice[]): Segment | undefined {
   const active = loud(list)
   if (!active.length) return undefined
   const tone = active.some(n => n.level === 'urgent') ? 'bad' : 'warn'
-  return { key: 'notices', priority: 60, tone, keep: 2, forms: [`⚠ ${active.length} · /g-line notices`, `⚠ ${active.length} notices`, `⚠ ${active.length}`] }
+  return { key: 'notices', priority: 60, tone, keep: 2, forms: [`⚠ ${active.length} · /g-line notices`, `⚠ ${active.length} ${active.length === 1 ? 'notice' : 'notices'}`, `⚠ ${active.length}`] }
 }
 
 /** The pane's and the command's rows, urgent first, then warn, then info; each notice's detail follows its line. */

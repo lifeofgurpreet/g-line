@@ -59,7 +59,8 @@ headlines.
 - **Will I run out before Friday?** `wk full in ~1d 4h, back Fri 16:00`: when each usage window
   fills at your present pace, and when it comes back.
 - **Which agent is waiting for me?** `2 others · 1 waiting` counts the other sessions on this
-  machine. `/g-line` opens a pane that lists them.
+  machine. `/g-line` opens a pane that lists them. With `roster_names` on it says which:
+  `2 others · harbour waiting`.
 
 ## What you see
 
@@ -83,7 +84,7 @@ turn's alone, so the dollar figure is left out.
 
 A narrow terminal drops the supporting facts first. A cold turn keeps its price longest: why the
 cache went cold goes first, then what it rebuilt, so at 60 columns the line still says
-`cache cold · API $1.39`.
+`cache cold · API $1.39`, and at 55 `cache cold · $1.39`.
 
 `acct Δ` is the movement of the account's own counters, read by this session just before the
 turn (at most three minutes earlier) and after its last response. It's the account's, not the
@@ -112,18 +113,21 @@ Line 2 is g-line's own row, in colour:
 | timing | `5h resets in 8h 45m (21:45)`, `wk full in ~1d 4h, back Fri 16:00` | When each window resets: how long, and the time on your clock. A window on pace to run out says how long until it fills (a projection, so rounded) and when it comes back. A span always keeps its hours: `8h 45m`, never `45m` |
 | account | `you@example.com` | Only with an `account_command`: whose figures these are |
 | agents, compaction | `agents 2 running`, `compacts in ~3 turns` | While subagents work; when a compaction is near |
-| others | `2 others · 1 waiting` | Other g-line sessions on this machine, and how many are waiting on you for a permission answer. `roster: false` turns it off |
+| others | `2 others · 1 waiting` | Other g-line sessions on this machine, and how many are waiting on you for a permission answer. `roster_names: true` names them by their folder (`2 others · harbour waiting`); `roster: false` turns it off |
 | guard | `guard: effort medium`, `kept warm 2× · $0.08` | Only with your [guard](docs/guard.md) rules: what they're doing now |
 
 When the terminal narrows, what line 1 can't fit moves down rather than disappearing, joined to
-its window's timing (`wk 88%! full in ~18h, back Thu 21:00`). The figures you need at every
+its window's timing (`wk 88%! full in ~18h, back Thu 21:00`). What line 2 has no room for goes to
+the end of line 1 when there's room there. The figures you need at every
 width are the model and effort, the context, the cache, each window's percent and when it
-resets or fills (how long and when), and the account. What isn't (agents, other sessions, the
-branch, today's spend) goes first, least important first; then the figures shorten by a word
+resets or fills (how long and when), the account, and a session that waits on you. What isn't
+(agents, other sessions, the branch, today's spend) goes first, least important first; then the figures shorten by a word
 (`Opus 5.6` to `Opus`, `resets in` to `resets`), never losing the hours of a span or the clock
 time. Where one row can't hold them, line 2 takes another, up to three (four under 50 columns,
 a phone held upright), and Pulse's headline row gives way first. Only past that does a figure
 lose its clock time.
+
+![Three background agents at work: line 1 ends in "agents 3 running", and Claude Code lists them below](docs/agents.png)
 
 With `tz` set to a zone the machine isn't in (a box in another country, read over SSH), the
 first clock time on line 2 says whose it is: `(21:45 UTC+11)`. With no `tz`, times follow the
@@ -173,7 +177,11 @@ your held prompt), and everything else it started counted by purpose (`git statu
 command hooks Claude Code runs for it.
 
 `/g-line card` shows a share card of the session, without your repository, branch, paths or
-account. `/g-line off` hides everything g-line draws until `/g-line on`. `/g-line set all off`
+account.
+
+![The share card in the pane: the model, the turns, the tool calls, the cache share, the cost at API prices and the day's total](docs/card.png)
+
+`/g-line off` hides everything g-line draws until `/g-line on`. `/g-line set all off`
 turns every on/off setting off. `/g-line guard` and its subcommands are in [Guard](docs/guard.md).
 
 ## Optional features
@@ -252,8 +260,8 @@ didn't find it there, not that it can't be done.
   rebuilds, keep-warm re-reads, agents) in Claude Code's plugin store, deleted after 35 days;
   your choices made with `/g-line`; when you last opened the news reader; with Pulse on, the
   last feed and which headlines it showed today; and, with `roster` on (the default), each
-  running session's heartbeat (state, context, cache, model, and the `account_command` line only
-  if you set one), cleared when the session ends.
+  running session's heartbeat (state, context, cache, model, the `account_command` line only if
+  you set one, and the folder's name only with `roster_names` on), cleared when the session ends.
 - **Runs:** your own `account_command`, `usage_command` and `notices_command`, only if you set
   them; `git status` when you open the `/g-line` pane, and otherwise only with `git` on (`git: true`, or a layout that names it); `readlink /etc/localtime`, every five minutes, for the machine's time zone; `uname -s`,
   to know how to open a link; `open` (or `xdg-open`) only when you open a link or the dashboard;

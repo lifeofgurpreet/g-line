@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.34.0 (2027-01-02): nothing falls off the line
+
+- **A session that waits on you can say which one it is.** Turn on `roster_names` (`m` in the settings, or
+  `/g-line set names on`) and line 2 reads `2 others · harbour waiting`, by the folder each session runs in. The
+  pane and the dashboard name them too. It's off by default, and no name is kept while it's off.
+- **`1 waiting` stays at every width.** A narrow terminal could drop it.
+- **What line 2 has no room for goes to the end of line 1.** Agents, the branch, today's spend and the other sessions
+  used to disappear at some widths while line 1 had room to spare.
+- **A cold turn keeps its reason at 55 columns**: `cache cold · $1.39`, where it used to say only `API $1.39`.
+- **Today's total counts background agents.** What they spent after the turn had ended was left out of `today`, the
+  share card and the dashboard. So was a `/compact` between turns.
+- **`/g-line guard why` opens at the guard's reasons** instead of at the top of the whole pane.
+- Small ones: `1 notice` and `1 turn`, and no stray dot before the receipt while background agents run.
+- New pictures of agents at work and of the share card in the README.
+
 ## 0.33.9 (2027-01-02): your branch is back in the pane
 
 - **The `/g-line` pane shows your branch again**, whether or not `git` is on. 0.33.8 had taken it out. The

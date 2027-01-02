@@ -1,7 +1,7 @@
 // The mod-only features end to end, through the engine's own dispatch (part 3 of 8). The runner runs files side
 // by side and stops any one of them at 600 s, so these are kept in parts of about equal length.
 import { expect, test } from 'claude-code/testing'
-import { NOW, USAGE_ARGS, world, start, turn, step, measure, outOfRereads, bigIdle, stages, holdWrites, hintBelow, line2Has } from './world'
+import { NOW, USAGE_ARGS, world, start, turn, step, measure, outOfRereads, bigIdle, stages, holdWrites, hintBelow, line2Has, paneText } from './world'
 
 test('0.20: a cold rebuild says on its receipt why keep-warm did not keep the cache, and the day counts it', { timeoutMs: 300_000 }, async ($, on) => {
   const kept: Record<string, unknown> = {}
@@ -109,4 +109,24 @@ test('the pane shows the branch once it is opened, the lines only with `git` on,
   expect(await line()).toBe(true)
   await $.command.run({ command: 'g-line', args: 'set git off' } as never)
   expect(await line()).toBe(false)
+})
+
+test('what background agents spend once their turn has ended is in today\'s total, and nothing is in it twice', { timeoutMs: 300_000 }, async ($, on) => {
+  const w = world(on)
+  on('agent.spawn', () => ({ agentId: 'a1', model: 'claude-opus-5-5' }) as never)
+  await start($)
+  const agent = { id: 'a1', description: 'Audit the README', type: 'Explore' }
+  await $.agent.spawn({ tool_use_id: 'tu1', prompt: 'p', description: agent.description, subagentType: agent.type,
+    provider: { plugin: 'engine', tier: 'core' }, parentModel: 'claude-opus-5-5', background: true, fork: false } as never)
+  w.agents = [{ ...agent, status: 'running' }]
+  await turn($, w, 1)
+  // The turn is over, and the agent goes on: $0.50 that no receipt has.
+  w.usage.cost += 0.5
+  w.agents = [{ ...agent, status: 'completed' }]
+  await w.clock.advance(15_000)
+  expect((await paneText($)).join('\n')).toMatch(/today \$0\.88 at API prices · 1 turn · 1 session/)
+  // A /compact between turns, say: the next turn finds it.
+  w.usage.cost += 0.1
+  await turn($, w, 2)
+  expect((await paneText($)).join('\n')).toMatch(/today \$1\.36 at API prices · 2 turns · 1 session/)
 })
