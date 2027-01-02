@@ -49,9 +49,13 @@
   <div class="glass" id="main">
     <div class="screen wide" aria-hidden="true">{{screen.wide}}</div>
     <div class="screen thin" aria-hidden="true">{{screen.thin}}</div>
+    <p class="label" data-label="press" hidden>press any figure to<br>see what it means</p>
+    <p class="label" data-label="receipt" hidden>the receipt: what the<br>turn cost, and why</p>
+    <p class="label" data-label="now" hidden>how full things are</p>
+    <p class="label" data-label="next" hidden>what happens next</p>
     <div class="edge" role="slider" tabindex="0" title="Drag to change the width" aria-label="Terminal width in columns" aria-valuemin="44" aria-valuemax="132" aria-valuenow="120"></div>
   </div>
-  <div class="panel" data-open="type">
+  <div class="panel" data-open="read">
     <div class="keys">
       <button type="button" data-act="turn"><kbd>1</kbd><span>Run a turn</span></button>
       <button type="button" data-act="lunch" class="next"><kbd>2</kbd><span>Go to lunch</span></button>
@@ -62,11 +66,13 @@
     </div>
     <div class="slip" role="status" aria-live="polite"><div class="print"><p class="line">{{printed}}</p><p id="said">{{said}}</p></div></div>
     <div class="tabs" role="tablist" aria-label="Controls">
-      <button type="button" role="tab" data-tab="type" aria-selected="true">Type</button>
+      <button type="button" role="tab" data-tab="read" aria-selected="true">Read</button>
+      <button type="button" role="tab" data-tab="type" aria-selected="false">Type</button>
       <button type="button" role="tab" data-tab="model" aria-selected="false">Model</button>
       <button type="button" role="tab" data-tab="look" aria-selected="false">Look</button>
       <button type="button" role="tab" data-tab="parts" aria-selected="false">Parts</button>
     </div>
+    <div class="crib" data-group="read"><p>The lines under the prompt, in plain words:</p><dl data-crib>{{crib}}</dl></div>
     <div class="says" data-group="type"><span>or type</span>
       <button type="button" data-say="/g-line">/g-line</button><button type="button" data-say="/g-line settings">/g-line settings</button><button type="button" data-say="/g-line card">/g-line card</button><button type="button" data-say="/g-line news">/g-line news</button><button type="button" data-say="/compact">/compact</button><button type="button" data-say="/clear">/clear</button>
     </div>
@@ -79,10 +85,12 @@
         <label><input type="radio" name="lines" value="2" checked><span>two lines</span></label><label><input type="radio" name="lines" value="1"><span>one line</span></label><label><input type="radio" name="lines" value="receipts"><span>receipts only</span></label></fieldset>
       <fieldset data-group="look" data-dial="receipt"><legend>Receipt</legend>
         <label><input type="radio" name="receipt" value="adaptive" checked><span>adaptive</span></label><label><input type="radio" name="receipt" value="short"><span>short</span></label><label><input type="radio" name="receipt" value="full"><span>full</span></label><label><input type="radio" name="receipt" value="off"><span>off</span></label></fieldset>
-      <fieldset data-group="look" data-dial="theme" class="themes"><legend>Theme</legend>
-        <label title="Dark"><input type="radio" name="theme" value="dark" checked><span>dark</span></label><label title="Light"><input type="radio" name="theme" value="light"><span>light</span></label><label title="Dark, colourblind-friendly"><input type="radio" name="theme" value="dark-daltonized"><span>dark, cb</span></label><label title="Light, colourblind-friendly"><input type="radio" name="theme" value="light-daltonized"><span>light, cb</span></label><label title="Dark, the terminal's own 16 colours"><input type="radio" name="theme" value="dark-ansi"><span>dark 16</span></label><label title="Light, the terminal's own 16 colours"><input type="radio" name="theme" value="light-ansi"><span>light 16</span></label></fieldset>
-      <fieldset data-group="look" data-dial="width" class="narrow"><legend>Width, in columns</legend>
-        <label><input type="radio" name="width" value="46"><span>46</span></label><label><input type="radio" name="width" value="56" checked><span>56</span></label><label><input type="radio" name="width" value="80"><span>80</span></label><label><input type="radio" name="width" value="110"><span>110</span></label></fieldset>
+      <fieldset data-group="look" data-dial="theme"><legend>Theme</legend>
+        <label><input type="radio" name="theme" value="dark" checked><span>dark</span></label><label><input type="radio" name="theme" value="light"><span>light</span></label></fieldset>
+      <fieldset data-group="look" data-dial="colours"><legend>Colours</legend>
+        <label><input type="radio" name="colours" value="" checked><span>full</span></label><label><input type="radio" name="colours" value="-daltonized"><span>colourblind</span></label><label><input type="radio" name="colours" value="-ansi"><span>only 16</span></label></fieldset>
+      <fieldset data-group="look" data-dial="width"><legend>Columns</legend>
+        <label><input type="radio" name="width" value="46"><span>46</span></label><label><input type="radio" name="width" value="56"><span>56</span></label><label><input type="radio" name="width" value="80"><span>80</span></label><label><input type="radio" name="width" value="120"><span>120</span></label><label><input type="radio" name="width" value="140"><span>140</span></label></fieldset>
       <fieldset data-group="model" data-dial="speed"><legend>Clock</legend>
         <label><input type="radio" name="speed" value="0"><span>stopped</span></label><label><input type="radio" name="speed" value="1" checked><span>real time</span></label><label><input type="radio" name="speed" value="60"><span>1 min a second</span></label><label><input type="radio" name="speed" value="600"><span>10 min</span></label></fieldset>
     </div>
@@ -92,7 +100,8 @@
 </section>
 
 <div class="paper">
-  <p class="hint">Press a figure on the screen and the strip under the buttons explains it. Everything g-line draws up there is drawn by the plugin itself, the same file you'd install. Only the Claude Code around it is made up.</p>
+  <p class="hint">Everything g-line draws up there is drawn by the plugin itself, the same file you'd install. Only the Claude Code around it is made up. Below, one question at a time:</p>
+  <nav class="jump" aria-label="On this page"><a href="#why">Why a turn costs so much</a><a href="#seen">Real screenshots</a><a href="#warm">Keeping the cache warm</a><a href="#friday">Lasting the week</a><a href="#waiting">Who is waiting</a><a href="#guard">Stopping in time</a><a href="#news">News while you wait</a><a href="#yours">Making it yours</a><a href="#history">Two weeks on one page</a><a href="#private">What leaves the machine</a><a href="#compare">The others</a><a href="#install">Install</a></nav>
 
   <section id="why">
     <h2><span>Why did that turn cost so much?</span></h2>
@@ -113,9 +122,15 @@
     <p class="fine">API prices from Anthropic's list, checked {{checked}}. On a subscription nobody bills you this amount, but it still shows you which turns were the big ones.</p>
   </section>
 
+  <section id="seen">
+    <h2><span>What does it look like for real?</span></h2>
+    <p>These are captures of real Claude Code sessions, not drawings.</p>
+    <div class="shots" tabindex="0" aria-label="Pictures of g-line in Claude Code">{{shots}}</div>
+  </section>
+
   <section id="warm">
     <h2><span>Is my cache still warm?</span></h2>
-    <p>g-line keeps two lines under your prompt: the end of Claude Code's own hint line, and one row below it that takes more rows in a narrow terminal. That second one, line 2, counts the cache down, with the tokens you'd pay to write again.</p>
+    <p>g-line keeps two lines under your prompt: the end of Claude Code's own hint line, and one row below it that takes more rows in a narrow terminal. That second row, called line 2, counts the cache down, with the tokens you'd pay to write again.</p>
     <dl class="states">
       <div><dt>12 minutes idle</dt><dd class="drawn" data-line="cache-12">{{line.cache-12}}</dd></div>
       <div><dt>56 minutes</dt><dd class="drawn" data-line="cache-56">{{line.cache-56}}</dd></div>
@@ -143,7 +158,7 @@
 
   <section id="waiting">
     <h2><span>Which agent is waiting for me?</span></h2>
-    <p>With three sessions open, one stops to ask permission while you're reading another. Every session's line 2 counts the others on this machine and turns amber when one needs you. These three are really talking to each other:</p>
+    <p>With three sessions open, one stops to ask permission while you're reading another. Every session's line 2 counts the others on this machine and turns amber when one needs you. With <code>roster_names</code> on, as here, it says which. These three are really talking to each other:</p>
     <div class="trio" data-trio>
       <div class="mini"><p class="name">tide</p><div class="glass"><div class="screen">{{mini.trio.0}}</div></div></div>
       <div class="mini"><p class="name">harbour</p><div class="glass"><div class="screen">{{mini.trio.1}}</div></div></div>
@@ -199,12 +214,6 @@
     <div class="days">{{days.svg}}</div>
     <p class="fine">Cost per day at API prices. <span class="nb">Made-up</span> figures, drawn by g-line's own dashboard code.</p>
     <div class="chips"><button type="button" class="big" data-do="dashboard">Make one from the session above</button><a class="big" href="/dashboard">Open the sample dashboard</a></div>
-  </section>
-
-  <section id="seen">
-    <h2><span>What does it look like for real?</span></h2>
-    <p>These are captures of real Claude Code sessions, not drawings.</p>
-    <div class="shots" tabindex="0" aria-label="Pictures of g-line in Claude Code">{{shots}}</div>
   </section>
 
   <section id="private">

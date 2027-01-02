@@ -78,6 +78,12 @@ h2 span { font-size: 66px; line-height: 66px }
   background: repeating-linear-gradient(90deg, #5c6165 0 1px, transparent 1px calc(var(--cell) * 10)) 10px bottom / 100% 5px no-repeat }
 .ruler b { position: absolute; top: 0; font-weight: 400; transform: translateX(-50%) }
 .ruler b.at { color: #ffc107 }
+.ruler b { white-space: nowrap } .ruler b.end { transform: translateX(-100%) }
+/* Which line is which, beside the terminal. */
+.label { position: absolute; left: calc(100% + 24px); width: 148px; font-size: 14px; line-height: 20px; color: #ffc107; white-space: nowrap; pointer-events: none }
+.label::before { content: ""; position: absolute; right: calc(100% + 4px); top: 10px; width: 10px; border-top: 1px solid }
+.label[data-label=press] { color: #b9bdc0 } .label[data-label=press]::before { display: none }
+.label[hidden] { display: none }
 .glass { position: relative; width: fit-content; max-width: 100%; background: var(--t-back); color: var(--t-text); border-radius: 3px }
 .screen { position: relative; font-size: var(--fs, 16px); line-height: var(--lh, 22px); padding: 8px 10px; white-space: pre; overflow: hidden }
 /* Every character takes one column: no ligatures, and Iosevka's narrow symbols. */
@@ -87,7 +93,7 @@ h2 span { font-size: 66px; line-height: 66px }
 .screen i, .toast i, .pane i, .drawn i { display: inline-flex; justify-content: center; width: .5em; font-style: normal }
 i.n { transform: scaleX(.6) }
 .screen .you { background: var(--t-you); margin: 0 -10px; padding: 0 10px }
-.toast { position: absolute; z-index: 2; right: 10px; top: 30px; font-size: var(--fs, 16px); line-height: var(--lh, 22px); white-space: pre; background: var(--t-back); pointer-events: none; animation: drop .24s steps(4) }
+.toast { position: absolute; z-index: 4; right: 10px; top: 30px; font-size: var(--fs, 16px); line-height: var(--lh, 22px); white-space: pre; background: var(--t-back); pointer-events: none; animation: drop .24s steps(4) }
 /* What is typed goes on the screen in the terminal's own letters; the box that takes it is over them, unseen. */
 .typing { position: absolute; left: 0; width: 100%; height: 44px; margin-top: -11px; padding: 0 10px; border: 0; background: none; color: transparent; caret-color: transparent; font: 16px/44px var(--mono); outline: 0; cursor: text; appearance: none }
 .typing::selection { background: none }
@@ -101,6 +107,7 @@ i.n { transform: scaleX(.6) }
 .pane .body { flex: 1; overflow: auto; padding: 8px 10px 14px; overscroll-behavior: contain }
 .pane .body button { background: none; padding: 0; height: var(--lh, 22px); line-height: inherit; text-align: left; vertical-align: top; white-space: pre }
 .pane .body button:hover { background: var(--t-you) }
+.pane.more::after { content: "▾ more below"; position: absolute; z-index: 2; right: 0; bottom: 0; padding: 2px 10px; background: var(--t-text); color: var(--t-back); pointer-events: none }
 .edge { position: absolute; top: 0; right: -14px; width: 28px; height: 100%; cursor: ew-resize; touch-action: none }
 .edge::before { content: ""; position: absolute; left: 10px; top: 50%; width: 8px; height: 64px; margin-top: -32px; border-radius: 4px; background: #ffc107 }
 .edge:hover::before, .edge.held::before { background: #fff }
@@ -111,6 +118,15 @@ i.n { transform: scaleX(.6) }
 .keys button:active { transform: translateY(1px) }
 .keys button.next { background: var(--paper); color: var(--ink); font-weight: 700 }
 .keys button.busy { background: #3a3e42; color: #fff; font-weight: 400 }
+.crib { padding: 12px 0 10px; font-size: 16px; line-height: 22px }
+.crib > p { color: #b9bdc0; margin-bottom: 8px }
+.crib dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; font-variant-ligatures: none; font-feature-settings: "calt" 0 }
+.crib dl > div { padding: 8px 12px 10px; background: var(--t-back); color: var(--t-text); min-height: 86px }
+.crib dl > div:last-child:nth-child(3n+2) { grid-column: span 2 } .crib dl > div:last-child:nth-child(3n+1) { grid-column: span 3 }
+.crib dl > div:hover { box-shadow: inset 3px 0 #ffc107 }
+.crib dt { font-weight: 700 } .crib dd { color: var(--t-dim) } .crib dd b { color: var(--t-warning); font-weight: 400 }
+.crib .off dt { opacity: .7 }
+{{lit}} { background: #ffc107; color: #000 }
 .says { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; color: #b9bdc0; font-size: 16px }
 .says button { background: none; color: #b1b9f9; min-height: 40px; padding: 0 9px; white-space: nowrap }
 .says button:hover { background: var(--panel); border-radius: 4px }
@@ -119,14 +135,14 @@ i.n { transform: scaleX(.6) }
 .dials legend { float: left; width: 76px; padding: 0; line-height: 36px; color: #b9bdc0 }
 .dials label { flex: 1; position: relative; margin-left: -1px }
 .dials input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.dials input:disabled + span { opacity: .4 }
 .dials span { display: flex; align-items: center; justify-content: center; height: 36px; padding: 0 6px; border: 1px solid #4a4f54; white-space: nowrap; color: #d6d9db }
 .dials label:first-of-type span { border-radius: 4px 0 0 4px } .dials label:last-of-type span { border-radius: 0 4px 4px 0 }
 .dials input:hover + span { background: var(--panel) }
 .dials input:checked + span { background: var(--paper); color: var(--ink); font-weight: 700 }
 .dials input:focus-visible + span { outline: 3px solid #ffc107; outline-offset: -1px; position: relative; z-index: 1 }
-.dials .narrow { display: none }
 /* The bank of switches every receipt printer has underneath. */
-.dip { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; padding: 8px 0 12px }
+.dip { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; padding: 8px 0 12px }
 .dip button { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 6px; background: none; border-radius: 4px; font-size: 15px; line-height: 17px; text-align: left; color: #b9bdc0 }
 .dip button:hover { background: var(--panel) }
 .dip i { flex: none; position: relative; width: 18px; height: 32px; background: #08090a; border-radius: 2px; box-shadow: inset 0 0 0 1px #4a4f54 }
@@ -150,10 +166,11 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 .paper::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px;
   background: linear-gradient(135deg, var(--paper) 50%, #0000 50%) 0 0 / 10px 10px, linear-gradient(225deg, var(--paper) 50%, #0000 50%) 0 0 / 10px 10px }
 /* A strip of it comes out under the buttons: the last receipt, whole, and what it means. */
-.slip { min-height: 84px; margin-top: 2px; padding: 12px 16px 10px; overflow: hidden; background: linear-gradient(#0006, #0000 9px), var(--paper); color: var(--ink); border-top: 6px solid #000; border-radius: 3px 3px 0 0; font-size: 17px; line-height: 25px }
+.slip { min-height: 106px; margin-top: 2px; padding: 12px 16px 10px; overflow: hidden; background: linear-gradient(#0006, #0000 9px), var(--paper); color: var(--ink); border-top: 6px solid #000; border-radius: 3px 3px 0 0; font-size: 17px; line-height: 25px }
 .slip .line { font-weight: 700 }
 .slip .line:empty { display: none }
-.hint { padding: 40px 0 26px; font-size: 20px; line-height: 29px }
+.hint { padding: 40px 0 14px; font-size: 20px; line-height: 29px }
+.jump { display: flex; flex-wrap: wrap; gap: 0 22px; padding-bottom: 26px } .jump a { padding: 6px 0 }
 .slip .feed { animation: feed .42s steps(7) }
 @keyframes feed { from { transform: translateY(-110%) } }
 .paper > section { padding: 44px 0 26px; border-top: 2px dashed var(--hair) }
@@ -187,7 +204,7 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 .rulebook { margin: 18px 0 }
 .rulebook p + p { margin-top: 6px }
 .rulebook input[type=number], .rulebook select, .own input, .own select { font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 3px; height: 40px; padding: 0 8px }
-.rulebook input[type=number] { width: 68px }
+.rulebook input[type=number] { width: 68px; margin-right: 4px }
 .rulebook .till { display: grid; grid-template-columns: 1fr auto; margin-top: 18px }
 .own { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-top: 18px }
 .own label { grid-column: 1 / -1; font-weight: 700 }
@@ -195,8 +212,8 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 .own button { min-height: 48px; padding: 0 20px; background: var(--ink); color: var(--paper); border-radius: 4px; font-weight: 700 }
 .file { margin: 18px 0 } .file .path { font-weight: 700 } .file .json { margin: 8px 0 }
 .shots { display: flex; gap: 16px; overflow-x: auto; margin: 18px -48px; padding: 0 48px 12px; scroll-snap-type: x proximity; scroll-padding: 48px }
-.shots figure { flex: none; width: min(560px, 82%); scroll-snap-align: start }
-.shots img { display: block; width: 100%; height: auto; max-height: 320px; object-fit: contain; background: #0e0f10; border-radius: 3px }
+.shots figure { flex: none; scroll-snap-align: start }
+.shots img { display: block; width: auto; height: auto; max-width: min(620px, 84vw); max-height: 278px; border-radius: 3px }
 .js .shots a { cursor: zoom-in }
 .photo { overflow: auto }
 .photo img { display: block; width: max(100%, 760px); height: auto }
@@ -272,6 +289,14 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 .compare th, .compare td { padding: 10px 12px 10px 0; border-top: 1px solid var(--hair); vertical-align: top; font-weight: 400 }
 .compare thead th { font-weight: 700; border-top: 0 }
 .compare tbody th { font-weight: 700; width: 128px }
+/* Over a pane that covers the whole session, a notification sits at its foot and leaves the heading free. */
+:not(.split):has(> .pane) > .toast { top: auto; bottom: calc(var(--under, 0px) + 6px) }
+/* The table folds out wider than the roll, and so do the pictures. */
+@media (min-width: 1000px) {
+  .shots { --w: min(1180px, 100vw - 64px); width: var(--w); margin-inline: calc((664px - var(--w)) / 2); padding: 20px 24px 14px; scroll-padding: 24px; background: var(--body); color: #d6d9db; border-radius: 4px }
+  .rows[open] { --w: min(1180px, 100vw - 64px); position: relative; width: var(--w); margin-left: calc((664px - var(--w)) / 2); padding: 12px 32px 8px; background: var(--paper) }
+  .rows[open] .compare th, .rows[open] .compare td { padding-right: 20px } .rows[open] .compare tbody th { width: 170px }
+}
 
 footer { border-top: 2px dashed var(--hair); padding-top: 28px; font-size: 16px; line-height: 24px; color: var(--soft) }
 footer p + p { margin-top: 14px }
@@ -299,22 +324,21 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
   .machine { width: 100%; border-radius: 0; padding: 0 }
   .plate { padding: 0 10px; height: 36px; gap: 10px; font-size: 15px }
   .ruler, .edge { display: none }
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: #111314 }
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); background: #111314 }
   .tabs button { min-height: 44px; background: none; color: #b9bdc0; font-size: 16px }
   .tabs [aria-selected=true] { background: var(--body); color: #fff; font-weight: 700; box-shadow: inset 0 3px #ffc107 }
   .tabs { margin: 0 -10px 10px }
   .says > span { display: none }
   .panel { padding: 10px 10px 4px; min-height: 0 }
-  .panel[data-open=type] [data-group]:not([data-group=type]), .panel[data-open=model] [data-group]:not([data-group=model]), .panel[data-open=look] [data-group]:not([data-group=look]), .panel[data-open=parts] [data-group]:not([data-group=parts]) { display: none }
+  .panel[data-open=read] [data-group]:not([data-group=read]), .panel[data-open=type] [data-group]:not([data-group=type]), .panel[data-open=model] [data-group]:not([data-group=model]), .panel[data-open=look] [data-group]:not([data-group=look]), .panel[data-open=parts] [data-group]:not([data-group=parts]) { display: none }
   .says button { min-height: 44px }
   .dials { display: block; padding: 0 } .dials fieldset { margin-bottom: 10px; flex-wrap: wrap } .dials legend { float: none; width: 100%; line-height: 24px }
   .dials fieldset > label { min-width: 0 } .dials span { height: 44px; padding: 0 2px; font-size: 15px }
-  .dials .narrow { display: flex }
-  .dials .themes label { flex: 1 0 33% }
+  .dials [data-dial=width] label:last-child { display: none }
   .dip { grid-template-columns: 1fr 1fr 1fr; padding: 0 } .dip button { font-size: 15px; padding: 0 2px }
-  .shots { margin-inline: -16px; padding-inline: 16px; scroll-padding: 16px } .shots figure { width: 88% } .shots img { max-height: 210px }
+  .shots { margin-inline: -16px; padding-inline: 16px; scroll-padding: 16px } .shots img { max-height: 190px }
   .own { grid-template-columns: 1fr auto } .own input { grid-column: 1 / -1 }
-  .mini .glass { margin-inline: -8px; width: calc(100% + 16px) }
+  .mini .glass { margin-inline: -8px; width: calc(100% + 16px); max-width: none }
   .glass { width: 100%; border-radius: 0 }
   .screen { padding: 6px 4px }
   .screen .you { margin: 0 -4px; padding: 0 4px }
@@ -330,7 +354,11 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
   .paper { width: calc(100% - 16px); padding: 0 16px 32px }
   .days svg { font-size: 14px }
   .slip { min-height: 128px; margin: 0 -10px; padding: 12px 16px; border-radius: 0 }
-  .hint { padding: 32px 0 20px; font-size: 18px; line-height: 27px }
+  .hint { padding: 32px 0 12px; font-size: 18px; line-height: 27px }
+  .jump { gap: 0 18px } .jump a { padding: 9px 0 }
+  .label { display: none }
+  .crib { padding: 0 0 6px } .crib dl { display: block } .crib dl > div + div { margin-top: 2px } .crib dl > div { min-height: 0; padding: 7px 10px 8px }
+  .notes { top: auto; bottom: 16px }
   .paper > section { padding: 36px 0 18px }
   .drawn { margin-inline: -8px; padding: 10px 8px }
   .states div { grid-template-columns: 1fr }

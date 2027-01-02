@@ -18,7 +18,7 @@ export type Screen = { lines: Line[]; pane?: { title: string; lines: Line[] }; m
 export type Peer = { id: string; state: 'working' | 'waiting' | 'idle'; minutes: number; ctx: number; warm: number; model: string; effort: string }
 
 export type Options = {
-  mod: Mod; now: number; zone: string; machine?: Machine; host?: Host; id?: string
+  mod: Mod; now: number; zone: string; machine?: Machine; host?: Host; id?: string; folder?: string
   /** A real wait between two frames; nothing in the tests. */
   hold?: (ms: number) => Promise<void>
   changed?: () => void
@@ -71,6 +71,7 @@ export function figure(text: string): string | undefined {
   if (/@/.test(t)) return 'account'
   if (/^today/.test(t)) return 'today'
   if (/old$/.test(t)) return 'age'
+  if (/^[\w./-]+\*?$/.test(t) && !t.startsWith('esc')) return 'git'
   return undefined
 }
 
@@ -114,6 +115,8 @@ export class Tape {
   running?: Act | 'typed'
   peers: Peer[] = []
   turns = 0
+  /** How wide the terminal stands, so that what is said of the lines is there to see. */
+  columns = 120
   /** Set to finish what is playing at once. */
   rush = false
   warnedAt = 0
@@ -132,6 +135,7 @@ export class Tape {
     const host: Host = { ...options.host, notify: (text, title) => { this.warnedAt = this.engine.now; options.host?.notify?.(text, title) } }
     this.engine = new Engine(options.mod, options.now, options.zone, options.machine, host, options.id)
     const e = this.engine
+    if (options.folder) e.folder = options.folder
     e.breathe = options.breathe
     e.weekResets = weekEnd(e.now, options.zone)
     e.week = ahead(e.now, e.weekResets)
@@ -195,7 +199,15 @@ export class Tape {
   private listen(): void {
     const last = this.engine.toasts.at(-1)
     if (this.engine.toasts.length > this.heard && last) { this.heard = this.engine.toasts.length; this.toast = last.text }
+    // Hours go by in seconds here: a warning leaves with what it warned of.
+    if (this.toast && /goes cold/.test(this.toast) && !this.cooling) this.toast = undefined
   }
+
+  /** In the last minutes of the cache. */
+  get cooling(): boolean { return !this.engine.cold && this.engine.warmFor <= 330 }
+
+  /** Whether the lines under the prompt show this figure at the width the terminal has. */
+  private async sees(key: string): Promise<boolean> { return (await this.footer(this.columns)).some(row => row.some(part => part.k === key)) }
 
   /** What a press in the terminal does, at once, whatever is playing. */
   async press(what: () => unknown): Promise<void> {
@@ -245,7 +257,7 @@ export class Tape {
       if (!said) return
       if (said.startsWith('/')) return this.command(said)
       await this.round({ ask: said, doing: 'Pondering', done: 'Pondered', tools: [['Read(README.md)', 'Read 62 lines', 700]],
-        say: 'There is no model behind this page, so I can\'t do that. But sending it cost a whole conversation\'s worth of reading, and the line below adds it up.' })
+        say: 'There is no model behind this page, so I can\'t do that. But Claude re-read the whole conversation to say so: see the line below.' })
     }))
   }
 
@@ -290,7 +302,7 @@ export class Tape {
   }
 
   /** Sends a prompt. False when a guard rule held it. */
-  private async begin(ask: string, word: string, say = 'Running. The spinner counts its tools, its context and your 5h window.'): Promise<boolean> {
+  private async begin(ask: string, word: string, say = 'Running. The spinner counts its tools, its context and your 5-hour limit.'): Promise<boolean> {
     const e = this.engine
     this.toast = undefined
     const sent = await e.submit(ask)
@@ -345,7 +357,8 @@ export class Tape {
     this.entries.push({ kind: 'say', text }, { kind: 'close', word: past, ms, done, line, fresh: true, waits })
     const whole = plain((await this.close({ kind: 'close', word: past, ms, done, line, waits }, 400)))
     const receipt = whole.slice(whole.indexOf(done) + done.length).replace(WAITING, '').replace(/ {2,}/g, ' ').trim().replace(/^· /, '')
-    this.told = { line: receipt, say: this.tell(receipt, live, turn, model) }
+    const filling = e.ctx > COMPACTS_AT * 0.6 && e.ctx - live.from >= 20_000
+    this.told = { line: receipt, say: this.tell(receipt, live, turn, model) + (filling ? await this.sees('compact') ? ' The row under the prompt now counts the turns left before Claude Code sums it up.' : ' In a wider terminal the row under the prompt counts the turns left before Claude Code sums it up.' : '') }
   }
 
   /** Work of a background agent still going when the turn ended. */
@@ -359,11 +372,11 @@ export class Tape {
     if (/guard: effort/.test(receipt)) return 'Your own rule lowered the effort for this turn, and the receipt says so. Nothing else about it changed.'
     if (turn.why === 'summary') return `The first turn after a compaction writes the summary into the cache, ${k(turn.usage.write)} tokens of it. From here on it is read again at a fraction of that.`
     if (turn.why === 'new') return 'The first turn of a conversation has no cache to read, so it writes one. The next turns read it.'
-    if (turn.cold) return `${turn.why === 'model' ? 'Each model keeps a cache of its own' : 'The cache had gone cold'}, so all ${k(turn.usage.write)} tokens were written again. Warm, that turn costs about ${warm < 1 ? `${Math.max(1, Math.round(warm * 100))} cents` : usd(warm)}.`
+    if (turn.cold) return `${turn.why === 'model' ? 'Each model keeps a cache of its own' : 'The cache had gone cold'}, so all ${/rebuilt (\d+k)/.exec(receipt)?.[1] ?? k(turn.usage.write)} tokens were written again. Warm, that turn costs about ${warm < 1 ? `${Math.max(1, Math.round(warm * 100))} cents` : usd(warm)}.`
     if (live.inTime) return `You replied in time. After the hour, the same turn would have cost ${usd(dollars({ read: 0, write: live.from + turn.usage.write, output: turn.usage.output }, model))}, with the whole conversation written again.`
     if (live.fails > 1) return `${live.fails === 3 ? 'Three' : live.fails} edits failed in a row. The spinner said so while it happened, and the receipt still does when you scroll back.`
     const grew = this.engine.ctx - live.from
-    if (grew >= 20_000) return `One log file put ${k(grew)} tokens into the conversation, and the receipt marks the turn that read it.${this.engine.ctx > COMPACTS_AT * 0.6 ? ' Line 2 counts the turns left before Claude Code compacts it.' : ''}`
+    if (grew >= 20_000) return `One log file put ${k(grew)} tokens into the conversation, and the receipt marks the turn that read it.`
     if (this.waiting) return 'An agent is still at work in the background, so part of this cost is its own. g-line leaves the figure out rather than guess.'
     if (/agent/.test(receipt)) return 'The agents this turn started are on its receipt, beside what it cost.'
     return 'An ordinary turn: what it cost at API prices, and how much of its reading came from the prompt cache.'
@@ -418,7 +431,7 @@ export class Tape {
     const e = this.engine
     const ask = 'Check all four harbours. Send agents, and leave one sweeping the old logs.'
     await this.type(ask)
-    if (!(await this.begin(ask, 'Herding', 'Running. Line 2 counts the agents at work.'))) return
+    if (!(await this.begin(ask, 'Herding', 'Running. Two agents answer before the turn ends, and a third goes on after it.'))) return
     await this.beat(420, 1)
     await e.request(900, 620)
     const sweep = await e.spawn('Sweep the old logs', 'general-purpose', true)
@@ -426,6 +439,8 @@ export class Tape {
     // Another model than the session's own, where a guard rule chose it: named, as Claude Code does.
     const on = (agent: Agent) => { const named = Object.entries(MODELS).find(([short, one]) => agent.model === short || agent.model === one.id); return named && named[0] !== e.model ? ` · ${named[1].name}` : '' }
     for (const agent of [sweep, ...pair]) this.entries.push({ kind: 'tool', text: `Agent(${agent.description})`, out: `${agent === sweep ? 'Running in the background' : 'Running…'}${on(agent)}`, live: true })
+    await this.pass(0.2)
+    this.told = { say: `Three agents at work. The spinner counts them${await this.sees('agents') ? ', and so does the line under the prompt' : ''}.` }
     for (let i = 0; i < 9; i++) await this.beat(300, 2)
     for (const agent of pair) {
       await e.agentDone(agent)
@@ -453,7 +468,7 @@ export class Tape {
     this.live = undefined
     await e.compact('manual')
     this.note('Conversation compacted')
-    this.told = { say: `${k(before)} tokens became a summary of ${k(e.ctx)}. Line 2 says so, and the next turn's receipt keeps both sizes.` }
+    this.told = { say: `${k(before)} tokens became a summary of ${k(e.ctx)}. The row under the prompt says so, and the next turn's receipt keeps both sizes.` }
     await this.beat(0, 16)
   }
 
@@ -480,7 +495,7 @@ export class Tape {
       for (let i = 0; i < 24; i++) { await this.beat(150, 3); if (this.back) return }
       while (!e.cold) { await this.beat(80, 12); if (this.back) return }
     }
-    this.told = { say: 'The cache has gone cold. Line 2 says what your next turn will rebuild. Run one and read its receipt.' }
+    this.told = { say: 'The cache has gone cold, and the row under the prompt says what your next turn will write again. Run one and read its receipt.' }
     for (let i = 0; i < 12; i++) await this.beat(60, 55)
   }
 
@@ -513,7 +528,7 @@ export class Tape {
   private async close(entry: Extract<Entry, { kind: 'close' }>, columns: number): Promise<Line> {
     const own = `✻ ${entry.word} for ${span(entry.ms)} · done ${entry.done}${entry.waits ? WAITING : ''}`
     const [line = []] = await this.engine.draw('TurnDuration', { word: entry.word, durationMs: entry.ms }, columns, () => [[{ t: own, c: 'dim' }]], entry.line)
-    return clip(line, columns).map((part, i) => (i && part.t.trim() !== '·' ? { ...part, k: 'receipt', ...(entry.fresh ? { fresh: true } : {}) } : part))
+    return clip(line, columns).map((part, i) => (i && part.t.trim() && part.t.trim() !== '·' ? { ...part, k: 'receipt', ...(entry.fresh ? { fresh: true } : {}) } : part))
   }
 
   /** Claude Code's hint line and the rows g-line puts under it. */

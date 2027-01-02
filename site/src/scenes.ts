@@ -39,7 +39,7 @@ export function guarded(stage: Stage, guard: unknown): Tape {
 /** Three sessions on one machine: what one writes in the store, the others read. */
 export function trio(stage: Stage): Tape[] {
   const machine = new Machine()
-  return ['tide', 'harbour', 'gauge'].map(id => new Tape({ ...stage, machine, id }))
+  return ['tide', 'harbour', 'gauge'].map(id => new Tape({ ...stage, machine, id, folder: id, config: { roster_names: true } }))
 }
 
 export async function openTrio(tapes: Tape[]): Promise<void> {

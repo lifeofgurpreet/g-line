@@ -1,0 +1,63 @@
+// The lines under the prompt in plain words: each figure as it stands, and what it means. No DOM here.
+import type { Engine } from './engine'
+import { dollars } from './engine'
+import type { Line, Paint } from './screen'
+import type { Tape } from './tape'
+
+export type Crib = { keys: string[]; shown: string; c?: Paint; means: string; seen: boolean }
+
+const ORDER = ['model', 'context', 'cache', 'five_hour', 'seven_day', 'compact', 'agents', 'others', 'guard', 'notices', 'today', 'git', 'account'] as const
+const WITH: Record<string, string> = { five_hour: 'five_hour_next', seven_day: 'seven_day_next' }
+
+/** `2h 46m` as it is said: `2 hours 46 minutes`. */
+const said = (span: string) => span.replace(/(\d+)([dhm])/g, (_, n, unit) => `${n} ${{ d: 'day', h: 'hour', m: 'minute' }[unit as 'd']}${n === '1' ? '' : 's'}`)
+
+function means(key: string, text: string, e: Engine): string {
+  const size = /\(?(\d+k)\)?/.exec(text)?.[1]
+  const percent = /(\d+)%/.exec(text)?.[1]
+  switch (key) {
+    case 'model': return text.includes('→') ? 'The model, and the effort your rule lowered it to.' : 'The model, and how hard it thinks.'
+    case 'context': return `The conversation fills ${percent}% of what the model can hold.`
+    case 'cache': {
+      if (/compacted/.test(text)) return 'The conversation is a short summary now. The next turn sends that.'
+      if (/cold/.test(text)) return `You were away too long. The next turn writes all ${size} tokens again, for ${usd(dollars({ read: 0, write: e.ctx, output: 0 }, e.model))}.`
+      const left = /~([\dhm ]+?)(?: \(| \d+k|$)/.exec(text)?.[1]
+      return `Reply within ${left ? said(left.trim()) : 'a minute'} and Claude re-reads the conversation for ${usd(dollars({ read: e.ctx, write: 0, output: 0 }, e.model))}. Later, it costs ${usd(dollars({ read: 0, write: e.ctx, output: 0 }, e.model))}.`
+    }
+    case 'five_hour': case 'seven_day': {
+      const name = key === 'five_hour' ? 'your 5-hour limit' : 'the week'
+      const back = /back (?:in )?(.+)$/.exec(text)?.[1], at = /\((.+?)\)/.exec(text)?.[1]
+      const fills = /full (?:in )?~([\dhm d]+)/.exec(text)?.[1]
+      if (/ old/.test(text)) return `${percent}% of ${name} was used at the last response. Claude Code says more with the next one.`
+      if (fills) return `${percent}% of ${name} is used. At this rate the rest lasts ${said(fills.trim())}, and it comes back ${back}.`
+      if (/full/.test(text)) return `All of ${name} is used. It comes back ${at ?? back}.`
+      return `${percent}% of ${name} is used. It starts again ${at ? (/^\d/.test(at) ? `at ${at}` : at) : 'at its reset'}.`
+    }
+    case 'compact': return 'About how many more turns fit before Claude Code sums the conversation up.'
+    case 'agents': return 'Agents at work for this session.'
+    case 'others': return /waiting/.test(text) ? 'Your other sessions on this machine. One of them has asked you something.' : 'Your other sessions on this machine.'
+    case 'guard': return 'A rule of yours is in force.'
+    case 'notices': return 'A warning from a tool of your own.'
+    case 'today': return 'What today adds up to at API prices, on every session here.'
+    case 'git': return 'The branch you are on. The * means there are changes you haven\'t committed.'
+    default: return 'Whose account this is, from a command of your own.'
+  }
+}
+const usd = (n: number) => `$${n.toFixed(2)}`
+
+/** Every figure the lines have at any width, and whether this width shows it. */
+export async function crib(tape: Tape, columns: number): Promise<Crib[]> {
+  const spans = (rows: Line[]) => rows.flat().filter(part => part.k)
+  const all = spans(await tape.footer(260)), here = new Set(spans(await tape.footer(columns)).map(part => part.k))
+  return ORDER.flatMap((key): Crib[] => {
+    const own = all.find(part => part.k === key), next = all.find(part => part.k === WITH[key])
+    if (!own && !next) return []
+    const rest = own && next ? next.t.trim().replace(/^(5h|wk) /, '') : next?.t.trim() ?? ''
+    const shown = [own?.t.trim(), rest].filter(Boolean).join(own && next ? ' ' : '')
+    return [{ keys: [key, WITH[key]].filter((one): one is string => !!one), shown, c: next?.c && next.c !== 'dim' ? next.c : own?.c, means: means(key, shown, tape.engine),
+      seen: here.has(key) || (!!next && here.has(WITH[key])) }]
+  })
+}
+
+export const cribHtml = (rows: readonly Crib[], escape: (text: string) => string) => rows.map(row =>
+  `<div data-fig="${row.keys.join(' ')}"${row.seen ? '' : ' class="off"'}><dt${row.c && row.c !== 'dim' ? ` class="c-${row.c}"` : ''}>${escape(row.shown)}</dt><dd>${row.seen ? '' : '<b>Needs a wider terminal.</b> '}${escape(row.means)}</dd></div>`).join('')

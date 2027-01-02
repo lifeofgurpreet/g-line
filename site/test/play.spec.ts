@@ -5,6 +5,7 @@ import { buildMod } from '../mod'
 import { DRAWS, GUARD, bill, billRows } from '../src/draws'
 import { COMPACTS_AT, Machine, dollars, plain } from '../src/engine'
 import type { Mod } from '../src/engine'
+import { crib } from '../src/crib'
 import { PARTS, flip, put, standing, written } from '../src/parts'
 import { CASES, guarded, main, news, notice, openTrio, receipt, trio, warm } from '../src/scenes'
 import { Fragment, h } from '../src/screen'
@@ -46,10 +47,10 @@ test('lunch raises the heads-up, goes cold, and the next receipt says what it re
   await tape.play('turn')
   const whole = /cache cold · rebuilt 15\dk · keep-warm not set · API \$1\.\d\d · \d+x recent/
   expect(await text(tape, 120)).toMatch(whole)
-  // The paper has the whole receipt at any width, and a phone's screen has the price.
+  // The paper has the whole receipt at any width, and a phone's screen has the reason and the price.
   expect(tape.told.line).toMatch(whole)
   expect(await text(tape, 80)).toMatch(/cache cold · rebuilt 15\dk · API \$1\.\d\d/)
-  expect(await text(tape, 56)).toMatch(/API \$1\.\d\d/)
+  expect(await text(tape, 56)).toMatch(/cache cold · \$1\.\d\d/)
 })
 
 test('the buttons end in any order, and nothing g-line does in them fails', async () => {
@@ -252,8 +253,8 @@ test('three sessions on one machine hear when one of them waits, and when it goe
   const went = tapes[1]!.ask('bun run deploy')
   while (!tapes[1]!.asking) await new Promise(done => setTimeout(done, 1))
   await all(80)
-  expect(await footer(tapes[0]!)).toContain('2 others · 1 waiting')
-  expect(await footer(tapes[2]!)).toContain('2 others · 1 waiting')
+  expect(await footer(tapes[0]!)).toContain('2 others · harbour waiting')
+  expect(await footer(tapes[2]!)).toContain('2 others · harbour waiting')
   tapes[1]!.asking!.answer(true)
   expect(await went).toBe(true)
   await all(96)
@@ -319,4 +320,38 @@ test('the sessions of one machine share its store, and another machine\'s does n
 test('the cache drawn in the sections: warm, nearly out, cold', () => {
   const at = { now: NOW / 1000, zone: () => 0, time: () => '' }
   expect(['cache-12', 'cache-56', 'cache-70'].map(name => DRAWS[name]!(80, at).map(plain).join())).toEqual(['cache warm ~48m (148k)', 'cache warm ~4m (148k)', 'cache cold, next turn rebuilds 148k'])
+})
+
+test('the plain-words key has a row for every figure on the lines, and says which ones need more width', async () => {
+  const tape = await main(stage()).open()
+  for (const part of ['git', 'account', 'budget']) await tape.change(engine => flip(engine, part, true))
+  await tape.wait(60)
+  const rows = await crib(tape, 200)
+  expect(rows.map(row => row.keys[0])).toEqual(expect.arrayContaining(['model', 'context', 'cache', 'five_hour', 'seven_day', 'git', 'account', 'today']))
+  for (const row of rows) expect([row.shown.length > 0, row.means.length > 10, /undefined|NaN/.test(row.shown + row.means)]).toEqual([true, true, false])
+  expect(rows.every(row => row.seen)).toBe(true)
+  const narrow = await crib(tape, 46)
+  const shown = await footer(tape, 46)
+  expect(narrow.find(row => row.keys[0] === 'git')!.seen).toBe(shown.includes('flat-tides'))
+  expect(narrow.filter(row => ['model', 'context', 'cache', 'five_hour', 'seven_day'].includes(row.keys[0]!)).every(row => row.seen)).toBe(true)
+})
+
+test('the key follows the cache: warm with both prices, then cold with what the next turn costs', async () => {
+  const tape = await open()
+  const cache = async () => (await crib(tape, 120)).find(row => row.keys[0] === 'cache')!.means
+  expect(await cache()).toMatch(/^Reply within \d+ minutes and Claude re-reads the conversation for \$0\.0\d\. Later, it costs \$1\.\d\d\.$/)
+  await tape.play('lunch')
+  expect(await cache()).toMatch(/^You were away too long\. The next turn writes all 1\d\dk tokens again, for \$1\.\d\d\.$/)
+})
+
+test('the line says which session waits only with names on', async () => {
+  const machine = new Machine()
+  const tapes = [await open({ machine, id: 'a', folder: 'tide' }), await open({ machine, id: 'b', folder: 'harbour' })]
+  const went = tapes[1]!.ask('bun run deploy')
+  while (!tapes[1]!.asking) await new Promise(done => setTimeout(done, 1))
+  for (let i = 0; i < 12; i++) for (const tape of tapes) await tape.wait(8)
+  expect(await footer(tapes[0]!)).toMatch(/1 (other )?waiting/)
+  expect(await footer(tapes[0]!)).not.toContain('harbour')
+  tapes[1]!.asking!.answer(true)
+  await went
 })

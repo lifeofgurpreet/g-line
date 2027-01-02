@@ -54,6 +54,10 @@ export class Glass {
     above?: number
     /** Rows to grow to while a pane is open over the session. */
     grow?: number
+    /** The page says the same itself: no toasts. */
+    quiet?: boolean
+    /** Called with each screen drawn. */
+    drawn?: (lines: Line[]) => void
   } = {}) {
     this.screen = root.querySelector<HTMLElement>('.screen') ?? el('screen', root)
     this.screen.setAttribute('aria-hidden', 'true')
@@ -117,7 +121,7 @@ export class Glass {
   }
 
   /** Room for the pane beside the session, or over it in a narrow terminal. */
-  private get beside(): boolean { return this.view.columns >= 104 }
+  get beside(): boolean { return this.view.columns >= 104 }
 
   paint(): void {
     if (this.busy) { this.again = true; return }
@@ -131,6 +135,7 @@ export class Glass {
     const open = tape.engine.pane
     const side = open && this.beside ? Math.min(68, Math.floor(view.columns * 0.52)) : 0
     const columns = view.columns - (side ? side + 2 : 0)
+    tape.columns = columns
     const presses: (() => unknown)[] = []
     const keep = (press: () => unknown) => presses.push(press) - 1
     const tall = open && !side && this.o.grow ? Math.max(view.rows, this.o.grow) : view.rows
@@ -164,12 +169,21 @@ export class Glass {
         this.paneBox.dataset.title = pane.title
         this.paneDrawn = html
         if (same) this.paneBox.querySelector('.body')!.scrollTop = from
+        this.paneBox.querySelector('.body')!.addEventListener('scroll', this.more, { passive: true })
       }
       const from = lines.length - lines.findIndex((line, i) => i > 0 && /^─+$/.test(line[0]?.t ?? ''))
       this.paneBox.style.setProperty('--under', side ? '0px' : `${from * view.height + 8}px`)
     } else if (this.paneBox) { this.paneBox.remove(); this.paneBox = undefined; this.paneDrawn = '' }
     this.presses = presses
-    this.pop(tape.toast)
+    this.pop(this.o.quiet ? undefined : tape.toast)
+    this.more()
+    this.o.drawn?.(lines)
+  }
+
+  /** Says so while a pane has more under its last row. */
+  private more = (): void => {
+    const body = this.paneBox?.querySelector<HTMLElement>('.body')
+    this.paneBox?.classList.toggle('more', !!body && body.scrollHeight - body.clientHeight - body.scrollTop > 12)
   }
 
   /** Scrolls the open pane to the row that says this. */

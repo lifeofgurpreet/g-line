@@ -2,6 +2,7 @@ import { width } from '../../hooks/core'
 import { parseGuard, ruleText } from '../../hooks/guard'
 import { auditRows } from '../../hooks/audit'
 import type { AuditLog } from '../../types'
+import { crib, cribHtml } from './crib'
 import { MODELS, dollars } from './engine'
 import type { Effort, Host, Model } from './engine'
 import { DRAWS, bill, billRows, week, weekSvg } from './draws'
@@ -32,7 +33,11 @@ document.addEventListener('click', event => {
   early.add(one)
   one.setAttribute('aria-busy', 'true')
 }, true)
-document.addEventListener('submit', event => event.preventDefault())
+document.addEventListener('submit', event => {
+  event.preventDefault()
+  const form = event.target as HTMLFormElement
+  if (form.matches('[data-notice]') && !wired.has(form)) { early.add(form); form.setAttribute('aria-busy', 'true') }
+})
 
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
 const time = (ms: number) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
@@ -56,15 +61,20 @@ const host: Host = {
 }
 const stage: Omit<Stage, 'changed'> = { mod: mod(h, Fragment), now: Date.now(), zone, hold: still ? undefined : rest, breathe: () => rest(0) }
 
+/** The same machine, for a session whose clock the page runs: a warning about its cache goes when it is no longer so. */
+const hostOf = (of: () => Tape | undefined): Host => ({ ...host, notify: (text, title) => banner(text, title, /goes cold/.test(text) ? () => of()?.cooling !== false : undefined) })
+
 /** A notification, as the desktop would show it. */
-function banner(text: string, title = 'Claude Code'): void {
+function banner(text: string, title = 'Claude Code', stands?: () => boolean): void {
   const box = document.createElement('div')
   box.className = 'note'
   box.innerHTML = `<b>${esc(title)}</b><p>${esc(text)}</p>`
   const notes = $('.notes')
   notes.replaceChildren(box)
-  setTimeout(() => box.remove(), 7_000)
-  box.addEventListener('click', () => box.remove())
+  const watch = stands ? setInterval(() => { if (!stands()) gone() }, 250) : 0
+  const gone = () => { clearInterval(watch); box.remove() }
+  setTimeout(gone, 7_000)
+  box.addEventListener('click', gone)
 }
 
 // ------------------------------------------------------------- the session
@@ -79,9 +89,9 @@ let most = 132
 let chosen = 0
 let narrow = 56
 
-const tape = main({ ...stage, changed: () => { glass?.paint(); follow() } }, host)
+const tape: Tape = main({ ...stage, changed: () => { glass?.paint(); follow() } }, hostOf(() => tape))
 const e = tape.engine
-const glass: Glass | undefined = new Glass(box, tape, { prompt: true, figure: explain, touched: () => { touched = true } })
+const glass: Glass | undefined = new Glass(box, tape, { prompt: true, figure: explain, touched: () => { touched = true }, grow: 24, drawn: lines => { label(lines); read() } })
 /** A strip of line 2 needs 63 columns for its first row to end on a whole figure. */
 const STRIP = 63
 const fits = (room: number, wide: number, most = 16) => Math.min(most, Math.floor((room / wide) * 200) / 100)
@@ -100,15 +110,47 @@ function measure(): void {
   glass!.size({ columns, rows, size, height })
   edge.setAttribute('aria-valuemax', String(most))
   edge.setAttribute('aria-valuenow', String(columns))
+  for (const one of $$<HTMLInputElement>('[name=width]')) { one.checked = Number(one.value) === columns; if (!phone.matches) one.disabled = Number(one.value) > most }
   const marks = [44, 60, 80, 100, 120, 140].filter(n => n <= most && Math.abs(n - columns) > 5)
   ruler.replaceChildren(...[...marks, columns].map((n, i) => {
     const mark = document.createElement('b')
     mark.textContent = i === marks.length ? `< ${n} >` : String(n)
     mark.style.left = `${n * cell + 10}px`
-    if (i === marks.length) mark.className = 'at'
+    if (i === marks.length) mark.className = n * cell + 50 > room ? 'at end' : 'at'
     return mark
   }))
 }
+
+/** Beside the terminal, where the machine has room there: which line is which. */
+function label(lines: readonly Line[]): void {
+  const view = glass!.view
+  const wide = !phone.matches && !e.pane && (most - columns) * (view.size / 2) >= 150
+  const at = (i: number) => `${i * view.height + 8}px`
+  const foot = lines.findLastIndex(line => /^─+$/.test(line[0]?.t ?? '')) + 1
+  const receipt = lines.findLastIndex(line => line.some(part => part.k === 'receipt'))
+  const show = (name: string, row: number, on = true) => { const one = $(`[data-label=${name}]`); one.hidden = !wide || !on; one.style.top = at(row) }
+  show('press', 0, receipt > 3)
+  show('receipt', receipt, receipt >= 0)
+  show('now', foot, !tape.asking && foot > 0 && lines.length > foot)
+  show('next', foot + 1, !tape.asking && foot > 0 && lines.length > foot + 1)
+}
+
+// The figures in plain words, as they stand. Pointing at one lights it up on the screen.
+const key = $('[data-crib]')
+let cribbed = ''
+let cribbing = false
+function read(): void {
+  if (cribbing || !columns) return
+  cribbing = true
+  void crib(tape, tape.columns).then(rows => {
+    const html = cribHtml(rows, esc)
+    if (html !== cribbed) { cribbed = html; key.innerHTML = html }
+  }).finally(() => { cribbing = false })
+}
+const light = (from?: Element | null) => { box.dataset.lit = from?.closest<HTMLElement>('[data-fig]')?.dataset.fig ?? '' }
+key.addEventListener('pointerover', event => light(event.target as Element))
+key.addEventListener('pointerleave', () => light())
+key.addEventListener('click', event => light(event.target as Element))
 
 /** The paper under the screen: a receipt, whole, and what it means. */
 function print(text: string, line = ''): void {
@@ -174,35 +216,57 @@ function frame(): void {
   if (below > 0 && above > 0) scrollBy({ top: Math.min(below, above), behavior: still ? 'auto' : 'smooth' })
 }
 
-const press = (key: HTMLButtonElement) => { touched = true; play(key.dataset.act as Act); frame() }
+/** After a command: a pane that opened over the session is read from its top. */
+async function unfold(): Promise<void> {
+  await rest(still ? 0 : 260)
+  if (!e.pane || glass!.beside) return frame()
+  const at = $('.machine').getBoundingClientRect().top
+  if (at < 0 || at > innerHeight * 0.3) scrollBy({ top: at, behavior: still ? 'auto' : 'smooth' })
+}
+
+/** A pane that lies over the whole session would hide what comes next. */
+const clear = () => { if (e.pane && !glass!.beside) e.pane = undefined }
+const press = (key: HTMLButtonElement) => { touched = true; clear(); play(key.dataset.act as Act); frame() }
 for (const key of keys) key.addEventListener('click', () => press(key))
 document.addEventListener('keydown', event => {
   if (event.metaKey || event.ctrlKey || event.altKey || (event.target as Element).closest('input, select, textarea, [role=slider], dialog')) return
   const key = keys[Number(event.key) - 1]
   if (key) press(key)
 })
-for (const one of $$('[data-say]')) one.addEventListener('click', () => { touched = true; glass!.send(one.dataset.say!); frame() })
+for (const one of $$('[data-say]')) one.addEventListener('click', async () => {
+  const said = one.dataset.say!
+  touched = true
+  if (!said.startsWith('/g-line')) clear()
+  if (said === '/g-line news' && !standing(e).on('pulse')) {
+    print('Pulse was off, so this switches it on and then opens the reader. One request goes to GitHub for the headlines.')
+    await tape.change(engine => flip(engine, 'pulse', true))
+  }
+  glass!.send(said)
+  void unfold()
+})
 
 // ------------------------------------------------- model, look and switches
 
 const SAYS: Record<string, (value: string) => string> = {
   model: value => `${MODELS[value as Model].name} from your next turn. Each model keeps a cache of its own, so that turn writes all ${k(e.ctx)} tokens again: about ${usd(dollars({ read: 0, write: e.ctx, output: 1500 }, value as Model))} at this model's prices.`,
-  effort: value => `Effort ${value} from your next turn. Line 2 shows it beside the model, and the same work writes ${{ low: 'about half the tokens', medium: 'fewer tokens', high: 'the usual tokens', xhigh: 'half as many tokens again', max: 'about twice the tokens' }[value as Effort]}.`,
+  effort: value => `Effort ${value} from your next turn. The row under the prompt shows it beside the model, and the same work writes ${{ low: 'about half the tokens', medium: 'fewer tokens', high: 'the usual tokens', xhigh: 'half as many tokens again', max: 'about twice the tokens' }[value as Effort]}.`,
   lines: value => ({ 2: 'Two lines: the end of Claude Code\'s own hint line, and one row of g-line\'s under it.', 1: 'One line: everything is at the end of Claude Code\'s own hint line, and nothing is added under it.', receipts: 'Receipts only: nothing under the prompt. The closing lines and the spinner stay.' })[value]!,
   receipt: value => ({ adaptive: 'Adaptive: a quiet turn gets a short receipt, and one that went wrong says what.', short: 'Short: what it cost, and the cache.', full: 'Full: every figure on every turn.', off: 'No receipts. The lines under the prompt stay.' })[value]!,
-  theme: value => `${value.includes('daltonized') ? 'The colourblind-friendly theme' : value.includes('ansi') ? 'Your terminal\'s own 16 colours' : 'Claude Code\'s own theme'}. g-line has no colours of its own: it asks for "warning" or "success" and your theme decides.`,
+  theme: value => `Claude Code's ${value} theme. g-line has no colours of its own: it asks for "warning" or "success" and your theme decides.`,
+  colours: value => `${value === '' ? 'Claude Code\'s usual colours' : value === '-daltonized' ? 'The colourblind-friendly theme' : 'Your terminal\'s own 16 colours'}. g-line has no colours of its own: it asks for "warning" or "success" and your theme decides.`,
   speed: value => (value === '0' ? 'The clock stands still until you do something.' : value === '1' ? 'Real time.' : `${value === '60' ? 'A minute' : 'Ten minutes'} every second. Watch the cache count down.`),
-  width: value => `${value} columns. What line 1 can't hold moves to line 2, which takes more rows when it must. A receipt that doesn't fit loses its last figures. Here it's always printed whole.`,
+  width: value => `${value} columns. What doesn't fit beside Claude Code's own hint moves to the row below, which becomes two or three when it must. A receipt that doesn't fit gets shorter. Here it's always printed whole.`,
 }
+const picked = (name: string) => $<HTMLInputElement>(`[name=${name}]:checked`).value
 let speed = 1
 for (const dial of $$('[data-dial]')) dial.addEventListener('change', event => {
   const { name, value } = event.target as HTMLInputElement
   touched = true
   if (name === 'model' || name === 'effort') void tape.run(`/${name} ${value}`)
   else if (name === 'lines' || name === 'receipt') void tape.run(`/g-line set ${name} ${value}`)
-  else if (name === 'theme') root.dataset.theme = value
+  else if (name === 'theme' || name === 'colours') root.dataset.theme = picked('theme') + picked('colours')
   else if (name === 'speed') speed = Number(value)
-  else if (name === 'width') { narrow = Number(value); measure() }
+  else if (name === 'width') { if (phone.matches) { narrow = Number(value); measure() } else setColumns(Number(value)) }
   print(SAYS[name]!(value))
 })
 
@@ -213,14 +277,14 @@ for (const one of $$('[data-part]')) one.addEventListener('click', async () => {
   touched = true
   one.setAttribute('aria-checked', String(on))
   tape.rush = true
-  const [here, whole] = [await shown(columns), await shown(240)]
+  const [here, whole] = [await shown(tape.columns), await shown(320)]
   await tape.change(engine => flip(engine, part.key, on))
   // A part that only shows where there is room for it: said, so that a switch never seems to do nothing.
-  const [next, wider] = [await shown(columns), await shown(240)]
+  const [next, wider] = [await shown(tape.columns), await shown(320)]
   const figures = (text: string) => text.split(/ · |\n/).map(one => one.trim())
   const added = on && here === next && whole !== wider ? figures(wider).filter(one => !figures(whole).includes(one)).join(' · ') : ''
   const lead = on ? 'On' : 'Off'
-  const room = added ? ` There's no room for it at ${columns} columns, where the figures you need most come first. ${phone.matches ? 'In a wider terminal line 2 adds it.' : 'Drag the yellow handle wider and line 2 adds it.'}` : ''
+  const room = added ? ` There's no room for it at ${tape.columns} columns, where the figures you need most come first. ${phone.matches ? 'A wider terminal shows it, as the list below says.' : 'Drag the yellow handle wider and it appears.'}` : ''
   print(`${part.label}, ${lead.toLowerCase()}. ${part.help}${room}`, added)
 })
 
@@ -251,7 +315,7 @@ edge.addEventListener('pointerdown', event => {
   edge.addEventListener('pointermove', move)
   edge.addEventListener('lostpointercapture', () => { edge.removeEventListener('pointermove', move); edge.classList.remove('held') }, { once: true })
   touched = true
-  print('What line 1 can\'t hold moves to line 2, which takes more rows when it must. A receipt that doesn\'t fit loses its last figures. Here it\'s always printed whole.')
+  print('What doesn\'t fit beside Claude Code\'s own hint moves to the row below, which becomes two or three when it must. A receipt that doesn\'t fit gets shorter. Here it\'s always printed whole.')
 })
 edge.addEventListener('keydown', event => {
   const by = { ArrowLeft: -2, ArrowRight: 2, Home: -999, End: 999 }[event.key]
@@ -272,16 +336,18 @@ const MEANS: Record<string, string | ((shown: string) => string)> = {
   seven_day_next: shown => (/full/.test(shown) ? 'When the week fills at the rate so far, and when it comes back.' : 'When your week starts again, on your clock.'),
   compact: 'How many more turns like the last few before Claude Code compacts the conversation.',
   receipt: 'The receipt: what this turn cost, and anything unusual that made it cost that. "7x recent" compares it with your last few turns.',
-  spinner: 'While a turn runs, the spinner counts its tools, its context and your 5h window.',
-  agents: 'Background agents at work for this session.',
+  spinner: 'While a turn runs, the spinner counts its tools, the agents it started, its context and your 5-hour limit.',
+  agents: 'Agents at work for this session, right now.',
   others: 'The other Claude Code sessions on this machine, and how many of them wait for you.',
   guard: 'A rule of yours is in force. This says which, and until when.',
   account: 'Which account this is, from a command of your own. Without one, g-line never shows an account.',
+  git: 'The branch you are on. The * means there are changes you haven\'t committed.',
   today: 'What today\'s turns add up to at API prices, over every session on this machine.',
   notices: 'A warning from a tool of your own.',
 }
 function explain(name: string, text: string): void {
   const means = MEANS[name]
+  light([...key.children].find(one => (one as HTMLElement).dataset.fig!.split(' ').includes(name)))
   if (means) print(typeof means === 'string' ? means : means(text), text.trim())
 }
 
@@ -362,6 +428,8 @@ function sums(): void {
 function weeks(): void {
   const w = week(val(weekly, 'used'), at)
   out('used', `${w.used}%`)
+  // The reader's own week, which doesn't always end on a Friday.
+  $('#friday h2 span').textContent = `Will I run out before ${new Date(w.resets * 1000).toLocaleDateString('en-US', { weekday: 'long' })}?`
   const chart = $('[data-chart]')
   chart.innerHTML = weekSvg(w, chart.clientWidth, at)
   strip('week', w.line)
@@ -410,10 +478,17 @@ const press1 = (within: ParentNode, name: string, run: (one: HTMLElement) => unk
 }
 const word = (within: Element, text: string) => { const at = $('.word', within); if (at.textContent !== text) at.textContent = text }
 
+// The one the page came with was printed when it was built: again, on the reader's own clock.
+near(roll, async () => {
+  const first = $('.strip', roll)
+  const { line, told } = await receipt({ ...stage, hold: undefined, now: Date.now() }, 'log')
+  if (first.isConnected) first.innerHTML = `${rowsHtml([line])}<p>${esc(told.say)}</p>`
+})
+
 near($('[data-mini=warm]'), async () => {
   const mini = $('[data-mini=warm]')
   let view: Glass | undefined
-  const one = warm({ ...stage, changed: () => view?.paint() }, host)
+  const one: Tape = warm({ ...stage, changed: () => view?.paint() }, hostOf(() => one))
   await one.open()
   view = small($('.glass', mini), one, { above: 3 })
   fitMini(minis.at(-1)!)
@@ -454,16 +529,27 @@ near($('[data-trio]'), async () => {
     if (busy || asking() >= 0) return
     busy = true
     const i = [1, 0, 2][turn++ % 3]!
-    void tapes[i]!.ask('bun run deploy').then(async () => { await heard(i, false); word(section, `${names[i]} went on, and every line 2 is quiet again.`) })
+    void tapes[i]!.ask('bun run deploy').then(async () => { await heard(i, false); word(section, `${names[i]} went on, and the rows are quiet again.`) })
     word(section, `${names[i]} stopped to ask. The others find out on their next beat…`)
     await rest(still ? 0 : 900)
     await heard(i, true)
-    word(section, `${names[i]} waits for you, and the other two say "1 waiting". Allow it here, or in its own box.`)
+    word(section, `${names[i]} waits for you, and the row under the other two prompts says so by name. Allow it here, or in its own box.`)
     busy = false
   }
   press1(section, 'ask', ask)
   press1(section, 'allow', async () => { const i = asking(); if (i < 0) word(section, 'Nobody is asking. Make one ask first.'); else tapes[i]!.asking!.answer(true) })
-  press1(section, 'who', async () => { await tapes[0]!.press(() => tapes[0]!.engine.pane ? (tapes[0]!.engine.pane = undefined) : tapes[0]!.engine.command('g-line')); await views[0]!.reveal('Sessions on this machine'); word(section, 'The pane in the first session lists the other two: what each is doing, its context, its cache and its model.') })
+  press1(section, 'who', async () => {
+    // In a session that isn't the one asking, and where it can be seen.
+    const i = asking() === 0 ? 1 : 0
+    const { engine } = tapes[i]!
+    await tapes[i]!.press(() => engine.pane ? (engine.pane = undefined) : engine.command('g-line'))
+    if (!engine.pane) return word(section, 'Closed again.')
+    await views[i]!.reveal('Sessions on this machine')
+    const at = views[i]!.root.closest('.mini')!.getBoundingClientRect().top
+    if (at < 0 || at > innerHeight * 0.5) scrollBy({ top: at - 12, behavior: still ? 'auto' : 'smooth' })
+    const who = asking()
+    word(section, `${who < 0 ? 'Nobody is waiting just now.' : `It is ${names[who]}.`} The pane in ${names[i]} lists all three: what each is doing and for how long, its context, its cache and its model.`)
+  })
   setInterval(() => { if (!busy && onScreen($('[data-trio]'))) void all(1) }, 1000)
 })
 
@@ -507,7 +593,7 @@ near($('[data-mini=news]'), async () => {
   let view: Glass | undefined
   const one = news({ ...stage, changed: () => view?.paint() }, host)
   await one.open()
-  view = small($('.glass', mini), one, { above: 1 })
+  view = small($('.glass', mini), one, { above: 1, quiet: true })
   fitMini(minis.at(-1)!)
   const toggle = $<HTMLButtonElement>('[data-do=pulse]', mini)
   const on = () => standing(one.engine).on('pulse')
@@ -527,6 +613,7 @@ near($('[data-mini=news]'), async () => {
 const own = $<HTMLFormElement>('[data-notice]')
 near(own, async () => {
   let view: Glass | undefined
+  // A warning lands within a minute here, which is how often this one is told to look.
   const said = { text: '', level: 'warn', n: 0 }
   const one = notice({ ...stage, changed: () => view?.paint() }, said)
   await one.open()
@@ -538,6 +625,9 @@ near(own, async () => {
     said.n += 1
     await one.wait(75)
   })
+  wired.add(own)
+  own.removeAttribute('aria-busy')
+  if (early.delete(own)) own.requestSubmit()
 })
 
 // ------------------------------------------------------ the file, the audit

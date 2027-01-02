@@ -114,6 +114,8 @@ export class Engine {
   /** Answers to the person's own commands (`account_command`, `notices_command`), by what they run. */
   commands: Record<string, () => string> = {}
   branch = 'flat-tides'
+  /** The folder the session was started in. */
+  folder = 'tide'
   dirty = true
   /** The conversation was compacted since its last request. */
   compacted = false
@@ -190,7 +192,7 @@ export class Engine {
   kept<T>(key: string): T | undefined { return this.state.get(`g-line/${key}`)?.value as T | undefined }
 
   async start(): Promise<void> {
-    await this.send('session.start', { cwd: '/home/you/tide', surface: 'terminal', isInteractive: true }, e => ({ cwd: e.cwd }))
+    await this.send('session.start', { cwd: `/home/you/${this.folder}`, surface: 'terminal', isInteractive: true }, e => ({ cwd: e.cwd }))
     await settle()
   }
 

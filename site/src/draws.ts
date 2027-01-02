@@ -134,9 +134,14 @@ export function weekSvg(w: ReturnType<typeof week>, px: number, at: At): string 
   const [left, right, top, bottom] = [2, 2, 46, 28]
   const x = (f: number) => left + f * (px - left - right)
   const y = (pc: number) => top + (1 - pc / 100) * (H - top - bottom)
+  // A tick at each midnight and the day's name between two of them: the week starts and ends in the afternoon.
+  const local = (at_: number) => at_ + at.zone(at_) * 60
+  const first = Math.floor(local(w.start) / 86400)
+  const where = (day: number) => Math.min(1, Math.max(0, (day * 86400 - local(w.start)) / (7 * 86400)))
   const days = Array.from({ length: 8 }, (_, i) => {
-    const day = new Date((w.start + i * 86400 + at.zone(w.start + i * 86400) * 60) * 1000).getUTCDay()
-    return `<path class="tick" d="M${x(i / 7)} ${H - bottom}v6"/>` + (i < 7 ? `<text x="${x((i + 0.5) / 7)}" y="${H - 8}" text-anchor="middle">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][day]}</text>` : '')
+    const [from, to] = [where(first + i), where(first + i + 1)]
+    return (from > 0 ? `<path class="tick" d="M${x(from)} ${H - bottom}v6"/>` : '')
+      + ((to - from) * px > 30 ? `<text x="${x((from + to) / 2)}" y="${H - 8}" text-anchor="middle">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][(first + i + 4) % 7]}</text>` : '')
   }).join('')
   const end = w.full === undefined ? { f: 1, pc: Math.min(100, w.used / w.gone) } : { f: w.full, pc: 100 }
   const gap = w.full === undefined || w.eta === undefined ? '' : `<rect class="gap" x="${x(w.full)}" y="${top}" width="${x(1) - x(w.full)}" height="${H - top - bottom}"/>`

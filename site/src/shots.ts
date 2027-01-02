@@ -6,6 +6,8 @@ const SHOTS: [string, string, string][] = [
   ['hero.png', 'A turn and its receipt', 'A turn closes with its time, what it cost and its cache share. The coloured line under the prompt has the model, the cache and both windows.'],
   ['details-pane.png', 'The pane: /g-line', 'The /g-line pane beside a session: the model, the context, both windows, the cache, the agents and the last turns.'],
   ['settings.png', 'Settings: /g-line settings', 'The settings, each with its key, its value and where the value comes from.'],
+  ['agents.png', 'Agents at work', 'Three background agents: line 1 ends in "agents 3 running", and Claude Code lists the three below.'],
+  ['card.png', 'The share card: /g-line card', 'The share card in the pane: the model, the turns, the tool calls, the cache share, the cost at API prices and the total for the day.'],
   ['spinner.png', 'While a turn runs', 'The spinner counts 7 tools and 71k tokens of context, with the 5-hour window at 37%.'],
   ['guard.png', 'A rule holds a prompt', 'The guard sends a prompt back and says how much of the window is left and when the hold lifts.'],
   ['pulse.png', 'Pulse, under the prompt', 'A headline on the row under g-line\'s own.'],
