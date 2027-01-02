@@ -256,8 +256,9 @@ export class Tape {
       const said = text.trim()
       if (!said) return
       if (said.startsWith('/')) return this.command(said)
+      const known = KNOWN.find(([asks]) => asks.test(said))?.[1]
       await this.round({ ask: said, doing: 'Pondering', done: 'Pondered', tools: [['Read(README.md)', 'Read 62 lines', 700]],
-        say: 'There is no model behind this page, so I can\'t do that. But Claude re-read the whole conversation to say so: see the line below.' })
+        say: known ?? 'There is no model behind this page, so I can only answer questions about g-line. In a real session, saying even this much re-reads the whole conversation: see the line below.' })
     }))
   }
 
@@ -356,7 +357,7 @@ export class Tape {
     const waits = this.waiting
     this.entries.push({ kind: 'say', text }, { kind: 'close', word: past, ms, done, line, fresh: true, waits })
     const whole = plain((await this.close({ kind: 'close', word: past, ms, done, line, waits }, 400)))
-    const receipt = whole.slice(whole.indexOf(done) + done.length).replace(WAITING, '').replace(/ {2,}/g, ' ').trim().replace(/^· /, '')
+    const receipt = whole.slice(waits ? WAITING.length : whole.indexOf(done) + done.length).replace(/ {2,}/g, ' ').trim().replace(/^· /, '')
     const filling = e.ctx > COMPACTS_AT * 0.6 && e.ctx - live.from >= 20_000
     this.told = { line: receipt, say: this.tell(receipt, live, turn, model) + (filling ? await this.sees('compact') ? ' The row under the prompt now counts the turns left before Claude Code sums it up.' : ' In a wider terminal the row under the prompt counts the turns left before Claude Code sums it up.' : '') }
   }
@@ -372,13 +373,14 @@ export class Tape {
     if (/guard: effort/.test(receipt)) return 'Your own rule lowered the effort for this turn, and the receipt says so. Nothing else about it changed.'
     if (turn.why === 'summary') return `The first turn after a compaction writes the summary into the cache, ${k(turn.usage.write)} tokens of it. From here on it is read again at a fraction of that.`
     if (turn.why === 'new') return 'The first turn of a conversation has no cache to read, so it writes one. The next turns read it.'
-    if (turn.cold) return `${turn.why === 'model' ? 'Each model keeps a cache of its own' : 'The cache had gone cold'}, so all ${/rebuilt (\d+k)/.exec(receipt)?.[1] ?? k(turn.usage.write)} tokens were written again. Warm, that turn costs about ${warm < 1 ? `${Math.max(1, Math.round(warm * 100))} cents` : usd(warm)}.`
+    if (turn.cold) return `${turn.why === 'model' ? 'Each model keeps a cache of its own' : 'Claude keeps a conversation in its prompt cache for an hour. Yours had gone cold'}, so all ${/rebuilt (\d+k)/.exec(receipt)?.[1] ?? k(turn.usage.write)} tokens were written again. Warm, that turn costs about ${warm < 1 ? `${Math.max(1, Math.round(warm * 100))} cents` : usd(warm)}.`
     if (live.inTime) return `You replied in time. After the hour, the same turn would have cost ${usd(dollars({ read: 0, write: live.from + turn.usage.write, output: turn.usage.output }, model))}, with the whole conversation written again.`
     if (live.fails > 1) return `${live.fails === 3 ? 'Three' : live.fails} edits failed in a row. The spinner said so while it happened, and the receipt still does when you scroll back.`
     const grew = this.engine.ctx - live.from
     if (grew >= 20_000) return `One log file put ${k(grew)} tokens into the conversation, and the receipt marks the turn that read it.`
-    if (this.waiting) return 'An agent is still at work in the background, so part of this cost is its own. g-line leaves the figure out rather than guess.'
+    if (this.waiting) return 'An agent is still at work in the background. Its cost can\'t be told apart from this turn\'s, so g-line gives no price rather than a guess.'
     if (/agent/.test(receipt)) return 'The agents this turn started are on its receipt, beside what it cost.'
+    if (this.turns <= 2) return 'An ordinary turn. On a flat plan nobody bills you this: it\'s the price at API rates, so that a big turn stands out. Most of it was re-read from the prompt cache, where Claude keeps your conversation for an hour at a fortieth of the price.'
     return 'An ordinary turn: what it cost at API prices, and how much of its reading came from the prompt cache.'
   }
 
@@ -526,7 +528,7 @@ export class Tape {
   // ---- the screen
 
   private async close(entry: Extract<Entry, { kind: 'close' }>, columns: number): Promise<Line> {
-    const own = `✻ ${entry.word} for ${span(entry.ms)} · done ${entry.done}${entry.waits ? WAITING : ''}`
+    const own = entry.waits ? WAITING : `✻ ${entry.word} for ${span(entry.ms)} · done ${entry.done}`
     const [line = []] = await this.engine.draw('TurnDuration', { word: entry.word, durationMs: entry.ms }, columns, () => [[{ t: own, c: 'dim' }]], entry.line)
     return clip(line, columns).map((part, i) => (i && part.t.trim() && part.t.trim() !== '·' ? { ...part, k: 'receipt', ...(entry.fresh ? { fresh: true } : {}) } : part))
   }
@@ -662,8 +664,22 @@ export function span(ms: number): string {
   return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`
 }
 
-/** What Claude Code adds to a closing line while a background agent is still at work. */
-const WAITING = ' · Waiting for 1 background agent to finish'
+/** Claude Code's closing line while a background agent is still at work. */
+const WAITING = '✻ Waiting for 1 background agent to finish'
+
+/** Questions about g-line, answered at the made-up prompt. The first that matches. */
+const KNOWN: readonly [RegExp, string][] = [
+  [/uninstall|remove|get rid|delete it/i, 'Type `/plugin uninstall g-line`.'],
+  [/install|set ?up|download|how do i (get|use|start)|get started/i, 'Type `/plugin install g-line --marketplace lifeofgurpreet/g-line` at the Claude Code prompt. The first receipt is on your next turn.'],
+  [/privacy|private|\bsafe\b|secur|telemetry|track|my (code|prompts?|data|files)|see my|read my|leaves?\b|network|send (my|any)|spy/i, 'g-line draws its lines from figures Claude Code hands it: tokens, turns, tool calls. It never asks for your conversation, and as installed it sends nothing anywhere.'],
+  [/\bcache/i, 'Every request sends Claude the whole conversation. The prompt cache keeps it ready for an hour, and re-reading it costs a fortieth of writing it. Stay away longer and your next turn writes all of it again. Press `Go to lunch` and see.'],
+  [/\bfree\b|licen[cs]e|(g-?line|plugin|this|it) costs?\b|(price|cost|pay|buy) (of|for) (g-?line|this|it|the plugin)|how much (is|does) (g-?line|this|it)/i, 'g-line is free, under the MIT licence. The dollars on a receipt are what the turn would cost at API prices.'],
+  [/\bpay|charge|bill|subscri|flat|\bplan\b|\bpro\b|\bmax\b|dollar|\$/i, 'On a subscription nobody bills you the dollars on a receipt. They are what the turn would cost at API prices, and they show which turns use up your limits fastest.'],
+  [/expensive|dear|cost|price|why.*(much|high)/i, 'The receipt says why. Usually the cache went cold while you were away, a big file came in, or you changed the model. The price is at API rates: on a subscription nobody bills you that.'],
+  [/context|\bctx\b|compact/i, '`ctx` is how full the conversation is. When it gets full, Claude Code sums it up and carries on from the summary. g-line counts the turns left before that.'],
+  [/limit|\b5h\b|\bwk\b|weekly?|hour|reset|quota|usage/i, '`5h` and `wk` are your plan\'s two limits: how much is used, when each comes back, and whether you\'ll run out first at this rate.'],
+  [/what('s| is| does| are)? (this|that|it|g-?line)|what can (you|it)|who (are|made)|^(hi|hello|hey|help|test)\b|explain/i, 'g-line is a free plugin for Claude Code. It writes what each turn cost on the turn\'s own last line, and keeps your cache, context and limits under the prompt.'],
+]
 
 export const TTL = CACHE_SECONDS
 

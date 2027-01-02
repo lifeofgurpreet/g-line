@@ -82,9 +82,9 @@ A receipt records what happened. It says a cold cache was rebuilt and leaves the
 When a background agent ran alongside the turn, the session's cost growth isn't the
 turn's alone, so the dollar figure is left out.
 
-A narrow terminal drops the supporting facts first. A cold turn keeps its price longest: why the
-cache went cold goes first, then what it rebuilt, so at 60 columns the line still says
-`cache cold · API $1.39`, and at 55 `cache cold · $1.39`.
+A narrow terminal drops the supporting facts first and keeps the price longest. Before the price
+goes, the fact takes a shorter name: at 56 columns a turn still says `3 failed · API $0.27`,
+`+84k ctx · API $1.42` or `cache cold · $1.39`.
 
 `acct Δ` is the movement of the account's own counters, read by this session just before the
 turn (at most three minutes earlier) and after its last response. It's the account's, not the

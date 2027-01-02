@@ -72,26 +72,30 @@ export function state(at: At, idle = 40, used = weekOf(at).used): Payload {
 
 const NEW = 4_000
 const ANSWER = 3_000
+/** A turn with two tool calls sends the conversation three times. */
+const MORE = 2
 
-/** One request after `minutes` away, on a conversation of `context` tokens. */
+/** One turn after `minutes` away, on a conversation of `context` tokens. */
 export function bill(minutes: number, context: number, at: At) {
   const cold = minutes * 60 >= CACHE_SECONDS
   const k = (n: number) => `${Math.round(n / 1000)}k`
   const items: [string, number][] = [
     cold ? [`${k(context)} tokens written again`, (context * PRICE.write) / 1e6] : [`${k(context)} tokens re-read`, (context * PRICE.read) / 1e6],
+    ['re-read twice more, for two tool calls', (MORE * context * PRICE.read) / 1e6],
     [`${k(NEW)} new tokens written`, (NEW * PRICE.write) / 1e6],
     [`${k(ANSWER)} tokens of answer`, (ANSWER * PRICE.output) / 1e6],
   ]
-  const usage = cold ? { read: 0, write: context + NEW, output: ANSWER } : { read: context, write: NEW, output: ANSWER }
+  const warm = { read: (MORE + 1) * context, write: NEW, output: ANSWER }, gone = { read: MORE * context, write: context + NEW, output: ANSWER }
+  const usage = cold ? gone : warm
   const cost = dollars(usage)
-  const usual = dollars({ read: context, write: NEW, output: ANSWER })
+  const usual = dollars(warm)
   const receipt = {
-    cost, context: NEW + ANSWER, window: WINDOW, tools: 0, agents: 0, output: ANSWER, endAt: at.now * 1000, durationMs: 9_000, background: false,
+    cost, context: NEW + ANSWER, window: WINDOW, tools: MORE, agents: 0, output: ANSWER, endAt: at.now * 1000, durationMs: 9_000, background: false,
     cacheHit: (100 * usage.read) / (usage.read + usage.write), cacheWrite: usage.write, warmBefore: !cold, cold, coldWhy: cold ? WARM_MISS.off : undefined,
     ratio: cost - usual >= 0.2 && cost / usual >= 3 ? cost / usual : undefined,
   } as Receipt
   // Wide enough for all of it. The page wraps it.
-  const other = cold ? usual : dollars({ read: 0, write: context + NEW, output: ANSWER })
+  const other = cold ? usual : dollars(gone)
   return { cold, items, cost, other, line: [closing('Baked', 9_000, receipt, 120, at.time)] }
 }
 

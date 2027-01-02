@@ -42,6 +42,8 @@ export class Glass {
   private again = false
   private promptRow = 0
   private toastTimer = 0
+  /** The open pane has the keyboard, as in Claude Code, until the prompt is pressed. */
+  private paneKeys = true
   view: View = { columns: 0, rows: 0, size: 16, height: 22 }
 
   constructor(readonly root: HTMLElement, readonly tape: Tape, readonly o: {
@@ -63,6 +65,7 @@ export class Glass {
     this.screen.setAttribute('aria-hidden', 'true')
     root.addEventListener('click', e => {
       const hit = (e.target as Element).closest<HTMLElement>('[data-p], [data-k]')
+      this.paneKeys = Boolean((e.target as Element).closest('.pane'))
       if (hit?.dataset.p) { o.touched?.(); void this.press(this.presses[Number(hit.dataset.p)]) ; return }
       if (hit?.dataset.k) { o.touched?.(); o.figure?.(hit.dataset.k, hit.textContent ?? ''); return }
       if (o.prompt && !getSelection()?.toString() && !(e.target as Element).closest('.pane')) this.input?.focus({ preventScroll: true })
@@ -89,7 +92,7 @@ export class Glass {
       if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.send(input.value || tape.engine.typed) }
       else if (e.key === 'Tab' && (tape.menu()[0] || tape.engine.offered) && input.value !== '') { const first = tape.menu()[0]?.[0]; if (first) { e.preventDefault(); this.fill(first) } }
       else if (e.key === 'Escape') { if (tape.engine.pane) { tape.engine.pane = undefined; this.paint() } else if (input.value) this.fill(''); else input.blur() }
-      else if (!input.value && tape.engine.pane && e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      else if (this.paneKeys && !input.value && tape.engine.pane && e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) {
         // A pane that has the keyboard answers its own keys, as it does in Claude Code.
         const key = [...(this.paneBox?.querySelectorAll<HTMLElement>('button') ?? [])].find(one => one.textContent === e.key)
         if (key) { e.preventDefault(); key.click() }
@@ -160,7 +163,7 @@ export class Glass {
     }
     this.root.classList.toggle('split', Boolean(side))
     if (pane) {
-      this.paneBox ??= el('pane', this.root)
+      if (!this.paneBox) { this.paneBox = el('pane', this.root); this.paneKeys = true }
       const html = `<div class="bar"><b>${pane.title}</b><button type="button" class="x" data-p="${keep(() => { tape.engine.pane = undefined })}" aria-label="Close the pane">×</button></div><div class="body" tabindex="-1">${pane.lines.map(line => rowHtml(line, keep, true)).join('')}</div>`
       if (html !== this.paneDrawn) {
         const from = this.paneBox.querySelector('.body')?.scrollTop ?? 0

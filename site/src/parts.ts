@@ -19,12 +19,12 @@ const FILE: Part[] = [
 const LABELS: Record<string, string> = { spinner: 'Spinner', footer_labels: 'Footer labels', short_hints: 'Short hints', git: 'Git branch', roster: 'Other sessions', 'notify.cache': 'Cold cache',
   'notify.reset': 'Window reset', 'notify.long_turn': 'Long turn', 'notify.agents': 'Agents done', claude_reads: 'Claude reads', export_state: 'Export' }
 const HELP: Record<string, string> = {
-  spinner: 'The running turn\'s tools, context and 5-hour window, on the spinner.', footer_labels: 'Agents and compaction beside the mode, in the one-line layout.',
+  spinner: 'The running turn\'s tools, context and 5-hour window, beside the spinner.', footer_labels: 'Agents and compaction beside the mode, in the one-line layout.',
   short_hints: 'Claude Code\'s own "(shift+tab to cycle)" drawn as ⇧⇥, in the one-line layout.', git: 'The branch on line 2.',
   roster: 'How many other sessions run on this machine, and which wait for you.', toasts: 'Heads-ups in a box at the top right of the terminal.',
   'notify.cache': 'A notification five minutes before the cache goes cold.', 'notify.reset': 'A notification when a usage window comes back.',
   'notify.long_turn': 'A notification when a long turn ends.', 'notify.agents': 'A notification when a background agent ends.',
-  pulse: 'A row of AI developer news under the prompt, from one file on GitHub.', coach: 'Names /effort or /model when a window runs hot. It changes nothing itself.',
+  pulse: 'A row of AI and tech news under the prompt, from one file on GitHub.', roster_names: 'Says which session waits, by its folder: "harbour waiting".', coach: 'Names /effort or /model when a window runs hot. It changes nothing itself.',
   claude_reads: 'Gives Claude a read-only tool with these figures.', export_state: 'Writes the figures as JSON, for tmux and other bars.' }
 export const toggles: readonly Setting[] = SETTINGS.filter(one => one.kind === 'toggle')
 export const PARTS: readonly Part[] = [...toggles.map(one => ({ key: one.key, label: LABELS[one.key] ?? one.label, help: HELP[one.key] ?? one.help })), ...FILE]
@@ -49,7 +49,8 @@ export async function flip(e: Engine, key: string, on: boolean): Promise<void> {
   const part = FILE.find(one => one.key === key)
   if (!part) {
     await e.command('g-line', `set ${key} ${on ? 'on' : 'off'}`)
-    return e.pass(1)
+    // The branch is looked up every 15 seconds.
+    return e.pass(key === 'git' && on ? 20 : 1)
   }
   const raw = filed(e)
   if (part.file!.guard) {
@@ -73,7 +74,7 @@ export async function put(e: Engine, config: Json): Promise<void> {
   await e.pass(31)
 }
 
-export const switchesHtml = () => PARTS.map(part => `<button type="button" role="switch" data-part="${part.key}" aria-checked="${['spinner', 'footer_labels', 'short_hints', 'roster', 'toasts', 'notify.cache', 'notify.reset'].includes(part.key)}" title="${esc(part.help)}"><i></i><span>${part.label}</span></button>`).join('')
+export const switchesHtml = () => PARTS.map(part => `<button type="button" role="switch" data-part="${part.key}" aria-checked="${['spinner', 'footer_labels', 'short_hints', 'roster', 'toasts', 'notify.cache', 'notify.reset'].includes(part.key)}" ><i></i><span>${part.label}<small>${esc(part.help)}</small></span></button>`).join('')
 
 /** config.json as a person would write it. */
 export function written(config: Json): string {

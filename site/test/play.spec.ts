@@ -355,3 +355,52 @@ test('the line says which session waits only with names on', async () => {
   tapes[1]!.asking!.answer(true)
   await went
 })
+
+test('the key reads right in every layout and state: no half sentences, and the reason for a cold cache', async () => {
+  for (const lines of ['2', '1']) {
+    const tape = await main(stage()).open()
+    const means = async () => (await crib(tape, 120)).map(row => `${row.shown} | ${row.means}`).join('\n')
+    await tape.run(`/g-line set lines ${lines}`)
+    expect(await means()).toMatch(/Reply within 59 minutes .*\n.*32% of your 5-hour limit is used\. It starts again (at 17:07|in 2 hours 46 minutes)\.\n.*comes back Fri 16:00\./)
+    await tape.wait(56 * 60)
+    expect(await means()).toMatch(/Reply within 3 minutes/)
+    expect(await means()).toMatch(/32% of your 5-hour limit was used at the last response/)
+    await tape.wait(20 * 60)
+    expect(await means()).toMatch(/You were away too long\. The next turn writes all 15\dk tokens again, for \$1\.\d\d\./)
+    await tape.play('turn')
+    await tape.run('/model sonnet')
+    expect(await means()).toMatch(/Each model keeps a cache of its own\. The next turn writes all 1\d\dk/)
+    await tape.play('turn')
+    tape.engine.five = 100
+    tape.engine.hear()
+    await tape.engine.measure()
+    await tape.wait(20)
+    expect(await means()).toMatch(/5h (full, back in|limit reached).*All of your 5-hour limit is used\. It comes back (at 17:07|in 1 hour \d+ minutes)\./)
+    expect(await means()).not.toMatch(/undefined|\)\.$|again resets/m)
+  }
+  const bare = await main(stage()).open()
+  await bare.run('/g-line set lines receipts')
+  expect((await crib(bare, 120)).map(row => row.shown)).toEqual(['Nothing under the prompt'])
+})
+
+test('a question typed at the prompt is answered, and one about anything else is turned down', async () => {
+  const tape = await main(stage()).open()
+  const ask = async (words: string) => { await tape.enter(words); return (await text(tape, 120, 40)).replace(/\n\s*/g, ' ') }
+  expect(await ask('what is a prompt cache?')).toMatch(/keeps it ready for an hour/)
+  expect(await ask('am I charged this on my Max plan?')).toMatch(/On a subscription nobody bills you/)
+  expect(await ask('can it see my code')).toMatch(/never asks for your conversation/)
+  expect(await ask('how do I install it')).toMatch(/plugin install g-line --marketplace lifeofgurpreet\/g-line/)
+  expect(await ask('how do I uninstall it')).toMatch(/plugin uninstall g-line/)
+  expect(await ask('is it free?')).toMatch(/MIT licence/)
+  expect(await ask('why was that turn so expensive')).toMatch(/Usually the cache went cold/)
+  expect(await ask('what is this')).toMatch(/free plugin for Claude Code/)
+  expect(await ask('write me a poem about boats')).toMatch(/no model behind this page/)
+})
+
+test('a turn that leaves an agent at work closes the way Claude Code closes it', async () => {
+  const seen: string[] = []
+  const tape = await watched(async one => { seen.push(await text(one, 120)) })
+  await tape.play('agents')
+  expect(seen.join('\n')).toMatch(/^✻ Waiting for 1 background agent to finish/m)
+  expect(seen.join('\n')).not.toMatch(/done .*Waiting for/)
+})

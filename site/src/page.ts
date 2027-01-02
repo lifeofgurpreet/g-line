@@ -41,6 +41,8 @@ document.addEventListener('submit', event => {
 
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
 const time = (ms: number) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+/** As g-line writes a time under the prompt. */
+const clock = (ms: number) => new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 const k = (n: number) => `${Math.round(n / 1000)}k`
 const usd = (n: number) => `$${n.toFixed(2)}`
 const rest = (ms: number) => new Promise<void>(done => setTimeout(done, ms))
@@ -121,6 +123,9 @@ function measure(): void {
   }))
 }
 
+// The tabs stop under the terminal, as tall as it is while it stays in view.
+new ResizeObserver(() => root.style.setProperty('--gh', `${getComputedStyle(box).position === 'sticky' ? box.offsetHeight : 0}px`)).observe(box)
+
 /** Beside the terminal, where the machine has room there: which line is which. */
 function label(lines: readonly Line[]): void {
   const view = glass!.view
@@ -131,8 +136,9 @@ function label(lines: readonly Line[]): void {
   const show = (name: string, row: number, on = true) => { const one = $(`[data-label=${name}]`); one.hidden = !wide || !on; one.style.top = at(row) }
   show('press', 0, receipt > 3)
   show('receipt', receipt, receipt >= 0)
-  show('now', foot, !tape.asking && foot > 0 && lines.length > foot)
-  show('next', foot + 1, !tape.asking && foot > 0 && lines.length > foot + 1)
+  const figures = !tape.asking && foot > 0 && !e.typed.startsWith('/')
+  show('now', foot, figures && lines.length > foot)
+  show('next', foot + 1, figures && lines.length > foot + 1 && standing(e).choice('lines') === '2')
 }
 
 // The figures in plain words, as they stand. Pointing at one lights it up on the screen.
@@ -162,12 +168,34 @@ function print(text: string, line = ''): void {
   paper.classList.add('feed')
 }
 
+// The same words over the terminal, while the paper that has them is out of sight.
+const tip = $('.tip')
+let tipping = 0
+let tipped = 0
+function hint(text = '', line = ''): void {
+  clearTimeout(tipping)
+  tipped = Date.now()
+  tip.hidden = !text
+  if (!text) return
+  $('b', tip).textContent = line
+  $('span', tip).textContent = text
+  tipping = window.setTimeout(hint, 4_000 + text.length * 50)
+}
+tip.addEventListener('click', event => { event.stopPropagation(); hint() })
+/** Says what a press did: on the paper, and by the figures themselves where the paper can't be seen. */
+function answer(text: string, line = ''): void {
+  print(text, line)
+  const paper = $('.slip').getBoundingClientRect()
+  if (paper.bottom > innerHeight + 8 || paper.top < box.getBoundingClientRect().bottom - 8) hint(text, line)
+  else hint()
+}
+
 let told = tape.told
 let stood = ''
 /** After anything happens in the session: its clock, the paper, and every control that shows how it stands. */
 function follow(): void {
-  $('#clock').textContent = time(e.now)
-  if (tape.told !== told) { told = tape.told; if (told.say) print(told.say, told.line) }
+  $('#clock').textContent = clock(e.now)
+  if (tape.told !== told) { told = tape.told; if (Date.now() - tipped > 1_500) hint(); if (told.say) print(told.say, told.line) }
   suggest()
   const now = JSON.stringify([e.model, e.effort, e.machine.store.get('settings')?.value, e.machine.read('~/.config/g-line/config.json')])
   if (now === stood) return
@@ -255,8 +283,12 @@ const SAYS: Record<string, (value: string) => string> = {
   theme: value => `Claude Code's ${value} theme. g-line has no colours of its own: it asks for "warning" or "success" and your theme decides.`,
   colours: value => `${value === '' ? 'Claude Code\'s usual colours' : value === '-daltonized' ? 'The colourblind-friendly theme' : 'Your terminal\'s own 16 colours'}. g-line has no colours of its own: it asks for "warning" or "success" and your theme decides.`,
   speed: value => (value === '0' ? 'The clock stands still until you do something.' : value === '1' ? 'Real time.' : `${value === '60' ? 'A minute' : 'Ten minutes'} every second. Watch the cache count down.`),
-  width: value => `${value} columns. What doesn't fit beside Claude Code's own hint moves to the row below, which becomes two or three when it must. A receipt that doesn't fit gets shorter. Here it's always printed whole.`,
+  width: value => `${value} columns. ${wider()}`,
 }
+/** What a narrower or wider terminal changes, in the layout that is on. */
+const wider = () => ({ 2: 'What doesn\'t fit beside Claude Code\'s own hint moves to the row below, which becomes two or three when it must. A receipt that doesn\'t fit gets shorter. Here it\'s always printed whole.',
+  1: 'One line has only the room Claude Code\'s own hint leaves, so the figures you need least go first. A receipt that doesn\'t fit gets shorter.',
+  receipts: 'Receipts only: one that doesn\'t fit gets shorter, and its price goes last.' })[standing(e).choice('lines')] ?? ''
 const picked = (name: string) => $<HTMLInputElement>(`[name=${name}]:checked`).value
 let speed = 1
 for (const dial of $$('[data-dial]')) dial.addEventListener('change', event => {
@@ -267,7 +299,7 @@ for (const dial of $$('[data-dial]')) dial.addEventListener('change', event => {
   else if (name === 'theme' || name === 'colours') root.dataset.theme = picked('theme') + picked('colours')
   else if (name === 'speed') speed = Number(value)
   else if (name === 'width') { if (phone.matches) { narrow = Number(value); measure() } else setColumns(Number(value)) }
-  print(SAYS[name]!(value))
+  answer(SAYS[name]!(value))
 })
 
 const shown = async (c: number) => (await tape.footer(c)).map(row => row.map(part => part.t).join('')).join('\n')
@@ -284,14 +316,21 @@ for (const one of $$('[data-part]')) one.addEventListener('click', async () => {
   const figures = (text: string) => text.split(/ · |\n/).map(one => one.trim())
   const added = on && here === next && whole !== wider ? figures(wider).filter(one => !figures(whole).includes(one)).join(' · ') : ''
   const lead = on ? 'On' : 'Off'
-  const room = added ? ` There's no room for it at ${tape.columns} columns, where the figures you need most come first. ${phone.matches ? 'A wider terminal shows it, as the list below says.' : 'Drag the yellow handle wider and it appears.'}` : ''
-  print(`${part.label}, ${lead.toLowerCase()}. ${part.help}${room}`, added)
+  const room = added ? ` There's no room for it at ${tape.columns} columns, where the figures you need most come first. ${phone.matches ? 'Pick more columns under Look and it appears.' : 'Drag the yellow handle wider and it appears.'}` : ''
+  if (room) answer(`${part.label}, on.${room}`, added)
+  else { hint(); print(`${part.label}, ${lead.toLowerCase()}. ${part.help}`) }
 })
 
 for (const tab of $$<HTMLButtonElement>('[data-tab]')) tab.addEventListener('click', () => {
   $('.panel').dataset.open = tab.dataset.tab
   for (const one of $$('[data-tab]')) one.setAttribute('aria-selected', String(one === tab))
-  frame()
+  hint()
+  // What the tab opens starts under the tabs, and is on screen as far as it fits.
+  const opened = $$('.panel [data-group]').filter(one => one.dataset.group === tab.dataset.tab).map(one => one.getBoundingClientRect())
+  const stop = getComputedStyle(box).position === 'sticky' ? box.offsetHeight : 0, under = stop + tab.offsetHeight
+  const top = Math.min(...opened.map(one => one.top)), bottom = Math.max(...opened.map(one => one.bottom))
+  const by = top < under ? top - under - 8 : Math.max(0, Math.min(bottom + 12 - innerHeight, tab.getBoundingClientRect().top - stop))
+  if (by) scrollBy({ top: by, behavior: still ? 'auto' : 'smooth' })
 })
 
 // The clock on the plate runs while nothing else does.
@@ -315,7 +354,7 @@ edge.addEventListener('pointerdown', event => {
   edge.addEventListener('pointermove', move)
   edge.addEventListener('lostpointercapture', () => { edge.removeEventListener('pointermove', move); edge.classList.remove('held') }, { once: true })
   touched = true
-  print('What doesn\'t fit beside Claude Code\'s own hint moves to the row below, which becomes two or three when it must. A receipt that doesn\'t fit gets shorter. Here it\'s always printed whole.')
+  print(wider())
 })
 edge.addEventListener('keydown', event => {
   const by = { ArrowLeft: -2, ArrowRight: 2, Home: -999, End: 999 }[event.key]
@@ -331,7 +370,7 @@ const MEANS: Record<string, string | ((shown: string) => string)> = {
   seven_day: shown => (/ old/.test(shown) ? OLD : `How much of the week you have used.${shown.includes('!') ? ' The ! means it runs out before it resets, at this rate.' : ''}`),
   age: OLD,
   model: shown => (shown.includes('→') ? 'Your effort, and what a guard rule lowered it to.' : 'The model and the effort of the last request.'),
-  cache: 'How long the prompt cache stays warm, and the tokens a cold one would cost you to write again.',
+  cache: 'Claude keeps your conversation in a prompt cache, so each turn re-reads it cheaply. This counts down to when it\'s gone, with the tokens your next turn would then pay to write again.',
   five_hour_next: shown => (/full/.test(shown) ? 'When the 5-hour window fills at the rate so far, and when it comes back, on your clock.' : 'When the 5-hour window resets, on your clock.'),
   seven_day_next: shown => (/full/.test(shown) ? 'When the week fills at the rate so far, and when it comes back.' : 'When your week starts again, on your clock.'),
   compact: 'How many more turns like the last few before Claude Code compacts the conversation.',
@@ -348,7 +387,7 @@ const MEANS: Record<string, string | ((shown: string) => string)> = {
 function explain(name: string, text: string): void {
   const means = MEANS[name]
   light([...key.children].find(one => (one as HTMLElement).dataset.fig!.split(' ').includes(name)))
-  if (means) print(typeof means === 'string' ? means : means(text), text.trim())
+  if (means) answer(typeof means === 'string' ? means : means(text), text.trim())
 }
 
 // ------------------------------------------------------------ a picture
@@ -375,7 +414,8 @@ $('[data-snap]').addEventListener('click', async () => {
       pen.font = `${part.b ? 700 : 400} ${size}px Iosevka`
       pen.fillStyle = ink(part.c ?? 'text')
       // One character to a column, as a terminal sets them.
-      for (const char of part.t) { if (char !== ' ') pen.fillText(char, x, mid, 9); x += 8 * Math.max(1, width(char)) }
+      for (const char of part.t) { if (char !== ' ') { const sign = pen.measureText(char).width > 10; pen.textAlign = sign ? 'center' : 'left'; pen.fillText(char, sign ? x + 4 : x, mid) } x += 8 * Math.max(1, width(char)) }
+      pen.textAlign = 'left'
     }
   })
   pen.fillStyle = '#17523f'
@@ -476,6 +516,13 @@ const press1 = (within: ParentNode, name: string, run: (one: HTMLElement) => unk
   one.removeAttribute('aria-busy')
   if (early.delete(one)) void run(one)
 }
+/** The price on a session's last warm receipt. */
+const usuals = new WeakMap<Tape, number>()
+const dollarsOf = (one: Tape): number => {
+  const spent = /cache cold/.test(one.told.line ?? '') ? undefined : /\$([\d.]+)/.exec(one.told.line ?? '')?.[1]
+  if (spent) usuals.set(one, Number(spent))
+  return usuals.get(one) ?? 0
+}
 const word = (within: Element, text: string) => { const at = $('.word', within); if (at.textContent !== text) at.textContent = text }
 
 // The one the page came with was printed when it was built: again, on the reader's own clock.
@@ -494,7 +541,9 @@ near($('[data-mini=warm]'), async () => {
   fitMini(minis.at(-1)!)
   const c = one.engine
   const tell = (warms: number) => {
-    const again = usd(dollars({ read: 0, write: c.ctx + 2_000, output: 800 }, c.model)), usual = usd(dollars({ read: c.ctx, write: 2_000, output: 800 }, c.model))
+    // What an ordinary turn costs in this very session, and the same with the conversation written instead of read.
+    const last = dollarsOf(one) || 0.18
+    const again = usd(last + dollars({ read: 0, write: c.ctx, output: 0 }, c.model) - dollars({ read: c.ctx, write: 0, output: 0 }, c.model)), usual = usd(last)
     word(mini, c.warms > warms ? `Keep-warm re-read the ${k(c.ctx)} tokens for ${usd(dollars({ read: c.ctx, write: 0, output: 4 }))} and the hour starts again.`
       : c.compacted ? 'Keep-warm had used its re-reads, so it compacted the conversation while the cache was still warm. The next turn sends the summary.'
       : c.cold ? `Cold. The next turn writes the whole conversation again: ${again} instead of ${usual}.`
@@ -557,7 +606,7 @@ const rules = $<HTMLFormElement>('[data-guard]')
 const ruled = () => {
   const get = (name: string) => rules.querySelector<HTMLInputElement | HTMLSelectElement>(`[name=${name}]`)!.value
   const left = (name: string) => Math.max(1, Math.min(99, Math.round(Number(get(name))) || 1))
-  return { rules: [{ left: left('effortAt'), effort: get('effort') }, { left: left('agentsAt'), agents: get('agents') }, { left: left('stopAt'), stop: true, unless_reset_within: '1h' }] }
+  return { rules: [{ left: left('effortAt'), effort: get('effort') }, { left: left('agentsAt'), agents: get('agents') }, { left: left('stopAt'), stop: true, unless_reset_within: get('unless') }] }
 }
 function spell(): void {
   const guard = ruled()
@@ -685,7 +734,7 @@ function showShot(n: number): void {
 photos.forEach((one, i) => one.addEventListener('click', event => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); showShot(i) }))
 for (const one of $$('[data-shot]')) one.addEventListener('click', () => { const by = Number(one.dataset.shot); if (by) showShot(shot + by); else photo.close() })
 photo.addEventListener('keydown', event => { const by = ({ ArrowLeft: -1, ArrowRight: 1 } as Record<string, number>)[event.key]; if (by) { event.preventDefault(); showShot(shot + by) } })
-photo.addEventListener('click', event => { if (event.target === photo) photo.close() })
+photo.addEventListener('click', event => { if (event.target === photo) photo.close(); else if (event.target instanceof HTMLImageElement) photo.classList.toggle('fit') })
 
 // ------------------------------------------------------------------- copy
 

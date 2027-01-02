@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.34.1 (2027-01-02): the price stays on the receipt
+
+- **An unusual turn keeps its price at every width.** A narrow terminal said `3 edits failed` or
+  `compacted 388k → 41k` and left out what the turn cost. It now shortens the reason and keeps both:
+  `3 failed · API $0.27`, `compacted · $0.88`.
+- The settings pane's first line fits its room. It used to be cut off before it said what `•` means.
+- [The page](https://gline.lifeofgurpreet.com) keeps its terminal in view while you use the switches, says what each
+  switch does, and answers questions typed at its prompt.
+
 ## 0.34.0 (2027-01-02): nothing falls off the line
 
 - **A session that waits on you can say which one it is.** Turn on `roster_names` (`m` in the settings, or

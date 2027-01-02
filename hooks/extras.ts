@@ -182,7 +182,7 @@ function rebuiltCold(r: Receipt): boolean {
 export function receiptEvents(r: Receipt): Part[] {
   const events: Part[] = []
   // The model that answered wasn't the one asked for: Claude Code fell back.
-  if (r.servedBy) events.push({ tone: 'bad', text: `answered by ${modelName(r.servedBy)}` })
+  if (r.servedBy) events.push({ tone: 'bad', text: `answered by ${modelName(r.servedBy)}`, least: `by ${modelName(r.servedBy)}` })
   // What the guard changed on this turn, by the person's own rules.
   const ended = r.guardEnded?.pace
     ? `ended the turn, ahead of pace: ${Math.round(r.guardEnded.pace.used)}% of the ${r.guardEnded.window === '5h' ? '5h' : 'week'} used, ${Math.round(r.guardEnded.pace.allowed)}% allowed`
@@ -190,13 +190,13 @@ export function receiptEvents(r: Receipt): Part[] {
   const guard = [ended,
     r.guardEffort ? `effort ${r.guardEffort.to}` : '', r.guardAgents ? `${plural(r.guardAgents, 'agent')} on a cheaper model` : '']
     .filter(Boolean)
-  if (guard.length) events.push({ tone: 'warn', text: `guard: ${guard.join(', ')}` })
+  if (guard.length) events.push({ tone: 'warn', text: `guard: ${guard.join(', ')}`, least: 'guard' })
   if (r.failures !== undefined && r.failures >= 2) {
-    events.push({ tone: 'bad', text: r.failedTool ? `${r.failures} failed ${r.failedTool} calls` : `${r.failures} failed calls` })
+    events.push({ tone: 'bad', text: r.failedTool ? `${r.failures} failed ${r.failedTool} calls` : `${r.failures} failed calls`, least: `${r.failures} failed` })
   }
   if (r.compacted) {
     const { before, after } = r.compacted
-    events.push({ tone: 'accent', text: before && after !== undefined ? `compacted ${tokens(before)} → ${tokens(after)}` : 'compacted' })
+    events.push({ tone: 'accent', text: before && after !== undefined ? `compacted ${tokens(before)} → ${tokens(after)}` : 'compacted', least: 'compacted' })
   }
   const write = r.cacheWrite ?? 0
   const cold = rebuiltCold(r)
@@ -205,9 +205,9 @@ export function receiptEvents(r: Receipt): Part[] {
     events.push({ tone: 'warn', short: `cache cold · rebuilt ${tokens(write)}`, least: 'cache cold',
       text: `cache cold${r.accountChanged ? ' after account change' : ''} · rebuilt ${tokens(write)}${r.coldWhy && !r.accountChanged ? ` · ${r.coldWhy}` : ''}` })
   }
-  if (bigJump(r)) events.push({ tone: 'accent', text: `+${tokens(r.context ?? 0)} context` })
+  if (bigJump(r)) events.push({ tone: 'accent', text: `+${tokens(r.context ?? 0)} context`, least: `+${tokens(r.context ?? 0)} ctx` })
   if (!cold && r.warmBefore && write >= 20_000 && write >= Math.max(0, r.context ?? 0) + 10_000) {
-    events.push({ tone: 'warn', text: `cache write ${tokens(write)}` })
+    events.push({ tone: 'warn', text: `cache write ${tokens(write)}`, least: `wrote ${tokens(write)}` })
   }
   return events.slice(0, 2)
 }
@@ -221,15 +221,15 @@ export function receiptEvent(r: Receipt): Part | undefined {
  * The adaptive receipt: an ordinary turn says what it cost and how much the
  * cache served; an unusual one leads with what was unusual (at most two
  * facts), then the cost. A cost several times the recent median says so
- * after the cost. A cold turn's cost is what its receipt is for: it stays at
- * every width the row has room for it.
+ * after the cost. The cost is what a receipt is for: it stays at every width
+ * the row has room for it, and the facts take shorter names first.
  */
 export function adaptiveParts(r: Receipt): Part[] {
   const events = receiptEvents(r)
   const cost = costPart(r)
   const plan = planPart(r)
   const outlier = cost && r.ratio !== undefined ? { tone: 'accent' as Tone, text: `${Math.round(r.ratio)}x recent` } : undefined
-  if (events.length) return [...events, cost && rebuiltCold(r) ? { ...cost, keep: true } : cost, outlier, plan].filter((p): p is Part => p !== undefined)
+  if (events.length) return [...events, cost && { ...cost, keep: true }, outlier, plan].filter((p): p is Part => p !== undefined)
   if (outlier && cost) return [cost, outlier, plan].filter((p): p is Part => p !== undefined)
   return [cost, plan, cachePart(r)].filter((p): p is Part => p !== undefined)
 }

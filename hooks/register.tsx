@@ -5015,7 +5015,7 @@ export const register: Register = (on, options) => {
       }
       return (
         <Box flexDirection="column">
-          <Text dimColor>{clean('A key flips a setting now, in every open session. • = not the default', Math.max(20, (e.props.bodyColumns ?? 80) - 1))}</Text>
+          <Text dimColor>{clean('A key flips a setting in every open session. • = changed', Math.max(20, (e.props.bodyColumns ?? 80) - 1))}</Text>
           {GROUPS.map(group => (
             <Box key={`group-${group}`} flexDirection="column" marginTop={airy ? 1 : 0}>
               <Text bold>{group}</Text>

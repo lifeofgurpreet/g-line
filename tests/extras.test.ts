@@ -39,16 +39,16 @@ test('the adaptive receipt stays quiet on an ordinary turn and leads with what w
   expect(texts(quiet)).toEqual(['API $0.38', 'cache read 94%'])
   // A big context jump leads, loud, then the cost.
   const jump = { ...quiet, context: 84_000, cacheWrite: 84_000, cost: 1.42 }
-  expect(adaptiveParts(jump)).toEqual([{ tone: 'accent', text: '+84k context' }, { text: 'API $1.42', least: '$1.42' }])
+  expect(adaptiveParts(jump)).toEqual([{ tone: 'accent', text: '+84k context', least: '+84k ctx' }, { text: 'API $1.42', least: '$1.42', keep: true }])
   // Under 8k (or 2% of a big window) is no jump.
   expect(texts({ ...quiet, context: 7999 })).toEqual(['API $0.38', 'cache read 94%'])
   expect(texts({ ...quiet, context: 15_000, window: 1_000_000 })).toEqual(['API $0.38', 'cache read 94%'])
   expect(texts({ ...quiet, context: 25_000, window: 1_000_000 })[0]).toBe('+25k context')
   // A large cache write the context's growth doesn't explain; never on the session's first write.
-  expect(adaptiveParts({ ...quiet, cacheWrite: 84_000, context: 2000 })[0]).toEqual({ tone: 'warn', text: 'cache write 84k' })
+  expect(adaptiveParts({ ...quiet, cacheWrite: 84_000, context: 2000 })[0]).toEqual({ tone: 'warn', text: 'cache write 84k', least: 'wrote 84k' })
   expect(texts({ ...quiet, cacheWrite: 84_000, context: 2000, warmBefore: false })).toEqual(['API $0.38', 'cache read 94%'])
   // Failures come first; one tool is named, mixed ones are counted.
-  expect(adaptiveParts({ ...quiet, failures: 3, failedTool: 'Bash' })[0]).toEqual({ tone: 'bad', text: '3 failed Bash calls' })
+  expect(adaptiveParts({ ...quiet, failures: 3, failedTool: 'Bash' })[0]).toEqual({ tone: 'bad', text: '3 failed Bash calls', least: '3 failed' })
   expect(texts({ ...quiet, failures: 2 })[0]).toBe('2 failed calls')
   expect(texts({ ...quiet, failures: 1, failedTool: 'Bash' })).toEqual(['API $0.38', 'cache read 94%'])
   expect(texts({ ...quiet, compacted: { before: 182_000, after: 31_000 }, context: -151_000 })[0]).toBe('compacted 182k → 31k')
@@ -60,8 +60,25 @@ test('the adaptive receipt stays quiet on an ordinary turn and leads with what w
   // A cost several times the recent median says so, after the cost.
   expect(adaptiveParts({ ...quiet, cost: 1.42, ratio: 4.1 })).toEqual([{ text: 'API $1.42', least: '$1.42' }, { tone: 'accent', text: '4x recent' }])
   expect(texts({ ...jump, ratio: 4.1 })).toEqual(['+84k context', 'API $1.42', '4x recent'])
-  // Narrow rows drop the supporting facts first and keep the lead.
-  expect(receiptText(jump, 'adaptive', 17)).toBe(' · +84k context')
+})
+
+test('an unusual turn keeps its price at every width too: the fact takes a shorter name before the price goes', async () => {
+  const quiet: Receipt = { ...RECEIPT, window: 200_000, warmBefore: true, cacheWrite: 6000, cost: 0.27 }
+  const at = (r: Receipt, columns: number) => receiptText(r, 'adaptive', columns - turnLineWidth('Cooked', 10_000, '11:47 AM') - 1)
+  const turns: [Receipt, string, string][] = [
+    [{ ...quiet, failures: 3, failedTool: 'Edit' }, ' · 3 failed Edit calls · API $0.27', ' · 3 failed · API $0.27'],
+    [{ ...quiet, cacheWrite: 158_000, context: 2000 }, ' · cache write 158k · API $0.27', ' · wrote 158k · $0.27'],
+    [{ ...quiet, context: 84_000, cacheWrite: 84_000 }, ' · +84k context · API $0.27', ' · +84k ctx · API $0.27'],
+    [{ ...quiet, compacted: { before: 182_000, after: 31_000 }, context: -151_000 }, ' · compacted 182k → 31k · API $0.27', ' · compacted · $0.27'],
+  ]
+  for (const [turn, wide, narrow] of turns) {
+    expect(at(turn, 80)).toBe(wide)
+    expect(at(turn, 56)).toBe(narrow)
+    // Every width that has room for a price has it.
+    for (let columns = 44; columns <= 200; columns++) expect(`${columns}:${at(turn, columns)}`).toContain('$0.27')
+  }
+  // Where the cost isn't the turn's alone the fact stands by itself.
+  expect(at({ ...quiet, failures: 3, failedTool: 'Edit', overlap: true }, 56)).toBe(' · 3 failed Edit calls')
 })
 
 test('a cold turn says what it cost at every width: the reason goes first, then the extras, then what it rebuilt', async () => {
@@ -95,7 +112,7 @@ test('a cold turn says what it cost at every width: the reason goes first, then 
   expect(at({ ...cold, failures: 3, failedTool: 'Bash', ratio: undefined, plan: undefined }, 40)).toBe(' · 3 failed Bash calls · API $1.39')
   // Where the cost isn't the turn's alone there's none to keep, and the cold cache stays.
   expect(at({ ...cold, overlap: true }, 14)).toBe(' · cache cold')
-  // Any other turn keeps its lead fact, as before.
+  // With no part to keep, the lead fact stays.
   expect(fitParts([{ text: '+84k context' }, { text: 'API $1.42' }], 17)).toEqual([{ text: '+84k context' }])
 })
 

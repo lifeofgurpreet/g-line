@@ -33,13 +33,13 @@
 <main>
 <section class="hero">
   <h1><span>A receipt on every Claude Code turn.</span></h1>
-  <p class="lede">What each turn cost, and why, on the line where it ended.<span class="long"> Cache, context and limits under the prompt.</span></p>
+  <p class="lede">What each turn cost, and why<span class="long">, on the line where it ended. Cache, context and limits under the prompt</span>.<span class="brief"> Free, and nothing leaves your machine.</span></p>
   <div class="get">
     <div class="cmd">
       <code>{{command.html}}</code>
       <button type="button" data-copy>Copy</button>
     </div>
-    <p class="fine">A free plugin for Claude Code 2.1.293 or later.</p>
+    <p class="fine">A free plugin for Claude Code 2.1.293 or later.<br>As installed, nothing leaves your machine.</p>
   </div>
 </section>
 
@@ -49,6 +49,7 @@
   <div class="glass" id="main">
     <div class="screen wide" aria-hidden="true">{{screen.wide}}</div>
     <div class="screen thin" aria-hidden="true">{{screen.thin}}</div>
+    <p class="tip" role="status" hidden><b></b><span></span></p>
     <p class="label" data-label="press" hidden>press any figure to<br>see what it means</p>
     <p class="label" data-label="receipt" hidden>the receipt: what the<br>turn cost, and why</p>
     <p class="label" data-label="now" hidden>how full things are</p>
@@ -92,7 +93,7 @@
       <fieldset data-group="look" data-dial="width"><legend>Columns</legend>
         <label><input type="radio" name="width" value="46"><span>46</span></label><label><input type="radio" name="width" value="56"><span>56</span></label><label><input type="radio" name="width" value="80"><span>80</span></label><label><input type="radio" name="width" value="120"><span>120</span></label><label><input type="radio" name="width" value="140"><span>140</span></label></fieldset>
       <fieldset data-group="model" data-dial="speed"><legend>Clock</legend>
-        <label><input type="radio" name="speed" value="0"><span>stopped</span></label><label><input type="radio" name="speed" value="1" checked><span>real time</span></label><label><input type="radio" name="speed" value="60"><span>1 min a second</span></label><label><input type="radio" name="speed" value="600"><span>10 min</span></label></fieldset>
+        <label><input type="radio" name="speed" value="0"><span>stopped</span></label><label><input type="radio" name="speed" value="1" checked><span>real time</span></label><label><input type="radio" name="speed" value="60"><span>60×</span></label><label><input type="radio" name="speed" value="600"><span>600×</span></label></fieldset>
     </div>
     <div class="dip" data-group="parts" role="group" aria-label="The parts of g-line, on or off">{{switches}}</div>
   </div>
@@ -105,7 +106,7 @@
 
   <section id="why">
     <h2><span>Why did that turn cost so much?</span></h2>
-    <p>Perhaps because you went away. Every request sends the whole conversation again. While Claude's prompt cache is warm, re-reading it on Opus 5.6 costs $0.20 per million tokens. Once the cache has gone cold, the same tokens are written again at $8.00.</p>
+    <p>Perhaps because you went away. Every request sends Claude the whole conversation again. To make that cheap, Claude keeps it in a prompt cache for an hour: re-reading it on Opus 5.6 costs $0.20 per million tokens. After the hour the cache is cold, and the same tokens are written again at $8.00.</p>
     <form class="till" data-till>
       <label><span>Minutes since your last turn</span><output data-out="minutes">70</output>
         <input type="range" name="minutes" aria-label="Minutes since your last turn" min="0" max="120" value="70"></label>
@@ -175,21 +176,22 @@
     <form class="rulebook" data-guard>
       <p>At <input type="number" name="effortAt" min="1" max="99" value="20" aria-label="Percent left for the first rule" inputmode="numeric">% left, lower the effort to <select name="effort" aria-label="Effort"><option>low</option><option selected>medium</option><option>high</option></select></p>
       <p>At <input type="number" name="agentsAt" min="1" max="99" value="10" aria-label="Percent left for the second rule" inputmode="numeric">% left, start new agents on <select name="agents" aria-label="Model for agents"><option value="sonnet" selected>sonnet</option><option value="haiku">haiku</option></select></p>
-      <p>At <input type="number" name="stopAt" min="1" max="99" value="5" aria-label="Percent left for the third rule" inputmode="numeric">% left, hold my prompts</p>
+      <p>At <input type="number" name="stopAt" min="1" max="99" value="5" aria-label="Percent left for the third rule" inputmode="numeric">% left, hold my prompts, unless the window is back within <select name="unless" aria-label="How close the reset may be"><option value="30m">30 minutes</option><option value="1h" selected>1 hour</option><option value="2h">2 hours</option></select></p>
       <label class="till"><span>Used of the 5-hour window</span><output data-out="five">60%</output><input type="range" name="five" min="0" max="100" value="60" aria-label="Used of the 5-hour window, in percent"></label>
     </form>
     <div class="mini" data-mini="guard"><div class="glass"><div class="screen">{{mini.guard}}</div></div>
       <div class="chips"><button type="button" data-do="send">Send a prompt</button><button type="button" data-do="agent">Send an agent</button><button type="button" data-do="why"><code>/g-line guard why</code></button></div></div>
-    <p>The same rules, as <code>config.json</code> has them:</p>
-    <pre class="json"><code data-guard-json>{{guard.json}}</code></pre>
-    <p>And as g-line reads them back to you:</p>
+    <p>This is how g-line reads your rules back to you:</p>
     <ul class="rules" data-guard-reads>{{guard.reads}}</ul>
+    <details class="more"><summary><span>The same rules in <code>config.json</code></span></summary>
+      <pre class="json"><code data-guard-json>{{guard.json}}</code></pre>
+    </details>
     <p>If you ask for it, a rule also ends a turn that is running, or sends one "continue" after a limit resets. It never raises effort, switches your main model or touches a tool call. <code>/g-line guard simulate</code> tries your rules without spending anything. <a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/guard.md">All the rules</a></p>
   </section>
 
   <section id="news">
     <h2><span>Anything new while I wait?</span></h2>
-    <p>Pulse is one row of AI developer news under the prompt, off until you want it. Turn it on here and it loads today's real headlines from GitHub, the same file your terminal would.</p>
+    <p>Pulse is one row of AI and tech news under the prompt, off until you want it. Turn it on here and it loads today's real headlines from GitHub, the same file your terminal would.</p>
     <div class="mini" data-mini="news"><div class="glass"><div class="screen">{{mini.news}}</div></div>
       <div class="chips"><button type="button" data-do="pulse">Turn Pulse on</button><button type="button" data-do="next">Next headline</button><button type="button" data-do="read">Read them <code>/g-line news</code></button></div>
       <p class="word" aria-live="polite">Off. g-line has made no network request.</p></div>
@@ -223,6 +225,7 @@
       <div><dt>Reads</dt><dd>The figures Claude Code hands its mods, the plugins that run inside it: usage, turns, tool calls and whether they failed, subagents, compactions. Never the transcript file.</dd></div>
       <div><dt>Keeps</dt><dd>Numbers per session per day, in Claude Code's own plugin store, deleted after 35 days. Your settings, and a heartbeat from each running session.</dd></div>
       <div><dt>Shows</dt><dd>No account, branch, path or repository name on the lines, unless you turn it on.</dd></div>
+      <div><dt>Could it read more?</dt><dd>Any plugin runs inside Claude Code, so it could. g-line never asks for your prompts, Claude's answers or your files, and the source is open: read it, or ask Claude to.</dd></div>
       <div><dt>Changes</dt><dd>Nothing about your model, effort or prompts, unless you write a guard rule. One shell variable, <code>FORCE_HYPERLINK</code>, is unset for the commands Claude runs, so that link codes stay out of what it reads.</dd></div>
     </dl>
     <p>Three other options reach further if you turn them on. Keep-warm has Claude Code send your conversation to Claude again, so the cache doesn't lapse. <code>claude_reads</code> lets Claude see g-line's figures. And you can give g-line commands of your own to run, which do whatever you wrote.</p>
@@ -273,7 +276,7 @@
 </div>
 </main>
 <dialog class="sheet" id="sheet" aria-label="The dashboard g-line wrote"><div class="bar"><b>~/.cache/g-line/dashboard.html</b><button type="button" data-close>Close</button></div><div class="host"></div></dialog>
-<dialog id="shot" class="sheet" aria-label="A picture of g-line"><div class="bar"><b data-shot-name></b><span class="turns"><button type="button" data-shot="-1" aria-label="The picture before">&lt;</button><button type="button" data-shot="1" aria-label="The next picture">&gt;</button><button type="button" data-shot="0">Close</button></span></div><div class="photo"><img alt=""></div></dialog>
+<dialog id="shot" class="sheet" aria-label="A picture of g-line"><div class="bar"><b data-shot-name></b><span class="turns"><button type="button" data-shot="-1" aria-label="The picture before">&lt;</button><button type="button" data-shot="1" aria-label="The next picture">&gt;</button><button type="button" data-shot="0" autofocus>Close</button></span></div><p class="drag">Drag to see the rest, tap to see it whole.</p><div class="photo"><img alt=""></div></dialog>
 <div class="notes" aria-live="polite"></div>
 </body>
 </html>

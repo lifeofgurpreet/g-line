@@ -111,7 +111,24 @@ i.n { transform: scaleX(.6) }
 .edge { position: absolute; top: 0; right: -14px; width: 28px; height: 100%; cursor: ew-resize; touch-action: none }
 .edge::before { content: ""; position: absolute; left: 10px; top: 50%; width: 8px; height: 64px; margin-top: -32px; border-radius: 4px; background: #ffc107 }
 .edge:hover::before, .edge.held::before { background: #fff }
-.tabs { display: none }
+.panel { display: flex; flex-direction: column }
+.tabs { order: 2; display: flex; gap: 2px; margin: 12px -16px 0; padding: 0 16px; background: #111314 }
+.tabs button { min-height: 44px; padding: 0 26px; background: none; color: #b9bdc0; font-size: 17px }
+.tabs button:hover { color: #fff }
+.tabs [aria-selected=true] { background: var(--body); color: #fff; font-weight: 700; box-shadow: inset 0 3px #ffc107 }
+.tabs [data-tab=type] { display: none }
+.says { order: 1 } .crib, .dials, .dip { order: 3 }
+.panel[data-open=read] [data-group]:not([data-group=read], .says), .panel[data-open=model] [data-group]:not([data-group=model], .says), .panel[data-open=look] [data-group]:not([data-group=look], .says), .panel[data-open=parts] [data-group]:not([data-group=parts], .says), .panel[data-open=type] [data-group]:not(.says) { display: none }
+/* While you work the controls, the terminal stays where you can see what they do. */
+.machine { overflow-x: clip }
+@media (min-height: 560px) {
+  #main:not(:has(> .pane)), #main.split { position: sticky; top: 0; z-index: 6; box-shadow: -16px 0 var(--body) }
+  #main::before { content: ""; position: absolute; left: 100%; top: 0; width: 1180px; height: 100%; background: var(--body) }
+  .tabs { position: sticky; top: var(--gh, 0); z-index: 5 }
+}
+.brief, .drag { display: none }
+.tip { position: absolute; z-index: 5; inset: 0 0 auto; padding: 10px 14px 11px; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 23px; border-bottom: 4px solid #ffc107; cursor: pointer; animation: drop .2s steps(4) }
+.tip[hidden] { display: none } .tip b { display: block } .tip b:empty { display: none }
 .keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding: 14px 0 8px }
 .keys button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; background: var(--panel); border-radius: 4px; font-size: 17px; color: #fff; padding: 0 6px; line-height: 20px }
 .keys button:hover { background: #3a3e42 }
@@ -142,11 +159,12 @@ i.n { transform: scaleX(.6) }
 .dials input:checked + span { background: var(--paper); color: var(--ink); font-weight: 700 }
 .dials input:focus-visible + span { outline: 3px solid #ffc107; outline-offset: -1px; position: relative; z-index: 1 }
 /* The bank of switches every receipt printer has underneath. */
-.dip { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; padding: 8px 0 12px }
-.dip button { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 6px; background: none; border-radius: 4px; font-size: 15px; line-height: 17px; text-align: left; color: #b9bdc0 }
+.dip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px 8px; padding: 10px 0 14px }
+.dip button { display: flex; align-items: flex-start; gap: 11px; min-height: 44px; padding: 7px 8px; background: none; border-radius: 4px; font-size: 15px; line-height: 17px; text-align: left; color: #b9bdc0 }
 .dip button:hover { background: var(--panel) }
 .dip i { flex: none; position: relative; width: 18px; height: 32px; background: #08090a; border-radius: 2px; box-shadow: inset 0 0 0 1px #4a4f54 }
 .dip i::after { content: ""; position: absolute; left: 3px; right: 3px; bottom: 3px; height: 13px; background: #7d8489; border-radius: 1px; transition: transform .09s }
+.dip small { display: block; margin-top: 2px; font-size: 14px; line-height: 18px; color: #b9bdc0; font-weight: 400 } .dip span { font-size: 16px; line-height: 19px }
 .dip [aria-checked=true] { color: #fff } .dip [aria-checked=true] i::after { background: #ffc107; transform: translateY(-13px) }
 kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-radius: 3px; padding: 0 7px; opacity: .75 }
 .slot { height: 10px; margin: 0 -8px; background: #000; border-radius: 5px; transform: translateY(5px) }
@@ -280,11 +298,11 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 
 .picks div { grid-template-columns: 176px 1fr }
 .picks a { display: inline-block; padding: 9px 0; margin: -9px 0 }
-.rows summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700 }
-.rows summary span { text-decoration: underline; text-underline-offset: 4px }
-.rows summary::before { content: "+"; width: 22px }
-.rows[open] summary::before { content: "-" }
-.rows summary::-webkit-details-marker { display: none }
+:is(.rows, .more) summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700 }
+:is(.rows, .more) summary span { text-decoration: underline; text-underline-offset: 4px }
+:is(.rows, .more) summary::before { content: "+"; width: 22px }
+:is(.rows, .more)[open] summary::before { content: "-" }
+:is(.rows, .more) summary::-webkit-details-marker { display: none }
 .compare { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 16px; line-height: 22px; text-align: left }
 .compare th, .compare td { padding: 10px 12px 10px 0; border-top: 1px solid var(--hair); vertical-align: top; font-weight: 400 }
 .compare thead th { font-weight: 700; border-top: 0 }
@@ -319,15 +337,15 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
   .cmd button { padding: 0 10px; min-width: 76px }
   .json { font-size: 15px; padding-left: 10px }
   .get { gap: 8px }
-  .long { display: none }
+  .long { display: none } .brief { display: inline }
   .hero .fine { display: none }
   .machine { width: 100%; border-radius: 0; padding: 0 }
   .plate { padding: 0 10px; height: 36px; gap: 10px; font-size: 15px }
   .ruler, .edge { display: none }
-  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); background: #111314 }
-  .tabs button { min-height: 44px; background: none; color: #b9bdc0; font-size: 16px }
-  .tabs [aria-selected=true] { background: var(--body); color: #fff; font-weight: 700; box-shadow: inset 0 3px #ffc107 }
-  .tabs { margin: 0 -10px 10px }
+  .tabs { order: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin: 0 -10px 10px; padding: 0 }
+  .tabs button { padding: 0; font-size: 16px }
+  .tabs [data-tab=type] { display: block }
+  .panel:not([data-open=type]) .says { display: none }
   .says > span { display: none }
   .panel { padding: 10px 10px 4px; min-height: 0 }
   .panel[data-open=read] [data-group]:not([data-group=read]), .panel[data-open=type] [data-group]:not([data-group=type]), .panel[data-open=model] [data-group]:not([data-group=model]), .panel[data-open=look] [data-group]:not([data-group=look]), .panel[data-open=parts] [data-group]:not([data-group=parts]) { display: none }
@@ -335,7 +353,9 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
   .dials { display: block; padding: 0 } .dials fieldset { margin-bottom: 10px; flex-wrap: wrap } .dials legend { float: none; width: 100%; line-height: 24px }
   .dials fieldset > label { min-width: 0 } .dials span { height: 44px; padding: 0 2px; font-size: 15px }
   .dials [data-dial=width] label:last-child { display: none }
-  .dip { grid-template-columns: 1fr 1fr 1fr; padding: 0 } .dip button { font-size: 15px; padding: 0 2px }
+  .dip { grid-template-columns: 1fr; gap: 0; padding: 0 0 8px } .dip button { padding: 9px 4px } .dip span { font-size: 17px; line-height: 20px } .dip small { font-size: 15px; line-height: 19px }
+  #main:not(:has(> .pane)) { box-shadow: none } #main::before { display: none }
+  .drag { display: block; padding: 8px 12px; font-size: 15px; color: #b9bdc0 } #shot.fit img { width: 100% }
   .shots { margin-inline: -16px; padding-inline: 16px; scroll-padding: 16px } .shots img { max-height: 190px }
   .own { grid-template-columns: 1fr auto } .own input { grid-column: 1 / -1 }
   .mini .glass { margin-inline: -8px; width: calc(100% + 16px); max-width: none }
@@ -359,7 +379,7 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
   .label { display: none }
   .crib { padding: 0 0 6px } .crib dl { display: block } .crib dl > div + div { margin-top: 2px } .crib dl > div { min-height: 0; padding: 7px 10px 8px }
   .notes { top: auto; bottom: 16px }
-  .paper > section { padding: 36px 0 18px }
+  .paper > section { padding: 30px 0 12px }
   .drawn { margin-inline: -8px; padding: 10px 8px }
   .states div { grid-template-columns: 1fr }
   .states dt { margin: 12px 0 4px; font-size: 16px }
@@ -374,7 +394,7 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
 .ready .screen.thin { display: none }
 @media (hover: none) { .keys kbd { display: none } }
 /* Without JavaScript the page is a document: nothing on it looks pressable. */
-@media (scripting: none) { .panel, .tabs, .snap, .ruler, .edge, .hint, .cmd button, .till input, .chips button, .chips .switch, .own, .rulebook, .word { display: none !important } .week svg { width: 100%; height: auto } }
+@media (scripting: none) { .panel, .tabs, .snap, .ruler, .edge, .hint, .cmd button, .till input, .chips button, .chips .switch, .own, .rulebook, .word { display: none !important } .jump { padding-top: 40px } .week svg { width: 100%; height: auto } }
 @media (prefers-color-scheme: dark) {
   :root { --mat: #0f3a2d; --grid: #144636; --line: #1b5644; --paper: #d9dddb; --hair: #9ea7a3; --soft: #454d51 }
 }
