@@ -724,12 +724,14 @@ rules.addEventListener('input', spell)
 near(rules, async () => {
   const mini = $('[data-mini=guard]')
   let view: Glass | undefined
+  const set = () => JSON.stringify([val(rules, 'five'), ruled()])
+  const began = set()
   const one = guarded({ ...stage, changed: () => view?.paint() }, ruled())
   await one.open()
   view = small($('.glass', mini), one, { above: 7, prompt: true })
   fitMini(minis.at(-1)!)
   let wait = 0
-  rules.addEventListener('input', () => {
+  const follow = () => {
     clearTimeout(wait)
     const left = 100 - val(rules, 'five'), on = ruled().rules.filter(rule => left <= Number(rule.left)).length
     word(mini, on ? `At ${left}% left, ${['one rule is', 'two rules are', 'all three rules are'][on - 1]} in force. Send a prompt or an agent and see.` : `At ${left}% left, no rule is in force. Use up more of the window.`)
@@ -739,7 +741,10 @@ near(rules, async () => {
       await engine.measure()
       await put(engine, { guard: ruled() })
     }), 160)
-  })
+  }
+  rules.addEventListener('input', follow)
+  // Moved while this session was still starting.
+  if (set() !== began) follow()
   press1(mini, 'send', async () => {
     await view!.send(one.engine.typed || 'Ship the harbour table.')
     const resets = one.engine.fiveResets / 1000, within = ({ '30m': 30, '1h': 60, '2h': 120 } as Record<string, number>)[String(ruled().rules[2]!.unless_reset_within)]!
