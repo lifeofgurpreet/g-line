@@ -48,7 +48,7 @@ coding agents and for people.
    show it without a word about its age; the pane says so. The person's own `notices_command` (opt-in) is run the same way, every few minutes, and only its cleaned text is shown; g-line never acts on a notice. Keep-warm's re-read (rule 5's guard) is Claude Code's own request through
    `$.model.fork`, made only when the person configured it.
 4. **Private by default.** No account, email, branch, path or repository name shows unless
-   configured (`account_command`, `git: true`). The share card leaves all of them out.
+   configured (`account_command`, `git: true`); the one exception is the branch, in the pane the person opens. The share card leaves all of them out.
    Notifications don't carry agent descriptions unless `notify.agents` is on.
 5. **Observe; steer only by the person's own rules, and say so.** Tool calls are observed
    (`await next(e)`), never gated or rewritten. The coach speaks in its heads-up (it names a command, and puts nothing in the prompt box),
@@ -101,7 +101,7 @@ coding agents and for people.
 | `tools/pulse/build_pulse.py` | Maintainer tooling, not the mod: builds the Pulse feed and pushes it to the `pulse` branch |
 | `README.md` | The whole guide on one page: every figure, the pane, the settings, what g-line reads and runs, the comparison. Add to it; don't move its parts behind links |
 | `docs/*.md` | The long references: `guard.md`, `pulse.md`, `notices.md`, `configuration.md`, `dashboard.md`. `BASELINE.md` lists what the project had on 22 December 2026 and where each thing is now. `reading.md` and `privacy.md` only point to the README, for old links |
-| `site/` | The public page, gline.lifeofgurpreet.com. Its terminal, receipts and dashboard are drawn by `hooks/`, so a change there can change the page: run `bun test ./test` in `site/` and deploy it again (`site/README.md`) |
+| `site/` | The public page, gline.lifeofgurpreet.com. It runs the real `hooks/register.tsx` in the browser against a small made-up Claude Code (`site/src/engine.ts`), so a change there changes the page: run `bun test ./test` in `site/` and deploy it again (`site/README.md`) |
 | `project.yml` | What the project is, where it lives and what it depends on |
 | `types/index.d.ts` | The `$.state` contract (`PluginState['g-line']`); self-contained, no imports |
 | `tests/*.test.ts(x)` | `claude plugin test .` runs them; `tests/cases.ts` is the golden file for `core.ts` |

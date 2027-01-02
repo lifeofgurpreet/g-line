@@ -9,9 +9,9 @@ with today's.
 | README with the whole guide on one page (293 lines) | `2c976d8` | worse: cut to 83 lines, most of it moved to two other pages | back in full, under the new opening |
 | `docs/hero.png`, a session with its receipt and both lines | `2c976d8` | gone | back |
 | `docs/pulse.png`, a headline on the spinner | `2c976d8` | gone | back, in [Pulse](pulse.md) |
-| The comparison with four other tools, nine rows | `2c976d8` | worse: four rows, and only on the page | back in the README; the page gets all rows |
+| The comparison with four other tools, nine rows | `2c976d8` | worse: four rows, and only on the page | back in the README and on the page, every cell checked again on 2 January 2027 |
 | "What you get", optional features, configuration example, contributing commands | `2c976d8` | gone from the README | back |
-| `/g-line` pane shows the branch | `2c976d8` | gone since 0.33.8 unless `git` is on | comes back in the next release |
+| `/g-line` pane shows the branch | `2c976d8` | gone since 0.33.8 unless `git` is on | back in 0.33.9 |
 | Picture of the share card (`/g-line card`) | `e496c41` (0.4.0) | gone since 0.5.0; the card itself works | new picture to come |
 | Picture of agents at work | `abe8c11` (0.3.0) | gone since 0.4.0; the figure itself works | new picture to come |
 | Pictures of line 2 at 100 and 80 columns, the spinner, pane, settings, guard, news, Pulse's row, dashboard | `2c976d8` | there, taken again with Opus 5.6 | stay |

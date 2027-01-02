@@ -4,8 +4,8 @@
 and what failed on the turn's own closing line. Under the prompt it keeps the cache's countdown
 and says when your usage windows run out.
 
-**[Play with it in your browser](https://gline.lifeofgurpreet.com)**: the page's terminal is drawn by
-g-line's own code, with a made-up session.
+**[Play with it in your browser](https://gline.lifeofgurpreet.com)**: the page runs
+g-line itself, every switch and command of it, in a made-up session.
 
 To install, type at the prompt of Claude Code 2.1.293 or later:
 
@@ -151,8 +151,8 @@ own clock (`5-hour 62% used, resets 14:12 (in 2h 47m)`), warnings, agents, the l
 receipts, what fills the context, tools used and failed, the other sessions on this machine, and
 today's and this week's totals. Its top row flips common settings with one key (`l` layout,
 `r` receipt, `p` Pulse); `s` opens all settings, `n` the news reader, `b` the dashboard and `c`
-the share card. In the settings, `z` clears the choices you made with `/g-line`. The branch is in
-the pane only when `git` is on, as on line 2.
+the share card. In the settings, `z` clears the choices you made with `/g-line`. The branch is
+always in the pane; line 2 has it only when `git` is on.
 
 ![The /g-line pane: the model, the context, the 5-hour window, the week and the cache, then the agents and the last turns](docs/details-pane.png)
 
@@ -227,19 +227,20 @@ lines. That is what lets g-line:
 
 ## How it compares
 
-From each project's README on 2026-10-14. "Not documented" means not in its docs, not that it
-can't be done.
+From each project's own documentation and source on 2 January 2027. "Not documented" means we
+didn't find it there, not that it can't be done.
 
 | | g-line | claude-hud | ccstatusline | claude-powerline | ccusage |
 | --- | --- | --- | --- | --- | --- |
 | What it is | Claude Code mod | Plugin that sets up a `statusLine` command | `statusLine` command | `statusLine` command | Usage-report CLI with a statusline command |
-| Where it draws | The hint line, one row under it, the spinner, each turn's closing line | Its status lines (two by default) | Its status lines, configurable | Its status lines, powerline style | Its status line, and separate reports |
+| Where it draws | The hint line, one row under it, the spinner, each turn's closing line | Its status lines (two by default) | Its status lines, configurable | Its status lines, in four styles | Its status line, and separate reports |
 | Receipt on each turn's own line | Yes | Not documented | Not documented | Not documented | Not documented |
-| Model and effort | Yes | Yes (effort optional) | Yes (widget) | Yes | When Claude Code supplies it |
+| Model and effort | Yes | Yes (effort optional) | Yes (widgets) | Yes (effort optional) | Yes (effort if supplied) |
 | Prompt-cache countdown | Yes, an estimate | Optional | Yes (widget) | Optional | Not documented |
-| Limits with pace | Projected run-out time | Usage windows, pace colours | Usage and reset widgets | Usage with an even-spend pace marker | Block cost, time and burn rate |
-| History | Receipts in scrollback; today, this week and a 14-day dashboard | Optional cost ledger | Session and compaction widgets | Today and month budgets | Daily, monthly and session reports |
-| Where activity comes from | Engine events | Status data; optional lines read the transcript | Status data, transcript and usage API, by widget | Status data and local transcripts, by feature | Local usage records |
+| Limits with pace | Yes, an estimate | Usage, optional pace alert | Usage and pace widgets | Usage, optional even-spend pace | Block cost, time and burn rate |
+| When limits run out | Projected time, both windows | Optional pace warning | Projected time, 5-hour and weekly | Optional even-pace figure | Projected 5-hour block usage |
+| History | Receipts in scrollback; today, this week and a 14-day dashboard | Optional cost ledger | Session and compaction widgets | Today and month budgets | Daily, weekly, monthly and session reports |
+| Where activity comes from | Engine events | Status data; optional lines read the transcript | Status data, transcript and usage API, by widget | Status data and local transcripts, by feature | Logs and hook data |
 | Pick it to | See which turn changed things, beside the work | Get a configurable session overview | Get extensive widget customisation | Get a styled layout with budgets | Get retrospective usage analysis |
 
 ## Privacy and what it runs
@@ -254,7 +255,7 @@ can't be done.
   running session's heartbeat (state, context, cache, model, and the `account_command` line only
   if you set one), cleared when the session ends.
 - **Runs:** your own `account_command`, `usage_command` and `notices_command`, only if you set
-  them; `git status` only with `git` on (`git: true`, or a layout that names it); `readlink /etc/localtime`, every five minutes, for the machine's time zone; `uname -s`,
+  them; `git status` when you open the `/g-line` pane, and otherwise only with `git` on (`git: true`, or a layout that names it); `readlink /etc/localtime`, every five minutes, for the machine's time zone; `uname -s`,
   to know how to open a link; `open` (or `xdg-open`) only when you open a link or the dashboard;
   `rm -f` and `find` with `-delete` on g-line's own files under `~/.cache/g-line` and
   `~/.cache/glanceline/live`; and the three shell commands in `hooks/hooks.json`. SessionStart

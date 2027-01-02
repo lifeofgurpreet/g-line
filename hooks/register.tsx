@@ -258,6 +258,11 @@ async function applied($: EngineInterface, before: Config, store?: StoreSnapshot
   if (unread.length && !(await read($, hidden))) tell($, `g-line guard left out what it couldn't read: ${unread.join('; ')}.`, 15_000)
   if (config.cacheTtl !== before.cacheTtl) ttl = await explicitTtl($, config)
   if (config.exportState !== before.exportState) await setupLive($)
+  // Another `account_command`: read on the next beat, not at the next turn. Without one, no account stays on the lines.
+  if (String(config.accountCommand) !== String(before.accountCommand)) {
+    accountDue = config.accountCommand !== undefined
+    if (!config.accountCommand) await update($, snap, s => ({ ...s, account: null }))
+  }
   if (config.claudeReads && !statusRegistered) await registerStatus($)
   if (config.pulse && !before.pulse) {
     await refreshPulse($, true, store)
@@ -1321,8 +1326,9 @@ async function measure($: EngineInterface): Promise<void> {
   })
 }
 
-async function refreshGit($: EngineInterface): Promise<void> {
-  if (!layoutHas('git')) return
+/** The branch. `asked`: for the pane the person opened, which shows it whether or not the lines do. */
+async function refreshGit($: EngineInterface, asked = false): Promise<void> {
+  if (!asked && !layoutHas('git')) return
   try {
     noteStarted('git status')
     const run = await $.process.run(
@@ -2093,8 +2099,7 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
   const s = await read($, snap)
   const p = payload(s, seconds, ttl, idle)
   const opts = { ...optionsAt(seconds), preset: 'full' as const, segments: undefined }
-  // The branch only where the person shows it on the lines too.
-  const rows: Row[] = segments(p, opts).flat().filter(row => row.key !== 'git' || layoutHas('git')).map(row => ({ key: row.key, text: row.forms[0] ?? '', tone: row.tone }))
+  const rows: Row[] = segments(p, opts).flat().map(row => ({ key: row.key, text: row.forms[0] ?? '', tone: row.tone }))
   // What isn't working, where the person will see it: a failing command of theirs, a figure that throws.
   for (const [name, f] of faults) {
     rows.push({ key: `fault-${name}`, tone: 'warn', text: `not working: ${name} · ${f.why}${f.count > 1 ? ` · ${f.count} times running` : ''}${f.since ? ` · since ${clock(Math.floor(f.since / 1000), seconds, zoneClock)}` : ''}` })
@@ -2243,7 +2248,7 @@ async function cardText($: EngineInterface, seconds: number): Promise<string[]> 
 
 async function openPane($: EngineInterface, mode: 'details' | 'card' | 'settings' | 'news' | 'notices' | 'audit'): Promise<Record<string, never>> {
   await update($, view, () => mode)
-  await Promise.all([pruneLedger($), refreshGit($)])
+  await Promise.all([pruneLedger($), refreshGit($, true)])
   try {
     const usage = await $.session.usage({ breakdown: 'summary' })
     const b = usage.context.breakdown
@@ -4223,6 +4228,8 @@ export const register: Register = (on, options) => {
   on('session.start', async ($, e, next) => {
     startOptions = options as Record<string, unknown>
     interactive = e.isInteractive !== false
+    // What starting up runs is counted for `/g-line audit`, at the time it ran.
+    countedAt = await nowMs($)
     ;({ config, layers } = await loadConfig($, startOptions))
     configRead = true
     const home = await $.env.get('HOME')
@@ -4247,7 +4254,6 @@ export const register: Register = (on, options) => {
     void refreshPulse($)
     await readTerminal($)
     await readGuardEnv($)
-    countedAt = await nowMs($)
     if (config.guard.errors.length) tell($, `g-line guard left out what it couldn't read: ${config.guard.errors.join('; ')}.`, 15_000)
     if (config.guard.on && config.guard.rules.some(namesAccounts) && !config.accountCommand) {
       tell($, 'g-line guard: rules naming accounts never apply, because no account_command is set.', 12_000)

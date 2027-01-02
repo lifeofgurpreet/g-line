@@ -1,7 +1,7 @@
 // The mod-only features end to end, through the engine's own dispatch (part 3 of 8). The runner runs files side
 // by side and stops any one of them at 600 s, so these are kept in parts of about equal length.
 import { expect, test } from 'claude-code/testing'
-import { NOW, USAGE_ARGS, world, start, turn, step, measure, outOfRereads, bigIdle, stages, holdWrites } from './world'
+import { NOW, USAGE_ARGS, world, start, turn, step, measure, outOfRereads, bigIdle, stages, holdWrites, hintBelow, line2Has } from './world'
 
 test('0.20: a cold rebuild says on its receipt why keep-warm did not keep the cache, and the day counts it', { timeoutMs: 300_000 }, async ($, on) => {
   const kept: Record<string, unknown> = {}
@@ -79,13 +79,14 @@ test('0.19.3: a sighting on this account still counts when the account is read',
   expect(await bigIdle($, on, { 'idle-compacts:me@example.com': (NOW - 3600) * 1000 }, 'me@example.com', { compact: false })).toBe(0)
 })
 
-test('the pane shows the branch only where the person asked for it, and runs no git until then', { timeoutMs: 300_000 }, async ($, on) => {
+test('the pane shows the branch once it is opened, the lines only with `git` on, and no git runs until then', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   let gits = 0
   w.run = argv => {
     if (argv[0] === 'git') gits += 1
     return undefined
   }
+  const line = () => line2Has($, /secret-branch/)
   const branch = async () => {
     await $.command.run({ command: 'g-line', args: '' } as never)
     const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
@@ -94,14 +95,18 @@ test('the pane shows the branch only where the person asked for it, and runs no 
     await pane.unmount()
     return found
   }
+  hintBelow(on)
   await start($)
   await turn($, w, 1)
-  expect(await branch()).toBeUndefined()
+  expect(await line()).toBe(false)
   expect(gits).toBe(0)
-  await $.command.run({ command: 'g-line', args: 'set git on' } as never)
+  // Opening the pane reads it once, and it stays off the lines.
   expect(await branch()).toContain('feat/secret-branch')
-  expect(gits).toBeGreaterThan(0)
-  // Off again: the branch already read goes with it.
+  expect(gits).toBe(1)
+  expect(await line()).toBe(false)
+  await $.command.run({ command: 'g-line', args: 'set git on' } as never)
+  await w.clock.advance(60_000)
+  expect(await line()).toBe(true)
   await $.command.run({ command: 'g-line', args: 'set git off' } as never)
-  expect(await branch()).toBeUndefined()
+  expect(await line()).toBe(false)
 })

@@ -317,6 +317,8 @@ test('0.31: /g-line audit lists what g-line did: the re-read it made, and the co
   expect(await pane.find({ type: 'Text', text: /^\d\d:\d\d {2}keep-warm re-read · kept warm, / })).toBeDefined()
   expect(await pane.find({ type: 'Text', text: /^your account_command · \d+× · last \d\d:\d\d$/ })).toBeDefined()
   expect(await pane.find({ type: 'Text', text: /^keep-warm lock files · \d+×/ })).toBeDefined()
+  // What ran while the session started carries the time it ran: until 0.34 it read "Thu 00:00", from 1970.
+  expect(await pane.find({ type: 'Text', text: /^terminal check \(uname\) · \d+× · last \d\d:\d\d$/ })).toBeDefined()
   await pane.unmount()
 })
 

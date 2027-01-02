@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.33.9 (2027-01-02): your branch is back in the pane
+
+- **The `/g-line` pane shows your branch again**, whether or not `git` is on. 0.33.8 had taken it out. The
+  lines still show it only with `git` on. `git status` runs when you open the pane, and between turns only with `git` on.
+- **A new `account_command` shows at once.** Written into config.json during a session, it used to wait for the
+  next turn. Take it out and the account leaves the lines at once too.
+- **`/g-line audit` has the right time for what ran at the start of a session.** It read `last Thu 00:00`.
+- The README has its whole guide and its comparison back, checked again against today's versions of the others.
+- [The page](https://gline.lifeofgurpreet.com) now runs g-line itself: type at its prompt, flip every switch, pick a
+  model and a theme, set up guard rules, and watch three sessions hear each other.
+
 ## 0.33.8 (2026-12-29): what you meet first
 
 - **A cold turn says what it cost in any terminal.** Its receipt used to vanish under about 80

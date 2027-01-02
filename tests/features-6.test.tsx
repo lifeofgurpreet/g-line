@@ -463,3 +463,24 @@ test('0.29: after /resume in the same process, g-line reads and writes the resum
   await w.clock.advance(15_000)
   expect(w.files['/home/someone/.cache/g-line/compacted/session-2.json']).toBeUndefined()
 })
+
+test('an account_command added to config.json while the session is open is read on the next beat, and one taken out leaves no account behind', { timeoutMs: 300_000 }, async ($, on) => {
+  const w = world(on)
+  engineBelow(on)
+  hintBelow(on)
+  let mtime = 1
+  on('fs.stat', () => ({ value: { kind: 'file', size: 10, mtimeMs: mtime, isLink: false } }) as never)
+  w.run = argv => (argv[0] === 'acct' ? { value: { exitCode: 0, stdout: 'you@example.com\n', stderr: '' } } : undefined)
+  w.config = {}
+  await start($)
+  await turn($, w, 1)
+  expect(await line2Has($, /you@example\.com/)).toBe(false)
+  w.config = { account_command: ['acct'] }
+  mtime = 2
+  await w.clock.advance(30_000)
+  expect(await line2Has($, /you@example\.com/)).toBe(true)
+  w.config = {}
+  mtime = 3
+  await w.clock.advance(15_000)
+  expect(await line2Has($, /you@example\.com/)).toBe(false)
+})
