@@ -23,6 +23,16 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 const phone = matchMedia('(max-width: 760px)')
 const root = document.documentElement
 root.classList.add('js')
+/** What is pressed before its section has started is kept, and done once it has. */
+const wired = new WeakSet<Element>()
+const early = new Set<Element>()
+document.addEventListener('click', event => {
+  const one = (event.target as Element).closest?.('[data-do]')
+  if (!one || wired.has(one)) return
+  early.add(one)
+  one.setAttribute('aria-busy', 'true')
+}, true)
+document.addEventListener('submit', event => event.preventDefault())
 
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
 const time = (ms: number) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
@@ -358,7 +368,6 @@ function weeks(): void {
 }
 till.addEventListener('input', sums)
 weekly.addEventListener('input', weeks)
-for (const form of $$('form')) form.addEventListener('submit', event => event.preventDefault())
 
 // The other receipts come off the roll one under the other, newest first.
 const roll = $('.roll')
@@ -392,7 +401,13 @@ const near = (what: Element, start: () => unknown) => {
   watch.observe(what)
 }
 const onScreen = (what: Element) => { const r = what.getBoundingClientRect(); return !document.hidden && r.bottom > 0 && r.top < innerHeight }
-const press1 = (within: ParentNode, name: string, run: (one: HTMLElement) => unknown) => { const one = $(`[data-do="${name}"]`, within); one.addEventListener(one instanceof HTMLInputElement ? 'change' : 'click', () => run(one)) }
+const press1 = (within: ParentNode, name: string, run: (one: HTMLElement) => unknown) => {
+  const one = $(`[data-do="${name}"]`, within)
+  one.addEventListener(one instanceof HTMLInputElement ? 'change' : 'click', () => run(one))
+  wired.add(one)
+  one.removeAttribute('aria-busy')
+  if (early.delete(one)) void run(one)
+}
 const word = (within: Element, text: string) => { const at = $('.word', within); if (at.textContent !== text) at.textContent = text }
 
 near($('[data-mini=warm]'), async () => {
@@ -562,6 +577,25 @@ function sheet(path: string): void {
 $('[data-close]').addEventListener('click', () => dialog.close())
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close() })
 press1($('#history'), 'dashboard', () => tape.run('/g-line dashboard'))
+
+// A picture, large enough to read: on a phone it scrolls sideways.
+const photo = $<HTMLDialogElement>('#shot')
+const photos = $$<HTMLAnchorElement>('.shots a')
+let shot = 0
+function showShot(n: number): void {
+  shot = (n + photos.length) % photos.length
+  const from = $<HTMLImageElement>('img', photos[shot]!)
+  const img = $<HTMLImageElement>('img', photo)
+  img.src = photos[shot]!.href
+  img.alt = from.alt
+  $('[data-shot-name]').textContent = `${shot + 1}/${photos.length} ${photos[shot]!.parentElement!.querySelector('figcaption')!.textContent}`
+  if (!photo.open) photo.showModal()
+  img.parentElement!.scrollTo(0, 0)
+}
+photos.forEach((one, i) => one.addEventListener('click', event => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); showShot(i) }))
+for (const one of $$('[data-shot]')) one.addEventListener('click', () => { const by = Number(one.dataset.shot); if (by) showShot(shot + by); else photo.close() })
+photo.addEventListener('keydown', event => { const by = ({ ArrowLeft: -1, ArrowRight: 1 } as Record<string, number>)[event.key]; if (by) { event.preventDefault(); showShot(shot + by) } })
+photo.addEventListener('click', event => { if (event.target === photo) photo.close() })
 
 // ------------------------------------------------------------------- copy
 

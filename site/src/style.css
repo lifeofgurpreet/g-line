@@ -196,7 +196,11 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 .file { margin: 18px 0 } .file .path { font-weight: 700 } .file .json { margin: 8px 0 }
 .shots { display: flex; gap: 16px; overflow-x: auto; margin: 18px -48px; padding: 0 48px 12px; scroll-snap-type: x proximity; scroll-padding: 48px }
 .shots figure { flex: none; width: min(560px, 82%); scroll-snap-align: start }
-.shots img { display: block; width: 100%; height: 300px; object-fit: contain; object-position: 0 50%; background: #0e0f10; border-radius: 3px }
+.shots img { display: block; width: 100%; height: auto; max-height: 320px; object-fit: contain; background: #0e0f10; border-radius: 3px }
+.js .shots a { cursor: zoom-in }
+.photo { overflow: auto }
+.photo img { display: block; width: max(100%, 760px); height: auto }
+#shot { height: fit-content; max-height: calc(100% - 24px); background: #0e0f10 } .turns { flex: none; display: flex; gap: 6px } .photo { max-height: calc(100dvh - 72px) }
 .shots figcaption { margin-top: 8px; font-size: 16px; line-height: 23px }
 .sheet { width: min(1080px, 100% - 24px); height: min(900px, 100% - 24px); max-width: none; max-height: none; margin: auto; border: 0; padding: 0; border-radius: 6px; overflow: hidden; background: #fff }
 .sheet::backdrop { background: #0009 }
@@ -308,7 +312,7 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
   .dials .narrow { display: flex }
   .dials .themes label { flex: 1 0 33% }
   .dip { grid-template-columns: 1fr 1fr 1fr; padding: 0 } .dip button { font-size: 15px; padding: 0 2px }
-  .shots { margin-inline: -16px; padding-inline: 16px; scroll-padding: 16px } .shots img { height: 220px }
+  .shots { margin-inline: -16px; padding-inline: 16px; scroll-padding: 16px } .shots figure { width: 88% } .shots img { max-height: 210px }
   .own { grid-template-columns: 1fr auto } .own input { grid-column: 1 / -1 }
   .mini .glass { margin-inline: -8px; width: calc(100% + 16px) }
   .glass { width: 100%; border-radius: 0 }
@@ -316,7 +320,7 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
   .screen .you { margin: 0 -4px; padding: 0 4px }
   .toast { right: 8px; top: 24px }
   .screen.wide { display: none }
-  .js .screen.wide { display: block }
+  .ready .screen.wide { display: block }
   /* The size the script sets for 56 columns, so nothing moves when it takes over. */
   .screen.thin { display: block; font-size: calc((100vw - 8px) / 28) }
   .screen.thin > div { height: 1.42em; line-height: 1.42 }
@@ -339,7 +343,7 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
   .compare tbody th, .compare td { display: block; width: auto; border: 0; padding: 0 }
   .compare td::before { content: attr(data-h) ": "; color: var(--soft) }
 }
-.js .screen.thin { display: none }
+.ready .screen.thin { display: none }
 @media (hover: none) { .keys kbd { display: none } }
 /* Without JavaScript the page is a document: nothing on it looks pressable. */
 @media (scripting: none) { .panel, .tabs, .snap, .ruler, .edge, .hint, .cmd button, .till input, .chips button, .chips .switch, .own, .rulebook, .word { display: none !important } .week svg { width: 100%; height: auto } }
