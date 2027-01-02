@@ -33,13 +33,13 @@
 <main>
 <section class="hero">
   <h1><span>A receipt on every Claude Code turn.</span></h1>
-  <p class="lede"><span class="long">Which turns eat your limits, what each one cost, and why. Your cache, context and limits under the prompt.</span><span class="brief">See one small question take {{took}}% of a <span class="nb">5-hour</span> limit, and why. Free, and nothing leaves your machine.</span></p>
+  <p class="lede"><span class="long">See one small question take {{took}}% of a <span class="nb">5-hour</span> limit, and why. Your cache, context and limits stand under the prompt.</span><span class="brief">A free plugin for Claude Code in the terminal. Here 70 minutes away make a question take {{took}}% of a <span class="nb">5-hour</span> limit.</span></p>
   <div class="get">
     <div class="cmd">
       <code>{{command.html}}</code>
       <button type="button" data-copy>Copy</button>
     </div>
-    <p class="fine">A free plugin for Claude Code 2.1.293 or later.<br>As installed, nothing leaves your machine.</p>
+    <p class="fine">A free plugin for Claude Code 2.1.293 or later, in a terminal.<br>As installed, nothing leaves your machine.</p>
   </div>
 </section>
 
@@ -102,9 +102,21 @@
 
 <div class="paper">
   <p class="hint">Everything g-line draws up there is drawn by the plugin itself, the same file you'd install. Only the Claude Code around it is made up. Below, one question at a time:</p>
-  <nav class="jump" aria-label="On this page"><a href="#why">Why a turn costs so much</a><a href="#friday">Lasting the week</a><a href="#seen">Real screenshots</a><a href="#warm">Keeping the cache warm</a><a href="#waiting">Who is waiting</a><a href="#guard">Stopping in time</a><a href="#news">News while you wait</a><a href="#yours">Making it yours</a><a href="#history">Two weeks on one page</a><a href="#private">What leaves the machine</a><a href="#compare">The others</a><a href="#install">Install</a></nav>
+  <nav class="jump" aria-label="On this page"><a href="#friday">Lasting the week</a><a href="#why">Why a turn costs so much</a><a href="#seen">Real screenshots</a><a href="#warm">Keeping the cache warm</a><a href="#waiting">Who is waiting</a><a href="#guard">Stopping in time</a><a href="#news">News while you wait</a><a href="#yours">Making it yours</a><a href="#history">Two weeks on one page</a><a href="#private">What leaves the machine</a><a href="#compare">The others</a><a href="#install">Install</a></nav>
 
-  <section id="why">
+  <section id="friday" class="lastroll">
+    <h2><span>Will I run out before Friday?</span></h2>
+    <p>Drag how much of the week you've used. g-line takes your rate so far and says when the week's limit will be used up, next to when it comes back. The <code>~</code> means it's a projection.</p>
+    <form class="till" data-week>
+      <label><span>Used so far this week</span><output data-out="used">68%</output>
+        <input type="range" name="used" aria-label="Used so far this week, in percent" min="10" max="99" value="68"></label>
+    </form>
+    <div class="week" data-chart>{{week}}</div>
+    <div class="drawn" data-line="week">{{line.week}}</div>
+    <p>The 5-hour window works the same way, with the time on your own clock.</p>
+  </section>
+
+  <section id="why" data-more="Drag the minutes yourself">
     <h2><span>Why did that turn cost so much?</span></h2>
     <p>Perhaps because you went away. Every request sends Claude the whole conversation again. To make that cheap, Claude keeps it in a prompt cache for an hour: re-reading it on Opus 5.6 costs $0.20 per million tokens. After the hour the cache is cold, and the same tokens are written again at $8.00.</p>
     <form class="till" data-till>
@@ -121,18 +133,6 @@
     </div>
     <div class="roll drawn whole" aria-live="polite"><div class="strip">{{roll}}</div></div>
     <p class="fine">API prices from Anthropic's list, checked {{checked}}. On a subscription nobody bills you this amount, but it still shows you which turns were the big ones.</p>
-  </section>
-
-  <section id="friday" class="lastroll">
-    <h2><span>Will I run out before Friday?</span></h2>
-    <p>Drag how much of the week you've used. g-line takes your rate so far and says when the week's limit will be used up, next to when it comes back. The <code>~</code> means it's a projection.</p>
-    <form class="till" data-week>
-      <label><span>Used so far this week</span><output data-out="used">68%</output>
-        <input type="range" name="used" aria-label="Used so far this week, in percent" min="10" max="99" value="68"></label>
-    </form>
-    <div class="week" data-chart>{{week}}</div>
-    <div class="drawn" data-line="week">{{line.week}}</div>
-    <p>The 5-hour window works the same way, with the time on your own clock.</p>
   </section>
 
   <section id="seen">
@@ -192,7 +192,7 @@
     <p>If you ask for it, a rule also ends a turn that is running, or sends one "continue" after a limit resets. It never raises effort, switches your main model or touches a tool call. <code class="nb">/g-line guard simulate</code> tries your rules without spending anything. <a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/guard.md">All the rules</a></p>
   </section>
 
-  <section id="news" data-more="Turn it on here">
+  <section id="news" data-more="Try the headlines">
     <h2><span>Anything new while I wait?</span></h2>
     <p>Pulse is one row of headlines from AI labs, tech press and Hacker News under the prompt, off until you want it.</p>
     <p>Turn it on here and it loads today's real headlines from GitHub, the same file your terminal would.</p>
@@ -260,6 +260,7 @@
       <code>{{command.html}}</code>
       <button type="button" data-copy>Copy</button>
     </div>
+    <div class="chips"><button type="button" data-send hidden>Send it to my computer</button></div>
     <ol class="steps">
       <li>Answer <kbd>y</kbd> to add the marketplace.</li>
       <li>Press Enter on "Install for you (user scope)".</li>

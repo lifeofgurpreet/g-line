@@ -242,6 +242,8 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 .js .shots a { display: block; cursor: zoom-in }
 .shots figcaption b { display: block } .shots figcaption > span { display: block; max-width: 66ch }
 .picker.shots { display: block; overflow: visible; margin-inline: 0; padding-inline: 0 } .picker figure { display: none } .picker figure.on { display: block }
+.picker a { position: relative; background: #16171c; border-radius: 6px } .picker a::before { content: "Loading the picture"; position: absolute; inset: 0; display: grid; place-items: center; color: #b9bdc0; font-size: 16px } .picker img { position: relative }
+.chips button[hidden] { display: none }
 .names { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px }
 .names button { min-height: 44px; padding: 6px 12px; background: var(--ink); color: var(--paper); border-radius: 4px; font-size: 16px; line-height: 20px; text-align: left }
 .names [aria-pressed=true] { background: #ffc107; color: #14171a; font-weight: 700 }

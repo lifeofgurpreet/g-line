@@ -8,7 +8,7 @@ with today's.
 | --- | --- | --- | --- |
 | README with the whole guide on one page (293 lines) | `2c976d8` | worse: cut to 83 lines, most of it moved to two other pages | back in full, under the new opening |
 | `docs/hero.png`, a session with its receipt and both lines | `2c976d8` | gone | back |
-| `docs/pulse.png`, a headline on the spinner | `2c976d8` | gone | back, in [Pulse](pulse.md) |
+| `docs/pulse.png`, a headline on the spinner | `2c976d8` | gone | back, in [Pulse](pulse.md) and among the page's pictures |
 | The comparison with four other tools, nine rows | `2c976d8` | worse: four rows, and only on the page | back in the README and on the page, every cell checked again on 2 January 2027 |
 | "What you get", optional features, configuration example, contributing commands | `2c976d8` | gone from the README | back |
 | `/g-line` pane shows the branch | `2c976d8` | gone since 0.33.8 unless `git` is on | back in 0.33.9 |
@@ -26,5 +26,9 @@ with today's.
 | Pulse, its reader and its feed on the `pulse` branch | `2c976d8` | there; links lose access tokens | stays |
 | Notices, banked resets, roster, account and usage commands, coach, `status` tool, exported state | `2c976d8` | there | stay |
 | Dashboard | `2c976d8` | there; an empty day reads `$0` | stays |
-| 388 tests, 188 of them in `features.test.tsx` | `2c976d8` | there: split into eight files with the same names and checks, 394 in all | stay |
+| 388 tests, 188 of them in `features.test.tsx` | `2c976d8` | there: split into eight files with the same names and checks, 405 in all with 0.34.5 | stay |
 | `legacy/glanceline`, the stub for the old name | `2c976d8` | there | stays |
+
+Last looked through on 2 January 2027, with 0.34.5 released: everything above is there and works. What came on top is in
+the [changelog](../CHANGELOG.md) from 0.33.8 on, and on [the page](https://gline.lifeofgurpreet.com), which runs the
+plugin itself.

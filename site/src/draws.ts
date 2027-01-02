@@ -99,14 +99,9 @@ export function bill(minutes: number, context: number, at: At) {
   return { cold, items, cost, other, line: [closing('Baked', 9_000, receipt, 120, at.time)] }
 }
 
-/** The lines in whole cents, so they add up to the total. The last one, whose price isn't on the page, takes up the rounding. */
-const cents = (b: ReturnType<typeof bill>) => {
-  const rows = b.items.slice(0, -1).map(([, usd]) => Math.round(usd * 100))
-  return [...rows, Math.round(Number(b.cost.toFixed(2)) * 100) - rows.reduce((n, c) => n + c, 0)]
-}
-
-export const billRows = (b: ReturnType<typeof bill>) => b.items.map(([what], i) =>
-  `<div${i === 0 && b.cold ? ' class="hot"' : ''}><span>${what}</span><span>$${(cents(b)[i]! / 100).toFixed(2)}</span></div>`).join('')
+/** To a tenth of a cent: in whole cents the lines wouldn't add up to the receipt's own total. */
+export const billRows = (b: ReturnType<typeof bill>) => b.items.map(([what, usd], i) =>
+  `<div${i === 0 && b.cold ? ' class="hot"' : ''}><span>${what}</span><span>$${usd.toFixed(3)}</span></div>`).join('')
   + `<div class="sum"><span>${b.cold ? 'cache cold' : 'cache warm'}</span><span>$${b.cost.toFixed(2)}</span></div>`
   + `<div><span>the same turn, ${b.cold ? 'warm' : 'cold'}</span><span>$${b.other.toFixed(2)}</span></div>`
 

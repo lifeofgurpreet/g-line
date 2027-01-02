@@ -264,7 +264,14 @@ export class Engine {
     return { input_tokens: 4, output_tokens: u.output, cache_read_input_tokens: u.read, cache_creation_input_tokens: u.write, ephemeral_5m_input_tokens: 0, ephemeral_1h_input_tokens: u.write }
   }
 
+  /** A window that has run out starts again from nothing, before anything new counts toward it. */
+  private roll(): void {
+    while (this.fiveResets <= this.now) { this.fiveResets += 5 * 3_600_000; this.five = 0 }
+    while (this.weekResets <= this.now) { this.weekResets += 7 * 86_400_000; this.week = 0 }
+  }
+
   bill(usd: number): void {
+    this.roll()
     this.cost += usd
     this.five = Math.min(100, this.five + usd / this.allowance.five)
     this.week = Math.min(100, this.week + usd / this.allowance.week)
@@ -273,8 +280,7 @@ export class Engine {
   /** Claude Code hears how full the windows are with each response. */
   hear(): void {
     if (!this.plan) { this.told = []; return }
-    while (this.fiveResets <= this.now) { this.fiveResets += 5 * 3_600_000; this.five = 0 }
-    while (this.weekResets <= this.now) { this.weekResets += 7 * 86_400_000; this.week = 0 }
+    this.roll()
     this.told = [
       { kind: 'five_hour', percentUsed: Math.floor(this.five), resetsAt: new Date(this.fiveResets).toISOString() },
       { kind: 'seven_day', percentUsed: Math.floor(this.week), resetsAt: new Date(this.weekResets).toISOString() },

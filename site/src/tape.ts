@@ -169,9 +169,13 @@ export class Tape {
       e.hear(); e.cacheAt = e.now - 40_000; e.prefix = e.ctx = 126_000; e.cost = 0
       await e.start()
       // Five of them: g-line compares a turn with the last few only once it has that many.
+      // Each as large a job as the one the page opens on, so that a turn's "7x recent" is 7 times what stands above it.
+      const answers = 1_350, more = (answers - 700) * 15
+      e.ctx -= more
+      e.five -= dollars({ read: 0, write: more, output: more }, e.model) / e.allowance.five
       for (const [adds, minutes] of [[1_200, 5], [2_100, 7], [900, 4], [1_800, 8], [1_300, 6]] as const) {
         await e.turnStart('earlier')
-        for (const more of [adds, 250, 250]) { await e.pass(8); await e.request(more, 700) }
+        for (const one of [adds, 250, 250]) { await e.pass(8); await e.request(one, answers) }
         await e.pass(4)
         await e.turnEnd('done')
         await this.pass(minutes * 60 - 28)
@@ -320,7 +324,7 @@ export class Tape {
     await this.pass(0.2)
   }
 
-  /** The visitor's first turn: one small question after 70 minutes away, under the bigger job that cost a tenth of it. */
+  /** The visitor's first turn: one small question after 70 minutes away, under the bigger job that cost a seventh of it. */
   comeback(): Promise<void> {
     return this.next(() => this.during('turn', async () => {
       this.first = true
@@ -441,7 +445,7 @@ export class Tape {
     if (grew >= 20_000) return `${live.big ? `${live.big} put` : 'This turn put'} ${k(grew)} tokens into the conversation, and every later turn reads them again. The receipt marks the turn that did it.${/acct Δ/.test(receipt) ? ' "acct Δ" is how far your account\'s limits moved meanwhile.' : ''}`
     if (this.waiting) return 'An agent is still at work in the background. Its cost can\'t be told apart from this turn\'s, so g-line gives no price rather than a guess.'
     if (/agent/.test(receipt)) return 'The agents this turn started are on its receipt, beside what it cost.'
-    if (this.dear) return `With the cache warm again, a whole job costs ${/\$[\d.]+/.exec(receipt)?.[0] ?? 'far less'}, not ${usd(this.dear)}${this.took > 1 ? `, and takes under 1% of your 5-hour limit, not ${this.took}%` : ''}. On a flat plan nobody bills you the dollars. They show which turns eat into your limits.`
+    if (this.dear) return `With the cache warm again, ${this.running === 'typed' ? 'this turn cost' : 'a whole job costs'} ${/\$[\d.]+/.exec(receipt)?.[0] ?? 'far less'}, not ${usd(this.dear)}${this.took > 1 ? `, and ${this.running === 'typed' ? 'took' : 'takes'} under 1% of your 5-hour limit, not ${this.took}%` : ''}. On a flat plan nobody bills you the dollars. They show which turns eat into your limits.`
     return 'An ordinary turn: what it cost at API prices, and how much of its reading came from the prompt cache.'
   }
 
@@ -742,7 +746,7 @@ const KNOWN: readonly [RegExp, string][] = [
   [/slow|speed|lag\b|latency|performance|heavy/i, 'It doesn\'t hold up a turn. It reads figures Claude Code already has and writes them on lines already on your screen.'],
   [/(turn|switch) (it |them |this |the \w+ )?off|hide|disable|too much|less on/i, '`/g-line settings` turns each part on or off with one key. Try it here, or open the `Parts` tab.'],
   [/colou?r|theme|dark|light mode|look\b/i, 'It uses your Claude Code theme. Open the `Look` tab and pick another.'],
-  [/recent\b|median|\b\d+x\b|outlier/i, '`9x recent` means this turn cost nine times what your recent turns usually do. It shows from three times up.'],
+  [/recent\b|median|\b\d+x\b|outlier/i, '`7x recent` means this turn cost seven times what your recent turns usually do. It shows from three times up.'],
   [/(cheap|best|which|other|smaller).*model|sonnet|haiku|opus|fable/i, 'Open the `Model` tab, pick one and run the same turn. Its receipt shows the price on that model.'],
   [/today|this (week|month)|so far|history|yesterday|total|(have|did) i (spen[dt]|use)/i, '`/g-line` shows today and this week. `/g-line dashboard` shows two weeks, day by day. Try either here.'],
   [/\bguard|\brules?\b|budget|stop me|hold/i, 'You can write rules: at 20% left lower the effort, at 5% left hold my prompts. Without a rule g-line only watches. Further down this page you can write one and try it.'],
@@ -757,7 +761,7 @@ const KNOWN: readonly [RegExp, string][] = [
   [/(claude|model) (see|read|know)/i, 'Only if you turn on `claude_reads`. Then Claude can look up g-line\'s figures: your limits, the cache, the context. Otherwise what g-line draws never reaches it.'],
   [/(use|cost|spend|burn|eat|take)s? .*\btokens?|tokens? .*(itself|g-?line)/i, 'No, g-line spends none of your tokens. Only an option you turn on does, such as keep-warm, and it says what each re-read cost.'],
   [/accura|exact|reliable|trust|correct|estimate/i, 'The figures are Claude Code\'s own, read as it reports them. A projection has a `~`. A price that agents overlapped is left out, not guessed.'],
-  [/(when|will|do).*run out/i, 'Line 2 says it: `wk full in ~1d 19h` is when the week\'s limit is used up at your rate so far, and `back Tue` is when it comes back. Drag the slider under "Will I run out" to try other weeks.'],
+  [/^(?!.*\bwhy\b).*(when|will|do).*run out/i, 'Line 2 says it: `wk full in ~1d 19h` is when the week\'s limit is used up at your rate so far, and `back Tue` is when it comes back. Drag the slider under "Will I run out" to try other weeks.'],
   [/install|set ?up|download|how do i (get|use|start)|get started/i, 'Type `/plugin install g-line --marketplace lifeofgurpreet/g-line` at the Claude Code prompt. The first receipt is on your next turn.'],
   [/\bcache/i, 'Every request sends Claude the whole conversation. The prompt cache keeps it ready for an hour, and re-reading it costs a fortieth of writing it. Stay away longer and your next turn writes all of it again. Press `Go to lunch` and see.'],
   [/\bfree\b|licen[cs]e|(g-?line|plugin|this|it) costs?\b|(price|cost|pay|buy) (of|for) (g-?line|this|it|the plugin)|how much (is|does) (g-?line|this|it)/i, 'g-line is free, under the MIT licence. The dollars on a receipt are what the turn would cost at API prices.'],
@@ -765,7 +769,7 @@ const KNOWN: readonly [RegExp, string][] = [
   [/expensive|dear|cost|price|why.*(much|high)/i, 'The receipt says why. Usually the cache went cold while you were away, a big file came in, or you changed the model. The price is at API rates: on a subscription nobody bills you that.'],
   [/context|\bctx\b|compact/i, '`ctx` is how full the conversation is. When it gets full, Claude Code sums it up and carries on from the summary. g-line counts the turns left before that.'],
   [/(stop|avoid|stretch|save|last|lower|reduce|cut|less|longer|change|tips?|advice|without|how (do|can|should) i).*(limit|week|quota|usage|tokens?|5h|wk)|(limit|week|quota|usage).*(last|longer|stretch)/i, 'Five things help most. Answer within the hour, or `/compact` before a long break, so the cache never goes cold on a big conversation. `/clear` when you start something new. Keep huge files out. Send fewer agents. Use a smaller model or a lower `/effort` for small jobs; a guard rule can do that for you when a limit runs low.'],
-  [/(limit|week|quota|usage|5h|wk).*(fast|quick|soon|gone|burn|eat|drain)|(why|what|which).*(eats?|burns?|drains?|uses?|using)\b.*(limit|week|quota|usage)/i, 'Your receipts say. `acct Δ` is how far your limits moved while that turn ran: `acct Δ 5h ~+2%`. The big ones are mostly a cache that went cold, a huge file, many agents or a dearer model. `/g-line` lists your last turns side by side.'],
+  [/(limit|week|quota|usage|5h|wk).*(fast|quick|soon|gone|burn|eat|drain)|(why|what|which).*(eats?|burns?|drains?|uses?|using)\b.*(limit|week|quota|usage)|why.*\b(run|ran|running) out/i, 'Your receipts say. `acct Δ` is how far your limits moved while that turn ran: `acct Δ 5h ~+2%`. The big ones are mostly a cache that went cold, a huge file, many agents or a dearer model. `/g-line` lists your last turns side by side.'],
   [/limit|\b5h\b|\bwk\b|weekly?|hour|reset|quota|usage/i, '`5h` and `wk` are your plan\'s two limits: how much is used, when each comes back, and whether you\'ll run out first at this rate.'],
   [/what('s| is| does| are)? (this|that|it|g-?line)|what can (you|it)|who (are|made)|^(hi|hello|hey|help|test)\b|explain/i, 'g-line is a free plugin for Claude Code. It writes what each turn cost on the turn\'s own last line, and keeps your cache, context and limits under the prompt.'],
 ]

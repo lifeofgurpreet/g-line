@@ -93,8 +93,8 @@ test('the lines of the bill add up to its total', () => {
   const at = { now: NOW / 1000, zone: () => 0, time: () => '14:20' }
   for (const minutes of [12, 70]) for (let k = 20; k <= 200; k++) {
     // Last comes what the same turn would have cost the other way.
-    const [, total, ...lines] = [...billRows(bill(minutes, k * 1000, at)).matchAll(/\$(\d+)\.(\d\d)/g)].map(m => Number(m[1]) * 100 + Number(m[2])).reverse()
-    expect(lines.reduce((sum, cents) => sum + cents, 0)).toBe(total!)
+    const [, total, ...lines] = [...billRows(bill(minutes, k * 1000, at)).matchAll(/\$([\d.]+)/g)].map(m => Number(m[1])).reverse()
+    expect(Math.abs(lines.reduce((sum, usd) => sum + usd, 0) - total!)).toBeLessThan(0.0075)
   }
 })
 
@@ -362,10 +362,10 @@ test('the key reads right in every layout and state: no half sentences, and the 
     const means = async () => (await crib(tape, 120)).map(row => `${row.shown} | ${row.means}`).join('\n')
     await tape.comeback()
     await tape.run(`/g-line set lines ${lines}`)
-    expect(await means()).toMatch(/Reply within 59 minutes .*\n.*36% of your 5-hour limit is used\. It starts again (at 17:07|in 2 hours 4\d minutes)\.\n.*comes back Fri 16:00\./)
+    expect(await means()).toMatch(/Reply within 59 minutes .*\n.*3[56]% of your 5-hour limit is used\. It starts again (at 17:07|in 2 hours 4\d minutes)\.\n.*comes back Fri 16:00\./)
     await tape.wait(56 * 60)
     expect(await means()).toMatch(/Reply within 3 minutes/)
-    expect(await means()).toMatch(/36% of your 5-hour limit was used at the last response/)
+    expect(await means()).toMatch(/3[56]% of your 5-hour limit was used at the last response/)
     await tape.wait(20 * 60)
     expect(await means()).toMatch(/You were away too long\. The next turn writes all 15\dk tokens again, for \$1\.\d\d\./)
     await tape.play('turn')
@@ -419,7 +419,7 @@ test('the page opens 70 minutes after a turn; one small question then costs seve
   expect(tape.told.line).toMatch(/^cache cold · rebuilt 15\dk · keep-warm not set · API \$1\.\d\d · \d+x recent$/)
   expect(tape.told.say).toMatch(/^One small question took 3% of your 5-hour limit, \$1\.\d\d at API prices\. The bigger job before it took under 1%, \$0\.1\d\..*for an hour.*70 minutes.*15\dk tokens/)
   // What the paper says the turn took is what the line went up by.
-  expect(await text(tape, 120)).toMatch(/5h 36%/)
+  expect(await text(tape, 120)).toMatch(/5h 3[56]%/)
   // Both receipts on a phone's first screen, and the paper says that it holds more than the screen does.
   expect(await text(tape, 56, 15)).toMatch(/API \$0\.1\d[^]*cache cold · (API )?\$1\.\d\d/)
   expect(tape.told.cut).toBe(true)
@@ -449,7 +449,7 @@ test('a session is as old as the audit says, and its cold turns have their reaso
 test('what people ask about limits gets an answer about limits', async () => {
   const tape = await main(stage()).open()
   for (const [ask, answer] of [['why is my weekly limit going so fast?', /acct Δ/], ['what eats my limits?', /acct Δ/], ['when does my limit reset?', /two limits/], ['how do I stop hitting my weekly limit?', /`\/compact` before a long break/], ['what should I change to last the week', /`\/compact` before a long break/], ['is this safe?', /sends nothing anywhere/], ['is this safe to install?', /sends nothing anywhere/], ['does it phone home?', /sends nothing anywhere/], ['does it send data anywhere', /sends nothing anywhere/], ['can I trust it', /sends nothing anywhere/], ['does it work on my phone?', /VS Code|terminal/], ['how do I install it', /\/plugin install/],
-    ['does it work in VS Code?', /no receipts/], ['what does 9x recent mean', /nine times/], ['does it cost tokens?', /none of your tokens/], ['will this slow Claude down?', /hold up a turn/], ['how do I update it', /plugin update g-line@g-line/],
+    ['does it work in VS Code?', /no receipts/], ['what does 7x recent mean', /seven times/], ['why did my week run out?', /acct Δ/], ['why does my limit always run out', /acct Δ/], ['does it cost tokens?', /none of your tokens/], ['will this slow Claude down?', /hold up a turn/], ['how do I update it', /plugin update g-line@g-line/],
     ['when will I run out?', /used up at your rate/], ['can it stop me before I run out', /You can write rules/], ['how much have I spent today', /today and this week/], ['who made this?', /not made or endorsed by Anthropic/], ['does it work with Codex?', /only in Claude Code/], ['does it work with an API key?', /no plan limits/], ['can Claude see the cost?', /claude_reads/], ['how accurate is the cost', /left out, not guessed/]] as const) {
     await tape.enter(ask)
     expect(tape.told.say).toMatch(answer)
@@ -522,5 +522,19 @@ test('three sessions on one account show one set of limits', async () => {
 
 test('the bill for 148k tokens written again is what the two prices beside it make', () => {
   const at = { now: NOW / 1000, zone: () => 0, time: (ms: number) => new Date(ms).toISOString().slice(11, 16) }
-  expect(billRows(bill(70, 148_000, at))).toContain('<span>148k tokens written again</span><span>$1.18</span>')
+  expect(billRows(bill(70, 148_000, at))).toContain('<span>148k tokens written again</span><span>$1.184</span>')
+})
+
+test('after enough lunches the 5-hour window has started again, and the page says so', async () => {
+  const tape = await main(stage()).open()
+  await tape.comeback()
+  // The dear turn compares with the whole job above it the way the page does.
+  expect(tape.told.line).toContain('7x recent')
+  for (let i = 0; i < 3; i++) await tape.play('lunch')
+  const five = (await crib(tape, 120)).find(row => row.keys.includes('five_hour'))!
+  expect(five.shown).toMatch(/^5h reset/)
+  expect(five.means).toMatch(/has started again/)
+  // What the next turn takes counts in the new window, not in the one that ended.
+  await tape.play('turn')
+  expect(await footer(tape)).toMatch(/5h 3%/)
 })

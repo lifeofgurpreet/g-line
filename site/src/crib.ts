@@ -31,6 +31,7 @@ function means(key: string, text: string, e: Engine): string {
       const clock = /(?:\(|back )((?:[A-Z][a-z]{2} )?\d\d:\d\d)/.exec(text)?.[1], span = /(?:resets|back)(?: in)? ((?:\d+[dhm] ?)+)/.exec(text)?.[1] ?? /\(((?:\d+[dhm] ?)+)\)/.exec(text)?.[1]
       const back = clock ? (/^\d/.test(clock) ? `at ${clock}` : clock) : span ? `in ${said(span.trim())}` : 'at its reset'
       const fills = /full (?:in )?~((?:\d+[dhm] ?)+)/.exec(text)?.[1]
+      if (/ reset(,|$)/.test(text.trim())) return `${key === 'five_hour' ? 'Your 5-hour window' : 'Your week'} has started again since the last response. Your next turn brings its new figure.`
       if (/ last | old/.test(text)) return `${percent}% of ${name} was used at the last response. The next one brings a new figure.${clock || span ? ` It starts again ${back}.` : ''}`
       if (fills) return `${percent}% of ${name} is used. At this rate the rest lasts ${said(fills.trim())}, and it comes back ${back}.`
       if (/full|reached/.test(text)) return `All of ${name} is used. It comes back ${back}.`

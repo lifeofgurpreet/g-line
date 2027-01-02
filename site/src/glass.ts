@@ -52,6 +52,8 @@ export class Glass {
     /** A figure was pressed. */
     figure?: (name: string, text: string) => void
     touched?: () => void
+    /** What was entered has been answered. */
+    answered?: () => void
     /** So many rows over the prompt, and a screen only as tall as that needs. */
     above?: number
     /** Rows to grow to while a pane is open over the session. */
@@ -102,6 +104,9 @@ export class Glass {
     input.addEventListener('blur', () => { this.root.classList.remove('typed') })
   }
 
+  /** The prompt, for someone who starts to write. */
+  focus(): void { this.input?.focus({ preventScroll: true }) }
+
   fill(text: string): void { if (this.input) this.input.value = text; this.tape.engine.typed = text; this.input?.focus({ preventScroll: true }); this.paint() }
 
   send(text: string): Promise<void> {
@@ -109,7 +114,7 @@ export class Glass {
     // What is asked is answered in the session, which a pane may be lying over.
     if (!text.startsWith('/') && text.trim() && !this.beside) this.tape.engine.pane = undefined
     this.o.touched?.()
-    const answered = this.tape.enter(text).then(() => { if (this.input) this.input.value = this.tape.engine.typed; this.paint() })
+    const answered = this.tape.enter(text).then(() => { if (this.input) this.input.value = this.tape.engine.typed; this.paint(); this.o.answered?.() })
     this.paint()
     return answered
   }

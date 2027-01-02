@@ -95,7 +95,7 @@ let narrow = 56
 let up = false
 const tape: Tape = main({ ...stage, changed: () => { if (up) { glass?.paint(); follow() } } }, hostOf(() => tape))
 const e = tape.engine
-const glass: Glass | undefined = new Glass(box, tape, { prompt: true, figure: explain, touched: () => { touched = true }, grow: 24, drawn: lines => { label(lines); read() } })
+const glass: Glass | undefined = new Glass(box, tape, { prompt: true, figure: explain, touched: () => { touched = true }, answered, grow: 24, drawn: lines => { label(lines); read() } })
 /** A strip of line 2 needs 63 columns for its first row to end on a whole figure. */
 const STRIP = 63
 const fits = (room: number, wide: number, most = 16) => Math.min(most, Math.floor((room / wide) * 200) / 100)
@@ -193,6 +193,7 @@ function print(text: string, line = '', cut = false): void {
 const tip = $('.tip')
 let tipping = 0
 let tipped = 0
+let toRead = false
 /** While lunch plays from up here, what happens is said here too. */
 let aloud = false
 function hint(text = '', line = '', lunch = false, under = false): void {
@@ -204,10 +205,13 @@ function hint(text = '', line = '', lunch = false, under = false): void {
   // A figure that was pressed stays in view: what it means goes under the terminal.
   tip.classList.toggle('under', under)
   tip.style.top = under ? '100%' : `${Math.max(0, -box.getBoundingClientRect().top)}px`
+  toRead = under
   $('b', tip).textContent = line
   $('span', tip).textContent = text
   $('[data-lunch]', tip).hidden = !lunch
   tipping = window.setTimeout(hint, (lunch ? 9_000 : 4_000) + text.length * 50)
+  const over = tip.getBoundingClientRect().bottom + 8 - innerHeight
+  if (toRead && over > 0) scrollBy({ top: over, behavior: still ? 'auto' : 'smooth' })
 }
 tip.addEventListener('click', event => {
   event.stopPropagation()
@@ -230,6 +234,14 @@ function answer(text: string, line = '', figure = false): void {
     if (paper.top < box.getBoundingClientRect().bottom - 8 && left > 0) scrollBy({ top: left + 2, behavior: still ? 'auto' : 'smooth' })
   }
   else hint()
+}
+
+/** A question's answer may be longer than the rows that show: where the paper can't be seen either, it goes under them. */
+function answered(): void {
+  const { line, say } = tape.told
+  if (!line?.startsWith('❯')) return
+  const paper = $('.slip').getBoundingClientRect()
+  if (paper.bottom > innerHeight + 8 || paper.top < box.getBoundingClientRect().bottom - 8) answer(say, line, true)
 }
 
 let told = tape.told
@@ -302,6 +314,8 @@ document.addEventListener('keydown', event => {
   if (event.metaKey || event.ctrlKey || event.altKey || (event.target as Element).closest('input, select, textarea, [role=slider], dialog')) return
   const key = keys[Number(event.key) - 1]
   if (key) press(key)
+  // Someone who starts to write means the prompt, whichever button they pressed last.
+  else if (/^[a-z/]$/i.test(event.key) && !e.pane && onScreen(box)) glass!.focus()
 })
 for (const one of $$('[data-say]')) one.addEventListener('click', async () => {
   const said = one.dataset.say!
@@ -390,6 +404,9 @@ for (const tab of $$<HTMLButtonElement>('[data-tab]')) tab.addEventListener('cli
   // Not halfway: what is left of the paper between the terminal and the tabs would read as a blank strip.
   const paper = $('.slip').getBoundingClientRect()
   if (paper.top - by < stop - 8 && paper.bottom - by > stop) by = most
+  // Nor half a button: scrolled just past them, with the paper whole.
+  const row = $('.keys').getBoundingClientRect()
+  if (row.top - by < stop - 8 && row.bottom - by > stop) by = Math.min(most, row.bottom - stop + 2)
   if (by) scrollBy({ top: by, behavior: still ? 'auto' : 'smooth' })
 })
 
@@ -450,14 +467,15 @@ edge.addEventListener('keydown', event => {
 // ---------------------------------------------------- what a figure means
 
 const OLD = 'Claude Code hears how full your windows are with each response. This reading is from the last one, so g-line says how old it is.'
+const AGAIN = / reset(,|$)/
 const MEANS: Record<string, string | ((shown: string) => string)> = {
   context: 'How full the context window is, from the last response.',
-  five_hour: shown => (/ old/.test(shown) ? OLD : 'How much of the 5-hour window you have used.'),
-  seven_day: shown => (/ old/.test(shown) ? OLD : `How much of the week you have used.${shown.includes('!') ? ' The ! means it runs out before it resets, at this rate.' : ''}`),
+  five_hour: shown => (AGAIN.test(shown.trim()) ? 'Your 5-hour window has started again since the last response. Your next turn brings its new figure.' : / old/.test(shown) ? OLD : 'How much of the 5-hour window you have used.'),
+  seven_day: shown => (AGAIN.test(shown.trim()) ? 'Your week has started again since the last response. Your next turn brings its new figure.' : / old/.test(shown) ? OLD : `How much of the week you have used.${shown.includes('!') ? ' The ! means it runs out before it resets, at this rate.' : ''}`),
   age: OLD,
   model: shown => (shown.includes('→') ? 'Your effort, and what a guard rule lowered it to.' : 'The model and the effort of the last request.'),
   cache: 'Claude keeps your conversation in a prompt cache, so each turn re-reads it cheaply. This counts down to when it\'s gone, with the tokens your next turn would then pay to write again.',
-  five_hour_next: shown => (/full/.test(shown) ? 'When the 5-hour window fills at the rate so far, and when it comes back, on your clock.' : 'When the 5-hour window resets, on your clock.'),
+  five_hour_next: shown => (AGAIN.test(shown.trim()) ? 'Your 5-hour window has started again since the last response. Your next turn brings its new figure.' : /full/.test(shown) ? 'When the 5-hour window fills at the rate so far, and when it comes back, on your clock.' : 'When the 5-hour window resets, on your clock.'),
   seven_day_next: shown => (/full/.test(shown) ? 'When the week fills at the rate so far, and when it comes back.' : 'When your week starts again, on your clock.'),
   compact: 'How many more turns like the last few before Claude Code compacts the conversation.',
   receipt: 'The receipt: what this turn cost, and anything unusual that made it cost that. "7x recent" compares it with your last few turns.',
@@ -883,6 +901,9 @@ async function copy(button: HTMLButtonElement, code: HTMLElement, label: string)
   }
   setTimeout(() => { button.textContent = label }, 2200)
 }
+const send = $<HTMLButtonElement>('[data-send]')
+send.hidden = !phone.matches || !navigator.share
+send.addEventListener('click', () => { void navigator.share({ title: 'g-line for Claude Code', text: $('.cmd.ink code').textContent!, url: location.origin + '/' }).catch(() => undefined) })
 for (const button of $$<HTMLButtonElement>('[data-copy]')) button.addEventListener('click', () => copy(button, $('code', button.parentElement!), 'Copy'))
 
 // ------------------------------------------------------------------ set up
