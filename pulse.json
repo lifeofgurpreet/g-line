@@ -1,7 +1,73 @@
 {
  "schema": 1,
- "generated_at": "2027-01-01T17:54:26Z",
+ "generated_at": "2027-01-02T01:38:39Z",
  "items": [
+  {
+   "title": "Anthropic says it mistakenly shared Claude chat, project, and artifact titles with Sift from June 2…",
+   "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+   "source": "Claude Support",
+   "published_at": "2027-01-01T17:35:52Z",
+   "text": "Anthropic says it mistakenly shared Claude chat, project, and artifact titles with Sift from June 2024 to December 2026, plus mobile location data in some cases. We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "SpaceXSI launches Grok 5 beta for coding, engineering, and knowledge work, claiming it beats all pu…",
+   "url": "https://spacexsi.com/news/grok-5",
+   "source": "SpaceX Super Intelligence",
+   "published_at": "2026-12-31T21:03:34Z",
+   "text": "SpaceXSI launches Grok 5 beta for coding, engineering, and knowledge work, claiming it beats all public models on some Tesla and SpaceX engineering benchmarks. We're launching Grok 5 in beta, our new frontier model for coding, engineering, and knowledge work.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Detecting speech without AI in just 18 KiB of C",
+   "url": "https://arxiv.org/abs/2612.49265",
+   "source": "Hacker News",
+   "published_at": "2027-01-01T20:54:03Z",
+   "text": "136 points and 28 comments on Hacker News.",
+   "points": 136,
+   "discussion": "https://news.ycombinator.com/item?id=51152038"
+  },
+  {
+   "title": "2026 in LLMs: The year of tools in a loop",
+   "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+   "source": "Simon Willison's weblog",
+   "published_at": "2027-01-01T23:58:18Z",
+   "text": "2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition - saying that 95% of your code was written by AI is no longer surprising. Deep Blue came for mathematics, cryptography, and game development. We're seeing the first glimpses of Recursive Self-Improvement. It's a lot . This post is my annual attempt to capture the key trends from the past year."
+  },
+  {
+   "title": "Incoming House Speaker Hakeem Jeffries calls for a pause on advanced AI model development “until we…",
+   "url": "https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38",
+   "source": "Financial Times",
+   "published_at": "2027-01-01T16:46:25Z",
+   "text": "Incoming House Speaker Hakeem Jeffries calls for a pause on advanced AI model development “until we can center the safety of the American people and humanity”. Incoming US House speaker tells FT that the priority should be the ‘safety of the American people and humanity’",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Newer Claude seems more willing to implement user tracking",
+   "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+   "source": "Hacker News",
+   "published_at": "2027-01-01T16:38:30Z",
+   "text": "257 points and 94 comments on Hacker News.",
+   "points": 257,
+   "discussion": "https://news.ycombinator.com/item?id=51148557"
+  },
+  {
+   "title": "A draft for China's new AI law says “critical AI”, or systems that serve a foundational role across…",
+   "url": "https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77",
+   "source": "Huizhong Wu / Associated Pr…",
+   "published_at": "2027-01-01T11:01:27Z",
+   "text": "A draft for China's new AI law says “critical AI”, or systems that serve a foundational role across multiple industries, will be controlled by the government. China released a draft proposal Friday for a new comprehensive law addressing the use of artificial intelligence …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "The frustrations of Show HN in the AI age",
+   "url": "https://timjansen.id/p/feed/post/21",
+   "source": "Hacker News",
+   "published_at": "2027-01-01T15:42:20Z",
+   "text": "290 points and 179 comments on Hacker News.",
+   "points": 290,
+   "discussion": "https://news.ycombinator.com/item?id=51147905"
+  },
   {
    "title": "Grok 5 and River-1-Base",
    "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
@@ -10,11 +76,53 @@
    "text": "It's the last day of 2026 and two separate labs are rushing out one last model. SpaceX Super Intelligence (they embraced the \"SI\" embarrassment by renaming from SpaceXSI earlier this year - the name switched in their Terms of Service on October 12th ) just announced Grok 5 . Their internal benchmarks rank it highly: On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models. Artificial Analysis score it equal to Gemini 4 Neon , just behind OpenAI and Anthropic's best models."
   },
   {
-   "title": "Datasette video advent calendar retrospective",
-   "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
-   "source": "Simon Willison's weblog",
-   "published_at": "2026-12-29T20:24:35Z",
-   "text": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here's a retrospective on the Datasette advent calendar project. Project goals Big feature launches Alex Garcia's video contributions Recording and editing the videos Using coding agents to edit video Building the annotated transcripts Recovering a crashed Descript session By the numbers Lessons for next year Project goals I had two goals in mind when I decided to ta…"
+   "title": "Virginia declares an emergency over “escalating cyber threats”, the fifth state in Dec. to do so ov…",
+   "url": "https://www.nbcnews.com/news/us-news/virginia-governor-declares-state-emergency-escalating-cyber-threats-rcna617261",
+   "source": "Daniel Arkin / NBC News",
+   "published_at": "2027-01-01T16:16:40Z",
+   "text": "Virginia declares an emergency over “escalating cyber threats”, the fifth state in Dec. to do so over cyberattacks or AI threats, and activates National Guard. Virginia is the fifth state this month to declare a state of emergency in direct response to cyberattacks or AI-related cybersecurity threats.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Ask HN: What career will you switch to when AI replaces developers?",
+   "url": "https://news.ycombinator.com/item?id=51146328",
+   "source": "Hacker News",
+   "published_at": "2027-01-01T13:04:49Z",
+   "text": "405 points and 851 comments on Hacker News.",
+   "points": 405,
+   "discussion": "https://news.ycombinator.com/item?id=51146328"
+  },
+  {
+   "title": "A look at state tech laws taking effect in January, including on data centers and OS-level age chec…",
+   "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+   "source": "The Verge",
+   "published_at": "2027-01-01T19:16:37Z",
+   "text": "A look at state tech laws taking effect in January, including on data centers and OS-level age checks in California and on AI safety and kids' feeds in New York. As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards …",
+   "via": "Techmeme"
+  },
+  {
+   "title": "US-based Arcee releases open-weight base models, the 426B-parameter Neo-Flash, trained in ~19 days,…",
+   "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+   "source": "Arcee AI",
+   "published_at": "2027-01-01T20:46:50Z",
+   "text": "US-based Arcee releases open-weight base models, the 426B-parameter Neo-Flash, trained in ~19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens. To kick off the new year, we're sharing our latest pre-training results and a look at how we've improved our training pipeline since we released the Trinity family.",
+   "via": "Techmeme"
+  },
+  {
+   "title": "AI notetaking startup Plaud says an unauthorized actor accessed some customers' recordings, transcr…",
+   "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/",
+   "source": "Cheyenne MacDonald / Engadg…",
+   "published_at": "2027-01-01T18:02:25Z",
+   "text": "AI notetaking startup Plaud says an unauthorized actor accessed some customers' recordings, transcriptions, and AI summaries in a breach discovered on Dec. 15. The AI notetaking company said it is notifying affected customers by email. — Keep up with Engadget:",
+   "via": "Techmeme"
+  },
+  {
+   "title": "Trump signs a bill banning imports, production, and sales of cars and some in-car AI tech tied to C…",
+   "url": "https://apnews.com/article/trump-chinese-car-ban-bill-c5a9fdb08871ad61013e6ed2a78d191d",
+   "source": "Collin Binkley / Associated…",
+   "published_at": "2027-01-01T06:55:51Z",
+   "text": "Trump signs a bill banning imports, production, and sales of cars and some in-car AI tech tied to China, Russia, Iran, or North Korea, for at least 15 years. President Donald Trump has signed a bill that will ban Chinese vehicles from the United States for at least 15 years …",
+   "via": "Techmeme"
   }
  ],
  "sources": "curated, Techmeme, X (found via Techmeme, Reddit, the Internet Archive), Claude Code releases, Anthropic, Hacker News, Simon Willison"
