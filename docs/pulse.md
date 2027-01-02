@@ -31,6 +31,8 @@ With the receipts-only layout (`lines: receipts`) there is no row, so the spinne
 headlines on turns longer than 15 seconds instead, by the same rules. Only one of the two ever
 shows.
 
+![Pulse on the spinner during a long turn, in the receipts-only layout: Churning… · 1 tool · 5h 9% │ 𝕏 @claudeai · 6d: Claude Dashboards and Claude Motion are in b…](pulse.png)
+
 ## Links
 
 In Claude Code's fullscreen layout, where it reports clicks, a plain click on the headline

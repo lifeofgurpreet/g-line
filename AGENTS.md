@@ -99,7 +99,8 @@ coding agents and for people.
 | `hooks/roster.ts` | Pure: the other sessions on this machine from their heartbeats in the store (`rosterOf`), line 2's `2 others · 1 waiting`, the pane's rows |
 | `hooks/pulse.ts` | Pure: Pulse feed parsing, cleaning (escapes, controls, https only), the spinner ticker, the row under the prompt, the reader's paging, the cycle's rules (`pickNext`), and Claude Code's own rule for drawing links (`linksDrawn`) |
 | `tools/pulse/build_pulse.py` | Maintainer tooling, not the mod: builds the Pulse feed and pushes it to the `pulse` branch |
-| `docs/*.md` | The user guide beyond the README: `reading.md` (every figure and the pane), `guard.md`, `pulse.md`, `notices.md`, `configuration.md`, `dashboard.md`, `privacy.md` |
+| `README.md` | The whole guide on one page: every figure, the pane, the settings, what g-line reads and runs, the comparison. Add to it; don't move its parts behind links |
+| `docs/*.md` | The long references: `guard.md`, `pulse.md`, `notices.md`, `configuration.md`, `dashboard.md`. `BASELINE.md` lists what the project had on 22 December 2026 and where each thing is now. `reading.md` and `privacy.md` only point to the README, for old links |
 | `site/` | The public page, gline.lifeofgurpreet.com. Its terminal, receipts and dashboard are drawn by `hooks/`, so a change there can change the page: run `bun test ./test` in `site/` and deploy it again (`site/README.md`) |
 | `project.yml` | What the project is, where it lives and what it depends on |
 | `types/index.d.ts` | The `$.state` contract (`PluginState['g-line']`); self-contained, no imports |
