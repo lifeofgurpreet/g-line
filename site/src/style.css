@@ -236,7 +236,7 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 .shots figure { flex: none; scroll-snap-align: start }
 .shots img { display: block; width: auto; height: auto; max-width: min(620px, 84vw); max-height: 278px; border-radius: 3px }
 .js .shots a { display: block; cursor: zoom-in }
-.shots figcaption b { display: block } .shots figcaption span { display: block; max-width: 66ch }
+.shots figcaption b { display: block } .shots figcaption > span { display: block; max-width: 66ch }
 .picker.shots { display: block; overflow: visible; margin-inline: 0; padding-inline: 0 } .picker figure { display: none } .picker figure.on { display: block }
 .names { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px }
 .names button { min-height: 44px; padding: 6px 12px; background: var(--ink); color: var(--paper); border-radius: 4px; font-size: 16px; line-height: 20px; text-align: left }
