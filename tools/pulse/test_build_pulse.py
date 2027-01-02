@@ -36,6 +36,15 @@ class Ranking(unittest.TestCase):
         voice = {'handle': 'NeelNanda5', 'likes': 1000 * 5 / 3, 'at': at}
         self.assertGreater(b.x_score(lab, 2), b.x_score(voice, 2))
 
+    def test_a_run_that_reached_few_sources_keeps_the_fresh_headlines_that_are_out(self):
+        def one(n, hours):
+            return plain('Hacker News', HEADS[n], f'https://example.com/{n}', hours)[0]
+        old = [one(0, 3), one(1, 20), one(2, 60), one(3, 30)]
+        page = b.carried([one(4, 1), one(1, 20)], old)
+        self.assertEqual([i['title'] for i in page], [HEADS[4], HEADS[1], HEADS[0], HEADS[3]])
+        full = [one(n, 1) for n in range(b.MAX_ITEMS)]
+        self.assertEqual(b.carried(full, [plain('Hacker News', 'Something else entirely', 'https://example.com/x')[0]]), full)
+
     def test_a_link_loses_its_access_token_and_keeps_its_page(self):
         def link(url, **extra):
             return b.item('T', url, 'FT', b.NOW, **extra)

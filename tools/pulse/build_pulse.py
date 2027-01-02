@@ -239,7 +239,7 @@ def simon_willison():
         if at and NOW - at < dt.timedelta(days=3) and link is not None and re.search(r'claude|anthropic|llm|\bmodels?\b|\bagents?\b|\bai\b', about, re.I):
             body = e.findtext('a:summary', '', ns) or e.findtext('a:content', '', ns)
             out.append(item(e.findtext('a:title', '', ns), link.get('href'), "Simon Willison's weblog", at,
-                            text=summary(body) or None))
+                            short='Willison', text=summary(body) or None))
     return out[:2]
 
 
@@ -524,6 +524,20 @@ def build(repo):
     return feed, notes
 
 
+def carried(items, old, limit=MAX_ITEMS):
+    """A short page filled up from the feed that is out now: its items from the last two days that aren't on the
+    page already. A run that couldn't reach its sources (a plane, a hotel's network) then doesn't leave two
+    headlines where there were fifteen."""
+    page = list(items)
+    for i in old:
+        at = parse_time(i.get('published_at') or '')
+        if len(page) >= limit:
+            break
+        if at and age_h(at) < 48 and not any(url_key(i['url']) == url_key(p['url']) or same_story(i['title'], p['title']) for p in page):
+            page.append(i)
+    return page
+
+
 def git(repo, *args, data=None):
     return subprocess.run(['git', '-C', repo, *args], input=data, capture_output=True, text=True, check=True).stdout.strip()
 
@@ -532,6 +546,7 @@ def publish(repo, feed, push_cmd, author=None):
     git(repo, 'fetch', '-q', 'origin', 'pulse')
     parent = git(repo, 'rev-parse', 'origin/pulse')
     old = json.loads(git(repo, 'show', 'origin/pulse:pulse.json') or '{}')
+    feed['items'] = carried(feed['items'], old.get('items', []))
     if [(i['url'], i['title'], i.get('text')) for i in old.get('items', [])] == \
             [(i['url'], i['title'], i.get('text')) for i in feed['items']]:
         print('unchanged; nothing published')
