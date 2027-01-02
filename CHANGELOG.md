@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.34.2 (2027-01-02): the lines hold still
+
+- **The figures stay put while a turn runs.** In a narrow terminal a window's percent hopped up to line 1 as each turn
+  started and back as it ended, away from its own reset time.
+- **A turn on another model says so**: `model changed · rebuilt 147k`. It used to read `cache write 147k`, with no word
+  of why the conversation was written again.
+- **A price far above your recent turns is coloured**, like the `10x recent` beside it, so it stands out in a narrow
+  terminal too, where those words have no room.
+- An old reading's age is set off from its reset: `5h last 33% · 57m old, resets in 1h 49m`.
+- The dashboard's table fits a phone. Its last columns used to run off the edge with nothing to say so.
+- [The page](https://gline.lifeofgurpreet.com) opens on a turn that cost ten times the usual and says why. It explains
+  every part of a receipt, and on a phone each question shows its answer first, with the rest one tap away.
+
 ## 0.34.1 (2027-01-02): the price stays on the receipt
 
 - **An unusual turn keeps its price at every width.** A narrow terminal said `3 edits failed` or

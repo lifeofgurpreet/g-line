@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { accountSegment, joined, tailRoom } from '../hooks/inline'
+import { accountSegment, joined, steadyRoom, tailRoom } from '../hooks/inline'
 import { deck, nextRoom, nextRows } from '../hooks/deck'
 import { bankedSegment } from '../hooks/roster'
 import { fit, fitRows, keepOf, truncate, width } from '../hooks/core'
@@ -51,6 +51,23 @@ test('at every width, every row fits, and line 2 takes no more rows than the wid
       for (const row of rows) expect(width(row)).toBeLessThanOrEqual(nextRoom(columns) ?? 0)
     }
   }
+})
+
+test('a turn starting moves no figure from one line to the other, at any width', async () => {
+  for (const p of [calm, hotWeek]) {
+    for (let columns = 36; columns <= 220; columns++) {
+      const at = (hint: string, working: boolean) => {
+        const d = deck(p, MINE, { now: steadyRoom(columns, hint, working, HINT), next: nextRoom(columns), rows: nextRows(columns) }, extras())
+        return [d.now, d.next, ...d.more].map(joined)
+      }
+      expect([columns, ...at('esc to interrupt', true)]).toEqual([columns, ...at(HINT, false)])
+      // A longer hint still gets its own room: nothing runs over the edge.
+      const long = 'esc to interrupt · ctrl+t to hide tasks'
+      expect(steadyRoom(columns, long, true, HINT)).toBe(tailRoom(columns, long))
+    }
+  }
+  expect(steadyRoom(undefined, HINT, true, HINT)).toBeUndefined()
+  expect(steadyRoom(80, 'esc to interrupt', true)).toBe(tailRoom(80, 'esc to interrupt'))
 })
 
 test('at every width the figures the person needs stay: model, cache, account, context, 5h and week with how long and when', async () => {

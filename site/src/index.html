@@ -58,8 +58,8 @@
   </div>
   <div class="panel" data-open="read">
     <div class="keys">
-      <button type="button" data-act="turn"><kbd>1</kbd><span>Run a turn</span></button>
-      <button type="button" data-act="lunch" class="next"><kbd>2</kbd><span>Go to lunch</span></button>
+      <button type="button" data-act="turn" class="next"><kbd>1</kbd><span>Run a turn</span></button>
+      <button type="button" data-act="lunch"><kbd>2</kbd><span>Go to lunch</span></button>
       <button type="button" data-act="fails"><kbd>3</kbd><span>Make edits fail</span></button>
       <button type="button" data-act="reads"><kbd>4</kbd><span>Read a huge log</span></button>
       <button type="button" data-act="agents"><kbd>5</kbd><span>Send agents</span></button>
@@ -73,7 +73,7 @@
       <button type="button" role="tab" data-tab="look" aria-selected="false">Look</button>
       <button type="button" role="tab" data-tab="parts" aria-selected="false">Parts</button>
     </div>
-    <div class="crib" data-group="read"><p>The lines under the prompt, in plain words:</p><dl data-crib>{{crib}}</dl></div>
+    <div class="crib" data-group="read"><p>The last receipt, in plain words:</p><dl data-receipt>{{crib.receipt}}</dl><p>And the lines under the prompt:</p><dl data-crib>{{crib}}</dl></div>
     <div class="says" data-group="type"><span>or type</span>
       <button type="button" data-say="/g-line">/g-line</button><button type="button" data-say="/g-line settings">/g-line settings</button><button type="button" data-say="/g-line card">/g-line card</button><button type="button" data-say="/g-line news">/g-line news</button><button type="button" data-say="/compact">/compact</button><button type="button" data-say="/clear">/clear</button>
     </div>
@@ -157,9 +157,10 @@
     <p>The 5-hour window works the same way, with the time on your own clock.</p>
   </section>
 
-  <section id="waiting">
+  <section id="waiting" data-more="Watch three sessions">
     <h2><span>Which agent is waiting for me?</span></h2>
-    <p>With three sessions open, one stops to ask permission while you're reading another. Every session's line 2 counts the others on this machine and turns amber when one needs you. With <code>roster_names</code> on, as here, it says which. These three are really talking to each other:</p>
+    <p>Every session's line 2 counts the others on this machine, and turns amber when one of them stops to ask you something.</p>
+    <p>With <code>roster_names</code> on, as here, it says which. These three are really talking to each other:</p>
     <div class="trio" data-trio>
       <div class="mini"><p class="name">tide</p><div class="glass"><div class="screen">{{mini.trio.0}}</div></div></div>
       <div class="mini"><p class="name">harbour</p><div class="glass"><div class="screen">{{mini.trio.1}}</div></div></div>
@@ -170,9 +171,10 @@
     <p>Subagents of the session you're in are counted too, when the row has room for them.</p>
   </section>
 
-  <section id="guard">
+  <section id="guard" data-more="Change the rules and try them">
     <h2><span>Can it stop me in time?</span></h2>
-    <p>Yes, once you write the rule. Until then g-line only watches. Here are three. Change them, then run the window down and send something:</p>
+    <p>Yes, once you write the rule. Until then g-line only watches.</p>
+    <p>Here are three. Change them, then run the window down and send something:</p>
     <form class="rulebook" data-guard>
       <p>At <input type="number" name="effortAt" min="1" max="99" value="20" aria-label="Percent left for the first rule" inputmode="numeric">% left, lower the effort to <select name="effort" aria-label="Effort"><option>low</option><option selected>medium</option><option>high</option></select></p>
       <p>At <input type="number" name="agentsAt" min="1" max="99" value="10" aria-label="Percent left for the second rule" inputmode="numeric">% left, start new agents on <select name="agents" aria-label="Model for agents"><option value="sonnet" selected>sonnet</option><option value="haiku">haiku</option></select></p>
@@ -186,21 +188,23 @@
     <details class="more"><summary><span>The same rules in <code>config.json</code></span></summary>
       <pre class="json"><code data-guard-json>{{guard.json}}</code></pre>
     </details>
-    <p>If you ask for it, a rule also ends a turn that is running, or sends one "continue" after a limit resets. It never raises effort, switches your main model or touches a tool call. <code>/g-line guard simulate</code> tries your rules without spending anything. <a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/guard.md">All the rules</a></p>
+    <p>If you ask for it, a rule also ends a turn that is running, or sends one "continue" after a limit resets. It never raises effort, switches your main model or touches a tool call. <code class="nb">/g-line guard simulate</code> tries your rules without spending anything. <a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/guard.md">All the rules</a></p>
   </section>
 
-  <section id="news">
+  <section id="news" data-more="Turn it on here">
     <h2><span>Anything new while I wait?</span></h2>
-    <p>Pulse is one row of AI and tech news under the prompt, off until you want it. Turn it on here and it loads today's real headlines from GitHub, the same file your terminal would.</p>
+    <p>Pulse is one row of AI and tech news under the prompt, off until you want it.</p>
+    <p>Turn it on here and it loads today's real headlines from GitHub, the same file your terminal would.</p>
     <div class="mini" data-mini="news"><div class="glass"><div class="screen">{{mini.news}}</div></div>
       <div class="chips"><button type="button" data-do="pulse">Turn Pulse on</button><button type="button" data-do="next">Next headline</button><button type="button" data-do="read">Read them <code>/g-line news</code></button></div>
       <p class="word" aria-live="polite">Off. g-line has made no network request.</p></div>
     <p>A source that isn't for you can be muted from the reader. <a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/pulse.md">Where the headlines come from</a></p>
   </section>
 
-  <section id="yours">
+  <section id="yours" data-more="Make it yours">
     <h2><span>Can I make it mine?</span></h2>
-    <p>Flip the switches under the terminal at the top. Each one is a setting of g-line, which you also get with one key in <code>/g-line settings</code>. These are your choices as a file, to keep with your dotfiles:</p>
+    <p>Flip the switches under the terminal at the top. Each one is a setting of g-line, which you also get with one key in <code class="nb">/g-line settings</code>.</p>
+    <p>These are your choices as a file, to keep with your dotfiles:</p>
     <div class="file"><p class="path">~/.config/g-line/config.json <span data-empty>(empty: everything at its default)</span></p><pre class="json"><code data-config>{}</code></pre>
       <div class="chips"><button type="button" data-copy-config>Copy the file</button><button type="button" data-do="defaults">Back to the defaults</button></div></div>
     <p>It can carry a warning from a tool of your own: a backup that didn't run, a credit running out. Write one and it lands where you're already looking.</p>
@@ -209,16 +213,17 @@
     <p><a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/configuration.md">Every setting</a> <a href="https://github.com/lifeofgurpreet/g-line/blob/main/docs/notices.md">Connecting a tool of yours</a></p>
   </section>
 
-  <section id="history">
+  <section id="history" data-more="See two sample weeks">
     <h2><span>Where did the week go?</span></h2>
-    <p><code>/g-line dashboard</code> writes one HTML file on your machine and opens it: your usage windows, the sessions running now, and two weeks of turns, cost and cache rebuilds. The file loads nothing from the network.</p>
+    <p><code>/g-line dashboard</code> writes one HTML file on your machine and opens it: your usage windows, the sessions running now, and two weeks of turns, cost and cache rebuilds.</p>
+    <p>The file loads nothing from the network.</p>
     <p><strong>{{days.total}}</strong></p>
     <div class="days">{{days.svg}}</div>
     <p class="fine">Cost per day at API prices. <span class="nb">Made-up</span> figures, drawn by g-line's own dashboard code.</p>
     <div class="chips"><button type="button" class="big" data-do="dashboard">Make one from the session above</button><a class="big" href="/dashboard">Open the sample dashboard</a></div>
   </section>
 
-  <section id="private">
+  <section id="private" data-more="What it reads, keeps and changes">
     <h2><span>What leaves my machine?</span></h2>
     <p>Nothing, as installed. g-line makes no network request of its own unless you turn on Pulse, which fetches one static file from GitHub at most every 45 minutes.</p>
     <dl class="facts">
@@ -234,7 +239,7 @@
     <p><a href="https://github.com/lifeofgurpreet/g-line#privacy-and-what-it-runs">Every file and command it uses</a></p>
   </section>
 
-  <section id="compare">
+  <section id="compare" data-more="Compare it with the others">
     <h2><span>Do I need it?</span></h2>
     <p>Maybe not. Claude Code's own <code>/usage</code> shows your limits and how your prompt cache is doing, including the likely cause of a miss. If you look there often enough, you're covered. g-line is for seeing it while you work and finding it again by scrolling back.</p>
     <p>One of these may be all you want:</p>

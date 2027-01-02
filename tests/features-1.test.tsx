@@ -1198,3 +1198,31 @@ test('a model other than the one asked for answers: the receipt says which', { t
   await line.unmount()
   void w
 })
+
+test('another model\'s first turn says so on its receipt, with what it wrote again', { timeoutMs: 300_000 }, async ($, on) => {
+  world(on)
+  on('turn.step', async function* ($: unknown, e: { turnId: string; index: number; model: string }) {
+    const fresh = e.model.includes('sonnet')
+    return { turnId: e.turnId, index: e.index, answer: '', toolUses: [], stopReason: 'end_turn',
+      usage: { input_tokens: 4, output_tokens: 300, cache_read_input_tokens: fresh ? 0 : 90_000, cache_creation_input_tokens: fresh ? 90_000 : 600, model: e.model } }
+  } as never)
+  on('ui.render', { component: 'TurnDuration' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text>{`✻ ${e.props.word}`}</Text>
+  })
+  await start($)
+  const closes = async (n: number, model: string) => {
+    await $.turn.start({ text: 'go', turnId: `t${n}` })
+    await step($, `t${n}`, 0, 'high', model)
+    await $.turn.complete({ answer: 'done', durationMs: 4000, isAborted: false, turnId: `t${n}`, reason: 'answer', usage: { ...USAGE_ARGS, model } })
+    await $.session.append({ message: { type: 'system', name: 'turn_duration', content: [] }, door: 'notice', origin: { kind: 'engine' }, uuid: `line-${n}` } as never)
+    const line = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'TurnDuration', requestId: `line-${n}`,
+      props: { word: 'Baked', durationMs: 4000 }, viewport: { columns: 160, rows: 40 } })
+    const said = await line.find({ type: 'Text', text: 'model changed · rebuilt 90k' })
+    await line.unmount()
+    return said !== undefined
+  }
+  expect(await closes(1, 'claude-opus-5-5')).toBe(false)
+  expect(await closes(2, 'claude-sonnet-5-5')).toBe(true)
+  expect(await closes(3, 'claude-opus-5-5')).toBe(false)
+})

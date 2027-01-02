@@ -71,6 +71,7 @@ headlines.
 | `API $0.22 · cache read 49%` | An ordinary turn: its cost at API prices and the share of its input the cache served |
 | `+86k context` | The turn grew the context by at least 8k tokens, or by 2% of the window when that is more |
 | `cache cold · rebuilt 42k` | The turn's first request came after the cache's lifetime and rewrote it |
+| `model changed · rebuilt 147k` | The turn ran on another model than the one before, whose cache it can't read, so it wrote the conversation again |
 | `cache write 84k` | A request wrote at least 20k tokens to the cache, well beyond what the context grew |
 | `3 failed Bash calls` | Two or more tool calls failed in the turn (named when they were all one tool) |
 | `compacted 182k → 31k` | The context was compacted during the turn |

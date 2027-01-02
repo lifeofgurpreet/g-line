@@ -126,7 +126,7 @@ i.n { transform: scaleX(.6) }
   #main::before { content: ""; position: absolute; left: 100%; top: 0; width: 1180px; height: 100%; background: var(--body) }
   .tabs { position: sticky; top: var(--gh, 0); z-index: 5 }
 }
-.brief, .drag { display: none }
+.brief, .drag, .unfold { display: none }
 .tip { position: absolute; z-index: 5; inset: 0 0 auto; padding: 10px 14px 11px; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 23px; border-bottom: 4px solid #ffc107; cursor: pointer; animation: drop .2s steps(4) }
 .tip[hidden] { display: none } .tip b { display: block } .tip b:empty { display: none }
 .keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding: 14px 0 8px }
@@ -136,7 +136,7 @@ i.n { transform: scaleX(.6) }
 .keys button.next { background: var(--paper); color: var(--ink); font-weight: 700 }
 .keys button.busy { background: #3a3e42; color: #fff; font-weight: 400 }
 .crib { padding: 12px 0 10px; font-size: 16px; line-height: 22px }
-.crib > p { color: #b9bdc0; margin-bottom: 8px }
+.crib > p { color: #b9bdc0; margin-bottom: 8px } .crib dl + p { margin-top: 14px }
 .crib dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; font-variant-ligatures: none; font-feature-settings: "calt" 0 }
 .crib dl > div { padding: 8px 12px 10px; background: var(--t-back); color: var(--t-text); min-height: 86px }
 .crib dl > div:last-child:nth-child(3n+2) { grid-column: span 2 } .crib dl > div:last-child:nth-child(3n+1) { grid-column: span 3 }
@@ -193,7 +193,7 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 @keyframes feed { from { transform: translateY(-110%) } }
 .paper > section { padding: 44px 0 26px; border-top: 2px dashed var(--hair) }
 .paper h2 { margin-bottom: 18px }
-.paper p + p, .paper .drawn + p, .paper form + p, .paper ul + p, .paper dl + p, .paper pre + p { margin-top: 18px }
+.paper p + p, .paper .unfold + p, .paper .drawn + p, .paper form + p, .paper ul + p, .paper dl + p, .paper pre + p { margin-top: 18px }
 .paper p { text-wrap: pretty }
 .paper .fine { color: var(--soft) }
 .paper code { font-weight: 700 }
@@ -355,6 +355,10 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
   .dials [data-dial=width] label:last-child { display: none }
   .dip { grid-template-columns: 1fr; gap: 0; padding: 0 0 8px } .dip button { padding: 9px 4px } .dip span { font-size: 17px; line-height: 20px } .dip small { font-size: 15px; line-height: 19px }
   #main:not(:has(> .pane)) { box-shadow: none } #main::before { display: none }
+  .js .paper > [data-more]:not(.open) > :not(h2, h2 + p, .unfold, .left) { display: none }
+  .js .paper > [data-more]:not(.open) > .unfold { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; margin: 14px 0 6px; padding: 8px 16px; background: var(--ink); color: var(--paper); border-radius: 4px; font-size: 18px; line-height: 22px; text-align: left }
+  .unfold::after { content: "+"; font-size: 24px }
+  .rulebook p { line-height: 48px } .rulebook p + p { margin-top: 0 }
   .drag { display: block; padding: 8px 12px; font-size: 15px; color: #b9bdc0 } #shot.fit img { width: 100% }
   .shots { margin-inline: -16px; padding-inline: 16px; scroll-padding: 16px } .shots img { max-height: 190px }
   .own { grid-template-columns: 1fr auto } .own input { grid-column: 1 / -1 }
@@ -378,7 +382,7 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
   .jump { gap: 0 18px } .jump a { padding: 9px 0 }
   .label { display: none }
   .crib { padding: 0 0 6px } .crib dl { display: block } .crib dl > div + div { margin-top: 2px } .crib dl > div { min-height: 0; padding: 7px 10px 8px }
-  .notes { top: auto; bottom: 16px }
+  .notes { top: 8px; right: 8px; width: calc(100% - 16px) }
   .paper > section { padding: 30px 0 12px }
   .drawn { margin-inline: -8px; padding: 10px 8px }
   .states div { grid-template-columns: 1fr }

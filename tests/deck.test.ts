@@ -186,6 +186,9 @@ test('an old reading says how old wherever it shows, and never shrinks into a cu
     const text = joined(deck(old, O, { now: room, next: 80, rows: 3 }).now) + ' ' + deck(old, O, { now: room, next: 80, rows: 3 }).next.map(x => x.text).join(' ')
     if (text.includes('34%')) expect(text).toMatch(/34%( · command)? 52m old/)
   }
+  // Beside its timing on line 2 the age is set off, so it doesn't read as what resets.
+  const narrow = deck(old, O, { now: 3, next: 80, rows: 3 })
+  expect([narrow.next, ...narrow.more].map(joined).join(' | ')).toContain('5h last 34% · command 52m old, resets in 1h')
   // An old reading gives no pace: a projection from it would read as a slower burn than the real one.
   const hot: Payload = { ...P, rate_limits: { seven_day: { used_percentage: 79, resets_at: NOW + 2 * 86400, ...AT(40 * 60) } } }
   expect(joined(deck(hot, O, {}).next)).toContain('wk resets in 2d (')

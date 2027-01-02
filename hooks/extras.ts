@@ -206,7 +206,9 @@ export function receiptEvents(r: Receipt): Part[] {
       text: `cache cold${r.accountChanged ? ' after account change' : ''} · rebuilt ${tokens(write)}${r.coldWhy && !r.accountChanged ? ` · ${r.coldWhy}` : ''}` })
   }
   if (bigJump(r)) events.push({ tone: 'accent', text: `+${tokens(r.context ?? 0)} context`, least: `+${tokens(r.context ?? 0)} ctx` })
-  if (!cold && r.warmBefore && write >= 20_000 && write >= Math.max(0, r.context ?? 0) + 10_000) {
+  if (!cold && r.modelChanged && write >= 10_000) {
+    events.push({ tone: 'warn', text: `model changed · rebuilt ${tokens(write)}`, least: 'model changed' })
+  } else if (!cold && r.warmBefore && write >= 20_000 && write >= Math.max(0, r.context ?? 0) + 10_000) {
     events.push({ tone: 'warn', text: `cache write ${tokens(write)}`, least: `wrote ${tokens(write)}` })
   }
   return events.slice(0, 2)
@@ -226,9 +228,11 @@ export function receiptEvent(r: Receipt): Part | undefined {
  */
 export function adaptiveParts(r: Receipt): Part[] {
   const events = receiptEvents(r)
-  const cost = costPart(r)
+  const plain = costPart(r)
   const plan = planPart(r)
-  const outlier = cost && r.ratio !== undefined ? { tone: 'accent' as Tone, text: `${Math.round(r.ratio)}x recent` } : undefined
+  const outlier = plain && r.ratio !== undefined ? { tone: 'accent' as Tone, text: `${Math.round(r.ratio)}x recent` } : undefined
+  // A price several times the usual one is as bright as the words that say so, which a narrow terminal drops.
+  const cost = plain && outlier ? { ...plain, tone: 'accent' as Tone } : plain
   if (events.length) return [...events, cost && { ...cost, keep: true }, outlier, plan].filter((p): p is Part => p !== undefined)
   if (outlier && cost) return [cost, outlier, plan].filter((p): p is Part => p !== undefined)
   return [cost, plan, cachePart(r)].filter((p): p is Part => p !== undefined)

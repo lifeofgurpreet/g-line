@@ -160,7 +160,7 @@ function historySection(s: DashboardSnapshot): string {
     return '<p class="muted">No history yet: g-line counts turns from the sessions it runs in, and none has finished a turn in the last 14 days.</p>'
   }
   const cell = (n: number | undefined, text: string) => `<td class="num">${n ? esc(text) : '-'}</td>`
-  const rows = [...days].reverse().map(d => `<tr><td>${esc(d.day)}</td>${cell(d.turns, String(d.turns))}${cell(d.cost, money(d.cost))}`
+  const rows = [...days].reverse().map(d => `<tr><td><span class="year">${esc(d.day.slice(0, 5))}</span>${esc(d.day.slice(5))}</td>${cell(d.turns, String(d.turns))}${cell(d.cost, money(d.cost))}`
     + `${cell(d.colds, String(d.colds))}${cell(d.warms, String(d.warms ?? 0))}${cell(d.warmCost, money(d.warmCost ?? 0))}`
     + `${cell(d.tools, String(d.tools))}${cell(d.agents, String(d.agents))}</tr>`)
   const week = days.slice(-7)
@@ -230,10 +230,11 @@ p{margin:6px 0}
 .chart{width:100%;max-width:700px;height:auto;display:block;margin:12px 0 4px}
 .bar{fill:var(--accent)}
 .tick{fill:var(--muted);font-size:9px}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;background:linear-gradient(to left,var(--bg) 40%,transparent) 100% 0/40px 100% no-repeat local,linear-gradient(to left,var(--line),transparent) 100% 0/12px 100% no-repeat scroll}
 table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th.num,td.num{text-align:right}
+@media (max-width:600px){.year{display:none}table{font-size:.72rem}th{white-space:normal;vertical-align:bottom}th,td{padding:7px 3px}}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
 `
 

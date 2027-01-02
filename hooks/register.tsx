@@ -33,7 +33,7 @@ import {
   receiptText, spark, spinnerParts, staleKeys, target, todaySegment, turnLength, turnLineWidth, unusedServers,
 } from './extras'
 import type { PlanPoints, ReceiptSpec } from './extras'
-import { MOD_KEYS, accountSegment, inline, joined, modesWidth, shownHint, tailRoom, withText } from './inline'
+import { MOD_KEYS, SHORT_HINTS, accountSegment, inline, joined, modesWidth, shownHint, steadyRoom, tailRoom, withText } from './inline'
 import { deck, nextRoom, nextRows } from './deck'
 import { dashboardHtml } from './dashboard'
 import { STATUS_DESCRIPTION, STATUS_SCHEMA, STATUS_TOOL, statusJson } from './glance'
@@ -577,6 +577,8 @@ let sessionId: string | undefined
 let pending: Promise<Receipt> | undefined
 /** The hint line's last text: `1 shell` and the like say background work is running. */
 let lastHint = ''
+/** The standing hint this session last showed between turns: line 1 keeps to its room while a turn runs. */
+let standingHint: string | undefined
 /** Whether this turn's first request rebuilt a cold cache. */
 let coldThisTurn = false
 /** Whether the last account reading failed or ran out of time. */
@@ -1729,7 +1731,7 @@ async function receiptOf($: EngineInterface, e: { durationMs: number; usage?: { 
     cacheWrite: live?.cacheWrite, warmBefore: live?.warmBefore, failures: live?.failures,
     failedTool: live?.failedTool ?? undefined, overlap, cold: live?.cold, coldWhy: live?.coldWhy ? WARM_MISS[live.coldWhy as WarmCode] : undefined, compacted: live?.compacted, window,
     ratio: costRatio(cost, overlap, earlier),
-    guardEffort: live?.guardEffort, guardAgents: live?.guardAgents, guardEnded: live?.guardEnded, servedBy: live?.servedBy, accountChanged: live?.accountChanged,
+    guardEffort: live?.guardEffort, guardAgents: live?.guardAgents, guardEnded: live?.guardEnded, servedBy: live?.servedBy, accountChanged: live?.accountChanged, modelChanged: live?.modelChanged,
     ...(await planOf($, live, ended, planEnd, overlap)),
   }
 }
@@ -4438,6 +4440,8 @@ export const register: Register = (on, options) => {
       const explained = !!was?.accountChanged || !sameModel || (!!was && replacedAt >= was.lastAt)
       if (rebuilt && was && !was.restored && idle?.seen && was.prefix >= idle.minTokens && started - was.lastAt >= 3600) await idleCompactionMissed($)
       // A model other than the one asked for answered: Claude Code fell back. Said on the receipt.
+      // Another model than the last request's: its cache starts from nothing. Said on the receipt when the turn wrote it.
+      if (!sameModel && rebuilt) await update($, turnNow, live => (live ? { ...live, modelChanged: true } : live))
       if (u.model && plainModel(u.model) !== plainModel(e.model)) {
         const served = u.model
         await update($, turnNow, live => (live ? { ...live, servedBy: served } : live))
@@ -4694,6 +4698,7 @@ export const register: Register = (on, options) => {
   // label and pills stay live) and draws this text, dim, at its end.
   on('ui.render', { component: 'PromptHint' }, async ($, e, next) => {
     lastHint = e.props.hint
+    if (!e.props.isWorking && e.props.hint in SHORT_HINTS) standingHint = e.props.hint
     if (await read($, hidden)) return next(e)
     await read($, tick)
     const seconds = await nowSeconds($)
@@ -4712,7 +4717,7 @@ export const register: Register = (on, options) => {
       // mode label in a column of its own, which would squeeze line 2 into
       // the hint's column.
       const d = deck(payload(s, seconds, ttl, idle), optionsAt(seconds),
-        { now: tailRoom(columns, e.props.hint), next: nextRoom(columns), rows: nextRows(columns) }, extra)
+        { now: steadyRoom(columns, e.props.hint, e.props.isWorking, standingHint), next: nextRoom(columns), rows: nextRows(columns) }, extra)
       const engine = await next({ ...e, props: withText(e.props, joined(d.now), false) })
       // On a narrow screen the figures take Pulse's row first: the news goes before a quota does.
       const pulse = d.more.length ? null : await pulseLine($, e, columns)

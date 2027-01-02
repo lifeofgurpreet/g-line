@@ -226,7 +226,9 @@ function joinMoved(p: Payload, o: Options, next: Segment[], moved: Segment[]): S
   for (const gauge of moved) {
     const kind = gauge.key === 'five_hour' || gauge.key === 'seven_day' ? gauge.key : undefined
     const at = kind ? out.findIndex(segment => segment.key === `${kind}_next`) : -1
-    const timing = kind && at >= 0 ? windowNext(p, kind, o, gauge.forms[0] ?? '') : undefined
+    // An old reading ends in its age: `5h last 33% · 57m old, resets in 1h 49m`.
+    const lead = (gauge.forms[0] ?? '').replace(/ old$/, ' old,')
+    const timing = kind && at >= 0 ? windowNext(p, kind, o, lead) : undefined
     if (!timing) {
       rest.push(gauge)
       continue

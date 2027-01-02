@@ -6,7 +6,7 @@ import { CHECKED, compareHtml, picksHtml } from './src/compare'
 import { DRAWS, GUARD, bill, billRows, guardReads, week, weekSvg } from './src/draws'
 import type { At } from './src/draws'
 import { sampleDashboard } from './src/sample'
-import { crib, cribHtml } from './src/crib'
+import { crib, cribHtml, receiptCrib } from './src/crib'
 import { esc, rowHtml, rowsHtml } from './src/term'
 import { Fragment, h, wrap } from './src/screen'
 import { switchesHtml, written } from './src/parts'
@@ -88,7 +88,7 @@ const values: Record<string, string> = {
   // Inside the HTML, so that a page can't arrive without its looks while a deploy spreads.
   css: styles, 'css.hash': new Bun.CryptoHasher('sha256').update(styles).digest('base64'),
   'screen.wide': rowsHtml((await s.screen(120, 16)).lines), 'screen.thin': rowsHtml((await s.screen(THIN, 12)).lines),
-  crib: cribHtml(await crib(s, 120), esc), said: esc(s.told.say), printed: esc(s.told.line!), switches: switchesHtml(), shots: await figuresHtml(async (name, data) => put(name.replace(/\.\w+$/, ''), name.split('.').at(-1)!, data)),
+  crib: cribHtml(await crib(s, 120), esc), 'crib.receipt': cribHtml(receiptCrib(s.receipt), esc), said: esc(s.told.say), printed: esc(s.told.line!), switches: switchesHtml(), shots: await figuresHtml(async (name, data) => put(name.replace(/\.\w+$/, ''), name.split('.').at(-1)!, data)),
   'mini.warm': await still(await warm(stage).open(), 3), 'mini.guard': await still(await guarded(stage, GUARD).open(), 3), 'mini.news': await still(await news(stage).open(), 1),
   'mini.notice': await still(await notice(stage, { text: '', level: 'warn', n: 0 }).open(), 1), 'mini.trio.0': await still(three[0]!, 2), 'mini.trio.1': await still(three[1]!, 2), 'mini.trio.2': await still(three[2]!, 2),
   roll: `${rowHtml(rolled.line)}<p>${esc(rolled.told.say)}</p>`,

@@ -96,6 +96,11 @@ test('two lines: the gauges ride the hint line, the model, cache and timing go o
   expect(short).toMatch(/5h 72%!/)
   expect(await narrow.find({ type: 'Text', text: /^5h full in ~/ })).toBeDefined()
   await narrow.unmount()
+  // A turn starts: Claude Code's hint is shorter now, and no figure moves between the lines for it.
+  const working = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
+    props: { ...HINT, hint: 'esc to interrupt', isWorking: true }, viewport: { columns: 80, rows: 40 } })
+  expect(tails[tails.length - 1]).toBe(short)
+  await working.unmount()
 
   await clock.advance(15_000)
   expect(toasts.some(text => text.includes('5-hour limit'))).toBe(true)
