@@ -99,10 +99,10 @@ export function bill(minutes: number, context: number, at: At) {
   return { cold, items, cost, other, line: [closing('Baked', 9_000, receipt, 120, at.time)] }
 }
 
-/** The lines in whole cents, the first one taking up the rounding, so they add up to the total. */
+/** The lines in whole cents, so they add up to the total. The last one, whose price isn't on the page, takes up the rounding. */
 const cents = (b: ReturnType<typeof bill>) => {
-  const [, ...rest] = b.items.map(([, usd]) => Math.round(usd * 100))
-  return [Math.round(Number(b.cost.toFixed(2)) * 100) - rest.reduce((n, c) => n + c, 0), ...rest]
+  const rows = b.items.slice(0, -1).map(([, usd]) => Math.round(usd * 100))
+  return [...rows, Math.round(Number(b.cost.toFixed(2)) * 100) - rows.reduce((n, c) => n + c, 0)]
 }
 
 export const billRows = (b: ReturnType<typeof bill>) => b.items.map(([what], i) =>

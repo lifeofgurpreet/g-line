@@ -28,7 +28,7 @@ import type { Banked } from './roster'
 import type { RosterEntry, RosterState } from './roster'
 import type { Offset, Options, Payload, Preset, Segment, Source, Tone, Window } from './core'
 import {
-  EMPTY_TOTALS, RECEIPT_PRESETS, agentsSegment, cacheHit, cardLines, coach, compactionText, contextView, costRatio,
+  EMPTY_TOTALS, RECEIPT_PRESETS, agentsSegment, cacheHit, cardLines, coach, compactionText, contextTitle, contextView, costRatio,
   dayOf, fitParts, forecast, forecastSegment, isActive, isEnded, ledger, loopWarning, money, nearCompactSegment, planMoves, receiptSpec,
   receiptText, spark, spinnerParts, staleKeys, target, todaySegment, turnLength, turnLineWidth, unusedServers,
 } from './extras'
@@ -2167,7 +2167,7 @@ async function detailRows($: EngineInterface, seconds: number, columns?: number)
 
   const c = await read($, contextAtom)
   if (c) {
-    rows.push({ key: 'h-context', text: `What fills the context (local estimate, ${tokens(c.total)} of ${tokens(c.max)})`, bold: true })
+    rows.push({ key: 'h-context', text: contextTitle(c, p.context_window?.context_window_size), bold: true })
     for (const row of c.rows.slice(0, 7)) {
       rows.push({ key: `c-${row.name}`, text: `${bar(row.tokens / Math.max(1, c.total))} ${tokens(row.tokens).padStart(5)}  ${row.name}` })
     }
@@ -2286,6 +2286,8 @@ let paneLead: 'guard' | undefined
 async function openPane($: EngineInterface, mode: 'details' | 'card' | 'settings' | 'news' | 'notices' | 'audit', lead?: 'guard'): Promise<Record<string, never>> {
   paneLead = lead
   await update($, view, () => mode)
+  // A /compact or an agent may have spent since the last turn: with no turn running, today's total takes it in first.
+  if (!(await read($, turnNow))) await bookBetween($)
   await Promise.all([pruneLedger($), refreshGit($, true)])
   try {
     const usage = await $.session.usage({ breakdown: 'summary' })

@@ -412,6 +412,15 @@ export function contextView(b: Breakdown, at: number): ContextView {
   }
 }
 
+/**
+ * The heading over what fills the context. Claude Code may count it against a smaller window than the model's, the one it
+ * compacts before: the line's percent is of the model's, so a smaller one is named for what it is.
+ */
+export function contextTitle(view: ContextView, window: number | undefined): string {
+  const within = window !== undefined && view.max < window
+  return `What fills the context (${within ? `~${tokens(view.total)}, compacts before ${tokens(view.max)}` : `local estimate, ${tokens(view.total)} of ${tokens(view.max)}`})`
+}
+
 /** The MCP servers whose tool definitions ride in the context but none of whose tools ran. */
 export function unusedServers(view: ContextView, byTool: Totals['byTool']): { server: string; tokens: number }[] {
   const used = new Set(Object.keys(byTool).filter(t => t.startsWith('mcp__')).map(t => t.split('__')[1]))

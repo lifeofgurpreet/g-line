@@ -33,7 +33,7 @@
 <main>
 <section class="hero">
   <h1><span>A receipt on every Claude Code turn.</span></h1>
-  <p class="lede">Which turns eat your limits, what each one cost, and why.<span class="long"> Your cache, context and limits under the prompt.</span><span class="brief"> Free, and nothing leaves your machine.</span></p>
+  <p class="lede"><span class="long">Which turns eat your limits, what each one cost, and why. Your cache, context and limits under the prompt.</span><span class="brief">See one small question take {{took}}% of a <span class="nb">5-hour</span> limit, and why. Free, and nothing leaves your machine.</span></p>
   <div class="get">
     <div class="cmd">
       <code>{{command.html}}</code>
@@ -49,7 +49,7 @@
   <div class="glass" id="main">
     <div class="screen wide" aria-hidden="true">{{screen.wide}}</div>
     <div class="screen thin" aria-hidden="true">{{screen.thin}}</div>
-    <p class="tip" role="status" hidden><b></b><span></span></p>
+    <div class="tip" role="status" hidden><b></b><span></span><button type="button" data-lunch hidden>Go to lunch</button></div>
     <p class="label" data-label="press" hidden>press any figure to<br>see what it means</p>
     <p class="label" data-label="receipt" hidden>the receipt: what the<br>turn cost, and why</p>
     <p class="label" data-label="now" hidden>how full things are</p>
@@ -141,7 +141,7 @@
     <div class="shots" tabindex="0" aria-label="Pictures of g-line in Claude Code">{{shots}}</div>
   </section>
 
-  <section id="warm">
+  <section id="warm" data-more="Walk away and see">
     <h2><span>Is my cache still warm?</span></h2>
     <p>g-line keeps two lines under your prompt: the end of Claude Code's own hint line, and one row below it that takes more rows in a narrow terminal. That second row, called line 2, counts the cache down, with the tokens you'd pay to write again.</p>
     <dl class="states">
@@ -182,7 +182,8 @@
       <label class="till"><span>Used of the 5-hour window</span><output data-out="five">60%</output><input type="range" name="five" min="0" max="100" value="60" aria-label="Used of the 5-hour window, in percent"></label>
     </form>
     <div class="mini" data-mini="guard"><div class="glass"><div class="screen">{{mini.guard}}</div></div>
-      <div class="chips"><button type="button" data-do="send">Send a prompt</button><button type="button" data-do="agent">Send an agent</button><button type="button" data-do="why"><code>/g-line guard why</code></button></div></div>
+      <div class="chips"><button type="button" data-do="send">Send a prompt</button><button type="button" data-do="agent">Send an agent</button><button type="button" data-do="why"><code>/g-line guard why</code></button></div>
+      <p class="word" aria-live="polite">At 40% left, no rule is in force. Use up more of the window.</p></div>
     <p>This is how g-line reads your rules back to you:</p>
     <ul class="rules" data-guard-reads>{{guard.reads}}</ul>
     <details class="more"><summary><span>The same rules in <code>config.json</code></span></summary>

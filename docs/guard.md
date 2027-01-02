@@ -216,7 +216,7 @@ that names it, and to `other` when it's in none:
 
 A group is a list of words, or `{ "accounts": [...], "for": "..." }`, where `for` names who the
 reserve is kept for in the refusal (`g-line keeps the last 40% of it for its owner`). Line 2
-names the group (`guard: people reserve, 35% 5h left till 13:00`), and the `/g-line` pane lists
+names the group (`guard: people reserve till 13:00, 35% of 5h left`), and the `/g-line` pane lists
 the groups with the session's own marked. Change a group's rules and every account in it
 follows. A rule or an off switch that names one group can write `"group": "team"` in place of
 `"groups": ["team"]`.
@@ -499,7 +499,7 @@ no handoff file.
 When a model other than the one asked for answers a request (Claude Code fell back), the turn's
 closing line says `answered by Sonnet 5.5`, guard or not.
 
-![A real session with a simulated 4% of the 5-hour window left: a typed prompt is held with "g-line held this: 4% of the 5-hour window left (simulated), at or under your 5% stop. Lifts at 11:00, in 45m. Enter again sends it anyway."; line 2 reads "Opus 5.6 high→medium by guard" and "guard: held, 4% 5h left till 11:00 (sim)"](guard.png)
+![A real session with a simulated 4% of the 5-hour window left: a typed prompt is held with "g-line held this: 4% of the 5-hour window left (simulated), at or under your 5% stop. Lifts at 11:40, in 3h 36m. Enter again sends it anyway."; line 2 reads "guard: held till 11:40, 4% of 5h left (sim)"](guard.png)
 
 ## Try your rules without spending anything
 

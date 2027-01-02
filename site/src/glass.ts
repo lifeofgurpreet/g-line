@@ -104,13 +104,14 @@ export class Glass {
 
   fill(text: string): void { if (this.input) this.input.value = text; this.tape.engine.typed = text; this.input?.focus({ preventScroll: true }); this.paint() }
 
-  send(text: string): void {
+  send(text: string): Promise<void> {
     if (this.input) this.input.value = ''
     // What is asked is answered in the session, which a pane may be lying over.
     if (!text.startsWith('/') && text.trim() && !this.beside) this.tape.engine.pane = undefined
     this.o.touched?.()
-    void this.tape.enter(text).then(() => { if (this.input) this.input.value = this.tape.engine.typed; this.paint() })
+    const answered = this.tape.enter(text).then(() => { if (this.input) this.input.value = this.tape.engine.typed; this.paint() })
     this.paint()
+    return answered
   }
 
   size(view: View): void {

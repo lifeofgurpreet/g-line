@@ -359,6 +359,9 @@ export class Engine {
     this.prefix = 0
     this.cost = 0
     this.agents = []
+    // What a mod keeps belongs to the session: the new one starts with none of it.
+    this.state.clear()
+    this.began = this.now
     await this.pass(0.4)
   }
 

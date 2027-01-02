@@ -126,8 +126,16 @@ function measure(): void {
   }))
 }
 
-// The tabs stop under the terminal, as tall as it is while it stays in view.
-new ResizeObserver(() => root.style.setProperty('--gh', `${getComputedStyle(box).position === 'sticky' ? box.offsetHeight : 0}px`)).observe(box)
+/** How much of the terminal stays in view while the controls scroll: on a phone its last rows, from the receipt down. */
+function pinned(): number {
+  if (getComputedStyle(box).position !== 'sticky') return 0
+  return phone.matches ? Math.min(box.offsetHeight, glass!.view.height * 10 + 6) : box.offsetHeight
+}
+// The tabs stop under it.
+new ResizeObserver(() => {
+  root.style.setProperty('--gh', `${Math.max(0, pinned() - 1)}px`)
+  root.style.setProperty('--over', `${Math.min(0, pinned() - box.offsetHeight)}px`)
+}).observe(box)
 
 /** Beside the terminal, where the machine has room there: which line is which. */
 function label(lines: readonly Line[]): void {
@@ -185,21 +193,42 @@ function print(text: string, line = '', cut = false): void {
 const tip = $('.tip')
 let tipping = 0
 let tipped = 0
-function hint(text = '', line = ''): void {
+/** While lunch plays from up here, what happens is said here too. */
+let aloud = false
+function hint(text = '', line = '', lunch = false, under = false): void {
   clearTimeout(tipping)
   tipped = Date.now()
   tip.hidden = !text
   if (!text) return
+  // Where the terminal is partly scrolled away, over the part of it that shows.
+  // A figure that was pressed stays in view: what it means goes under the terminal.
+  tip.classList.toggle('under', under)
+  tip.style.top = under ? '100%' : `${Math.max(0, -box.getBoundingClientRect().top)}px`
   $('b', tip).textContent = line
   $('span', tip).textContent = text
-  tipping = window.setTimeout(hint, 4_000 + text.length * 50)
+  $('[data-lunch]', tip).hidden = !lunch
+  tipping = window.setTimeout(hint, (lunch ? 9_000 : 4_000) + text.length * 50)
 }
-tip.addEventListener('click', event => { event.stopPropagation(); hint() })
+tip.addEventListener('click', event => {
+  event.stopPropagation()
+  hint()
+  // The switch says what to do next, and its key is further up than the switches are.
+  if (!(event.target as Element).closest('[data-lunch]')) return
+  aloud = true
+  press(keys.find(key => key.dataset.act === 'lunch')!)
+})
 /** Says what a press did: on the paper, and by the figures themselves where the paper can't be seen. */
-function answer(text: string, line = ''): void {
+function answer(text: string, line = '', figure = false): void {
   print(text, line)
   const paper = $('.slip').getBoundingClientRect()
-  if (paper.bottom > innerHeight + 8 || paper.top < box.getBoundingClientRect().bottom - 8) hint(text, line)
+  // Begun on screen and cut off by its edge: scrolled into view, not said twice.
+  if (paper.bottom > innerHeight + 8 && paper.top < innerHeight - 30 && paper.top >= box.getBoundingClientRect().bottom - 8) { hint(); frame() }
+  else if (paper.bottom > innerHeight + 8 || paper.top < box.getBoundingClientRect().bottom - 8) {
+    hint(text, line, false, figure)
+    // No half of it left showing between the terminal and the tabs.
+    const left = paper.bottom - box.getBoundingClientRect().bottom
+    if (paper.top < box.getBoundingClientRect().bottom - 8 && left > 0) scrollBy({ top: left + 2, behavior: still ? 'auto' : 'smooth' })
+  }
   else hint()
 }
 
@@ -208,7 +237,7 @@ let stood = ''
 /** After anything happens in the session: its clock, the paper, and every control that shows how it stands. */
 function follow(): void {
   $('#clock').textContent = clock(e.now)
-  if (tape.told !== told) { told = tape.told; if (Date.now() - tipped > 1_500) hint(); if (told.say) print(told.say, told.line, told.cut) }
+  if (tape.told !== told) { told = tape.told; if (Date.now() - tipped > 1_500) hint(); if (told.say) { print(told.say, told.line, told.cut); if (aloud) answer(told.say, told.line) } }
   suggest()
   const now = JSON.stringify([e.model, e.effort, e.machine.store.get('settings')?.value, e.machine.read('~/.config/g-line/config.json')])
   if (now === stood) return
@@ -246,7 +275,7 @@ function suggest(): void {
 
 function play(act: Act): void {
   // Lunch is followed by the turn that pays for it; the rest in the order they stand.
-  void tape.play(act).then(() => { upNext = act === 'lunch' ? 'turn' : act === 'turn' && !tape.told.line?.includes('cache cold') ? 'lunch' : ORDER[(ORDER.indexOf(act) + 1) % ORDER.length]!; suggest() })
+  void tape.play(act).then(() => { aloud = false; upNext = act === 'lunch' ? 'turn' : act === 'turn' && !tape.told.line?.includes('cache cold') ? 'lunch' : ORDER[(ORDER.indexOf(act) + 1) % ORDER.length]!; suggest() })
   suggest()
 }
 
@@ -330,7 +359,7 @@ for (const one of $$('[data-part]')) one.addEventListener('click', async () => {
   touched = true
   one.setAttribute('aria-checked', String(on))
   tape.rush = true
-  const before = await figures(320)
+  const [before, stood] = [await figures(320), await figures(tape.columns)]
   await tape.change(engine => flip(engine, part.key, on))
   // A part that only shows where there is room for it: said, so that a switch never seems to do nothing.
   const [here, wide] = [await figures(tape.columns), await figures(320)]
@@ -340,8 +369,10 @@ for (const one of $$('[data-part]')) one.addEventListener('click', async () => {
   if (room) answer(`${part.label}, on.${room}`, added)
   else {
     const unseen = (on && UNSEEN[part.key]?.()) || ''
-    const text = `${part.label}, ${lead.toLowerCase()}. ${part.help} ${unseen}`.trim()
-    if (unseen) answer(text)
+    const text = `${part.label}, ${lead.toLowerCase()}. ${on ? part.help.replace('Switch it on and go to lunch.', 'Now go away for an hour and watch it.') : part.help} ${unseen}`.trim()
+    // A figure that came or went speaks for itself. Anything else is said where it can be seen.
+    if (on && part.key === 'keep') { print(text); hint(text, '', true) }
+    else if (unseen || [...stood].join() === [...here].join()) answer(text)
     else { hint(); print(text) }
   }
 })
@@ -352,9 +383,13 @@ for (const tab of $$<HTMLButtonElement>('[data-tab]')) tab.addEventListener('cli
   hint()
   // What the tab opens starts under the tabs, and is on screen as far as it fits.
   const opened = $$('.panel [data-group]').filter(one => one.dataset.group === tab.dataset.tab).map(one => one.getBoundingClientRect())
-  const stop = getComputedStyle(box).position === 'sticky' ? box.offsetHeight : 0, under = stop + tab.offsetHeight
+  const stop = pinned(), under = stop + tab.offsetHeight
   const top = Math.min(...opened.map(one => one.top)), bottom = Math.max(...opened.map(one => one.bottom))
-  const by = top < under ? top - under - 8 : Math.max(0, Math.min(bottom + 12 - innerHeight, tab.getBoundingClientRect().top - stop))
+  const most = tab.getBoundingClientRect().top - stop + 2
+  let by = top < under ? top - under - 8 : Math.max(0, Math.min(bottom + 12 - innerHeight, most))
+  // Not halfway: what is left of the paper between the terminal and the tabs would read as a blank strip.
+  const paper = $('.slip').getBoundingClientRect()
+  if (paper.top - by < stop - 8 && paper.bottom - by > stop) by = most
   if (by) scrollBy({ top: by, behavior: still ? 'auto' : 'smooth' })
 })
 
@@ -367,7 +402,20 @@ for (const section of $$('.paper > [data-more]')) {
   more.addEventListener('click', () => unroll(section))
 }
 const named = (hash: string) => (/^#[\w-]+$/.test(hash) ? document.querySelector(hash)?.closest('.paper > section') : undefined)
-document.addEventListener('click', event => unroll(named((event.target as Element).closest?.('a')?.getAttribute('href') ?? '')), true)
+document.addEventListener('click', event => {
+  const section = named((event.target as Element).closest?.('a')?.getAttribute('href') ?? '')
+  unroll(section)
+  if (section) void arrive(section)
+}, true)
+/** The demo may still be printing, and a picture loading, above a section on its way into view: looked at again once the scroll is over. */
+async function arrive(section: Element): Promise<void> {
+  for (let i = 0, last = NaN; i < 40; i++) {
+    await rest(120)
+    const at = section.getBoundingClientRect().top
+    if (Math.abs(at - last) < 1) { if (Math.abs(at) > 60 && innerHeight + scrollY < document.body.scrollHeight - 2) section.scrollIntoView(); return }
+    last = at
+  }
+}
 addEventListener('hashchange', () => unroll(named(location.hash)))
 unroll(named(location.hash))
 
@@ -425,7 +473,7 @@ const MEANS: Record<string, string | ((shown: string) => string)> = {
 function explain(name: string, text: string): void {
   const means = (name === 'receipt' && receiptMeans(text)) || MEANS[name]
   light([...key.children].find(one => (one as HTMLElement).dataset.fig!.split(' ').includes(name)))
-  if (means) answer(typeof means === 'string' ? means : means(text), text.trim())
+  if (means) answer(typeof means === 'string' ? means : means(text), text.trim(), true)
 }
 
 // ------------------------------------------------------------ a picture
@@ -548,9 +596,6 @@ const near = (what: Element, start: () => unknown) => {
   const watch = new IntersectionObserver(seen => { if (seen.some(one => one.isIntersecting)) { watch.disconnect(); void start() } }, { rootMargin: '900px 0px' })
   watch.observe(what)
 }
-// The first receipt of the roll was printed when the page was built, on another clock.
-const printed = roll.firstElementChild!
-near(roll, async () => { printed.innerHTML = cased(await receipt({ ...stage, hold: undefined, now: Date.now() }, 'log')) })
 const onScreen = (what: Element) => { const r = what.getBoundingClientRect(); return !document.hidden && r.bottom > 0 && r.top < innerHeight }
 const press1 = (within: ParentNode, name: string, run: (one: HTMLElement) => unknown) => {
   const one = $(`[data-do="${name}"]`, within)
@@ -571,8 +616,8 @@ const word = (within: Element, text: string) => { const at = $('.word', within);
 // The one the page came with was printed when it was built: again, on the reader's own clock.
 near(roll, async () => {
   const first = $('.strip', roll)
-  const { line, told } = await receipt({ ...stage, hold: undefined, now: Date.now() }, 'log')
-  if (first.isConnected) first.innerHTML = `${rowsHtml([line])}<p>${esc(told.say)}</p>`
+  const made = await receipt({ ...stage, hold: undefined, now: Date.now() }, 'log')
+  if (first.isConnected) first.innerHTML = cased(made)
 })
 
 near($('[data-mini=warm]'), async () => {
@@ -668,6 +713,8 @@ near(rules, async () => {
   let wait = 0
   rules.addEventListener('input', () => {
     clearTimeout(wait)
+    const left = 100 - val(rules, 'five'), on = ruled().rules.filter(rule => left <= Number(rule.left)).length
+    word(mini, on ? `At ${left}% left, ${['one rule is', 'two rules are', 'all three rules are'][on - 1]} in force. Send a prompt or an agent and see.` : `At ${left}% left, no rule is in force. Use up more of the window.`)
     wait = window.setTimeout(() => void one.change(async engine => {
       engine.five = val(rules, 'five')
       engine.hear()
@@ -675,7 +722,12 @@ near(rules, async () => {
       await put(engine, { guard: ruled() })
     }), 160)
   })
-  press1(mini, 'send', () => view!.send(one.engine.typed || 'Ship the harbour table.'))
+  press1(mini, 'send', async () => {
+    await view!.send(one.engine.typed || 'Ship the harbour table.')
+    const resets = one.engine.fiveResets / 1000, within = ({ '30m': 30, '1h': 60, '2h': 120 } as Record<string, number>)[String(ruled().rules[2]!.unless_reset_within)]!
+    const held = (await one.footer(200)).some(row => row.some(part => /held/.test(part.t)))
+    word(mini, held ? `Held. The window comes back at ${time(resets * 1000)}, and your rule lets prompts through in its last ${within < 60 ? `${within} minutes` : within === 60 ? 'hour' : `${within / 60} hours`}: from ${time((resets - within * 60) * 1000)}. Enter sends it anyway.` : 'It went through: no rule holds prompts at this much left. Use up more of the window and send another.')
+  })
   press1(mini, 'agent', () => one.play('agents'))
   press1(mini, 'why', () => view!.send('/g-line guard why'))
 })
@@ -780,17 +832,34 @@ gallery.prepend(names)
 gallery.classList.add('picker')
 // The recording is as wide as a desktop's terminal: a phone starts on the first picture it can read.
 pick(phone.matches ? 1 : 0)
+/** As tall as its tallest picture from the start, so that what stands below never moves. */
+function steady(): void {
+  if (phone.matches) return
+  const room = figured.find(one => one.classList.contains('on'))!.clientWidth
+  const most = Math.max(...$$<HTMLImageElement>('img', gallery).map(img => {
+    const [w, h] = [Number(img.getAttribute('width')), Number(img.getAttribute('height'))]
+    return Math.min(h, (h / w) * Math.min(room, w), 660, innerHeight - 190)
+  }))
+  gallery.style.setProperty('--tall', `${Math.ceil(most) + 84}px`)
+}
+steady()
+addEventListener('resize', steady)
 
 // A picture, large enough to read: on a phone it scrolls sideways.
 const photo = $<HTMLDialogElement>('#shot')
 const photos = $$<HTMLAnchorElement>('.shots a')
 let shot = 0
+const dragging = () => { $('.drag', photo).textContent = photo.classList.contains('fit') ? 'Tap it to see it larger.' : 'Drag to see the rest, tap to see it whole.' }
 function showShot(n: number): void {
   shot = (n + photos.length) % photos.length
   const from = $<HTMLImageElement>('img', photos[shot]!)
   const img = $<HTMLImageElement>('img', photo)
   img.src = from.currentSrc || photos[shot]!.href
-  photo.classList.toggle('thin', img.src !== photos[shot]!.href)
+  // A phone's own capture already fits: it opens whole, and a tap brings it closer.
+  const thin = img.src !== photos[shot]!.href
+  photo.classList.toggle('thin', thin)
+  photo.classList.toggle('fit', thin)
+  dragging()
   img.alt = from.alt
   $('[data-shot-name]').textContent = `${shot + 1}/${photos.length} ${photos[shot]!.parentElement!.querySelector('figcaption b')!.textContent}`
   if (!photo.open) photo.showModal()
@@ -800,7 +869,7 @@ function showShot(n: number): void {
 photos.forEach((one, i) => one.addEventListener('click', event => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); showShot(i) }))
 for (const one of $$('[data-shot]')) one.addEventListener('click', () => { const by = Number(one.dataset.shot); if (by) showShot(shot + by); else photo.close() })
 photo.addEventListener('keydown', event => { const by = ({ ArrowLeft: -1, ArrowRight: 1 } as Record<string, number>)[event.key]; if (by) { event.preventDefault(); showShot(shot + by) } })
-photo.addEventListener('click', event => { if (event.target === photo) photo.close(); else if (event.target instanceof HTMLImageElement) photo.classList.toggle('fit') })
+photo.addEventListener('click', event => { if (event.target === photo) photo.close(); else if (event.target instanceof HTMLImageElement) { photo.classList.toggle('fit'); dragging() } })
 
 // ------------------------------------------------------------------- copy
 

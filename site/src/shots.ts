@@ -11,8 +11,9 @@ const SHOTS: [string, string, string, string?][] = [
   ['agents.png', 'Agents at work', 'Three background agents. Line 2 says "agents 3 running", and Claude Code lists the three below. The cold turn\'s receipt is still there above them.', 'agents-narrow.png'],
   ['card.png', 'The share card: /g-line card', 'The share card in the pane: the model, the turns, the tool calls, the cache share, the cost at API prices and the total for the day.', 'card-narrow.png'],
   ['spinner.png', 'While a turn runs', 'The spinner counts 7 tools and 71k tokens of context, with the 5-hour window at 37%.'],
-  ['guard.png', 'A rule holds a prompt', 'The guard sends a prompt back and says how much of the window is left and when the hold lifts.'],
-  ['pulse.png', 'Pulse, under the prompt', 'A headline on the row under g-line\'s own.'],
+  ['guard.png', 'A rule holds a prompt', 'The guard sends a prompt back and says how much of the window is left and when the hold lifts. The 4% is a try-out, which is why it says simulated: /g-line guard simulate tries your rules without spending anything.', 'guard-narrow.png'],
+  ['pulse-row.png', 'Pulse, under the prompt', 'With Pulse on, one headline has the row under g-line\'s own.'],
+  ['pulse.png', 'Pulse, on the spinner', 'In the receipts-only layout nothing is drawn under the prompt, so the headline is beside the spinner while a turn runs. This one ran on Opus 5.5.'],
   ['news.png', 'The reader: /g-line news', 'The news reader in the terminal, with its keys.'],
   ['dashboard.png', 'The dashboard', 'The dashboard in a browser: usage windows, sessions and two weeks of cost by day. This one is the real page, made from sample figures.'],
 ]

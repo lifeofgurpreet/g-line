@@ -145,3 +145,8 @@ test('guard: none says so; rules are written out, and simulated readings are mar
   expect(html).toContain('The guard is off.')
   expect(html).toContain('What is in force now')
 })
+
+test('the chart names the price of its dearest day, and only that one', async () => {
+  const chart = /<svg class="chart"[^]*?<\/svg>/.exec(dashboardHtml(FULL))?.[0] ?? ''
+  expect(chart.match(/>\$[\d.]+</g)).toEqual(['>$5.00<'])
+})

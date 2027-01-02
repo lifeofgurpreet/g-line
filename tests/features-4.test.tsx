@@ -283,7 +283,7 @@ test('/g-line guard simulate tries the rules with no quota spent, and a headless
   expect((await $.prompt.submit(typed('try it'))).drop).toMatch(/^g-line held this: 4% of the 5-hour window left/)
   const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
     props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 200, rows: 40 } })
-  expect(await ui.find({ type: 'Text', text: /^guard: held, 4% 5h left till \d\d:\d\d \(sim\)$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^guard: held till \d\d:\d\d, 4% of 5h left \(sim\)$/ })).toBeDefined()
   await ui.unmount()
   // It ends by itself after 15 minutes.
   await w.clock.advance(16 * 60_000)

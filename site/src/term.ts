@@ -4,7 +4,7 @@ import type { Line } from './screen'
 
 const ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
 export const esc = (text: string) => text.replace(/[&<>"]/g, c => ESC[c]!)
-const cells = (text: string) => esc(text).replace(/[^\x20-\x7e\u2500-\u257f·×~]/g, c => (c === '…' || c === '→' ? `<i class="n">${c}</i>` : `<i>${c}</i>`))
+const cells = (text: string) => esc(text).replace(/[^\x20-\x7e\u2500-\u257f·×~]/g, c => (c === '…' || c === '→' ? `<i class="n">${c}</i>` : c === '⇧' || c === '⇥' ? `<i class="s">${c}</i>` : `<i>${c}</i>`))
 
 /** A row's HTML. `keep` takes what a press does and names it; with `keys`, what can be pressed is a button. */
 export function lineHtml(line: Line, keep?: (press: () => unknown) => number, keys = false): string {

@@ -389,7 +389,7 @@ test('a question typed at the prompt is answered, and one about anything else is
   const ask = async (words: string) => { await tape.enter(words); return (await text(tape, 120, 40)).replace(/\n\s*/g, ' ') }
   expect(await ask('what is a prompt cache?')).toMatch(/keeps it ready for an hour/)
   expect(await ask('am I charged this on my Max plan?')).toMatch(/On a subscription nobody bills you/)
-  expect(await ask('can it see my code')).toMatch(/never asks for your conversation/)
+  expect(await ask('can it see my code')).toMatch(/never asks for your prompts/)
   expect(await ask('how do I install it')).toMatch(/plugin install g-line --marketplace lifeofgurpreet\/g-line/)
   expect(await ask('how do I uninstall it')).toMatch(/plugin uninstall g-line/)
   expect(await ask('is it free?')).toMatch(/MIT licence/)
@@ -448,7 +448,7 @@ test('a session is as old as the audit says, and its cold turns have their reaso
 
 test('what people ask about limits gets an answer about limits', async () => {
   const tape = await main(stage()).open()
-  for (const [ask, answer] of [['why is my weekly limit going so fast?', /acct Δ/], ['what eats my limits?', /acct Δ/], ['when does my limit reset?', /two limits/], ['how do I stop hitting my weekly limit?', /`\/compact` before a long break/], ['what should I change to last the week', /`\/compact` before a long break/], ['is this safe?', /never asks for your conversation/],
+  for (const [ask, answer] of [['why is my weekly limit going so fast?', /acct Δ/], ['what eats my limits?', /acct Δ/], ['when does my limit reset?', /two limits/], ['how do I stop hitting my weekly limit?', /`\/compact` before a long break/], ['what should I change to last the week', /`\/compact` before a long break/], ['is this safe?', /sends nothing anywhere/], ['is this safe to install?', /sends nothing anywhere/], ['does it phone home?', /sends nothing anywhere/], ['does it send data anywhere', /sends nothing anywhere/], ['can I trust it', /sends nothing anywhere/], ['does it work on my phone?', /VS Code|terminal/], ['how do I install it', /\/plugin install/],
     ['does it work in VS Code?', /no receipts/], ['what does 9x recent mean', /nine times/], ['does it cost tokens?', /none of your tokens/], ['will this slow Claude down?', /hold up a turn/], ['how do I update it', /plugin update g-line@g-line/],
     ['when will I run out?', /used up at your rate/], ['can it stop me before I run out', /You can write rules/], ['how much have I spent today', /today and this week/], ['who made this?', /not made or endorsed by Anthropic/], ['does it work with Codex?', /only in Claude Code/], ['does it work with an API key?', /no plan limits/], ['can Claude see the cost?', /claude_reads/], ['how accurate is the cost', /left out, not guessed/]] as const) {
     await tape.enter(ask)
@@ -486,4 +486,41 @@ test('on a phone the lines under the prompt hold still while a turn runs', async
   await tape.play('turn')
   seen.add(shape(await footer(tape, 56)))
   expect([...seen]).toHaveLength(1)
+})
+
+test('/clear starts the card again from nothing, and the day keeps its total', async () => {
+  const tape = await main(stage()).open()
+  await tape.play('turn')
+  const today = async () => { await tape.run('/g-line card'); return (await tape.pane(70))!.lines.map(plain).join('\n') }
+  const before = /today: (\$[\d.]+)/.exec(await today())![1]
+  await tape.enter('/clear')
+  const after = await today()
+  expect(after).toMatch(/0 turns/)
+  expect(after).toContain(`today: ${before}`)
+  expect(tape.engine.faults).toEqual([])
+  // And it goes on from there.
+  await tape.play('turn')
+  expect(await today()).toMatch(/1 turn\b/)
+})
+
+test('what a compaction spent is in the day as well as in the session', async () => {
+  const tape = await main(stage()).open()
+  await tape.enter('/compact')
+  await tape.run('/g-line card')
+  const card = (await tape.pane(70))!.lines.map(plain).join('\n')
+  const [session, today] = [/\$([\d.]+) at API/, /today: \$([\d.]+)/].map(what => Number(what.exec(card)![1]))
+  expect(today).toBeGreaterThanOrEqual(session!)
+})
+
+test('three sessions on one account show one set of limits', async () => {
+  const tapes = trio(stage())
+  await openTrio(tapes)
+  const seen = await Promise.all(tapes.map(async tape => /5h \d+%.*?wk \d+%/.exec(await footer(tape))?.[0]))
+  expect(new Set(seen).size).toBe(1)
+  expect(seen[0]).toBeTruthy()
+})
+
+test('the bill for 148k tokens written again is what the two prices beside it make', () => {
+  const at = { now: NOW / 1000, zone: () => 0, time: (ms: number) => new Date(ms).toISOString().slice(11, 16) }
+  expect(billRows(bill(70, 148_000, at))).toContain('<span>148k tokens written again</span><span>$1.18</span>')
 })

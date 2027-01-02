@@ -41,10 +41,14 @@ export function guarded(stage: Stage, guard: unknown): Tape {
   return tape
 }
 
-/** Three sessions on one machine: what one writes in the store, the others read. */
+/** Three sessions on one machine: what one writes in the store, the others read. On a plan so large that a turn hardly moves its limits, they all show the same. */
 export function trio(stage: Stage): Tape[] {
   const machine = new Machine()
-  return ['tide', 'harbour', 'gauge'].map(id => new Tape({ ...stage, machine, id, folder: id, config: { roster_names: true } }))
+  return ['tide', 'harbour', 'gauge'].map(id => {
+    const tape = new Tape({ ...stage, machine, id, folder: id, config: { roster_names: true } })
+    tape.engine.allowance = { five: 60, week: 720 }
+    return tape
+  })
 }
 
 export async function openTrio(tapes: Tape[]): Promise<void> {

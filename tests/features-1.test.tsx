@@ -272,6 +272,20 @@ test('/g-line card is a share card with no branch, path or account, copied as te
   expect(w.copied[0]).not.toMatch(/secret-branch|someone@/)
 })
 
+test('what a /compact spent between turns is in the day before the card shows both', { timeoutMs: 300_000 }, async ($, on) => {
+  const w = world(on)
+  await start($)
+  await turn($, w, 1, { cost: 0.4 })
+  w.usage.cost += 0.25
+  await $.command.run({ command: 'g-line', args: 'card' } as never)
+  const pane = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'Pane', requestId: 'g-line',
+    props: { bodyColumns: 90 } as never, viewport: { columns: 160, rows: 50 } })
+  expect(await pane.find({ type: 'Text', text: /^today: \$0\.65 over 1 session/ })).toBeDefined()
+  // And only once, however often the pane opens.
+  await $.command.run({ command: 'g-line', args: 'card' } as never)
+  expect(await pane.find({ type: 'Text', text: /^today: \$0\.65 over 1 session/ })).toBeDefined()
+})
+
 test('an account reading that fails or runs out of time keeps the last one and is tried again within a minute', { timeoutMs: 300_000 }, async ($, on) => {
   const w = world(on)
   w.config = { account_command: ['acct'] }
@@ -997,7 +1011,7 @@ test('0.11.0: with guard.queue a typed prompt the guard holds is sent on its own
   expect(held.drop).toMatch(/Queued for about \d\d:\d\d.*; Enter again sends it now\.$/)
   const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
     props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 200, rows: 40 } })
-  expect(await ui.find({ type: 'Text', text: /guard: held, 5% 5h left till \d\d:\d\d, 1 queued/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /guard: held till \d\d:\d\d, 5% of 5h left, 1 queued/ })).toBeDefined()
   await ui.unmount()
   // Still held: nothing goes.
   await w.clock.advance(15_000)
@@ -1070,7 +1084,7 @@ test('a stop rule refuses new prompts with the window, what is left and the way 
   // Line 2 says so.
   const ui = await $.ui.mount({ plugin: 'g-line', surface: 'terminal', component: 'PromptHint',
     props: { isDraft: false, isWorking: false, hint: '? for shortcuts' }, viewport: { columns: 160, rows: 40 } })
-  expect(await ui.find({ type: 'Text', text: /^guard: held, 4% 5h left till \d\d:\d\d$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^guard: held till \d\d:\d\d, 4% of 5h left$/ })).toBeDefined()
   await ui.unmount()
   // Within the hour before the reset, the stop rule waits.
   await measure($, w, 97, 40 * 60)

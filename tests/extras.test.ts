@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import {
-  EMPTY_TOTALS, adaptiveParts, fitParts, money, agentsSegment, cacheHit, cardLines, coach, compactionText, contextView, costRatio, dayOf, nearCompactSegment,
+  EMPTY_TOTALS, adaptiveParts, fitParts, money, agentsSegment, cacheHit, cardLines, coach, compactionText, contextTitle, contextView, costRatio, dayOf, nearCompactSegment,
   PLAN_BASELINE_SECONDS, forecast, forecastSegment, ledger, loopWarning, planMoves, receiptFields, receiptParts, receiptText, spark, spinnerParts,
   staleKeys, target, todaySegment, turnLength, turnLineWidth, unusedServers,
 } from '../hooks/extras'
@@ -190,6 +190,9 @@ test('the context view keeps categories and servers, never file paths', async ()
   expect(view.rows.map(r => r.name)).toEqual(['Messages', 'MCP tools', 'System tools'])
   expect(view.mcp).toEqual([{ server: 'linear', tokens: 38_000, tools: 2 }, { server: 'github', tokens: 2000, tools: 1 }])
   expect(view.memoryTokens).toBe(4118)
+  expect(contextTitle(view, 1_000_000)).toBe('What fills the context (local estimate, 97k of 1M)')
+  // Claude Code may compact within a smaller window than the model's, which the line's percent is of.
+  expect(contextTitle({ ...view, max: 400_000 }, 1_000_000)).toBe('What fills the context (~97k, compacts before 400k)')
   expect(JSON.stringify(view)).not.toMatch(/\//)
   expect(unusedServers(view, { mcp__github__search: { calls: 2, failures: 0 } })).toEqual([{ server: 'linear', tokens: 38_000 }])
 })

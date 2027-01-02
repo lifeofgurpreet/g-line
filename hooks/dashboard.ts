@@ -141,6 +141,8 @@ function sessionsSection(s: DashboardSnapshot): string {
 
 function bars(days: readonly Day[]): string {
   const top = Math.max(0, ...days.map(d => d.cost))
+  // The dearest day names its price: the scale for the other thirteen.
+  const dearest = days.findIndex(d => d.cost === top)
   const w = 28
   const h = 90
   const cells = days.map((d, i) => {
@@ -148,6 +150,7 @@ function bars(days: readonly Day[]): string {
     const x = i * w + 4
     return `<g><title>${esc(`${d.day}: ${money(d.cost)}`)}</title>`
       + `<rect class="bar" x="${x}" y="${h - barH}" width="${w - 8}" height="${barH}" rx="2"/>`
+      + (i === dearest && top > 0 ? `<text class="tick" x="${Math.min(days.length * w - 16, Math.max(16, x + (w - 8) / 2))}" y="${h - barH - 4}" text-anchor="middle">${esc(money(top))}</text>` : '')
       + `<text class="tick" x="${x + (w - 8) / 2}" y="${h + 12}" text-anchor="middle">${esc(d.day.slice(8))}</text></g>`
   })
   return `<svg class="chart" viewBox="0 0 ${days.length * w} ${h + 18}" role="img" aria-label="${esc(`Cost per day at API prices, last ${days.length} days, highest ${money(top)}`)}">${cells.join('')}</svg>`

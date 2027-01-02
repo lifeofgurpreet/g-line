@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.34.5 (2027-01-02): plainer words
+
+- **The guard's line reads straight through**: `guard: held till 13:00, 4% of 5h left`. It used to say
+  `guard: held, 4% 5h left till 13:00`.
+- **The card's and the pane's total for the day take in everything the session has spent**, a `/compact` or an agent
+  between turns included. The session could show more than the whole day.
+- The pane says where Claude Code compacts when that is a smaller window than the model's:
+  `What fills the context (~84k, compacts before 400k)`. It said `84k of 400k` beside a percentage of a million.
+- The dashboard's two-week chart names the price of its dearest day, so the other bars have a scale.
+- [The page](https://gline.lifeofgurpreet.com): on a phone only the last rows of the terminal stay in view while you
+  use the switches, and a figure you press is explained under it. Keep-warm's switch has its own "Go to lunch".
+
 ## 0.34.4 (2027-01-02): one rebuild, not one rebuilds
 
 - The pane counts one cold cache as `1 cold-cache rebuild`.

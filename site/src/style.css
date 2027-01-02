@@ -91,6 +91,8 @@ h2 span { font-size: 66px; line-height: 66px }
 .screen.thin { display: none }
 .screen > div, .toast > div, .pane .body > div { height: var(--lh, 22px) }
 .screen i, .toast i, .pane i, .drawn i { display: inline-flex; justify-content: center; width: .5em; font-style: normal }
+/* Two keys that most fonts draw twice as wide as a column. */
+.screen i.s, .pane i.s, .drawn i.s { font-size: .58em; width: .862em }
 i.n { transform: scaleX(.6) }
 .screen .you { background: var(--t-you); margin: 0 -10px; padding: 0 10px }
 .toast { position: absolute; z-index: 4; right: 10px; top: 30px; font-size: var(--fs, 16px); line-height: var(--lh, 22px); white-space: pre; background: var(--t-back); pointer-events: none; animation: drop .24s steps(4) }
@@ -122,12 +124,13 @@ i.n { transform: scaleX(.6) }
 /* While you work the controls, the terminal stays where you can see what they do. */
 .machine { overflow-x: clip }
 @media (min-height: 560px) {
-  #main:not(:has(> .pane)), #main.split { position: sticky; top: 0; z-index: 6; box-shadow: -16px 0 var(--body) }
+  #main:not(:has(> .pane)), #main.split { position: sticky; top: var(--over, 0); z-index: 6; box-shadow: -16px 0 var(--body) }
   #main::before { content: ""; position: absolute; left: 100%; top: 0; width: 1180px; height: 100%; background: var(--body) }
   .tabs { position: sticky; top: var(--gh, 0); z-index: 5 }
 }
 .brief, .drag, .unfold { display: none }
 .tip { position: absolute; z-index: 5; inset: 0 0 auto; padding: 10px 14px 11px; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 23px; border-bottom: 4px solid #ffc107; cursor: pointer; animation: drop .2s steps(4) }
+.tip.under { bottom: auto; border-bottom: 0; border-top: 4px solid #ffc107; box-shadow: 0 10px 16px #0006 }
 .tip[hidden] { display: none } .tip b { display: block } .tip b:empty { display: none }
 .keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding: 14px 0 8px }
 .keys button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; background: var(--panel); border-radius: 4px; font-size: 17px; color: #fff; padding: 0 6px; line-height: 20px }
@@ -224,6 +227,7 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 .trio .mini .screen { min-height: calc(var(--lh, 22px) * 8 + 16px) }
 .rulebook { margin: 18px 0 }
 .rulebook p { line-height: 46px } .rulebook p + p { margin-top: 0 }
+.tip button { display: block; min-height: 44px; margin-top: 8px; padding: 0 18px; background: var(--ink); color: var(--paper); border-radius: 4px; font-size: 17px } .tip button[hidden] { display: none }
 .rulebook input[type=number], .rulebook select, .own input, .own select { font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 3px; height: 40px; padding: 0 8px }
 .rulebook input[type=number] { width: 68px; margin-right: 4px }
 .rulebook .till { display: grid; grid-template-columns: 1fr auto; margin-top: 18px }
@@ -321,7 +325,7 @@ kbd { font: inherit; font-size: 15px; border: 1px solid currentColor; border-rad
 @media (min-width: 1000px) {
   .shots { --w: min(1180px, 100vw - 64px); width: var(--w); margin-inline: calc((664px - var(--w)) / 2); padding: 20px 24px 14px; scroll-padding: 24px; background: var(--body); color: #d6d9db; border-radius: 4px }
   .picker.shots { display: grid; grid-template-columns: 252px 1fr; gap: 0 24px; width: var(--w); margin-inline: calc((664px - var(--w)) / 2); padding: 24px }
-  .picker figure { grid-area: 1 / 2; min-height: 560px } .picker .names { grid-area: 1 / 1; flex-direction: column; flex-wrap: nowrap; margin: 0; gap: 4px } .names button { background: none; min-height: 40px } .names button:hover { background: var(--panel) } .names [aria-pressed=true]:hover { background: #ffc107 }
+  .picker figure { grid-area: 1 / 2; min-height: var(--tall, 560px) } .picker .names { grid-area: 1 / 1; flex-direction: column; flex-wrap: nowrap; margin: 0; gap: 4px } .names button { background: none; min-height: 40px } .names button:hover { background: var(--panel) } .names [aria-pressed=true]:hover { background: #ffc107 }
   .picker img { max-width: 100%; max-height: min(660px, 100vh - 190px) }
   .rows[open] { --w: min(1180px, 100vw - 64px); position: relative; width: var(--w); margin-left: calc((664px - var(--w)) / 2); padding: 12px 32px 8px; background: var(--paper) }
   .rows[open] .compare th, .rows[open] .compare td { padding-right: 20px } .rows[open] .compare tbody th { width: 170px }
@@ -369,7 +373,7 @@ footer p:nth-of-type(2) a { margin: 0; padding: 0; display: inline }
   .js .paper > [data-more]:not(.open) > :not(h2, h2 + p, .unfold, .left) { display: none }
   .js .paper > [data-more]:not(.open) > .unfold { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; margin: 14px 0 6px; padding: 8px 16px; background: var(--ink); color: var(--paper); border-radius: 4px; font-size: 18px; line-height: 22px; text-align: left }
   .unfold::after { content: "+"; font-size: 24px }
-  .rulebook p { line-height: 48px }
+  .rulebook p { line-height: 48px } .rulebook p + p { margin-top: 10px; padding-top: 10px; border-top: 2px dashed var(--hair) }
   .drag { display: block; padding: 8px 12px; font-size: 15px; color: #b9bdc0 } #shot.fit img { width: 100% }
   .shots { margin-inline: -16px; padding-inline: 16px; scroll-padding: 16px } .shots img { max-height: 190px }
   .picker.shots { margin-inline: -16px } .picker img { max-width: none; max-height: none; width: 100%; border-radius: 0 } .picker figcaption { margin-inline: 16px }

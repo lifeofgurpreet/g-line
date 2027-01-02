@@ -1172,9 +1172,10 @@ export function guardForms(verdict: Verdict, pausedFor?: number, until?: string,
   if (verdict.stop) {
     const till = until ? ` till ${until}` : ''
     const reserve = `${verdict.stop.group?.name ?? 'team'} reserve`
+    const left = `${pct(verdict.stop.left)} of ${verdict.stop.window} left`
     const forms = namesAccounts(verdict.stop.rule)
-      ? [`guard: ${reserve}, ${pct(verdict.stop.left)} ${verdict.stop.window} left${till}`, `${reserve}${till}`, reserve]
-      : [`guard: held, ${pct(verdict.stop.left)} ${verdict.stop.window} left${till}`, `guard: held${till}`, 'guard: held']
+      ? [`guard: ${reserve}${till}, ${left}`, `${reserve}${till}`, reserve]
+      : [`guard: held${till}, ${left}`, `guard: held${till}`, 'guard: held']
     return { forms: queued ? forms.map((f, i) => (i < forms.length - 1 ? `${f}, 1 queued` : f)) : forms, tone: 'bad' }
   }
   const doing = [verdict.effort ? `effort ${verdict.effort}` : '', verdict.agents ? `agents ${verdict.agents}` : ''].filter(Boolean)

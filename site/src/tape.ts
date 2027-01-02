@@ -133,7 +133,7 @@ export class Tape {
   /** What the last turn with a warm cache cost. */
   private usual = 0
   /** How many points of the 5-hour limit the last dear turn took. */
-  private took = 0
+  took = 0
   private fiveFrom = 0
   /** The first turn the visitor sees. */
   private first = false
@@ -226,11 +226,13 @@ export class Tape {
     if (this.toast && /goes cold/.test(this.toast) && !this.cooling) this.toast = undefined
   }
 
-  /** In the last minutes of the cache. */
-  get cooling(): boolean { return !this.engine.cold && this.engine.warmFor <= 330 }
+  /** In the last minutes of the cache, and while the warning that says how many is still right. */
+  get cooling(): boolean { return !this.engine.cold && this.engine.warmFor <= 330 && this.engine.now - this.warnedAt < 40_000 }
 
   /** Whether the lines under the prompt show this figure at the width the terminal has. */
-  private async sees(key: string): Promise<boolean> { return (await this.footer(this.columns)).some(row => row.some(part => part.k === key)) }
+  private async sees(key: string): Promise<boolean> { return (await this.says(key)) !== undefined }
+  /** The figure's own words on those lines. */
+  private async says(key: string): Promise<string | undefined> { return (await this.footer(this.columns)).flat().find(part => part.k === key)?.t.trim() }
 
   /** What a press in the terminal does, at once, whatever is playing. */
   async press(what: () => unknown): Promise<void> {
@@ -407,7 +409,7 @@ export class Tape {
     const whole = plain((await this.close({ kind: 'close', word: past, ms, done, line, waits }, 400)))
     const receipt = whole.slice(waits ? WAITING.length : whole.indexOf(done) + done.length).replace(/ {2,}/g, ' ').trim().replace(/^· /, '')
     const filling = e.ctx > COMPACTS_AT * 0.6 && e.ctx - live.from >= 20_000
-    this.told = { line: receipt, say: this.tell(receipt, live, turn, model) + (filling ? await this.sees('compact') ? ' The row under the prompt now counts the turns left before Claude Code sums it up.' : ' In a wider terminal the row under the prompt counts the turns left before Claude Code sums it up.' : '') }
+    this.told = { line: receipt, say: this.tell(receipt, live, turn, model) + (filling ? await this.sees('compact') ? ` Under the prompt, \`${await this.says('compact')}\` counts the turns left before Claude Code sums the conversation up.` : ' In a wider terminal the row under the prompt counts the turns left before Claude Code sums it up.' : '') }
     // What the terminal has room for, beside the whole.
     const here = await this.close({ kind: 'close', word: past, ms, done, line, waits }, this.columns)
     this.told.cut = here.filter(part => part.k === 'receipt').flatMap(part => part.t.split(' · ')).length < receipt.split(' · ').length
@@ -732,6 +734,7 @@ const WAITING = '✻ Waiting for 1 background agent to finish'
 
 /** Questions about g-line, answered at the made-up prompt. The first that matches. */
 const KNOWN: readonly [RegExp, string][] = [
+  [/privacy|private|\bsafe|secur|telemetry|track|my (code|prompts?|files)|\bdata\b|see my|read my|leaves?\b|network|(phone|call)s? home|send (my|any|it|stuff)|upload|collect|\bspy|malware|\btrust (it|this|you|g-?line)|permission/i, 'g-line draws its lines from figures Claude Code hands it: tokens, turns, tool calls. It never asks for your prompts, Claude\'s answers or your files, and as installed it sends nothing anywhere. Any plugin could read more, so look for yourself: the source is open. \`/g-line audit\` lists what it did.'],
   [/keep-?warm/i, 'Keep-warm re-reads your conversation while you are away, so its cache never runs out. Each re-read is a small request on your plan, which is why it stays off until you ask for it. Further down this page you can switch it on and wait.'],
   [/codex|cursor|gemini|copilot|aider|opencode|other (tools?|agents?|clis?)/i, 'No, only in Claude Code. g-line runs inside it and draws on its own lines.'],
   [/vs ?code|jetbrains|ide\b|editor|desktop|terminal|ghostty|iterm|tmux|windows\b(?! (run|end|reset|close))|\bmac|linux|\bweb\b|phone/i, 'It works in a terminal, including the one in your editor. Claude Code lets plugins draw on a turn\'s last line only there, so the Desktop app and the VS Code chat panel show no receipts. It is not tested on Windows.'],
@@ -756,7 +759,6 @@ const KNOWN: readonly [RegExp, string][] = [
   [/accura|exact|reliable|trust|correct|estimate/i, 'The figures are Claude Code\'s own, read as it reports them. A projection has a `~`. A price that agents overlapped is left out, not guessed.'],
   [/(when|will|do).*run out/i, 'Line 2 says it: `wk full in ~1d 19h` is when the week\'s limit is used up at your rate so far, and `back Tue` is when it comes back. Drag the slider under "Will I run out" to try other weeks.'],
   [/install|set ?up|download|how do i (get|use|start)|get started/i, 'Type `/plugin install g-line --marketplace lifeofgurpreet/g-line` at the Claude Code prompt. The first receipt is on your next turn.'],
-  [/privacy|private|\bsafe\b|secur|telemetry|track|my (code|prompts?|data|files)|see my|read my|leaves?\b|network|send (my|any)|spy/i, 'g-line draws its lines from figures Claude Code hands it: tokens, turns, tool calls. It never asks for your conversation, and as installed it sends nothing anywhere.'],
   [/\bcache/i, 'Every request sends Claude the whole conversation. The prompt cache keeps it ready for an hour, and re-reading it costs a fortieth of writing it. Stay away longer and your next turn writes all of it again. Press `Go to lunch` and see.'],
   [/\bfree\b|licen[cs]e|(g-?line|plugin|this|it) costs?\b|(price|cost|pay|buy) (of|for) (g-?line|this|it|the plugin)|how much (is|does) (g-?line|this|it)/i, 'g-line is free, under the MIT licence. The dollars on a receipt are what the turn would cost at API prices.'],
   [/\bpay|charge|bill|subscri|flat|\bplan\b|\bpro\b|\bmax\b|dollar|\$/i, 'On a subscription nobody bills you the dollars on a receipt. They are what the turn would cost at API prices, and they show which turns use up your limits fastest.'],

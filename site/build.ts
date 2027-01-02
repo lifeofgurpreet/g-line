@@ -61,6 +61,10 @@ const stage = { mod: mod(h, Fragment), now: at.now * 1000, zone: 'UTC', locale: 
 const PHONE = 63
 const THIN = 56
 const s = await main(stage).open()
+/** The page opens on this turn: the small question after an hour away. */
+const opener = await main(stage).open()
+await opener.comeback()
+if (!opener.took) throw new Error('the opening turn took nothing from the 5-hour limit, and the page says it does')
 /** A time printed here is of the build's clock: kept from view until the script has the visitor's. */
 const CLOCK = '(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?\\d{1,2}:\\d\\d\\b'
 const TIMED = new RegExp(` \\(${CLOCK}\\)|, back ${CLOCK}| · done ${CLOCK}|${CLOCK}`, 'g')
@@ -88,7 +92,7 @@ const cut = (what: RegExp) => {
 const values: Record<string, string> = {
   ...fonts, 'days.svg': cut(/(<svg class="chart"[^]*?<\/svg>)/), 'days.total': cut(/>(This week [^<]+)</), origin: ORIGIN, version, checked: CHECKED, commit: commit.slice(0, 7), command: COMMAND,
   'command.html': COMMAND.split(' ').map(word => `<span class="nb">${word}</span>`).join(' '),
-  js: await put('page', 'js', await js.outputs[0]!.text()),
+  took: String(opener.took), js: await put('page', 'js', await js.outputs[0]!.text()),
   // Inside the HTML, so that a page can't arrive without its looks while a deploy spreads.
   css: styles, 'css.hash': new Bun.CryptoHasher('sha256').update(styles).digest('base64'),
   'screen.wide': timed(rowsHtml((await s.screen(120, 16)).lines)), 'screen.thin': timed(rowsHtml((await s.screen(THIN, 15)).lines)),
